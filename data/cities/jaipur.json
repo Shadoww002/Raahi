@@ -1,0 +1,96 @@
+{
+  "city_id": "jaipur",
+  "display_name": "Jaipur",
+  "state": "Rajasthan",
+  "country": "India",
+  "currency": "INR",
+  "center": {
+    "lat": 26.9124,
+    "lon": 75.7873
+  },
+  "bbox": {
+    "south": 26.75,
+    "west": 75.68,
+    "north": 27.05,
+    "east": 75.95
+  },
+  "places_csv": "data/places.csv",
+  "raw_overpass_json": "data/raw/jaipur_overpass.json",
+  "verify_md": "data/VERIFY_ME.md",
+  "default_area": "Greater Jaipur",
+  "min_places_threshold": 150,
+  "zones": [
+    {
+      "name": "Walled City / Pink City",
+      "lat": 26.9239,
+      "lon": 75.8267,
+      "radius_km": 2.6,
+      "aliases": ["walled city", "pink city", "badi chaupar", "choti chaupar", "johari bazar", "bapu bazar", "tripolia", "chandpole", "kishanpole"],
+      "vibe_note": "Historic bazaars, palaces, and dense heritage lanes"
+    },
+    {
+      "name": "Amer & Jal Mahal",
+      "lat": 26.9855,
+      "lon": 75.8513,
+      "radius_km": 4.2,
+      "aliases": ["amer", "amber", "jal mahal", "jaigarh", "sagar"],
+      "vibe_note": "Aravalli hill forts, stepwells, and lakeside views"
+    },
+    {
+      "name": "Nahargarh & Hills",
+      "lat": 26.9373,
+      "lon": 75.8155,
+      "radius_km": 2.2,
+      "aliases": ["nahargarh", "brahmpuri", "kanak vrindavan"],
+      "vibe_note": "Hilltop overlooks, sunset points, and ridge trails"
+    },
+    {
+      "name": "Galtaji & East Ridge",
+      "lat": 26.9178,
+      "lon": 75.8878,
+      "radius_km": 3.5,
+      "aliases": ["galta", "galtaji", "sisodia", "vidyadhar", "agra road"],
+      "vibe_note": "Hill temples, royal gardens, and quiet eastern valleys"
+    },
+    {
+      "name": "MI Road & C-Scheme",
+      "lat": 26.9065,
+      "lon": 75.7995,
+      "radius_km": 2.4,
+      "aliases": ["c-scheme", "c scheme", "mi road", "mirza ismail", "panch batti", "ashok nagar", "civil lines"],
+      "vibe_note": "Cafes, central hotels, bookstores, and walkable avenues"
+    },
+    {
+      "name": "Bani Park & Station",
+      "lat": 26.9242,
+      "lon": 75.7924,
+      "radius_km": 2.3,
+      "aliases": ["bani park", "sindhi camp", "station road", "gopalbari", "hasanpura"],
+      "vibe_note": "Heritage haveli stays, hostels, and transit hub access"
+    },
+    {
+      "name": "Raja Park & JLN Marg",
+      "lat": 26.8855,
+      "lon": 75.8222,
+      "radius_km": 3.0,
+      "aliases": ["raja park", "tilak nagar", "bapu nagar", "jln marg", "albert hall", "ram niwas", "adarsh nagar", "moti dungri"],
+      "vibe_note": "Museums, gardens, university belt, and lively local eateries"
+    },
+    {
+      "name": "Malviya Nagar & Patrika Gate",
+      "lat": 26.8518,
+      "lon": 75.8112,
+      "radius_km": 4.0,
+      "aliases": ["malviya nagar", "jawahar circle", "patrika gate", "tonk road", "durgapura", "sanganer"],
+      "vibe_note": "Modern malls, airport corridor, and Jawahar Circle park"
+    },
+    {
+      "name": "Vaishali Nagar & West",
+      "lat": 26.9112,
+      "lon": 75.7418,
+      "radius_km": 4.2,
+      "aliases": ["vaishali nagar", "sodala", "shyam nagar", "ajmer road", "mansarovar"],
+      "vibe_note": "Residential dining, modern cafes, and quieter west Jaipur"
+    }
+  ]
+}
