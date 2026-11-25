@@ -118,3 +118,21 @@ class SwapStopRequest(BaseModel):
     day_number: int = Field(..., ge=1)
     old_place_id: str
     new_place_id: str
+
+
+class CorridorFoodStop(BaseModel):
+    """Popular food stop located near a planned day's route corridor."""
+
+    place: Place
+    corridor_distance_km: float = Field(..., ge=0.0)
+    route_progress: float = Field(..., ge=0.0, le=1.0)
+    near_leg_index: int = Field(..., ge=0)
+    score: float = Field(..., ge=0.0, le=100.0)
+    why_this: str
+
+
+class PlanMapData(BaseModel):
+    """Full itinerary paired with per-day corridor food stops for the animated route map."""
+
+    plan: TripPlan
+    corridor_food_by_day: dict[int, list[CorridorFoodStop]]

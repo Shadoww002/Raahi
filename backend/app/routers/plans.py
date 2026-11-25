@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.config.city_loader import list_city_ids, load_city_config
 from app.dependencies import get_db
-from app.models.plan import GeneratePlanRequest, SwapStopRequest, TripPlan
+from app.models.plan import GeneratePlanRequest, PlanMapData, SwapStopRequest, TripPlan
 from app.models.profile import TripProfileInput
 from app.planner.engine import generate_itinerary, swap_attraction_in_plan
 from app.services.place_query_service import get_place_from_db, load_places_from_db
@@ -18,6 +18,7 @@ from app.services.plan_service import (
     update_saved_plan,
 )
 from app.services.profile_service import get_profile
+from app.services.route_corridor import find_corridor_food_stops
 
 router = APIRouter(prefix="/api/plans", tags=["plans"])
 
@@ -117,3 +118,24 @@ def swap_plan_stop(
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     return update_saved_plan(db, updated)
+
+
+@router.get("/{plan_id}/map-data", response_model=PlanMapData)
+def fetch_plan_map_data(plan_id: str, db: Session = Depends(get_db)) -> PlanMapData:
+    """Return a saved TripPlan enriched with popular food stops along each day's route."""
+    plan = get_plan(db, plan_id)
+    if plan is None:
+        raise HTTPException(status_code=404, detail=f"Plan {plan_id!r} not found.")
+
+    city_cfg = load_city_config(plan.city_id)
+    all_places = load_places_from_db(db, plan.city_id)
+    corridor_by_day = {
+        day.day_number: find_corridor_food_stops(
+            day=day,
+            all_places=all_places,
+            profile=plan.profile_used,
+            city_cfg=city_cfg,
+        )
+        for day in plan.days
+    }
+    return PlanMapData(plan=plan, corridor_food_by_day=corridor_by_day)
