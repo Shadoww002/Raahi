@@ -24,8 +24,8 @@
 | `framer-motion` | `^12.0.0` | M1 | Purposeful 200–350ms UI transitions with `prefers-reduced-motion` support (`AGENTS.md`). |
 | `lucide-react` | `^0.475.0` | M1 | Clean, consistent SVG icon set across onboarding, place cards, and navigation. |
 | `class-variance-authority` / `clsx` / `tailwind-merge` | `^0.7.1` / `^2.1.1` / `^3.0.1` | M1 | shadcn/ui component variant pattern and safe Tailwind class merging. |
+| `maplibre-gl` | `^5.3.0` | M4 | Open-source WebGL map engine rendering OpenStreetMap-based tiles and 60fps animated route playback (`AGENTS.md`). |
 | `vitest` / `@vitejs/plugin-react` / `jsdom` / `@testing-library/react` / `@testing-library/jest-dom` | devDeps | M1 | Fast frontend unit and component smoke tests (`AGENTS.md`). |
 
 ### Planned for Later Milestones
-- **M4 Frontend:** `maplibre-gl` for HERO animated route map with OpenStreetMap-based tiles.
 - **M8/M9:** Playwright end-to-end smoke checks if needed for full browser flow verification.
