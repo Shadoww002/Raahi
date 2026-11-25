@@ -4,7 +4,7 @@
 
 Raahi is an AI-powered, end-to-end Jaipur travel companion built as a complete product experience for a B.E. AI & Data Science minor project.
 
-**Current Status:** Milestone 3 (Deterministic Constraint-Based Itinerary Planner & Plan View UI)
+**Current Status:** Milestone 4 (HERO Animated Route Map with MapLibre GL JS, Day Scrubber & Corridor Food Stops)
 
 ---
 
@@ -33,6 +33,7 @@ python scripts/manage.py dev
 - **Onboarding UI:** `http://localhost:3000` (`Padharo!` onboarding)
 - **Explore Personalized Picks:** `http://localhost:3000/explore` (Attractions, Stays, Food, Don't-Miss Tips + Demo Mode)
 - **Day-by-Day Itinerary:** `http://localhost:3000/plan` (Deterministic timeline, travel legs, stop swapper, constraint validator)
+- **HERO Animated Route Map:** `http://localhost:3000/map` (60fps MapLibre GL JS route playback, day scrubber, leg travel times, food stops along route)
 - **Design System:** `http://localhost:3000/design-system`
 - **FastAPI Docs:** `http://127.0.0.1:8000/docs`
 
@@ -96,6 +97,7 @@ Travel/
 - [Milestone 1 Concept, NL Parser & Design System Guide](docs/concepts/M1-design-system-and-onboarding.md)
 - [Milestone 2 Concept, Recommender Math & Explanations](docs/concepts/M2-recommender-and-views.md)
 - [Milestone 3 Concept, Constraint Planner & Routing Math](docs/concepts/M3-itinerary-planner.md)
+- [Milestone 4 Concept, 60fps Playback & Corridor Math](docs/concepts/M4-animated-route-map.md)
 - [Design System Specification](docs/DESIGN_SYSTEM.md)
 - [Unified Place Schema & Data Dictionary](docs/SCHEMA.md)
 - [Dependency Log](docs/DEPS.md)
