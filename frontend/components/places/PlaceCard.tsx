@@ -9,6 +9,8 @@ import {
   Info,
   Landmark,
   MapPin,
+  Navigation,
+  Sparkles,
   Utensils,
 } from "lucide-react";
 
@@ -29,11 +31,18 @@ const CATEGORY_META: Record<
 interface PlaceCardProps {
   place: Place;
   whyThis?: string;
+  score?: number;
+  distanceKm?: number;
+  anchorLabel?: string;
+  demoMode?: boolean;
   onSelect?: (place: Place) => void;
   className?: string;
 }
 
 export function formatPriceBadge(place: Place): string {
+  if (place.category === "tip") {
+    return place.budget_tier === "free" ? "Advisory" : "Tip";
+  }
   if (place.category === "attraction") {
     if (place.entry_fee_inr === 0) return "Free (OSM)";
     if (place.entry_fee_inr !== null) return formatInr(place.entry_fee_inr);
@@ -47,6 +56,9 @@ export function formatPriceBadge(place: Place): string {
 }
 
 export function formatHoursBadge(place: Place): string {
+  if (place.category === "tip") {
+    return `Best: ${place.best_time_of_day}`;
+  }
   if (place.opening_hours_osm && !place.hours_is_estimate) {
     return `${place.typical_open_time}–${place.typical_close_time} (OSM)`;
   }
@@ -56,7 +68,16 @@ export function formatHoursBadge(place: Place): string {
   return "Hours: Verify";
 }
 
-export function PlaceCard({ place, whyThis, onSelect, className }: PlaceCardProps) {
+export function PlaceCard({
+  place,
+  whyThis,
+  score,
+  distanceKm,
+  anchorLabel,
+  demoMode,
+  onSelect,
+  className,
+}: PlaceCardProps) {
   const cat = CATEGORY_META[place.category];
   const Icon = cat.icon;
 
@@ -64,15 +85,25 @@ export function PlaceCard({ place, whyThis, onSelect, className }: PlaceCardProp
     <article
       className={cn(
         "group flex flex-col justify-between rounded-2xl border border-borderSubtle bg-surface p-5 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-terracotta/40",
+        demoMode && !place.verified && "opacity-95 border-dashed",
         className
       )}
     >
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <Badge variant="indigo">
-            <Icon className="h-3 w-3" aria-hidden="true" />
-            {cat.label}
-          </Badge>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Badge variant="indigo">
+              <Icon className="h-3 w-3" aria-hidden="true" />
+              {cat.label}
+            </Badge>
+
+            {typeof score === "number" && (
+              <Badge variant="gold">
+                <Sparkles className="h-3 w-3" aria-hidden="true" />
+                {score.toFixed(0)}/100 Match
+              </Badge>
+            )}
+          </div>
 
           {place.verified ? (
             <Badge variant="verified">
@@ -80,9 +111,12 @@ export function PlaceCard({ place, whyThis, onSelect, className }: PlaceCardProp
               Verified
             </Badge>
           ) : (
-            <Badge variant="estimate" title="Seeded from OpenStreetMap; hours/fee need verification">
+            <Badge
+              variant="estimate"
+              title="Unverified record; verify hours and prices before visiting"
+            >
               <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-              Unverified · OSM
+              {demoMode ? "Unverified · Demo Penalty" : "Unverified · OSM"}
             </Badge>
           )}
         </div>
@@ -91,17 +125,26 @@ export function PlaceCard({ place, whyThis, onSelect, className }: PlaceCardProp
           {place.name}
         </h3>
 
-        <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-inkMuted">
-          <MapPin className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
+        <p className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs font-medium text-inkMuted">
+          <MapPin className="h-3.5 w-3.5 text-terracotta shrink-0" aria-hidden="true" />
           <span>{place.area}</span>
           <span aria-hidden="true">·</span>
           <span className="capitalize">{place.subcategory.replaceAll("_", " ")}</span>
+          {typeof distanceKm === "number" && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-0.5 text-ink">
+                <Navigation className="h-3 w-3 text-terracotta" aria-hidden="true" />
+                {distanceKm.toFixed(1)} km{anchorLabel ? ` to ${anchorLabel}` : ""}
+              </span>
+            </>
+          )}
         </p>
 
-        <p className="mt-2.5 text-sm text-inkMuted line-clamp-2">
+        <p className="mt-2.5 text-sm text-inkMuted line-clamp-3">
           {whyThis ? (
             <>
-              <strong className="font-medium text-ink">Why this: </strong>
+              <strong className="font-semibold text-ink">Why this: </strong>
               {whyThis}
             </>
           ) : (

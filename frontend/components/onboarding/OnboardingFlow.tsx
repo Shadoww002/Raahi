@@ -1,7 +1,9 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import {
+  ArrowRight,
   CheckCircle2,
   Minus,
   Plus,
@@ -762,7 +764,15 @@ export function OnboardingFlow() {
                 ))}
               </div>
 
-              <div>
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <Link
+                  href={`/explore?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
+                  className="inline-flex items-center gap-2 rounded-xl bg-terracotta px-5 py-2.5 text-sm font-semibold text-white hover:bg-terracotta-hover transition-colors shadow-sm"
+                >
+                  Explore Personalized Jaipur Picks
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+
                 <button
                   type="button"
                   onClick={() => setShowJsonPreview((s) => !s)}
@@ -770,12 +780,12 @@ export function OnboardingFlow() {
                 >
                   {showJsonPreview ? "Hide validated JSON" : "Inspect validated JSON"}
                 </button>
-                {showJsonPreview && (
-                  <pre className="mt-2 overflow-x-auto rounded-xl bg-mutedSurface p-3 text-xs text-ink">
-                    {JSON.stringify(savedProfile, null, 2)}
-                  </pre>
-                )}
               </div>
+              {showJsonPreview && (
+                <pre className="mt-2 overflow-x-auto rounded-xl bg-mutedSurface p-3 text-xs text-ink">
+                  {JSON.stringify(savedProfile, null, 2)}
+                </pre>
+              )}
             </CardContent>
           </Card>
         </FadeInUp>

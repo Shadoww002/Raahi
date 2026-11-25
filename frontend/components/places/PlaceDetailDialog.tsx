@@ -13,14 +13,25 @@ import {
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { formatHoursBadge, formatPriceBadge } from "@/components/places/PlaceCard";
-import type { Place } from "@/lib/types";
+import type { Place, ScoreFactorContribution } from "@/lib/types";
 
 interface PlaceDetailDialogProps {
   place: Place | null;
+  whyThis?: string;
+  score?: number;
+  factors?: ScoreFactorContribution[];
+  demoPenaltyApplied?: number;
   onClose: () => void;
 }
 
-export function PlaceDetailDialog({ place, onClose }: PlaceDetailDialogProps) {
+export function PlaceDetailDialog({
+  place,
+  whyThis,
+  score,
+  factors,
+  demoPenaltyApplied,
+  onClose,
+}: PlaceDetailDialogProps) {
   const closeBtnRef = React.useRef<HTMLButtonElement>(null);
 
   React.useEffect(() => {
@@ -70,6 +81,9 @@ export function PlaceDetailDialog({ place, onClose }: PlaceDetailDialogProps) {
                   Unverified · Confidence: {place.confidence}
                 </Badge>
               )}
+              {typeof score === "number" && (
+                <Badge variant="gold">Score: {score.toFixed(1)}/100</Badge>
+              )}
             </div>
             <h2
               id="place-detail-title"
@@ -95,6 +109,54 @@ export function PlaceDetailDialog({ place, onClose }: PlaceDetailDialogProps) {
 
         <p className="mt-4 text-sm text-inkMuted">{place.short_description}</p>
 
+        {whyThis && (
+          <div className="mt-4 rounded-xl border border-terracotta/30 bg-terracotta/5 p-3.5 text-sm">
+            <p className="font-semibold text-ink">Why Raahi picked this</p>
+            <p className="mt-1 text-inkMuted">{whyThis}</p>
+          </div>
+        )}
+
+        {factors && factors.length > 0 && (
+          <div className="mt-4 rounded-xl border border-borderSubtle bg-canvas p-4">
+            <div className="flex items-center justify-between text-xs font-semibold text-ink">
+              <span>Transparent Score Factor Breakdown</span>
+              {demoPenaltyApplied ? (
+                <span className="text-estimate">
+                  Demo penalty: −{demoPenaltyApplied.toFixed(1)} pts
+                </span>
+              ) : null}
+            </div>
+            <div className="mt-3 space-y-2">
+              {factors.map((f) => {
+                const maxPts = Math.max(1, f.weight * 100);
+                const pct = Math.min(100, Math.round((f.contribution / maxPts) * 100));
+                return (
+                  <div key={f.key} className="text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-medium text-ink">
+                        {f.label}{" "}
+                        <span className="text-inkMuted font-normal">
+                          ({Math.round(f.weight * 100)}%)
+                        </span>
+                      </span>
+                      <span className="font-mono text-ink">
+                        +{f.contribution.toFixed(1)} / {maxPts.toFixed(0)}
+                      </span>
+                    </div>
+                    <div className="mt-1 h-1.5 w-full rounded-full bg-mutedSurface overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-terracotta"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                    <p className="mt-0.5 text-[11px] text-inkMuted">{f.detail}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         <dl className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 text-sm">
           <div className="rounded-xl bg-mutedSurface/60 p-3">
             <dt className="text-xs font-medium text-inkMuted">Zone &amp; Coordinates</dt>
@@ -105,7 +167,7 @@ export function PlaceDetailDialog({ place, onClose }: PlaceDetailDialogProps) {
           </div>
 
           <div className="rounded-xl bg-mutedSurface/60 p-3">
-            <dt className="text-xs font-medium text-inkMuted">Opening Hours</dt>
+            <dt className="text-xs font-medium text-inkMuted">Timing / Opening Hours</dt>
             <dd className="mt-1 font-medium text-ink">{formatHoursBadge(place)}</dd>
             {place.opening_hours_osm && (
               <dd className="mt-0.5 text-xs font-mono text-inkMuted">

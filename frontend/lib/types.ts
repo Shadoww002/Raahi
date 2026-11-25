@@ -118,6 +118,39 @@ export interface CityInfo {
   };
 }
 
+export interface ScoreFactorContribution {
+  key: string;
+  label: string;
+  raw_score: number;
+  weight: number;
+  contribution: number;
+  detail: string;
+}
+
+export interface ScoredPlace {
+  place: Place;
+  score: number;
+  base_score: number;
+  demo_penalty_applied: number;
+  distance_km: number;
+  factors: ScoreFactorContribution[];
+  why_this: string;
+  explanation_mode: string;
+}
+
+export interface RecommendationResponse {
+  city_id: string;
+  category: PlaceCategory | null;
+  demo_mode: boolean;
+  anchor_name: string;
+  anchor_lat: number;
+  anchor_lon: number;
+  weights_used: Record<string, number>;
+  profile_used: TripProfileInput;
+  total_candidates: number;
+  results: ScoredPlace[];
+}
+
 export const VIBE_OPTIONS: { value: VibeTag; label: string; hint: string }[] = [
   { value: "heritage", label: "Forts & Heritage", hint: "Palaces, stepwells, monuments" },
   { value: "food", label: "Food & Chai", hint: "Street food, kachori, cafes" },

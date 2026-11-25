@@ -3,12 +3,13 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, MapPin, Moon, Palette, Sun } from "lucide-react";
+import { Compass, MapPin, Moon, Palette, Sparkles, Sun } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Trip Onboarding", icon: Compass },
+  { href: "/", label: "Onboarding", icon: Compass },
+  { href: "/explore", label: "Explore Picks", icon: Sparkles },
   { href: "/design-system", label: "Design System", icon: Palette },
 ];
 
@@ -106,7 +107,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
             <strong className="font-semibold text-ink">Raahi</strong> — Jaipur Travel Companion
-            (Milestone 1: Design System &amp; Onboarding).
+            (Milestone 2: Unified Recommender &amp; Views).
           </p>
           <p>
             Map facts sourced from OpenStreetMap (Overpass API). Estimates are always badged.

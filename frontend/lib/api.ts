@@ -1,9 +1,13 @@
 import type {
+  BudgetTierPref,
   CityInfo,
+  DietPreference,
   NLParseResponse,
   Place,
   PlaceCategory,
+  RecommendationResponse,
   SavedTripProfile,
+  StayTierPref,
   TripProfileInput,
 } from "./types";
 
@@ -79,4 +83,43 @@ export function updateProfile(
 
 export function getProfile(profileId: string): Promise<SavedTripProfile> {
   return requestJson<SavedTripProfile>(`/api/profiles/${encodeURIComponent(profileId)}`);
+}
+
+export function fetchAnchorStops(cityId = "jaipur", limit = 8): Promise<Place[]> {
+  return requestJson<Place[]>(
+    `/api/recommendations/anchors?city_id=${encodeURIComponent(cityId)}&limit=${limit}`
+  );
+}
+
+export interface RecommendationQueryInput {
+  city_id?: string;
+  profile_id?: string | null;
+  profile?: TripProfileInput | null;
+  category?: PlaceCategory;
+  anchor_place_id?: string | null;
+  diet_filter?: DietPreference | null;
+  budget_filter?: BudgetTierPref | null;
+  stay_tier_filter?: StayTierPref | null;
+  demo_mode?: boolean;
+  limit?: number;
+}
+
+export function postRecommendations(
+  payload: RecommendationQueryInput
+): Promise<RecommendationResponse> {
+  return requestJson<RecommendationResponse>("/api/recommendations", {
+    method: "POST",
+    body: JSON.stringify({
+      city_id: payload.city_id ?? "jaipur",
+      profile_id: payload.profile_id ?? null,
+      profile: payload.profile ?? null,
+      category: payload.category ?? null,
+      anchor_place_id: payload.anchor_place_id ?? null,
+      diet_filter: payload.diet_filter ?? null,
+      budget_filter: payload.budget_filter ?? null,
+      stay_tier_filter: payload.stay_tier_filter ?? null,
+      demo_mode: payload.demo_mode ?? false,
+      limit: payload.limit ?? 12,
+    }),
+  });
 }
