@@ -8,6 +8,7 @@ import type {
   RecommendationResponse,
   SavedTripProfile,
   StayTierPref,
+  TripPlan,
   TripProfileInput,
 } from "./types";
 
@@ -120,6 +121,52 @@ export function postRecommendations(
       stay_tier_filter: payload.stay_tier_filter ?? null,
       demo_mode: payload.demo_mode ?? false,
       limit: payload.limit ?? 12,
+    }),
+  });
+}
+
+export function generatePlan(payload: {
+  city_id?: string;
+  profile_id?: string | null;
+  profile?: TripProfileInput | null;
+  demo_mode?: boolean;
+  use_osrm?: boolean;
+}): Promise<TripPlan> {
+  return requestJson<TripPlan>("/api/plans/generate", {
+    method: "POST",
+    body: JSON.stringify({
+      city_id: payload.city_id ?? "jaipur",
+      profile_id: payload.profile_id ?? null,
+      profile: payload.profile ?? null,
+      demo_mode: payload.demo_mode ?? false,
+      use_osrm: payload.use_osrm ?? false,
+      save: true,
+    }),
+  });
+}
+
+export function fetchLatestPlanForProfile(profileId: string): Promise<TripPlan> {
+  return requestJson<TripPlan>(
+    `/api/plans/by-profile/${encodeURIComponent(profileId)}`
+  );
+}
+
+export function fetchPlanById(planId: string): Promise<TripPlan> {
+  return requestJson<TripPlan>(`/api/plans/${encodeURIComponent(planId)}`);
+}
+
+export function swapPlanStop(
+  planId: string,
+  dayNumber: number,
+  oldPlaceId: string,
+  newPlaceId: string
+): Promise<TripPlan> {
+  return requestJson<TripPlan>(`/api/plans/${encodeURIComponent(planId)}/swap`, {
+    method: "POST",
+    body: JSON.stringify({
+      day_number: dayNumber,
+      old_place_id: oldPlaceId,
+      new_place_id: newPlaceId,
     }),
   });
 }

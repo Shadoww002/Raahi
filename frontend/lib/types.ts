@@ -151,6 +151,86 @@ export interface RecommendationResponse {
   results: ScoredPlace[];
 }
 
+export type StopRole =
+  | "stay_start"
+  | "attraction"
+  | "lunch"
+  | "dinner"
+  | "stay_end";
+
+export interface ScheduledStop {
+  order_index: number;
+  role: StopRole;
+  place: Place;
+  arrival_min: number;
+  departure_min: number;
+  arrival_time: string;
+  departure_time: string;
+  duration_min: number;
+  open_min: number;
+  close_min: number;
+  estimated_cost_inr: number;
+  cost_is_estimate: boolean;
+  score: number;
+  why_this: string;
+}
+
+export interface RouteLeg {
+  from_place_id: string;
+  to_place_id: string;
+  from_name: string;
+  to_name: string;
+  distance_km: number;
+  travel_min: number;
+  travel_source: string;
+  travel_is_estimate: boolean;
+  geometry_coords: number[][];
+}
+
+export interface PlanDay {
+  day_number: number;
+  title: string;
+  zone_focus: string;
+  stops: ScheduledStop[];
+  legs: RouteLeg[];
+  tips: Place[];
+  alternatives: Place[];
+  attractions_count: number;
+  active_minutes: number;
+  total_distance_km: number;
+  total_travel_min: number;
+  stay_cost_inr: number;
+  food_cost_inr: number;
+  entry_cost_inr: number;
+  transport_cost_inr: number;
+  estimated_total_inr: number;
+}
+
+export interface PlanValidationResult {
+  passed: boolean;
+  checks_run: string[];
+  violations: string[];
+  warnings: string[];
+}
+
+export interface TripPlan {
+  plan_id: string;
+  city_id: string;
+  profile_id: string | null;
+  profile_used: TripProfileInput;
+  base_stay: Place;
+  stay_nightly_inr: number;
+  stay_why_this: string;
+  days: PlanDay[];
+  total_estimated_cost_inr: number;
+  total_distance_km: number;
+  demo_mode: boolean;
+  routing_mode: string;
+  local_search_swaps_applied: number;
+  validation: PlanValidationResult;
+  created_at: string | null;
+}
+
 export const VIBE_OPTIONS: { value: VibeTag; label: string; hint: string }[] = [
   { value: "heritage", label: "Forts & Heritage", hint: "Palaces, stepwells, monuments" },
   { value: "food", label: "Food & Chai", hint: "Street food, kachori, cafes" },

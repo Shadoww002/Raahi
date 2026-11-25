@@ -258,13 +258,25 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
             </p>
           </div>
 
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-mutedSurface transition-colors self-start sm:self-auto"
-          >
-            <Compass className="h-4 w-4 text-terracotta" aria-hidden="true" />
-            Edit Trip Profile
-          </Link>
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <Link
+              href={
+                personaId === "saved" && savedProfile
+                  ? `/plan?profile_id=${encodeURIComponent(savedProfile.profile_id)}`
+                  : "/plan"
+              }
+              className="inline-flex items-center gap-1.5 rounded-xl bg-terracotta px-4 py-2 text-xs font-semibold text-white hover:bg-terracotta-hover transition-colors shadow-sm"
+            >
+              Generate Day-by-Day Plan →
+            </Link>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-mutedSurface transition-colors"
+            >
+              <Compass className="h-4 w-4 text-terracotta" aria-hidden="true" />
+              Edit Trip Profile
+            </Link>
+          </div>
         </div>
       </FadeInUp>
 

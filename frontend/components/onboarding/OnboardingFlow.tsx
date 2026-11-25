@@ -765,13 +765,21 @@ export function OnboardingFlow() {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                <Link
-                  href={`/explore?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-terracotta px-5 py-2.5 text-sm font-semibold text-white hover:bg-terracotta-hover transition-colors shadow-sm"
-                >
-                  Explore Personalized Jaipur Picks
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <Link
+                    href={`/plan?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
+                    className="inline-flex items-center gap-2 rounded-xl bg-terracotta px-5 py-2.5 text-sm font-semibold text-white hover:bg-terracotta-hover transition-colors shadow-sm"
+                  >
+                    Build Day-by-Day Itinerary
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href={`/explore?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
+                    className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-mutedSurface transition-colors"
+                  >
+                    Explore Ranked Picks
+                  </Link>
+                </div>
 
                 <button
                   type="button"
