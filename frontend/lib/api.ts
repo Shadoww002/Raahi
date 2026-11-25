@@ -5,6 +5,7 @@ import type {
   NLParseResponse,
   Place,
   PlaceCategory,
+  PlanMapData,
   RecommendationResponse,
   SavedTripProfile,
   StayTierPref,
@@ -169,4 +170,8 @@ export function swapPlanStop(
       new_place_id: newPlaceId,
     }),
   });
+}
+
+export function fetchPlanMapData(planId: string): Promise<PlanMapData> {
+  return requestJson<PlanMapData>(`/api/plans/${encodeURIComponent(planId)}/map-data`);
 }

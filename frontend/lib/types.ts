@@ -231,6 +231,20 @@ export interface TripPlan {
   created_at: string | null;
 }
 
+export interface CorridorFoodStop {
+  place: Place;
+  corridor_distance_km: number;
+  route_progress: number;
+  near_leg_index: number;
+  score: number;
+  why_this: string;
+}
+
+export interface PlanMapData {
+  plan: TripPlan;
+  corridor_food_by_day: Record<string, CorridorFoodStop[]>;
+}
+
 export const VIBE_OPTIONS: { value: VibeTag; label: string; hint: string }[] = [
   { value: "heritage", label: "Forts & Heritage", hint: "Palaces, stepwells, monuments" },
   { value: "food", label: "Food & Chai", hint: "Street food, kachori, cafes" },

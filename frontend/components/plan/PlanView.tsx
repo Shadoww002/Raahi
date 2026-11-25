@@ -8,9 +8,11 @@ import {
   BedDouble,
   CalendarDays,
   CheckCircle2,
+  ChevronRight,
   Clock,
   Compass,
   Landmark,
+  Map as MapIcon,
   Navigation,
   RefreshCw,
   ShieldCheck,
@@ -273,6 +275,15 @@ export function PlanView({ initialProfileId }: { initialProfileId?: string }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {plan?.plan_id && (
+              <Link
+                href={`/map?plan_id=${encodeURIComponent(plan.plan_id)}`}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-terracotta px-4 py-2 text-xs font-semibold text-white hover:bg-terracotta-hover transition-colors shadow-sm"
+              >
+                <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                Animate Route Map
+              </Link>
+            )}
             <Link
               href="/explore"
               className="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-mutedSurface transition-colors"

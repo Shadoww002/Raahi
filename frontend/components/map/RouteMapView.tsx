@@ -1,0 +1,588 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { useReducedMotion } from "framer-motion";
+import {
+  CalendarDays,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  LocateFixed,
+  Map as MapIcon,
+  Navigation,
+  Pause,
+  Play,
+  Sparkles,
+  Utensils,
+} from "lucide-react";
+
+import {
+  RouteMapCanvas,
+  type RouteMapCanvasHandle,
+} from "@/components/map/RouteMapCanvas";
+import { PlaceDetailDialog } from "@/components/places/PlaceDetailDialog";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { Card, CardContent } from "@/components/ui/Card";
+import {
+  fetchLatestPlanForProfile,
+  fetchPlanMapData,
+  generatePlan,
+  getProfile,
+} from "@/lib/api";
+import {
+  buildDayRoutePolyline,
+  interpolateRouteAtProgress,
+} from "@/lib/routeAnimation";
+import type { CorridorFoodStop, Place, PlanMapData } from "@/lib/types";
+import { cn, formatInr } from "@/lib/utils";
+
+const STORAGE_KEY = "raahi_active_profile_id";
+const SPEED_OPTIONS = [1, 2, 4] as const;
+
+export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
+  const prefersReducedMotion = useReducedMotion();
+
+  const [mapData, setMapData] = React.useState<PlanMapData | null>(null);
+  const [activeDayNum, setActiveDayNum] = React.useState<number>(1);
+  const [progress, setProgress] = React.useState<number>(0);
+  const [isPlaying, setIsPlaying] = React.useState<boolean>(false);
+  const [speed, setSpeed] = React.useState<(typeof SPEED_OPTIONS)[number]>(1);
+  const [cameraFollow, setCameraFollow] = React.useState<boolean>(true);
+  const [fitTrigger, setFitTrigger] = React.useState<number>(0);
+  const [useOsrm, setUseOsrm] = React.useState<boolean>(false);
+
+  const canvasRef = React.useRef<RouteMapCanvasHandle>(null);
+  const progressRef = React.useRef<number>(0);
+  const cameraFollowRef = React.useRef<boolean>(true);
+  cameraFollowRef.current = cameraFollow;
+  progressRef.current = progress;
+
+  const [isLoading, setIsLoading] = React.useState<boolean>(true);
+  const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
+  const [selectedPlace, setSelectedPlace] = React.useState<Place | null>(null);
+
+  const loadMapForPlanId = React.useCallback(async (planId: string) => {
+    const data = await fetchPlanMapData(planId);
+    setMapData(data);
+    setActiveDayNum(data.plan.days[0]?.day_number ?? 1);
+    setProgress(0);
+    setIsPlaying(false);
+  }, []);
+
+  React.useEffect(() => {
+    let active = true;
+    const bootstrap = async () => {
+      setIsLoading(true);
+      setErrorMsg(null);
+      try {
+        if (initialPlanId) {
+          await loadMapForPlanId(initialPlanId);
+          return;
+        }
+        const savedProfId =
+          typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY) : null;
+        if (savedProfId) {
+          try {
+            await getProfile(savedProfId);
+            const existing = await fetchLatestPlanForProfile(savedProfId);
+            if (active && existing.plan_id) {
+              await loadMapForPlanId(existing.plan_id);
+              return;
+            }
+          } catch {
+            // Fall through to generate a fresh plan
+          }
+        }
+        const generated = await generatePlan({
+          city_id: "jaipur",
+          profile_id: savedProfId,
+          use_osrm: false,
+        });
+        if (active && generated.plan_id) {
+          await loadMapForPlanId(generated.plan_id);
+        }
+      } catch (err) {
+        if (active) {
+          setErrorMsg(
+            err instanceof Error ? err.message : "Could not load animated route map."
+          );
+        }
+      } finally {
+        if (active) setIsLoading(false);
+      }
+    };
+    void bootstrap();
+    return () => {
+      active = false;
+    };
+  }, [initialPlanId, loadMapForPlanId]);
+
+  const currentDay =
+    mapData?.plan.days.find((d) => d.day_number === activeDayNum) ??
+    mapData?.plan.days[0];
+
+  const polyline = React.useMemo(
+    () => (currentDay ? buildDayRoutePolyline(currentDay) : null),
+    [currentDay]
+  );
+
+  const corridorFood: CorridorFoodStop[] = React.useMemo(() => {
+    if (!mapData || !currentDay) return [];
+    return mapData.corridor_food_by_day[String(currentDay.day_number)] ?? [];
+  }, [mapData, currentDay]);
+
+  const frame = React.useMemo(
+    () => (polyline ? interpolateRouteAtProgress(polyline, progress) : null),
+    [polyline, progress]
+  );
+
+  // 60fps requestAnimationFrame loop driving MapLibre GeoJSON directly while throttling React HUD
+  React.useEffect(() => {
+    if (!isPlaying || prefersReducedMotion) return;
+    let rafId = 0;
+    let lastTs = performance.now();
+    let lastUiSync = progressRef.current;
+    const baseDurationMs = 18000;
+
+    const tick = (now: number) => {
+      const dt = Math.min(100, now - lastTs);
+      lastTs = now;
+      const next = Math.min(1, progressRef.current + (dt * speed) / baseDurationMs);
+      progressRef.current = next;
+
+      // Imperative 60fps MapLibre source update (zero React DOM churn)
+      canvasRef.current?.updateFrame(next, cameraFollowRef.current);
+
+      // Sync React HUD / scrubber at ~8-10 Hz or when playback ends
+      if (next >= 1 || Math.abs(next - lastUiSync) >= 0.012) {
+        lastUiSync = next;
+        setProgress(next);
+        if (next >= 1) {
+          setIsPlaying(false);
+          return;
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [isPlaying, speed, prefersReducedMotion]);
+
+  const jumpToStop = (stopIndex: number) => {
+    if (!polyline) return;
+    const clamped = Math.max(0, Math.min(polyline.stopMilestones.length - 1, stopIndex));
+    const milestone = polyline.stopMilestones[clamped];
+    if (milestone) {
+      setIsPlaying(false);
+      setProgress(milestone.progress);
+      setCameraFollow(true);
+    }
+  };
+
+  const handleToggleOsrm = async (checked: boolean) => {
+    if (!mapData) return;
+    setUseOsrm(checked);
+    setIsLoading(true);
+    try {
+      const generated = await generatePlan({
+        city_id: mapData.plan.city_id,
+        profile_id: mapData.plan.profile_id,
+        profile: mapData.plan.profile_used,
+        demo_mode: mapData.plan.demo_mode,
+        use_osrm: checked,
+      });
+      await loadMapForPlanId(generated.plan_id);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : "Failed to switch routing mode."
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const activeStop =
+    currentDay && frame
+      ? currentDay.stops[frame.activeStopIndex] ?? currentDay.stops[0]
+      : null;
+  const activeLeg =
+    currentDay && frame
+      ? currentDay.legs[frame.activeLegIndex] ?? null
+      : null;
+
+  return (
+    <div className="space-y-5 overflow-x-hidden">
+      {/* Header + Day Scrubber Switcher */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <Badge variant="terracotta">
+            <MapIcon className="h-3 w-3" aria-hidden="true" />
+            HERO · Animated Route Map
+          </Badge>
+          <h1 className="mt-2 font-display text-2xl sm:text-4xl font-bold text-ink">
+            Watch Your Jaipur Day Unfold
+          </h1>
+          <p className="mt-1 text-xs sm:text-sm text-inkMuted">
+            Stop-by-stop route playback, leg travel times, and popular food stops along your corridor.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-3 py-2 text-xs text-ink cursor-pointer min-h-[40px]">
+            <input
+              type="checkbox"
+              checked={useOsrm}
+              onChange={(e) => void handleToggleOsrm(e.target.checked)}
+              className="h-4 w-4 accent-terracotta rounded"
+            />
+            OSRM Road Geometry
+          </label>
+          <Link
+            href="/plan"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-mutedSurface transition-colors min-h-[40px]"
+          >
+            <CalendarDays className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
+            Full Timeline
+          </Link>
+        </div>
+      </div>
+
+      {errorMsg && (
+        <div
+          role="alert"
+          className="rounded-2xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger"
+        >
+          {errorMsg}
+        </div>
+      )}
+
+      {isLoading || !mapData || !currentDay || !polyline || !frame ? (
+        <div className="h-[55vh] animate-pulse rounded-3xl border border-borderSubtle bg-mutedSurface/60" />
+      ) : (
+        <>
+          {/* Day Tabs */}
+          <div role="tablist" aria-label="Route map days" className="flex flex-wrap gap-2">
+            {mapData.plan.days.map((day) => {
+              const selected = day.day_number === currentDay.day_number;
+              return (
+                <button
+                  key={day.day_number}
+                  role="tab"
+                  aria-selected={selected}
+                  type="button"
+                  onClick={() => {
+                    setActiveDayNum(day.day_number);
+                    setProgress(0);
+                    setIsPlaying(false);
+                    setFitTrigger((n) => n + 1);
+                  }}
+                  className={cn(
+                    "rounded-2xl border px-4 py-2 text-left transition-colors min-h-[44px]",
+                    selected
+                      ? "border-terracotta bg-terracotta text-white shadow-sm"
+                      : "border-borderSubtle bg-surface text-ink hover:bg-mutedSurface"
+                  )}
+                >
+                  <div className="text-xs font-bold">Day {day.day_number}</div>
+                  <div className={cn("text-[11px]", selected ? "text-white/90" : "text-inkMuted")}>
+                    {day.zone_focus} · {day.total_distance_km.toFixed(1)} km
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Main Map + Active Stop Grid (Mobile-first stacked, Desktop split) */}
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+            {/* Map Stage */}
+            <div className="lg:col-span-8 space-y-3">
+              <div className="relative h-[50vh] min-h-[320px] max-h-[580px] w-full rounded-2xl border border-borderSubtle bg-surface shadow-card overflow-hidden">
+                <RouteMapCanvas
+                  ref={canvasRef}
+                  day={currentDay}
+                  polyline={polyline}
+                  corridorFood={corridorFood}
+                  progress={progress}
+                  cameraFollow={cameraFollow}
+                  fitTrigger={fitTrigger}
+                  onStopClick={(idx) => jumpToStop(idx)}
+                  onFoodClick={(f) => setSelectedPlace(f.place)}
+                  onUserPan={() => setCameraFollow(false)}
+                />
+
+                <div className="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5">
+                  <Badge variant="indigo" className="bg-surface/95 backdrop-blur">
+                    {currentDay.title}
+                  </Badge>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCameraFollow(false);
+                      setFitTrigger((n) => n + 1);
+                    }}
+                    className="inline-flex items-center gap-1 rounded-full border border-borderSubtle bg-surface/95 px-2.5 py-1 text-[11px] font-semibold text-ink shadow-sm hover:bg-mutedSurface backdrop-blur"
+                  >
+                    <LocateFixed className="h-3 w-3 text-terracotta" aria-hidden="true" />
+                    Fit Day
+                  </button>
+                </div>
+              </div>
+
+              {/* Playback Controls + Day Scrubber */}
+              <Card>
+                <CardContent className="p-3.5 sm:p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <Button
+                        type="button"
+                        size="sm"
+                        aria-label={isPlaying ? "Pause route playback" : "Play route playback"}
+                        onClick={() => {
+                          if (progress >= 0.999) setProgress(0);
+                          setCameraFollow(true);
+                          setIsPlaying((p) => !p);
+                        }}
+                        className="min-h-[40px]"
+                      >
+                        {isPlaying ? (
+                          <>
+                            <Pause className="h-4 w-4" aria-hidden="true" />
+                            Pause
+                          </>
+                        ) : (
+                          <>
+                            <Play className="h-4 w-4" aria-hidden="true" />
+                            Play Day
+                          </>
+                        )}
+                      </Button>
+
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        aria-label="Previous stop"
+                        onClick={() => jumpToStop(frame.activeStopIndex - 1)}
+                        disabled={frame.activeStopIndex <= 0}
+                        className="min-h-[40px] px-2.5"
+                      >
+                        <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                      </Button>
+
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        aria-label="Next stop"
+                        onClick={() => jumpToStop(frame.activeStopIndex + 1)}
+                        disabled={frame.activeStopIndex >= currentDay.stops.length - 1}
+                        className="min-h-[40px] px-2.5"
+                      >
+                        <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                      </Button>
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-xs text-inkMuted mr-1">Speed:</span>
+                      {SPEED_OPTIONS.map((opt) => (
+                        <button
+                          key={opt}
+                          type="button"
+                          onClick={() => setSpeed(opt)}
+                          className={cn(
+                            "rounded-lg px-2.5 py-1 text-xs font-semibold border transition-colors min-h-[34px]",
+                            speed === opt
+                              ? "border-terracotta bg-terracotta/10 text-terracotta"
+                              : "border-borderSubtle bg-canvas text-inkMuted hover:text-ink"
+                          )}
+                        >
+                          {opt}×
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Interactive Day Scrubber */}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between text-xs text-inkMuted">
+                      <label htmlFor="day-route-scrubber" className="font-medium text-ink">
+                        Day Scrubber ({Math.round(progress * 100)}%)
+                      </label>
+                      {activeLeg && (
+                        <span className="inline-flex items-center gap-1 font-medium text-ink">
+                          <Navigation className="h-3 w-3 text-terracotta" aria-hidden="true" />
+                          Leg {frame.activeLegIndex + 1}: {activeLeg.travel_min} min ·{" "}
+                          {activeLeg.distance_km.toFixed(1)} km (
+                          {activeLeg.travel_is_estimate ? "Est." : "OSRM"})
+                        </span>
+                      )}
+                    </div>
+
+                    <input
+                      id="day-route-scrubber"
+                      type="range"
+                      min={0}
+                      max={1000}
+                      value={Math.round(progress * 1000)}
+                      onChange={(e) => {
+                        setIsPlaying(false);
+                        setProgress(Number(e.target.value) / 1000);
+                      }}
+                      className="w-full accent-terracotta cursor-pointer h-2"
+                    />
+
+                    {/* Clickable Stop Jump Pills */}
+                    <div className="flex gap-1.5 overflow-x-auto pb-1">
+                      {currentDay.stops.map((s, idx) => (
+                        <button
+                          key={`${s.place.place_id}-${idx}`}
+                          type="button"
+                          onClick={() => jumpToStop(idx)}
+                          className={cn(
+                            "shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors",
+                            idx === frame.activeStopIndex
+                              ? "border-terracotta bg-terracotta text-white"
+                              : "border-borderSubtle bg-canvas text-inkMuted hover:text-ink"
+                          )}
+                        >
+                          {idx === 0
+                            ? "Start"
+                            : idx === currentDay.stops.length - 1
+                              ? "End"
+                              : `${idx}. ${s.place.name.slice(0, 18)}`}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Right / Mobile Stacked Column: Active Stop Card + Food Stops Along Route */}
+            <div className="lg:col-span-4 space-y-4">
+              {activeStop && (
+                <Card className="border-terracotta/40">
+                  <CardContent className="p-4 sm:p-5 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Badge variant="terracotta">
+                        Stop {frame.activeStopIndex + 1} of {currentDay.stops.length}
+                      </Badge>
+                      <span className="inline-flex items-center gap-1 text-xs font-mono text-inkMuted">
+                        <Clock className="h-3 w-3 text-terracotta" aria-hidden="true" />
+                        {activeStop.arrival_time}
+                        {activeStop.duration_min > 0 ? `–${activeStop.departure_time}` : ""}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h2 className="font-display text-xl font-bold text-ink">
+                        {activeStop.place.name}
+                      </h2>
+                      <p className="text-xs text-inkMuted mt-0.5">
+                        {activeStop.place.area} ·{" "}
+                        <span className="capitalize">
+                          {activeStop.role.replaceAll("_", " ")}
+                        </span>
+                        {activeStop.estimated_cost_inr > 0 && (
+                          <> · EST {formatInr(activeStop.estimated_cost_inr)}</>
+                        )}
+                      </p>
+                    </div>
+
+                    {activeStop.why_this && (
+                      <p className="text-sm text-inkMuted">
+                        <strong className="text-ink font-medium">Why this: </strong>
+                        {activeStop.why_this}
+                      </p>
+                    )}
+
+                    {activeLeg && (
+                      <div className="rounded-xl bg-mutedSurface/60 p-3 text-xs text-inkMuted">
+                        <span className="font-semibold text-ink">Next leg: </span>
+                        {activeLeg.from_name} → {activeLeg.to_name} ({activeLeg.travel_min} min ·{" "}
+                        {activeLeg.distance_km.toFixed(1)} km)
+                      </div>
+                    )}
+
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setSelectedPlace(activeStop.place)}
+                      className="w-full"
+                    >
+                      Inspect Full Stop Details →
+                    </Button>
+                  </CardContent>
+                </Card>
+              )}
+
+              {/* Popular Food Stops Appearing Along Route */}
+              <Card>
+                <CardContent className="p-4 sm:p-5 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-base font-bold text-ink flex items-center gap-1.5">
+                      <Utensils className="h-4 w-4 text-marigold" aria-hidden="true" />
+                      Food Along This Route
+                    </h3>
+                    <Badge variant="gold">{corridorFood.length} spots</Badge>
+                  </div>
+
+                  {corridorFood.length === 0 ? (
+                    <p className="text-xs text-inkMuted">
+                      No additional food spots matched within 850m of this route corridor.
+                    </p>
+                  ) : (
+                    <div className="space-y-2.5">
+                      {corridorFood.map((cf) => {
+                        const revealed = progress + 0.015 >= cf.route_progress;
+                        return (
+                          <button
+                            key={cf.place.place_id}
+                            type="button"
+                            onClick={() => setSelectedPlace(cf.place)}
+                            className={cn(
+                              "w-full text-left rounded-xl border p-3 transition-all",
+                              revealed
+                                ? "border-marigold bg-marigold/10 shadow-sm"
+                                : "border-borderSubtle bg-canvas opacity-75 hover:opacity-100"
+                            )}
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-semibold text-xs text-ink">
+                                {cf.place.name}
+                              </span>
+                              {revealed ? (
+                                <Badge variant="gold" className="text-[10px]">
+                                  <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
+                                  Along Route
+                                </Badge>
+                              ) : (
+                                <span className="text-[10px] text-inkMuted">
+                                  {Math.round(cf.route_progress * 100)}% mark
+                                </span>
+                              )}
+                            </div>
+                            <p className="mt-1 text-[11px] text-inkMuted">
+                              {cf.corridor_distance_km.toFixed(2)} km off Leg {cf.near_leg_index + 1} ·{" "}
+                              {cf.place.subcategory.replaceAll("_", " ")}
+                            </p>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </>
+      )}
+
+      <PlaceDetailDialog place={selectedPlace} onClose={() => setSelectedPlace(null)} />
+    </div>
+  );
+}
