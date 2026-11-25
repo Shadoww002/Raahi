@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #faf5ec;
+  --bg-surface: #fffdf9;
+  --bg-muted: #f1e6d2;
+  --border-subtle: #e2d3b8;
+  --text-primary: #1b2440;
+  --text-muted: #5c5549;
+  --accent-terracotta: #c4512d;
+  --accent-terracotta-hover: #a93f1e;
+  --accent-indigo: #1b2440;
+  --accent-gold: #c88d23;
+  --status-verified: #1f6e43;
+  --status-estimate: #9a5b0a;
+  --status-danger: #b42318;
+}
+
+.dark {
+  --bg-canvas: #111629;
+  --bg-surface: #182038;
+  --bg-muted: #222b47;
+  --border-subtle: #2f3a5c;
+  --text-primary: #f7f1e5;
+  --text-muted: #b8b2a6;
+  --accent-terracotta: #e06c46;
+  --accent-terracotta-hover: #c85936;
+  --accent-indigo: #93a8e8;
+  --accent-gold: #e6b34c;
+  --status-verified: #4ade80;
+  --status-estimate: #fbbf24;
+  --status-danger: #f87171;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display), Georgia, serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-terracotta);
+    outline-offset: 2px;
+  }
+}

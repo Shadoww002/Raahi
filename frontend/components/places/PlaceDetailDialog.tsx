@@ -1,0 +1,194 @@
+"use client";
+
+import * as React from "react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  ExternalLink,
+  MapPin,
+  Phone,
+  X,
+} from "lucide-react";
+
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { formatHoursBadge, formatPriceBadge } from "@/components/places/PlaceCard";
+import type { Place } from "@/lib/types";
+
+interface PlaceDetailDialogProps {
+  place: Place | null;
+  onClose: () => void;
+}
+
+export function PlaceDetailDialog({ place, onClose }: PlaceDetailDialogProps) {
+  const closeBtnRef = React.useRef<HTMLButtonElement>(null);
+
+  React.useEffect(() => {
+    if (!place) return;
+    closeBtnRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [place, onClose]);
+
+  if (!place) return null;
+
+  const osmUrl = place.osm_id
+    ? `https://www.openstreetmap.org/${place.osm_type}/${place.osm_id}`
+    : null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="place-detail-title"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-xl rounded-t-2xl sm:rounded-2xl border border-borderSubtle bg-surface p-6 shadow-2xl max-h-[90vh] overflow-y-auto"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="indigo" className="capitalize">
+                {place.category} · {place.subcategory.replaceAll("_", " ")}
+              </Badge>
+              {place.verified ? (
+                <Badge variant="verified">
+                  <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                  Verified ({place.last_verified_date})
+                </Badge>
+              ) : (
+                <Badge variant="estimate">
+                  <AlertTriangle className="h-3 w-3" aria-hidden="true" />
+                  Unverified · Confidence: {place.confidence}
+                </Badge>
+              )}
+            </div>
+            <h2
+              id="place-detail-title"
+              className="mt-2 font-display text-2xl font-bold text-ink"
+            >
+              {place.name}
+            </h2>
+            {place.name_local && (
+              <p className="text-sm text-inkMuted">{place.name_local}</p>
+            )}
+          </div>
+
+          <button
+            ref={closeBtnRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close place details"
+            className="rounded-xl p-2 text-inkMuted hover:bg-mutedSurface hover:text-ink"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <p className="mt-4 text-sm text-inkMuted">{place.short_description}</p>
+
+        <dl className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 text-sm">
+          <div className="rounded-xl bg-mutedSurface/60 p-3">
+            <dt className="text-xs font-medium text-inkMuted">Zone &amp; Coordinates</dt>
+            <dd className="mt-1 font-medium text-ink flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-terracotta shrink-0" aria-hidden="true" />
+              {place.area} ({place.lat.toFixed(4)}, {place.lon.toFixed(4)})
+            </dd>
+          </div>
+
+          <div className="rounded-xl bg-mutedSurface/60 p-3">
+            <dt className="text-xs font-medium text-inkMuted">Opening Hours</dt>
+            <dd className="mt-1 font-medium text-ink">{formatHoursBadge(place)}</dd>
+            {place.opening_hours_osm && (
+              <dd className="mt-0.5 text-xs font-mono text-inkMuted">
+                OSM raw: {place.opening_hours_osm}
+              </dd>
+            )}
+          </div>
+
+          <div className="rounded-xl bg-mutedSurface/60 p-3">
+            <dt className="text-xs font-medium text-inkMuted">Price / Entry Fee</dt>
+            <dd className="mt-1 font-medium text-ink">{formatPriceBadge(place)}</dd>
+          </div>
+
+          <div className="rounded-xl bg-mutedSurface/60 p-3">
+            <dt className="text-xs font-medium text-inkMuted">Planning Metadata</dt>
+            <dd className="mt-1 text-xs text-ink">
+              Best: <span className="capitalize">{place.best_time_of_day}</span> ·{" "}
+              Setting: <span className="capitalize">{place.indoor_outdoor}</span> ·{" "}
+              Access: <span className="capitalize">{place.mobility_access.replaceAll("_", " ")}</span>
+            </dd>
+          </div>
+        </dl>
+
+        {(place.phone || place.website || place.address) && (
+          <div className="mt-4 space-y-1.5 text-xs text-inkMuted border-t border-borderSubtle pt-3">
+            {place.address && <p>Address (OSM): {place.address}</p>}
+            {place.phone && (
+              <p className="flex items-center gap-1.5">
+                <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                {place.phone}
+              </p>
+            )}
+            {place.website && (
+              <p>
+                Website:{" "}
+                <a
+                  href={place.website}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-terracotta underline"
+                >
+                  {place.website}
+                </a>
+              </p>
+            )}
+          </div>
+        )}
+
+        <div className="mt-5 rounded-xl border border-borderSubtle bg-canvas p-3 text-xs text-inkMuted">
+          <p>
+            <strong className="text-ink">Data Provenance:</strong> Source{" "}
+            <code>{place.source}</code>.{" "}
+            {place.estimated_fields.length > 0 ? (
+              <>
+                Estimated planning fields:{" "}
+                <code>{place.estimated_fields.join(", ")}</code>.
+              </>
+            ) : (
+              "No estimated fields."
+            )}
+          </p>
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          {osmUrl ? (
+            <a
+              href={osmUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-terracotta hover:underline"
+            >
+              View on OpenStreetMap
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          ) : (
+            <span />
+          )}
+
+          <Button type="button" variant="outline" size="sm" onClick={onClose}>
+            Close
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}

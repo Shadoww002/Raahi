@@ -1,0 +1,166 @@
+import React from "react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { OnboardingFlow } from "@/components/onboarding/OnboardingFlow";
+import { PlaceCard } from "@/components/places/PlaceCard";
+import { PlaceDetailDialog } from "@/components/places/PlaceDetailDialog";
+import type { Place } from "@/lib/types";
+
+const SAMPLE_PLACE: Place = {
+  place_id: "jaipur-attraction-hawa-mahal-n542886858",
+  city: "jaipur",
+  name: "Hawa Mahal",
+  name_local: "हवा महल",
+  category: "attraction",
+  subcategory: "monument",
+  lat: 26.9239,
+  lon: 75.8269,
+  area: "Walled City / Pink City",
+  address: "",
+  vibes: ["heritage", "photography"],
+  suitable_groups: ["solo", "couple", "family", "group"],
+  stay_tier: "",
+  diet_tags: [],
+  budget_tier: "mid",
+  price_min_inr: null,
+  price_max_inr: null,
+  entry_fee_inr: null,
+  price_is_estimate: true,
+  opening_hours_osm: "Mon-Su 09:00-18:30",
+  typical_open_time: "09:00",
+  typical_close_time: "18:30",
+  hours_is_estimate: true,
+  best_time_of_day: "morning",
+  estimated_duration_min: 60,
+  mobility_access: "moderate_stairs",
+  crowd_level: "high",
+  indoor_outdoor: "mixed",
+  phone: "",
+  website: "",
+  wikidata_id: "Q734690",
+  wikimedia_commons: "",
+  image_attribution: "",
+  osm_type: "node",
+  osm_id: 542886858,
+  osm_tags_summary: '{"historic":"monument"}',
+  short_description: "Monument in Walled City / Pink City.",
+  estimated_fields: ["typical_hours", "entry_fee"],
+  popularity_rank_score: 65,
+  source: "osm:overpass",
+  verified: false,
+  last_verified_date: "",
+  confidence: "high",
+};
+
+describe("Raahi Milestone 1 Onboarding & Design System", () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  it("renders Padharo greeting and parses + saves a profile via API", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url.includes("/api/cities/jaipur")) {
+        return new Response(
+          JSON.stringify({
+            city_id: "jaipur",
+            display_name: "Jaipur",
+            state: "Rajasthan",
+            country: "India",
+            currency: "INR",
+            stats: { total: 510, attraction: 205, food: 170, stay: 135, tip: 0, verified: 0 },
+          }),
+          { status: 200 }
+        );
+      }
+      if (url.includes("/api/places/preview")) {
+        return new Response(JSON.stringify([SAMPLE_PLACE]), { status: 200 });
+      }
+      if (url.includes("/api/profiles/parse")) {
+        return new Response(
+          JSON.stringify({
+            profile: {
+              city_id: "jaipur",
+              traveler_name: "",
+              duration_days: 4,
+              group_type: "family",
+              group_size: 3,
+              has_seniors: true,
+              has_kids: false,
+              budget_tier: "mid",
+              total_budget_inr: 20000,
+              daily_budget_inr: 5000,
+              vibes: ["heritage", "food"],
+              pace: "relaxed",
+              mobility: "accessible",
+              diet: "veg",
+              stay_tier: "mid",
+              season: "winter",
+              source_text: "4 days with parents",
+              parser_mode: "rule_based",
+            },
+            parser_mode: "rule_based",
+            matched_fields: ["duration_days", "group_type", "budget", "vibes", "pace"],
+            defaulted_fields: [],
+            parse_confidence: 0.83,
+            notes: [],
+          }),
+          { status: 200 }
+        );
+      }
+      if (url.includes("/api/profiles") && init?.method === "POST") {
+        const body = JSON.parse(String(init.body));
+        return new Response(
+          JSON.stringify({
+            ...body,
+            profile_id: "prof_test123",
+            created_at: "2026-11-26T00:00:00Z",
+            updated_at: "2026-11-26T00:00:00Z",
+          }),
+          { status: 201 }
+        );
+      }
+      return new Response("Not found", { status: 404 });
+    });
+
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<OnboardingFlow />);
+
+    expect(screen.getByText(/Padharo! Let's shape your Jaipur journey/i)).toBeInTheDocument();
+
+    const textarea = screen.getByLabelText(/Describe your Jaipur trip preferences/i);
+    fireEvent.change(textarea, { target: { value: "4 days with parents, forts and food" } });
+    fireEvent.click(screen.getByRole("button", { name: /Understand My Trip/i }));
+
+    await waitFor(() => {
+      expect(screen.getByTestId("duration-value")).toHaveTextContent("4 days");
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /Save Trip Profile/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText(/Trip profile saved!/i)).toBeInTheDocument();
+      expect(screen.getByText(/prof_test123/i)).toBeInTheDocument();
+    });
+  });
+
+  it("displays unverified OSM badges on PlaceCard and opens/closes PlaceDetailDialog", () => {
+    const onClose = vi.fn();
+    const { rerender } = render(
+      <PlaceCard place={SAMPLE_PLACE} onSelect={() => {}} />
+    );
+
+    expect(screen.getByText("Hawa Mahal")).toBeInTheDocument();
+    expect(screen.getByText(/Unverified · OSM/i)).toBeInTheDocument();
+
+    rerender(<PlaceDetailDialog place={SAMPLE_PLACE} onClose={onClose} />);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByText(/osm:overpass/i)).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+});

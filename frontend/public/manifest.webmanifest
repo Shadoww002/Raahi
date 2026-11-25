@@ -1,0 +1,9 @@
+{
+  "name": "Raahi — Welcome. Your trip, sorted.",
+  "short_name": "Raahi",
+  "description": "AI-powered Jaipur travel companion with personalized itineraries, route maps, and budget tracking.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF5EC",
+  "theme_color": "#C4512D"
+}
