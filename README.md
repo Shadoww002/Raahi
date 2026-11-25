@@ -4,7 +4,7 @@
 
 Raahi is an AI-powered, end-to-end Jaipur travel companion built as a complete product experience for a B.E. AI & Data Science minor project.
 
-**Current Status:** Milestone 1 (Design System, FastAPI + SQLite App Shell & Padharo Onboarding Flow)
+**Current Status:** Milestone 2 (Unified Weighted Recommender, `"Why This"` Explanations & Stay/Food/Attraction/Tip Views)
 
 ---
 
@@ -14,7 +14,7 @@ Raahi is an AI-powered, end-to-end Jaipur travel companion built as a complete p
 - Python **3.11+** (tested on Python 3.14)
 - Node.js **20+** & npm (tested on Node v24.11)
 - Git
-- No LLM API key is required. Set `RAAHI_LLM_API_KEY` in `.env` only if you want optional LLM-backed NL parsing; otherwise Raahi runs deterministically via its rule-based parser.
+- No LLM API key is required. Set `RAAHI_LLM_API_KEY` in `.env` only if you want optional LLM-backed NL parsing or phrasing; otherwise Raahi runs deterministically via rule-based parsing and factor-grounded explanation templates.
 
 ### 1. One-Command Setup
 ```bash
@@ -30,7 +30,9 @@ python scripts/manage.py setup
 # Using Make or cross-platform runner:
 python scripts/manage.py dev
 ```
-- **Frontend UI:** `http://localhost:3000` (`Padharo!` onboarding & `/design-system`)
+- **Onboarding UI:** `http://localhost:3000` (`Padharo!` onboarding)
+- **Explore Personalized Picks:** `http://localhost:3000/explore` (Attractions, Stays, Food, Don't-Miss Tips + Demo Mode)
+- **Design System:** `http://localhost:3000/design-system`
 - **FastAPI Docs:** `http://127.0.0.1:8000/docs`
 
 ### 3. Run All Validation & Tests
@@ -91,6 +93,7 @@ Travel/
 ## Documentation
 - [Milestone 0 Concept & Math Walkthrough](docs/concepts/M0-data-foundation.md)
 - [Milestone 1 Concept, NL Parser & Design System Guide](docs/concepts/M1-design-system-and-onboarding.md)
+- [Milestone 2 Concept, Recommender Math & Explanations](docs/concepts/M2-recommender-and-views.md)
 - [Design System Specification](docs/DESIGN_SYSTEM.md)
 - [Unified Place Schema & Data Dictionary](docs/SCHEMA.md)
 - [Dependency Log](docs/DEPS.md)
