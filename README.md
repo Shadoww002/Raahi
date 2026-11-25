@@ -4,7 +4,7 @@
 
 Raahi is an AI-powered, end-to-end Jaipur travel companion built as a complete product experience for a B.E. AI & Data Science minor project.
 
-**Current Status:** Milestone 0 (Data Foundation)
+**Current Status:** Milestone 1 (Design System, FastAPI + SQLite App Shell & Padharo Onboarding Flow)
 
 ---
 
@@ -12,31 +12,38 @@ Raahi is an AI-powered, end-to-end Jaipur travel companion built as a complete p
 
 ### Prerequisites
 - Python **3.11+** (tested on Python 3.14)
+- Node.js **20+** & npm (tested on Node v24.11)
 - Git
-- Internet access only if refreshing raw OpenStreetMap data (`seed`); cleaning, validation, and tests run 100% offline against the cached raw snapshot.
+- No LLM API key is required. Set `RAAHI_LLM_API_KEY` in `.env` only if you want optional LLM-backed NL parsing; otherwise Raahi runs deterministically via its rule-based parser.
 
-### 1. Install Dependencies
+### 1. One-Command Setup
 ```bash
-# Using Make (Linux / macOS / Git Bash with make)
+# Using Make (Linux / macOS / Git Bash with make):
 make setup
 
 # Or cross-platform / Windows PowerShell:
 python scripts/manage.py setup
 ```
 
-### 2. Clean, Validate, and Test the Data Foundation
+### 2. Run the App (Backend + Frontend Together)
+```bash
+# Using Make or cross-platform runner:
+python scripts/manage.py dev
+```
+- **Frontend UI:** `http://localhost:3000` (`Padharo!` onboarding & `/design-system`)
+- **FastAPI Docs:** `http://127.0.0.1:8000/docs`
+
+### 3. Run All Validation & Tests
 ```bash
 # Using Make:
-make clean
 make validate
 make test
 
-# Or run all offline M0 checks in one command on any OS:
+# Or run data cleaning, validation, backend pytest, and frontend Vitest in one command:
 python scripts/manage.py all
 ```
 
-### 3. Refresh OpenStreetMap Data (Optional)
-To re-query OpenStreetMap via the public Overpass API and regenerate `data/raw/jaipur_overpass.json`, `data/places.csv`, and `data/VERIFY_ME.md`:
+### 4. Refresh OpenStreetMap Data (Optional)
 ```bash
 python scripts/manage.py seed --city jaipur
 python scripts/manage.py clean --city jaipur
@@ -54,38 +61,37 @@ Travel/
 ├── data/
 │   ├── cities/jaipur.json          # City bounding box, zones, and file paths
 │   ├── raw/jaipur_overpass.json    # Raw Overpass API snapshot (reproducible offline)
-│   ├── places.csv                  # Cleaned, deduplicated Place records
-│   └── VERIFY_ME.md                # Top ~60 places prioritized for manual verification
+│   ├── places.csv                  # Cleaned, deduplicated Place records (510 places)
+│   ├── raahi.db                    # SQLite database (auto-created & synced on backend start)
+│   └── VERIFY_ME.md                # Top 60 places prioritized for manual verification
 ├── backend/app/
-│   ├── config/                     # City-agnostic manifest loader
-│   ├── models/                     # Unified Place Pydantic model & invariants
-│   ├── services/                   # Geo math, Overpass pipeline, CSV loader
+│   ├── config/                     # City manifest & env settings loader
+│   ├── models/                     # Unified Place, TripProfile & SQLAlchemy ORM models
+│   ├── services/                   # Geo math, Overpass pipeline, CSV & profile services
+│   ├── llm/                        # NL profile parser (LLM + deterministic fallback)
+│   ├── routers/                    # FastAPI routes (/api/health, /api/cities, /api/profiles)
 │   ├── recommender/                # Weighted scoring engine (Milestone 2)
-│   ├── planner/                    # Constraint-based itinerary planner (Milestone 3)
-│   ├── llm/                        # NL parser & phrasing with rule fallback (M1-M2)
-│   └── routers/                    # FastAPI routes (Milestone 1+)
-├── frontend/                       # Next.js App Router UI (Milestone 1+)
+│   └── planner/                    # Constraint-based itinerary planner (Milestone 3)
+├── frontend/
+│   ├── app/                        # Next.js App Router pages (/, /design-system)
+│   ├── components/                 # AppShell, Design System primitives, PlaceCard, Onboarding
+│   ├── lib/                        # Typed API client & shared constants
+│   └── __tests__/                  # Vitest + React Testing Library smoke tests
 ├── scripts/                        # CLI entry points (seed, clean, validate, manage)
 ├── tests/                          # Automated pytest suite
 └── docs/
-    ├── concepts/M0-data-foundation.md
-    ├── SCHEMA.md
-    └── DEPS.md
+    ├── concepts/                   # Viva-ready concept & math walkthroughs per milestone
+    ├── DESIGN_SYSTEM.md            # Jaipur color palette, typography, spacing & motion rules
+    ├── SCHEMA.md                   # Data dictionary & invariants
+    └── DEPS.md                     # Logged dependencies and rationale
 ```
-
----
-
-## Data Honesty Rules
-
-1. **Observed facts only from OpenStreetMap (Overpass API) or verified owner edits.** Coordinates, names, verbatim `opening_hours_osm`, `phone`, `website`, `wikidata_id`, and `wikimedia_commons` tags are never invented.
-2. **Explicit provenance on every record:** `source`, `verified` (defaults to `false`), `last_verified_date`, and `confidence` (`high | medium | low`).
-3. **Estimates are always flagged:** Planning heuristics (`typical_hours`, `price_range`, `duration`, `crowd_level`) are explicitly listed in `estimated_fields` alongside `hours_is_estimate` and `price_is_estimate`.
-4. **Owner verification workflow:** Confirm the ~60 top-ranked stops in [`data/VERIFY_ME.md`](data/VERIFY_ME.md) before demo day.
 
 ---
 
 ## Documentation
 - [Milestone 0 Concept & Math Walkthrough](docs/concepts/M0-data-foundation.md)
+- [Milestone 1 Concept, NL Parser & Design System Guide](docs/concepts/M1-design-system-and-onboarding.md)
+- [Design System Specification](docs/DESIGN_SYSTEM.md)
 - [Unified Place Schema & Data Dictionary](docs/SCHEMA.md)
 - [Dependency Log](docs/DEPS.md)
 - [Project Progress Tracker](PROGRESS.md)

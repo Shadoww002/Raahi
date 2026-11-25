@@ -5,6 +5,7 @@ CITY ?= jaipur
 
 setup:
 	$(PYTHON) -m pip install -r backend/requirements.txt
+	cd frontend && npm install
 
 seed:
 	$(PYTHON) scripts/seed_overpass.py --city $(CITY)
@@ -17,6 +18,7 @@ validate:
 
 test:
 	$(PYTHON) -m pytest
+	cd frontend && npm test
 
 dev:
-	@echo "Milestone 0 has data pipeline only. FastAPI/Next.js dev servers start in Milestone 1."
+	$(PYTHON) scripts/manage.py dev
