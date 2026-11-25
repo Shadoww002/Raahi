@@ -52,3 +52,17 @@ class PlaceORM(Base):
     verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     confidence: Mapped[str] = mapped_column(String(16), default="low", nullable=False)
     payload_json: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class TripPlanORM(Base):
+    """Persisted generated itinerary row."""
+
+    __tablename__ = "trip_plans"
+
+    plan_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    profile_id: Mapped[str | None] = mapped_column(String(64), index=True, nullable=True)
+    city_id: Mapped[str] = mapped_column(String(40), index=True, nullable=False)
+    duration_days: Mapped[int] = mapped_column(Integer, nullable=False)
+    total_estimated_cost_inr: Mapped[int] = mapped_column(Integer, nullable=False)
+    plan_json: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
