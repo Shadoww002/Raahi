@@ -1,12 +1,16 @@
-"""Configuration loaders for city-agnostic data manifests and scoring weights."""
+"""Configuration loaders for city-agnostic data manifests, runtime settings, and scoring weights."""
 
-from .city_loader import CityConfig, CityBBox, Coordinates, ZoneConfig, list_city_ids, load_city_config
+from .city_loader import CityBBox, CityConfig, Coordinates, ZoneConfig, list_city_ids, load_city_config
+from .recommender_config import RecommenderConfig, RecommenderWeights, load_recommender_config
 
 __all__ = [
     "CityBBox",
     "CityConfig",
     "Coordinates",
+    "RecommenderConfig",
+    "RecommenderWeights",
     "ZoneConfig",
     "list_city_ids",
     "load_city_config",
+    "load_recommender_config",
 ]

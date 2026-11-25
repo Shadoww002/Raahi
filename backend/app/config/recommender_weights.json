@@ -1,0 +1,13 @@
+{
+  "weights": {
+    "vibe_match": 0.30,
+    "budget_fit": 0.20,
+    "group_and_mobility": 0.15,
+    "diet_and_style": 0.10,
+    "location_proximity": 0.10,
+    "prominence_richness": 0.10,
+    "data_trust": 0.05
+  },
+  "distance_scale_km": 5.0,
+  "demo_unverified_penalty": 12.0
+}
