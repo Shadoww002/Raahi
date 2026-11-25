@@ -1,0 +1,53 @@
+{
+  "pace_limits": {
+    "relaxed": {
+      "day_start_min": 540,
+      "day_end_min": 1200,
+      "max_attractions": 3,
+      "max_active_min": 420,
+      "buffer_min": 20
+    },
+    "moderate": {
+      "day_start_min": 510,
+      "day_end_min": 1260,
+      "max_attractions": 4,
+      "max_active_min": 520,
+      "buffer_min": 15
+    },
+    "packed": {
+      "day_start_min": 480,
+      "day_end_min": 1305,
+      "max_attractions": 5,
+      "max_active_min": 620,
+      "buffer_min": 10
+    }
+  },
+  "meal_windows": {
+    "lunch_earliest_min": 720,
+    "lunch_latest_min": 885,
+    "lunch_duration_min": 45,
+    "dinner_earliest_min": 1080,
+    "dinner_latest_min": 1275,
+    "dinner_duration_min": 50
+  },
+  "routing": {
+    "road_tortuosity_factor": 1.35,
+    "average_speed_kmh": 22.0,
+    "min_leg_minutes": 5,
+    "local_transport_inr_per_km": 20
+  },
+  "optimization": {
+    "top_attraction_pool": 45,
+    "top_food_pool": 45,
+    "top_stay_pool": 20,
+    "distance_penalty_per_min": 0.35,
+    "meal_distance_penalty_per_min": 1.5,
+    "best_time_bonus": 8.0,
+    "same_subcategory_day_penalty": 16.0,
+    "same_subcategory_trip_penalty": 6.0,
+    "prominence_tiebreak_weight": 0.15,
+    "max_early_wait_min": 35,
+    "budget_soft_tolerance": 1.15,
+    "nightlife_day_end_min": 1335
+  }
+}
