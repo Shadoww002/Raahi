@@ -4,7 +4,7 @@
 
 Raahi is an AI-powered, end-to-end Jaipur travel companion built as a complete product experience for a B.E. AI & Data Science minor project.
 
-**Current Status:** Milestone 2 (Unified Weighted Recommender, `"Why This"` Explanations & Stay/Food/Attraction/Tip Views)
+**Current Status:** Milestone 3 (Deterministic Constraint-Based Itinerary Planner & Plan View UI)
 
 ---
 
@@ -32,6 +32,7 @@ python scripts/manage.py dev
 ```
 - **Onboarding UI:** `http://localhost:3000` (`Padharo!` onboarding)
 - **Explore Personalized Picks:** `http://localhost:3000/explore` (Attractions, Stays, Food, Don't-Miss Tips + Demo Mode)
+- **Day-by-Day Itinerary:** `http://localhost:3000/plan` (Deterministic timeline, travel legs, stop swapper, constraint validator)
 - **Design System:** `http://localhost:3000/design-system`
 - **FastAPI Docs:** `http://127.0.0.1:8000/docs`
 
@@ -94,6 +95,7 @@ Travel/
 - [Milestone 0 Concept & Math Walkthrough](docs/concepts/M0-data-foundation.md)
 - [Milestone 1 Concept, NL Parser & Design System Guide](docs/concepts/M1-design-system-and-onboarding.md)
 - [Milestone 2 Concept, Recommender Math & Explanations](docs/concepts/M2-recommender-and-views.md)
+- [Milestone 3 Concept, Constraint Planner & Routing Math](docs/concepts/M3-itinerary-planner.md)
 - [Design System Specification](docs/DESIGN_SYSTEM.md)
 - [Unified Place Schema & Data Dictionary](docs/SCHEMA.md)
 - [Dependency Log](docs/DEPS.md)
