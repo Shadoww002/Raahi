@@ -18,6 +18,7 @@
   "raw_overpass_json": "data/raw/jaipur_overpass.json",
   "verify_md": "data/VERIFY_ME.md",
   "curated_tips_json": "data/curated/jaipur_tips.json",
+  "curated_transport_json": "data/curated/jaipur_transport.json",
   "default_area": "Greater Jaipur",
   "min_places_threshold": 150,
   "zones": [
