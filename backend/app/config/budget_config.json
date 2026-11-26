@@ -1,0 +1,12 @@
+{
+  "default_buffer_pct": 0.10,
+  "max_buffer_pct": 0.30,
+  "warn_threshold_pct": 0.85,
+  "category_labels": {
+    "stay": "Stay & Lodging",
+    "food": "Food & Chai",
+    "transport": "Transport & Transit",
+    "entry": "Monument Entries",
+    "buffer": "Buffer & Misc"
+  }
+}
