@@ -1,0 +1,10 @@
+{
+  "weights": {
+    "budget_fit": 0.25,
+    "comfort_score": 0.20,
+    "duration_efficiency": 0.20,
+    "season_weather_fit": 0.15,
+    "safety_rating": 0.10,
+    "preference_match": 0.10
+  }
+}
