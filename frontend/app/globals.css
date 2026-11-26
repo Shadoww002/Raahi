@@ -9,8 +9,8 @@
   --border-subtle: #e2d3b8;
   --text-primary: #1b2440;
   --text-muted: #5c5549;
-  --accent-terracotta: #c4512d;
-  --accent-terracotta-hover: #a93f1e;
+  --accent-terracotta: #b84420;
+  --accent-terracotta-hover: #9a3717;
   --accent-indigo: #1b2440;
   --accent-gold: #c88d23;
   --status-verified: #1f6e43;
@@ -57,5 +57,26 @@
   :focus-visible {
     outline: 2px solid var(--accent-terracotta);
     outline-offset: 2px;
+  }
+
+  /* Guarantee >= 5.4:1 contrast when white text sits on terracotta buttons in dark mode */
+  .dark .bg-terracotta.text-white {
+    background-color: #b84420;
+  }
+  .dark .bg-terracotta.text-white:hover {
+    background-color: #9a3717;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }

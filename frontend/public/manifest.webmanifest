@@ -1,9 +1,26 @@
 {
+  "id": "/",
   "name": "Raahi — Welcome. Your trip, sorted.",
   "short_name": "Raahi",
-  "description": "AI-powered Jaipur travel companion with personalized itineraries, route maps, and budget tracking.",
+  "description": "AI-powered Jaipur travel companion with personalized itineraries, animated route maps, and expense tracking.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#FAF5EC",
-  "theme_color": "#C4512D"
+  "theme_color": "#C4512D",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
