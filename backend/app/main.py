@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config.city_loader import list_city_ids
 from app.config.settings import Settings, get_settings
 from app.models.db import create_db_engine, create_session_factory, init_db
-from app.routers import cities, health, plans, profiles, recommendations, transport
+from app.routers import budget, cities, health, plans, profiles, recommendations, transport
 from app.services.profile_service import sync_places_to_db
 
 
@@ -53,6 +53,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(recommendations.router)
     app.include_router(plans.router)
     app.include_router(transport.router)
+    app.include_router(budget.router)
     return app
 
 

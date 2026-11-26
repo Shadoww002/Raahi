@@ -1,4 +1,4 @@
-"""SQLAlchemy ORM tables for persisted traveler profiles and synced Place records."""
+"""SQLAlchemy ORM tables for persisted traveler profiles, plans, places, and expenses."""
 
 from __future__ import annotations
 
@@ -65,4 +65,19 @@ class TripPlanORM(Base):
     duration_days: Mapped[int] = mapped_column(Integer, nullable=False)
     total_estimated_cost_inr: Mapped[int] = mapped_column(Integer, nullable=False)
     plan_json: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
+
+
+class ExpenseORM(Base):
+    """Persisted in-trip expense row linked to a saved itinerary."""
+
+    __tablename__ = "trip_expenses"
+
+    expense_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    plan_id: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    day_number: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    category: Mapped[str] = mapped_column(String(24), index=True, nullable=False)
+    title: Mapped[str] = mapped_column(String(120), nullable=False)
+    amount_inr: Mapped[int] = mapped_column(Integer, nullable=False)
+    note: Mapped[str] = mapped_column(Text, default="", nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
