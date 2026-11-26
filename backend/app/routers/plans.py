@@ -7,9 +7,17 @@ from sqlalchemy.orm import Session
 
 from app.config.city_loader import list_city_ids, load_city_config
 from app.dependencies import get_db
-from app.models.plan import GeneratePlanRequest, PlanMapData, SwapStopRequest, TripPlan
+from app.models.plan import (
+    GeneratePlanRequest,
+    PlanMapData,
+    ReplanRequest,
+    ReplanResponse,
+    SwapStopRequest,
+    TripPlan,
+)
 from app.models.profile import TripProfileInput
 from app.planner.engine import generate_itinerary, swap_attraction_in_plan
+from app.planner.replanner import replan_day_in_plan
 from app.services.place_query_service import get_place_from_db, load_places_from_db
 from app.services.plan_service import (
     get_latest_plan_for_profile,
@@ -139,3 +147,30 @@ def fetch_plan_map_data(plan_id: str, db: Session = Depends(get_db)) -> PlanMapD
         for day in plan.days
     }
     return PlanMapData(plan=plan, corridor_food_by_day=corridor_by_day)
+
+
+@router.post("/{plan_id}/replan", response_model=ReplanResponse)
+def replan_trip_day(
+    plan_id: str,
+    req: ReplanRequest,
+    db: Session = Depends(get_db),
+) -> ReplanResponse:
+    """Adapt an itinerary day deterministically when a place closes, it rains, or traveler runs late."""
+    existing = get_plan(db, plan_id)
+    if existing is None:
+        raise HTTPException(status_code=404, detail=f"Plan {plan_id!r} not found.")
+
+    city_cfg = load_city_config(existing.city_id)
+    all_places = load_places_from_db(db, existing.city_id)
+    try:
+        result = replan_day_in_plan(
+            plan=existing,
+            req=req,
+            all_places=all_places,
+            city_cfg=city_cfg,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    saved_plan = update_saved_plan(db, result.plan)
+    return result.model_copy(update={"plan": saved_plan})

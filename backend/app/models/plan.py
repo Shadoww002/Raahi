@@ -136,3 +136,30 @@ class PlanMapData(BaseModel):
 
     plan: TripPlan
     corridor_food_by_day: dict[int, list[CorridorFoodStop]]
+
+
+class ReplanReason(str, Enum):
+    CLOSED = "closed"
+    RAIN = "rain"
+    LATE = "late"
+
+
+class ReplanRequest(BaseModel):
+    """Dynamic disruption repair payload for an existing TripPlan."""
+
+    day_number: int = Field(..., ge=1, le=14)
+    reason: ReplanReason
+    closed_place_id: str | None = None
+    delay_minutes: int = Field(default=90, ge=15, le=360)
+
+
+class ReplanResponse(BaseModel):
+    """Repaired, re-validated TripPlan plus a clear human summary of what changed."""
+
+    plan: TripPlan
+    reason: ReplanReason
+    day_number: int
+    changes_made: list[str]
+    dropped_place_names: list[str] = Field(default_factory=list)
+    added_place_names: list[str] = Field(default_factory=list)
+    new_start_time: str

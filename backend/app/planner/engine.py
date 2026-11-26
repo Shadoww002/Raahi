@@ -304,11 +304,17 @@ def _simulate_day_schedule(
     dinner: ScoredPlace | None,
     profile: TripProfileInput,
     cfg: PlannerConfig,
+    day_start_override_min: int | None = None,
 ) -> PlanDay | None:
     """Deterministically simulate full day schedule & check every hard constraint."""
     pace_cfg = cfg.pace_limits[profile.pace.value]
     max_day_end = _effective_day_end(profile, pace_cfg, cfg)
     budget_cap = round(profile.daily_budget_inr * cfg.optimization.budget_soft_tolerance)
+    effective_start_min = (
+        pace_cfg.day_start_min
+        if day_start_override_min is None
+        else min(1439, max(pace_cfg.day_start_min, day_start_override_min))
+    )
 
     stay_place = stay.place
     stay_cost = _estimate_stay_nightly(stay_place, profile)
@@ -318,10 +324,10 @@ def _simulate_day_schedule(
             order_index=0,
             role=StopRole.STAY_START,
             place=stay_place,
-            arrival_min=pace_cfg.day_start_min,
-            departure_min=pace_cfg.day_start_min,
-            arrival_time=_min_to_hhmm(pace_cfg.day_start_min),
-            departure_time=_min_to_hhmm(pace_cfg.day_start_min),
+            arrival_min=effective_start_min,
+            departure_min=effective_start_min,
+            arrival_time=_min_to_hhmm(effective_start_min),
+            departure_time=_min_to_hhmm(effective_start_min),
             duration_min=0,
             open_min=0,
             close_min=1439,
@@ -334,7 +340,7 @@ def _simulate_day_schedule(
 
     legs: list[RouteLeg] = []
     curr_place = stay_place
-    curr_dep = pace_cfg.day_start_min
+    curr_dep = effective_start_min
     active_min = 0
     total_dist_km = 0.0
     total_travel_min = 0
