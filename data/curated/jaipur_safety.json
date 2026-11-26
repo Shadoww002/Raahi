@@ -1,0 +1,176 @@
+{
+  "city_id": "jaipur",
+  "meta": {
+    "description": "Curated emergency helplines, Jaipur area cautions, and common tourist scam warnings. Owner-editable; all items include explicit provenance and verification flags.",
+    "last_curated": "2026-11-27"
+  },
+  "emergency_numbers": [
+    {
+      "id": "emg-112",
+      "label": "All-in-One Emergency Helpline (ERSS)",
+      "number": "112",
+      "description": "National single emergency number connecting Police, Fire, and Medical response in Rajasthan.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "emg-100",
+      "label": "Police Control Room (Jaipur)",
+      "number": "100",
+      "description": "Direct police assistance for theft, harassment, road incidents, or urgent local disputes.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "emg-108",
+      "label": "Medical Emergency / Ambulance",
+      "number": "108",
+      "description": "Free emergency ambulance dispatch across Jaipur and Rajasthan highways.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "emg-1091",
+      "label": "Women's Safety Helpline",
+      "number": "1091",
+      "description": "Dedicated helpline for solo female travelers and women experiencing harassment or unsafe transit.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "medium"
+    },
+    {
+      "id": "emg-1363",
+      "label": "Ministry of Tourism 24x7 Helpline",
+      "number": "1363",
+      "description": "Multilingual tourist support helpline (or toll-free 1800-11-1363) for travel guidance and grievances.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "medium"
+    }
+  ],
+  "area_cautions": [
+    {
+      "id": "caution-walled-city",
+      "area": "Walled City / Pink City",
+      "severity": "moderate",
+      "best_hours_note": "Morning before 10:30 AM or well-lit evening hours before 9:30 PM",
+      "summary": "Heavy crowds around Badi Chaupar, Johari Bazaar, and Hawa Mahal traffic junctions.",
+      "advice": "Keep backpacks zipped in front in narrow bazaars, carry small INR notes for street stalls, and expect slow one-way traffic during evening rush or festivals.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "caution-nahargarh",
+      "area": "Nahargarh & Hills",
+      "severity": "high",
+      "best_hours_note": "Descend within 30 minutes of sunset; avoid dark lone walks on hill road",
+      "summary": "Steep winding hill road with limited street lighting and scarce ride-app pickups after sunset.",
+      "advice": "Pre-arrange a round-trip cab or hold your auto driver for waiting charges before going up to Nahargarh Fort or sunset viewpoints.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "caution-station",
+      "area": "Bani Park & Station",
+      "severity": "moderate",
+      "best_hours_note": "All hours — highest tout activity near station & Sindhi Camp exits",
+      "summary": "Aggressive unmetered auto-rickshaws and commission touts at Jaipur Junction & Sindhi Camp Bus Stand.",
+      "advice": "Use the official Railway Station prepaid booth, Jaipur Metro (Pink Line), or a ride-hailing app; never change your booked hotel based on a driver's advice.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "caution-amer",
+      "area": "Amer & Jal Mahal",
+      "severity": "moderate",
+      "best_hours_note": "Start at 08:00 AM; carry water & sun protection mid-day",
+      "summary": "Cobblestone ramp climbs and persistent informal photographers/souvenir hawkers outside palace gates.",
+      "advice": "Confirm whether you prefer walking Suraj Pol, official fort jeeps, or e-carts cleanly at official counters; avoid midday climb in April–June heat.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "caution-galtaji",
+      "area": "Galtaji & East Ridge",
+      "severity": "moderate",
+      "best_hours_note": "Visit during full daylight (07:30 AM – 04:30 PM)",
+      "summary": "Large troop of rhesus macaques along steps + uneven stone ridge paths.",
+      "advice": "Keep snacks, prasad bags, loose sunglasses, and phones tucked firmly inside a closed bag; wear grippy footwear.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    }
+  ],
+  "scam_warnings": [
+    {
+      "id": "scam-monument-closed",
+      "title": "'The Fort / Bazaar Is Closed Today' Detour",
+      "risk_level": "high",
+      "where_common": "Near Hawa Mahal, City Palace, and Jal Mahal approaches",
+      "how_it_works": "A friendly stranger, auto driver, or fake guard claims a monument is closed for cleaning/royal event and offers an 'authentic wholesale gem or textile cooperative' instead.",
+      "how_to_avoid": "Walk or ride directly to the official ASI/RTDC ticket gate yourself and verify gate timings on official boards before changing plans.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "scam-gem-export",
+      "title": "'Risk-Free Gem / Carpet Reselling' Export Pitch",
+      "risk_level": "high",
+      "where_common": "Johari Bazaar side lanes & commission emporiums",
+      "how_it_works": "Travelers are offered 'wholesale' gemstones or rugs to carry home and mail/resell at a promised 2x profit abroad with fake certificates.",
+      "how_to_avoid": "Never act as a reseller courier or rely on unverified valuation certificates; buy handicrafts/textiles strictly for personal enjoyment at fixed fair prices.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "scam-auto-lowball",
+      "title": "₹20 City Tour / Unmetered Auto Bait-and-Switch",
+      "risk_level": "moderate",
+      "where_common": "Jaipur Junction, Sindhi Camp, MI Road",
+      "how_it_works": "Drivers offer a ₹20–₹50 full-day ride conditioned on stopping at 3–4 commission shops where staff pressure purchases.",
+      "how_to_avoid": "Always pay a fair point-to-point fare matched against ride-hailing app estimates or hire a transparent metered/app cab by the hour.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "scam-unsolicited-guide",
+      "title": "'Helpful Local' Photo or Gate Guide Fee",
+      "risk_level": "low",
+      "where_common": "Panna Meena Ka Kund, Jal Mahal promenade, Albert Hall steps",
+      "how_it_works": "Someone offers a quick 'best-angle photo' or historical fact without mentioning a fee, then demands ₹300–₹1,000 afterward.",
+      "how_to_avoid": "Politely decline unsolicited help upfront or ask the exact fee/ask to see an official Rajasthan Tourism/ASI guide badge before accepting.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "medium"
+    }
+  ]
+}
