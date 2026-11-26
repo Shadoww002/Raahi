@@ -1,7 +1,10 @@
 import type {
+  BudgetSummaryResponse,
   BudgetTierPref,
   CityInfo,
   DietPreference,
+  ExpenseCreatePayload,
+  ExpenseItem,
   NLParseResponse,
   Place,
   PlaceCategory,
@@ -202,4 +205,40 @@ export function rankTransportOptions(payload: {
       preferred_mode: payload.preferred_mode ?? "any",
     }),
   });
+}
+
+export function fetchBudgetSummary(
+  planId: string,
+  options?: {
+    bufferPct?: number;
+    originId?: string | null;
+    transportOptionId?: string | null;
+  }
+): Promise<BudgetSummaryResponse> {
+  const params = new URLSearchParams();
+  if (options?.bufferPct !== undefined) {
+    params.set("buffer_pct", String(options.bufferPct));
+  }
+  if (options?.originId && options?.transportOptionId) {
+    params.set("origin_id", options.originId);
+    params.set("transport_option_id", options.transportOptionId);
+  }
+  const qs = params.toString();
+  return requestJson<BudgetSummaryResponse>(
+    `/api/budget/${encodeURIComponent(planId)}${qs ? `?${qs}` : ""}`
+  );
+}
+
+export function recordExpense(payload: ExpenseCreatePayload): Promise<ExpenseItem> {
+  return requestJson<ExpenseItem>("/api/budget/expenses", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteExpense(expenseId: string): Promise<{ deleted: boolean; expense_id: string }> {
+  return requestJson<{ deleted: boolean; expense_id: string }>(
+    `/api/budget/expenses/${encodeURIComponent(expenseId)}`,
+    { method: "DELETE" }
+  );
 }

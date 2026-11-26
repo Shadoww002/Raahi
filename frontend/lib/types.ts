@@ -388,3 +388,79 @@ export const SEASON_OPTIONS: { value: SeasonPref; label: string }[] = [
   { value: "summer", label: "Summer (Apr–Jun)" },
   { value: "monsoon", label: "Monsoon (Jul–Sep)" },
 ];
+
+
+// --- Milestone 6: Budget & Expense Tracker Types ---
+
+export type BudgetCategory = "stay" | "food" | "transport" | "entry" | "buffer";
+export type BudgetStatus = "on_track" | "near_limit" | "over_budget";
+
+export interface ExpenseCreatePayload {
+  plan_id: string;
+  day_number: number;
+  category: BudgetCategory;
+  title: string;
+  amount_inr: number;
+  note?: string;
+}
+
+export interface ExpenseItem {
+  expense_id: string;
+  plan_id: string;
+  day_number: number;
+  category: BudgetCategory;
+  title: string;
+  amount_inr: number;
+  note: string;
+  created_at: string;
+}
+
+export interface CategoryBudgetComparison {
+  category: BudgetCategory;
+  label: string;
+  planned_inr: number;
+  actual_inr: number;
+  variance_inr: number;
+  utilization_pct: number;
+  status: BudgetStatus;
+  is_estimate: boolean;
+}
+
+export interface DayBudgetComparison {
+  day_number: number;
+  title: string;
+  planned_inr: number;
+  actual_inr: number;
+  variance_inr: number;
+}
+
+export interface IntercityTransportSelection {
+  origin_id: string;
+  origin_name: string;
+  option_id: string;
+  title: string;
+  round_trip_group_inr: number;
+}
+
+export interface BudgetSummaryResponse {
+  plan_id: string;
+  city_id: string;
+  duration_days: number;
+  group_size: number;
+  trip_budget_cap_inr: number;
+  buffer_pct: number;
+  local_planned_inr: number;
+  intercity_transport_inr: number;
+  buffer_planned_inr: number;
+  total_planned_inr: number;
+  total_actual_inr: number;
+  remaining_inr: number;
+  utilization_pct: number;
+  overall_status: BudgetStatus;
+  cap_headroom_inr: number;
+  intercity_selection: IntercityTransportSelection | null;
+  categories: CategoryBudgetComparison[];
+  days: DayBudgetComparison[];
+  expenses: ExpenseItem[];
+  alerts: string[];
+}

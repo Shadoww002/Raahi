@@ -4,7 +4,7 @@
 
 Raahi is an AI-powered, end-to-end Jaipur travel companion built as a complete product experience for a B.E. AI & Data Science minor project.
 
-**Current Status:** Milestone 5 (Intercity Transport Module with Curated Estimates, 6-Factor Ranking & Outbound Booking Deep Links)
+**Current Status:** Milestone 6 (Pre-Trip Budget Estimate & Live Planned-vs-Actual Expense Tracker)
 
 ---
 
@@ -35,6 +35,7 @@ python scripts/manage.py dev
 - **Explore Personalized Picks:** `http://localhost:3000/explore` (Attractions, Stays, Food, Don't-Miss Tips + Demo Mode)
 - **Day-by-Day Itinerary:** `http://localhost:3000/plan` (Deterministic timeline, travel legs, stop swapper, constraint validator)
 - **HERO Animated Route Map:** `http://localhost:3000/map` (60fps MapLibre GL JS route playback, day scrubber, leg travel times, food stops along route)
+- **Budget & Expense Tracker:** `http://localhost:3000/budget` (Pre-trip 5-category estimate, contingency buffer, SQLite expense ledger, planned-vs-actual bars)
 - **Design System:** `http://localhost:3000/design-system`
 - **FastAPI Docs:** `http://127.0.0.1:8000/docs`
 
@@ -71,16 +72,16 @@ Travel/
 │   ├── raahi.db                    # SQLite database (auto-created & synced on backend start)
 │   └── VERIFY_ME.md                # Top 60 places prioritized for manual verification
 ├── backend/app/
-│   ├── config/                     # City manifest, scoring weights & env settings loader
-│   ├── models/                     # Unified Place, TripProfile, Transport & ORM models
-│   ├── services/                   # Geo math, Overpass, CSV, profile & transport services
+│   ├── config/                     # City manifest, scoring weights, budget & settings loader
+│   ├── models/                     # Unified Place, TripProfile, Transport, Budget & ORM models
+│   ├── services/                   # Geo math, Overpass, CSV, profile, transport & budget services
 │   ├── llm/                        # NL profile parser (LLM + deterministic fallback)
-│   ├── routers/                    # FastAPI routes (/api/profiles, /api/plans, /api/transport)
+│   ├── routers/                    # FastAPI routes (/api/profiles, /plans, /transport, /budget)
 │   ├── recommender/                # Weighted scoring engine (Milestone 2)
 │   └── planner/                    # Constraint-based itinerary planner (Milestone 3)
 ├── frontend/
-│   ├── app/                        # Next.js App Router pages (/, /transport, /explore, /plan, /map)
-│   ├── components/                 # AppShell, UI primitives, PlaceCard, TransportView, RouteMap
+│   ├── app/                        # Next.js App Router pages (/, /transport, /explore, /plan, /map, /budget)
+│   ├── components/                 # AppShell, UI primitives, PlaceCard, TransportView, RouteMap, BudgetView
 │   ├── lib/                        # Typed API client, shared personas & animation helpers
 │   └── __tests__/                  # Vitest + React Testing Library smoke tests
 ├── scripts/                        # CLI entry points (seed, clean, validate, manage)
@@ -101,6 +102,7 @@ Travel/
 - [Milestone 3 Concept, Constraint Planner & Routing Math](docs/concepts/M3-itinerary-planner.md)
 - [Milestone 4 Concept, 60fps Playback & Corridor Math](docs/concepts/M4-animated-route-map.md)
 - [Milestone 5 Concept, 6-Factor Transport Math & Deep Links](docs/concepts/M5-transport-module.md)
+- [Milestone 6 Concept, Pre-Trip Budget & Variance Math](docs/concepts/M6-budget-and-expenses.md)
 - [Design System Specification](docs/DESIGN_SYSTEM.md)
 - [Unified Place Schema & Data Dictionary](docs/SCHEMA.md)
 - [Dependency Log](docs/DEPS.md)

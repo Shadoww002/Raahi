@@ -201,13 +201,21 @@ export function PlanView({ initialProfileId }: { initialProfileId?: string }) {
 
           <div className="flex flex-wrap items-center gap-2">
             {plan?.plan_id && (
-              <Link
-                href={`/map?plan_id=${encodeURIComponent(plan.plan_id)}`}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-terracotta px-4 py-2 text-xs font-semibold text-white hover:bg-terracotta-hover transition-colors shadow-sm"
-              >
-                <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                Animate Route Map
-              </Link>
+              <>
+                <Link
+                  href={`/map?plan_id=${encodeURIComponent(plan.plan_id)}`}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-terracotta px-4 py-2 text-xs font-semibold text-white hover:bg-terracotta-hover transition-colors shadow-sm"
+                >
+                  <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                  Animate Route Map
+                </Link>
+                <Link
+                  href={`/budget?plan_id=${encodeURIComponent(plan.plan_id)}`}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo px-4 py-2 text-xs font-semibold text-white hover:opacity-90 transition-opacity shadow-sm"
+                >
+                  Track Budget
+                </Link>
+              </>
             )}
             <Link
               href={

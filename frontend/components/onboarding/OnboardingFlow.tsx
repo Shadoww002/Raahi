@@ -786,6 +786,12 @@ export function OnboardingFlow() {
                     Compare Transport
                   </Link>
                   <Link
+                    href={`/budget`}
+                    className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-mutedSurface transition-colors"
+                  >
+                    Budget Tracker
+                  </Link>
+                  <Link
                     href={`/explore?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
                     className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-mutedSurface transition-colors"
                   >
