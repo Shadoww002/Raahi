@@ -4,7 +4,7 @@
 
 Raahi is an AI-powered, end-to-end Jaipur travel companion built as a complete product experience for a B.E. AI & Data Science minor project.
 
-**Current Status:** Milestone 8 (Polish: Mobile Performance, PWA Offline Cache, Accessibility & 1-Click Pre-Loaded Demo Mode)
+**Project Status:** **Complete (Milestones M0–M9 Verified)** — Onboarding, Intercity Transport, Unified Recommender, Deterministic Constraint Planner, HERO Animated Route Map, Planned-vs-Actual Budget Tracker, Live Re-Planning & Safety Panel, Offline PWA Polish, and Evaluation Kit.
 
 ---
 
@@ -89,7 +89,11 @@ Travel/
 ├── scripts/                        # CLI entry points (seed, clean, validate, manage)
 ├── tests/                          # Automated pytest suite
 └── docs/
-    ├── concepts/                   # Viva-ready concept & math walkthroughs per milestone
+    ├── concepts/                   # Viva-ready concept & math walkthroughs (M0–M9)
+    ├── ARCHITECTURE.md             # Mermaid architecture diagrams & report screenshots list
+    ├── TEST_REPORT.md              # Verified test/Lighthouse results + Limitations & Future Work
+    ├── DEMO_SCRIPT.md              # <3-minute live demo script & viva Q&A
+    ├── USABILITY_KIT.md            # 8–10 participant test script & SUS questionnaire
     ├── DESIGN_SYSTEM.md            # Jaipur color palette, typography, spacing & motion rules
     ├── SCHEMA.md                   # Data dictionary & invariants
     └── DEPS.md                     # Logged dependencies and rationale
@@ -97,17 +101,13 @@ Travel/
 
 ---
 
-## Documentation
-- [Milestone 0 Concept & Math Walkthrough](docs/concepts/M0-data-foundation.md)
-- [Milestone 1 Concept, NL Parser & Design System Guide](docs/concepts/M1-design-system-and-onboarding.md)
-- [Milestone 2 Concept, Recommender Math & Explanations](docs/concepts/M2-recommender-and-views.md)
-- [Milestone 3 Concept, Constraint Planner & Routing Math](docs/concepts/M3-itinerary-planner.md)
-- [Milestone 4 Concept, 60fps Playback & Corridor Math](docs/concepts/M4-animated-route-map.md)
-- [Milestone 5 Concept, 6-Factor Transport Math & Deep Links](docs/concepts/M5-transport-module.md)
-- [Milestone 6 Concept, Pre-Trip Budget & Variance Math](docs/concepts/M6-budget-and-expenses.md)
-- [Milestone 7 Concept, Dynamic Re-planning & Safety Guide](docs/concepts/M7-replan-and-safety.md)
-- [Milestone 8 Concept, PWA Offline Cache, Accessibility & Demo Mode](docs/concepts/M8-polish-pwa-and-demo.md)
+## Project Deliverables & Documentation
+- [System Architecture Diagrams & Screenshots List](docs/ARCHITECTURE.md)
+- [Automated Test Report, Lighthouse Audit & Known Limitations / Future Work](docs/TEST_REPORT.md)
+- [3-Minute Live Demo Script & Viva Q&A](docs/DEMO_SCRIPT.md)
+- [Usability Test Kit & SUS Questionnaire](docs/USABILITY_KIT.md)
 - [Design System Specification](docs/DESIGN_SYSTEM.md)
 - [Unified Place Schema & Data Dictionary](docs/SCHEMA.md)
 - [Dependency Log](docs/DEPS.md)
 - [Project Progress Tracker](PROGRESS.md)
+- Concept Walkthroughs: [M0](docs/concepts/M0-data-foundation.md) · [M1](docs/concepts/M1-design-system-and-onboarding.md) · [M2](docs/concepts/M2-recommender-and-views.md) · [M3](docs/concepts/M3-itinerary-planner.md) · [M4](docs/concepts/M4-animated-route-map.md) · [M5](docs/concepts/M5-transport-module.md) · [M6](docs/concepts/M6-budget-and-expenses.md) · [M7](docs/concepts/M7-replan-and-safety.md) · [M8](docs/concepts/M8-polish-pwa-and-demo.md) · [M9](docs/concepts/M9-evaluation-and-deliverables.md)

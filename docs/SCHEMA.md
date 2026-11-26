@@ -21,6 +21,8 @@ Every supported city has a JSON manifest defining its geographic bounds, zones, 
 | `raw_overpass_json` | `string` | Path relative to repo root for raw Overpass API snapshot. |
 | `verify_md` | `string` | Path relative to repo root for owner verification checklist (`"data/VERIFY_ME.md"`). |
 | `curated_tips_json` | `string` | Optional path to curated tips/scams/etiquette JSON for `tip` places. |
+| `curated_transport_json` | `string` | Optional path to owner-editable intercity transport corridors JSON (M5). |
+| `curated_safety_json` | `string` | Optional path to curated emergency helplines, area cautions, and scam warnings JSON (M7). |
 | `default_area` | `string` | Fallback zone label if a point is outside all defined zone radii. |
 | `zones` | `list[ZoneConfig]` | List of `{name, lat, lon, radius_km, aliases, vibe_note}` used for neighborhood assignment. |
 
