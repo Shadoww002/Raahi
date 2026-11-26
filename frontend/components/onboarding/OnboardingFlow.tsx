@@ -774,6 +774,18 @@ export function OnboardingFlow() {
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <Link
+                    href={`/transport?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
+                    className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-mutedSurface transition-colors"
+                  >
+                    Getting to Jaipur
+                  </Link>
+                  <Link
+                    href={`/transport?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
+                    className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-mutedSurface transition-colors"
+                  >
+                    Compare Transport
+                  </Link>
+                  <Link
                     href={`/explore?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
                     className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-mutedSurface transition-colors"
                   >

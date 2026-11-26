@@ -6,9 +6,12 @@ import type {
   Place,
   PlaceCategory,
   PlanMapData,
+  PreferredTransportMode,
   RecommendationResponse,
   SavedTripProfile,
   StayTierPref,
+  TransportOriginsResponse,
+  TransportRankResponse,
   TripPlan,
   TripProfileInput,
 } from "./types";
@@ -174,4 +177,29 @@ export function swapPlanStop(
 
 export function fetchPlanMapData(planId: string): Promise<PlanMapData> {
   return requestJson<PlanMapData>(`/api/plans/${encodeURIComponent(planId)}/map-data`);
+}
+
+export function fetchTransportOrigins(cityId = "jaipur"): Promise<TransportOriginsResponse> {
+  return requestJson<TransportOriginsResponse>(
+    `/api/transport/origins?city_id=${encodeURIComponent(cityId)}`
+  );
+}
+
+export function rankTransportOptions(payload: {
+  city_id?: string;
+  origin_id: string;
+  profile_id?: string | null;
+  profile?: TripProfileInput | null;
+  preferred_mode?: PreferredTransportMode;
+}): Promise<TransportRankResponse> {
+  return requestJson<TransportRankResponse>("/api/transport/rank", {
+    method: "POST",
+    body: JSON.stringify({
+      city_id: payload.city_id ?? "jaipur",
+      origin_id: payload.origin_id,
+      profile_id: payload.profile_id ?? null,
+      profile: payload.profile ?? null,
+      preferred_mode: payload.preferred_mode ?? "any",
+    }),
+  });
 }

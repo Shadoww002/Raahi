@@ -3,12 +3,23 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, Compass, Map as MapIcon, MapPin, Moon, Palette, Sparkles, Sun } from "lucide-react";
+import {
+  CalendarDays,
+  Compass,
+  Map as MapIcon,
+  MapPin,
+  Moon,
+  Palette,
+  Sparkles,
+  Sun,
+  TrainFront,
+} from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { href: "/", label: "Onboarding", icon: Compass },
+  { href: "/transport", label: "Transport", icon: TrainFront },
   { href: "/explore", label: "Explore Picks", icon: Sparkles },
   { href: "/plan", label: "Itinerary", icon: CalendarDays },
   { href: "/map", label: "Route Map", icon: MapIcon },
@@ -109,7 +120,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
             <strong className="font-semibold text-ink">Raahi</strong> — Jaipur Travel Companion
-            (Milestone 4: Animated Route Map).
+            (Milestone 5: Intercity Transport).
           </p>
           <p>
             Map facts sourced from OpenStreetMap (Overpass API). Estimates are always badged.

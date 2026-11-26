@@ -4,7 +4,7 @@
 
 Raahi is an AI-powered, end-to-end Jaipur travel companion built as a complete product experience for a B.E. AI & Data Science minor project.
 
-**Current Status:** Milestone 4 (HERO Animated Route Map with MapLibre GL JS, Day Scrubber & Corridor Food Stops)
+**Current Status:** Milestone 5 (Intercity Transport Module with Curated Estimates, 6-Factor Ranking & Outbound Booking Deep Links)
 
 ---
 
@@ -31,6 +31,7 @@ python scripts/manage.py setup
 python scripts/manage.py dev
 ```
 - **Onboarding UI:** `http://localhost:3000` (`Padharo!` onboarding)
+- **Getting to Jaipur (Transport):** `http://localhost:3000/transport` (Ranked trains, flights, buses & highway cabs + `EST` badges + booking links)
 - **Explore Personalized Picks:** `http://localhost:3000/explore` (Attractions, Stays, Food, Don't-Miss Tips + Demo Mode)
 - **Day-by-Day Itinerary:** `http://localhost:3000/plan` (Deterministic timeline, travel legs, stop swapper, constraint validator)
 - **HERO Animated Route Map:** `http://localhost:3000/map` (60fps MapLibre GL JS route playback, day scrubber, leg travel times, food stops along route)
@@ -64,22 +65,23 @@ Raahi uses **one unified `Place` model** (`stay | food | attraction | tip`) and 
 Travel/
 ├── data/
 │   ├── cities/jaipur.json          # City bounding box, zones, and file paths
+│   ├── curated/                    # Owner-editable curated tips & transport JSONs
 │   ├── raw/jaipur_overpass.json    # Raw Overpass API snapshot (reproducible offline)
-│   ├── places.csv                  # Cleaned, deduplicated Place records (510 places)
+│   ├── places.csv                  # Cleaned, deduplicated Place records
 │   ├── raahi.db                    # SQLite database (auto-created & synced on backend start)
 │   └── VERIFY_ME.md                # Top 60 places prioritized for manual verification
 ├── backend/app/
-│   ├── config/                     # City manifest & env settings loader
-│   ├── models/                     # Unified Place, TripProfile & SQLAlchemy ORM models
-│   ├── services/                   # Geo math, Overpass pipeline, CSV & profile services
+│   ├── config/                     # City manifest, scoring weights & env settings loader
+│   ├── models/                     # Unified Place, TripProfile, Transport & ORM models
+│   ├── services/                   # Geo math, Overpass, CSV, profile & transport services
 │   ├── llm/                        # NL profile parser (LLM + deterministic fallback)
-│   ├── routers/                    # FastAPI routes (/api/health, /api/cities, /api/profiles)
+│   ├── routers/                    # FastAPI routes (/api/profiles, /api/plans, /api/transport)
 │   ├── recommender/                # Weighted scoring engine (Milestone 2)
 │   └── planner/                    # Constraint-based itinerary planner (Milestone 3)
 ├── frontend/
-│   ├── app/                        # Next.js App Router pages (/, /design-system)
-│   ├── components/                 # AppShell, Design System primitives, PlaceCard, Onboarding
-│   ├── lib/                        # Typed API client & shared constants
+│   ├── app/                        # Next.js App Router pages (/, /transport, /explore, /plan, /map)
+│   ├── components/                 # AppShell, UI primitives, PlaceCard, TransportView, RouteMap
+│   ├── lib/                        # Typed API client, shared personas & animation helpers
 │   └── __tests__/                  # Vitest + React Testing Library smoke tests
 ├── scripts/                        # CLI entry points (seed, clean, validate, manage)
 ├── tests/                          # Automated pytest suite
@@ -98,6 +100,7 @@ Travel/
 - [Milestone 2 Concept, Recommender Math & Explanations](docs/concepts/M2-recommender-and-views.md)
 - [Milestone 3 Concept, Constraint Planner & Routing Math](docs/concepts/M3-itinerary-planner.md)
 - [Milestone 4 Concept, 60fps Playback & Corridor Math](docs/concepts/M4-animated-route-map.md)
+- [Milestone 5 Concept, 6-Factor Transport Math & Deep Links](docs/concepts/M5-transport-module.md)
 - [Design System Specification](docs/DESIGN_SYSTEM.md)
 - [Unified Place Schema & Data Dictionary](docs/SCHEMA.md)
 - [Dependency Log](docs/DEPS.md)

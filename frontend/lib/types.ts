@@ -245,6 +245,85 @@ export interface PlanMapData {
   corridor_food_by_day: Record<string, CorridorFoodStop[]>;
 }
 
+export type TransportMode = "train" | "flight" | "bus" | "car";
+export type PreferredTransportMode = "any" | TransportMode;
+export type PricingUnit = "per_person" | "per_vehicle";
+
+export interface ArrivalHub {
+  hub_id: string;
+  name: string;
+  mode: TransportMode;
+  area: string;
+  distance_to_center_km: number;
+  last_mile_note: string;
+}
+
+export interface CuratedTransportOption {
+  option_id: string;
+  mode: TransportMode;
+  sub_mode: string;
+  title: string;
+  operator_hint: string;
+  budget_tier: BudgetTierPref;
+  pricing_unit: PricingUnit;
+  price_min_inr: number;
+  price_max_inr: number;
+  duration_hours: number;
+  door_to_door_hours: number;
+  comfort_rating: number;
+  safety_rating: number;
+  season_scores: Record<string, number>;
+  season_note: string;
+  booking_label: string;
+  deep_link: string;
+  secondary_label: string;
+  secondary_link: string;
+  source: string;
+  verified: boolean;
+  last_verified_date: string;
+  confidence: ConfidenceLevel;
+}
+
+export interface TransportOriginSummary {
+  origin_id: string;
+  origin_name: string;
+  distance_km: number;
+  option_count: number;
+  modes: TransportMode[];
+}
+
+export interface TransportOriginsResponse {
+  city_id: string;
+  last_curated: string;
+  arrival_hubs: ArrivalHub[];
+  origins: TransportOriginSummary[];
+}
+
+export interface ScoredTransportOption {
+  option: CuratedTransportOption;
+  score: number;
+  estimated_one_way_group_inr: number;
+  estimated_one_way_per_person_inr: number;
+  estimated_round_trip_group_inr: number;
+  is_estimate: boolean;
+  factors: ScoreFactorContribution[];
+  why_this: string;
+  arrival_hub: ArrivalHub | null;
+}
+
+export interface TransportRankResponse {
+  city_id: string;
+  origin_id: string;
+  origin_name: string;
+  distance_km: number;
+  preferred_mode: PreferredTransportMode;
+  profile_used: TripProfileInput;
+  weights_used: Record<string, number>;
+  arrival_hubs: ArrivalHub[];
+  last_curated: string;
+  results: ScoredTransportOption[];
+}
+
 export const VIBE_OPTIONS: { value: VibeTag; label: string; hint: string }[] = [
   { value: "heritage", label: "Forts & Heritage", hint: "Palaces, stepwells, monuments" },
   { value: "food", label: "Food & Chai", hint: "Street food, kachori, cafes" },
