@@ -532,3 +532,15 @@ export interface CitySafetyResponse {
   area_cautions: AreaCaution[];
   scam_warnings: ScamWarning[];
 }
+
+
+// --- Milestone 8: Demo Mode Bootstrap ---
+
+export interface DemoBootstrapResponse {
+  city_id: string;
+  profile: SavedTripProfile;
+  plan: TripPlan;
+  expenses_seeded: number;
+  demo_mode: boolean;
+  message: string;
+}

@@ -261,3 +261,11 @@ export function fetchCitySafety(cityId = "jaipur"): Promise<CitySafetyResponse> 
     `/api/safety?city_id=${encodeURIComponent(cityId)}`
   );
 }
+
+
+export function bootstrapDemoTrip(cityId = "jaipur"): Promise<import("./types").DemoBootstrapResponse> {
+  return requestJson<import("./types").DemoBootstrapResponse>(
+    `/api/demo/bootstrap?city_id=${encodeURIComponent(cityId)}`,
+    { method: "POST" }
+  );
+}

@@ -302,7 +302,7 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
                   className={cn(
                     "rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors",
                     personaId === "saved"
-                      ? "border-indigo bg-indigo text-white"
+                      ? "border-indigoDeep bg-indigoDeep text-white dark:text-canvas"
                       : "border-borderSubtle bg-canvas text-ink hover:bg-mutedSurface"
                   )}
                 >
@@ -321,7 +321,7 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
                     className={cn(
                       "rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors",
                       selected
-                        ? "border-indigo bg-indigo text-white"
+                        ? "border-indigoDeep bg-indigoDeep text-white dark:text-canvas"
                         : "border-borderSubtle bg-canvas text-ink hover:bg-mutedSurface"
                     )}
                   >
@@ -655,7 +655,7 @@ function TransportOptionCard({
               href={option.deep_link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo px-3.5 py-2 text-xs font-semibold text-white hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-indigoDeep px-3.5 py-2 text-xs font-semibold text-white dark:text-canvas hover:opacity-90 transition-opacity"
             >
               {option.booking_label}
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

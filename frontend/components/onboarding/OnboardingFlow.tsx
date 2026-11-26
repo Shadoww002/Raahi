@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/Card";
 import { FadeInUp } from "@/components/ui/MotionPrimitives";
 import {
+  bootstrapDemoTrip,
   fetchCityInfo,
   fetchPreviewPlaces,
   getProfile,
@@ -94,6 +95,8 @@ export function OnboardingFlow() {
 
   const [isParsing, setIsParsing] = React.useState(false);
   const [isSaving, setIsSaving] = React.useState(false);
+  const [isBootstrappingDemo, setIsBootstrappingDemo] = React.useState(false);
+  const [demoNotice, setDemoNotice] = React.useState<string | null>(null);
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
 
   React.useEffect(() => {
@@ -217,8 +220,36 @@ export function OnboardingFlow() {
     setParseResult(null);
     setNlText("");
     setProfile(DEFAULT_PROFILE);
+    setDemoNotice(null);
     setErrorMessage(null);
     window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.removeItem("raahi_demo_mode");
+    window.dispatchEvent(new Event("raahi-demo-changed"));
+  };
+
+  const handleLaunchDemoTrip = async () => {
+    setErrorMessage(null);
+    setDemoNotice(null);
+    setIsBootstrappingDemo(true);
+    try {
+      const demo = await bootstrapDemoTrip("jaipur");
+      setSavedProfile(demo.profile);
+      const { profile_id: _id, created_at: _c, updated_at: _u, ...rest } = demo.profile;
+      setProfile(rest);
+      setNlText(rest.source_text);
+      window.localStorage.setItem(STORAGE_KEY, demo.profile.profile_id);
+      window.localStorage.setItem("raahi_demo_mode", "true");
+      window.dispatchEvent(new Event("raahi-demo-changed"));
+      setDemoNotice(demo.message);
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error
+          ? `${err.message}. Check that the FastAPI backend is running on port 8000.`
+          : "Could not load sample demo trip."
+      );
+    } finally {
+      setIsBootstrappingDemo(false);
+    }
   };
 
   return (
@@ -243,6 +274,24 @@ export function OnboardingFlow() {
               Describe your ideal trip in plain words or tune every detail below.
               You stay in control — we suggest, you decide.
             </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                isLoading={isBootstrappingDemo}
+                onClick={() => void handleLaunchDemoTrip()}
+              >
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                Launch Pre-Loaded Demo Trip (3-Day Jaipur)
+              </Button>
+              {demoNotice && (
+                <span role="status" className="text-xs font-semibold text-verified">
+                  {demoNotice}
+                </span>
+              )}
+            </div>
           </div>
         </section>
       </FadeInUp>

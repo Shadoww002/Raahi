@@ -212,7 +212,7 @@ export function PlanView({ initialProfileId }: { initialProfileId?: string }) {
                 </Link>
                 <Link
                   href={`/budget?plan_id=${encodeURIComponent(plan.plan_id)}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo px-4 py-2 text-xs font-semibold text-white hover:opacity-90 transition-opacity shadow-sm"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigoDeep px-4 py-2 text-xs font-semibold text-white dark:text-canvas hover:opacity-90 transition-opacity shadow-sm"
                 >
                   Track Budget
                 </Link>

@@ -4,7 +4,7 @@
 
 Raahi is an AI-powered, end-to-end Jaipur travel companion built as a complete product experience for a B.E. AI & Data Science minor project.
 
-**Current Status:** Milestone 7 (Dynamic Re-Planning for Closures/Rain/Delay + Jaipur Safety Panel)
+**Current Status:** Milestone 8 (Polish: Mobile Performance, PWA Offline Cache, Accessibility & 1-Click Pre-Loaded Demo Mode)
 
 ---
 
@@ -30,7 +30,7 @@ python scripts/manage.py setup
 # Using Make or cross-platform runner:
 python scripts/manage.py dev
 ```
-- **Onboarding UI:** `http://localhost:3000` (`Padharo!` onboarding)
+- **Onboarding & 1-Click Demo Mode:** `http://localhost:3000` (`Padharo!` onboarding + **Launch Pre-Loaded Demo Trip**)
 - **Getting to Jaipur (Transport):** `http://localhost:3000/transport` (Ranked trains, flights, buses & highway cabs + `EST` badges + booking links)
 - **Explore Personalized Picks:** `http://localhost:3000/explore` (Attractions, Stays, Food, Don't-Miss Tips + Demo Mode)
 - **Day-by-Day Itinerary & Live Re-planner:** `http://localhost:3000/plan` (Deterministic timeline, stop swapper, Closed/Rain/Running-Late re-planner)
@@ -75,15 +75,16 @@ Travel/
 ├── backend/app/
 │   ├── config/                     # City manifest, scoring weights, budget & settings loader
 │   ├── models/                     # Unified Place, TripProfile, Transport, Budget, Safety & ORM models
-│   ├── services/                   # Geo, Overpass, CSV, profile, transport, budget & safety services
+│   ├── services/                   # Geo, Overpass, CSV, profile, transport, budget, safety & demo services
 │   ├── llm/                        # NL profile parser (LLM + deterministic fallback)
-│   ├── routers/                    # FastAPI routes (/profiles, /plans, /transport, /budget, /safety)
+│   ├── routers/                    # FastAPI routes (/profiles, /plans, /transport, /budget, /safety, /demo)
 │   ├── recommender/                # Weighted scoring engine (Milestone 2)
 │   └── planner/                    # Constraint planner, validator & M7 replanner
 ├── frontend/
 │   ├── app/                        # Next.js App Router pages (/, /transport, /explore, /plan, /map, /budget, /safety)
-│   ├── components/                 # AppShell, UI primitives, PlaceCard, TransportView, RouteMap, BudgetView, SafetyView
+│   ├── components/                 # AppShell (PWA SW + Skip Link), UI primitives, feature views
 │   ├── lib/                        # Typed API client, shared personas & animation helpers
+│   ├── public/                     # PWA manifest, icons (192/512px PNG), Service Worker (sw.js)
 │   └── __tests__/                  # Vitest + React Testing Library smoke tests
 ├── scripts/                        # CLI entry points (seed, clean, validate, manage)
 ├── tests/                          # Automated pytest suite
@@ -105,6 +106,7 @@ Travel/
 - [Milestone 5 Concept, 6-Factor Transport Math & Deep Links](docs/concepts/M5-transport-module.md)
 - [Milestone 6 Concept, Pre-Trip Budget & Variance Math](docs/concepts/M6-budget-and-expenses.md)
 - [Milestone 7 Concept, Dynamic Re-planning & Safety Guide](docs/concepts/M7-replan-and-safety.md)
+- [Milestone 8 Concept, PWA Offline Cache, Accessibility & Demo Mode](docs/concepts/M8-polish-pwa-and-demo.md)
 - [Design System Specification](docs/DESIGN_SYSTEM.md)
 - [Unified Place Schema & Data Dictionary](docs/SCHEMA.md)
 - [Dependency Log](docs/DEPS.md)
