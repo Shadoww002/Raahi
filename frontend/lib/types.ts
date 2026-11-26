@@ -464,3 +464,71 @@ export interface BudgetSummaryResponse {
   expenses: ExpenseItem[];
   alerts: string[];
 }
+
+
+// --- Milestone 7: Re-planning & Safety Panel Types ---
+
+export type ReplanReason = "closed" | "rain" | "late";
+
+export interface ReplanRequestPayload {
+  day_number: number;
+  reason: ReplanReason;
+  closed_place_id?: string | null;
+  delay_minutes?: number;
+}
+
+export interface ReplanResponse {
+  plan: TripPlan;
+  reason: ReplanReason;
+  day_number: number;
+  changes_made: string[];
+  dropped_place_names: string[];
+  added_place_names: string[];
+  new_start_time: string;
+}
+
+export interface EmergencyNumber {
+  id: string;
+  label: string;
+  number: string;
+  description: string;
+  availability: string;
+  source: string;
+  verified: boolean;
+  last_verified_date: string;
+  confidence: ConfidenceLevel;
+}
+
+export interface AreaCaution {
+  id: string;
+  area: string;
+  severity: "low" | "moderate" | "high";
+  best_hours_note: string;
+  summary: string;
+  advice: string;
+  source: string;
+  verified: boolean;
+  last_verified_date: string;
+  confidence: ConfidenceLevel;
+}
+
+export interface ScamWarning {
+  id: string;
+  title: string;
+  risk_level: "low" | "moderate" | "high";
+  where_common: string;
+  how_it_works: string;
+  how_to_avoid: string;
+  source: string;
+  verified: boolean;
+  last_verified_date: string;
+  confidence: ConfidenceLevel;
+}
+
+export interface CitySafetyResponse {
+  city_id: string;
+  meta: Record<string, string>;
+  emergency_numbers: EmergencyNumber[];
+  area_cautions: AreaCaution[];
+  scam_warnings: ScamWarning[];
+}

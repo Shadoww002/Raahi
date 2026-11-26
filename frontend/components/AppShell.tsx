@@ -10,6 +10,7 @@ import {
   MapPin,
   Moon,
   Palette,
+  ShieldAlert,
   Sparkles,
   Sun,
   TrainFront,
@@ -21,11 +22,12 @@ import { cn } from "@/lib/utils";
 const NAV_ITEMS = [
   { href: "/", label: "Onboarding", icon: Compass },
   { href: "/transport", label: "Transport", icon: TrainFront },
-  { href: "/explore", label: "Explore Picks", icon: Sparkles },
+  { href: "/explore", label: "Explore", icon: Sparkles },
   { href: "/plan", label: "Itinerary", icon: CalendarDays },
-  { href: "/map", label: "Route Map", icon: MapIcon },
+  { href: "/map", label: "Map", icon: MapIcon },
   { href: "/budget", label: "Budget", icon: Wallet },
-  { href: "/design-system", label: "Design System", icon: Palette },
+  { href: "/safety", label: "Safety", icon: ShieldAlert },
+  { href: "/design-system", label: "System", icon: Palette },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -72,7 +74,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </Link>
 
-          <nav aria-label="Primary navigation" className="flex items-center gap-1 sm:gap-2">
+          <nav aria-label="Primary navigation" className="flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = pathname === item.href;
@@ -88,7 +90,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   )}
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
-                  <span className="hidden lg:inline">{item.label}</span>
+                  <span className="hidden xl:inline">{item.label}</span>
                 </Link>
               );
             })}
@@ -122,7 +124,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
             <strong className="font-semibold text-ink">Raahi</strong> — Jaipur Travel Companion
-            (Milestone 6: Budget & Expense Tracker).
+            (Milestone 7: Dynamic Re-planning &amp; Safety Panel).
           </p>
           <p>
             Map facts sourced from OpenStreetMap (Overpass API). Estimates are always badged.

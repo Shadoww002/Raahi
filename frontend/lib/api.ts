@@ -2,6 +2,7 @@ import type {
   BudgetSummaryResponse,
   BudgetTierPref,
   CityInfo,
+  CitySafetyResponse,
   DietPreference,
   ExpenseCreatePayload,
   ExpenseItem,
@@ -11,6 +12,8 @@ import type {
   PlanMapData,
   PreferredTransportMode,
   RecommendationResponse,
+  ReplanRequestPayload,
+  ReplanResponse,
   SavedTripProfile,
   StayTierPref,
   TransportOriginsResponse,
@@ -178,6 +181,16 @@ export function swapPlanStop(
   });
 }
 
+export function replanPlanDay(
+  planId: string,
+  payload: ReplanRequestPayload
+): Promise<ReplanResponse> {
+  return requestJson<ReplanResponse>(`/api/plans/${encodeURIComponent(planId)}/replan`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
 export function fetchPlanMapData(planId: string): Promise<PlanMapData> {
   return requestJson<PlanMapData>(`/api/plans/${encodeURIComponent(planId)}/map-data`);
 }
@@ -240,5 +253,11 @@ export function deleteExpense(expenseId: string): Promise<{ deleted: boolean; ex
   return requestJson<{ deleted: boolean; expense_id: string }>(
     `/api/budget/expenses/${encodeURIComponent(expenseId)}`,
     { method: "DELETE" }
+  );
+}
+
+export function fetchCitySafety(cityId = "jaipur"): Promise<CitySafetyResponse> {
+  return requestJson<CitySafetyResponse>(
+    `/api/safety?city_id=${encodeURIComponent(cityId)}`
   );
 }

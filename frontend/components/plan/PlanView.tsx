@@ -19,6 +19,7 @@ import {
   Utensils,
 } from "lucide-react";
 
+import { DayReplanPanel } from "@/components/plan/DayReplanPanel";
 import { PlaceCard } from "@/components/places/PlaceCard";
 import { PlaceDetailDialog } from "@/components/places/PlaceDetailDialog";
 import { Badge } from "@/components/ui/Badge";
@@ -228,14 +229,10 @@ export function PlanView({ initialProfileId }: { initialProfileId?: string }) {
               Getting to Jaipur
             </Link>
             <Link
-              href={
-                savedProfile
-                  ? `/transport?profile_id=${encodeURIComponent(savedProfile.profile_id)}`
-                  : "/transport"
-              }
+              href="/safety"
               className="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-mutedSurface transition-colors"
             >
-              Getting to Jaipur
+              Safety Panel
             </Link>
             <Link
               href="/explore"
@@ -469,6 +466,15 @@ export function PlanView({ initialProfileId }: { initialProfileId?: string }) {
               <Badge variant="gold">Day Est. {formatInr(currentDay.estimated_total_inr)}</Badge>
             </div>
           </div>
+
+          {/* Dynamic Re-plan Controls (M7) */}
+          {plan.plan_id && (
+            <DayReplanPanel
+              planId={plan.plan_id}
+              day={currentDay}
+              onPlanUpdated={setPlan}
+            />
+          )}
 
           {/* Chronological Stops Timeline */}
           <div className="space-y-3">

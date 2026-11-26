@@ -4,7 +4,7 @@
 
 Raahi is an AI-powered, end-to-end Jaipur travel companion built as a complete product experience for a B.E. AI & Data Science minor project.
 
-**Current Status:** Milestone 6 (Pre-Trip Budget Estimate & Live Planned-vs-Actual Expense Tracker)
+**Current Status:** Milestone 7 (Dynamic Re-Planning for Closures/Rain/Delay + Jaipur Safety Panel)
 
 ---
 
@@ -33,9 +33,10 @@ python scripts/manage.py dev
 - **Onboarding UI:** `http://localhost:3000` (`Padharo!` onboarding)
 - **Getting to Jaipur (Transport):** `http://localhost:3000/transport` (Ranked trains, flights, buses & highway cabs + `EST` badges + booking links)
 - **Explore Personalized Picks:** `http://localhost:3000/explore` (Attractions, Stays, Food, Don't-Miss Tips + Demo Mode)
-- **Day-by-Day Itinerary:** `http://localhost:3000/plan` (Deterministic timeline, travel legs, stop swapper, constraint validator)
+- **Day-by-Day Itinerary & Live Re-planner:** `http://localhost:3000/plan` (Deterministic timeline, stop swapper, Closed/Rain/Running-Late re-planner)
 - **HERO Animated Route Map:** `http://localhost:3000/map` (60fps MapLibre GL JS route playback, day scrubber, leg travel times, food stops along route)
 - **Budget & Expense Tracker:** `http://localhost:3000/budget` (Pre-trip 5-category estimate, contingency buffer, SQLite expense ledger, planned-vs-actual bars)
+- **Jaipur Safety Panel:** `http://localhost:3000/safety` (Emergency helplines with `tel:` dial links, area cautions, common scam warnings)
 - **Design System:** `http://localhost:3000/design-system`
 - **FastAPI Docs:** `http://127.0.0.1:8000/docs`
 
@@ -66,22 +67,22 @@ Raahi uses **one unified `Place` model** (`stay | food | attraction | tip`) and 
 Travel/
 ├── data/
 │   ├── cities/jaipur.json          # City bounding box, zones, and file paths
-│   ├── curated/                    # Owner-editable curated tips & transport JSONs
+│   ├── curated/                    # Owner-editable curated tips, transport & safety JSONs
 │   ├── raw/jaipur_overpass.json    # Raw Overpass API snapshot (reproducible offline)
 │   ├── places.csv                  # Cleaned, deduplicated Place records
 │   ├── raahi.db                    # SQLite database (auto-created & synced on backend start)
 │   └── VERIFY_ME.md                # Top 60 places prioritized for manual verification
 ├── backend/app/
 │   ├── config/                     # City manifest, scoring weights, budget & settings loader
-│   ├── models/                     # Unified Place, TripProfile, Transport, Budget & ORM models
-│   ├── services/                   # Geo math, Overpass, CSV, profile, transport & budget services
+│   ├── models/                     # Unified Place, TripProfile, Transport, Budget, Safety & ORM models
+│   ├── services/                   # Geo, Overpass, CSV, profile, transport, budget & safety services
 │   ├── llm/                        # NL profile parser (LLM + deterministic fallback)
-│   ├── routers/                    # FastAPI routes (/api/profiles, /plans, /transport, /budget)
+│   ├── routers/                    # FastAPI routes (/profiles, /plans, /transport, /budget, /safety)
 │   ├── recommender/                # Weighted scoring engine (Milestone 2)
-│   └── planner/                    # Constraint-based itinerary planner (Milestone 3)
+│   └── planner/                    # Constraint planner, validator & M7 replanner
 ├── frontend/
-│   ├── app/                        # Next.js App Router pages (/, /transport, /explore, /plan, /map, /budget)
-│   ├── components/                 # AppShell, UI primitives, PlaceCard, TransportView, RouteMap, BudgetView
+│   ├── app/                        # Next.js App Router pages (/, /transport, /explore, /plan, /map, /budget, /safety)
+│   ├── components/                 # AppShell, UI primitives, PlaceCard, TransportView, RouteMap, BudgetView, SafetyView
 │   ├── lib/                        # Typed API client, shared personas & animation helpers
 │   └── __tests__/                  # Vitest + React Testing Library smoke tests
 ├── scripts/                        # CLI entry points (seed, clean, validate, manage)
@@ -103,6 +104,7 @@ Travel/
 - [Milestone 4 Concept, 60fps Playback & Corridor Math](docs/concepts/M4-animated-route-map.md)
 - [Milestone 5 Concept, 6-Factor Transport Math & Deep Links](docs/concepts/M5-transport-module.md)
 - [Milestone 6 Concept, Pre-Trip Budget & Variance Math](docs/concepts/M6-budget-and-expenses.md)
+- [Milestone 7 Concept, Dynamic Re-planning & Safety Guide](docs/concepts/M7-replan-and-safety.md)
 - [Design System Specification](docs/DESIGN_SYSTEM.md)
 - [Unified Place Schema & Data Dictionary](docs/SCHEMA.md)
 - [Dependency Log](docs/DEPS.md)
