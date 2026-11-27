@@ -210,13 +210,13 @@ export function SafetyView() {
                         <p className="text-xs text-inkMuted">{emg.description}</p>
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <a
                           href={`tel:${emg.number}`}
-                          className="flex-1 inline-flex items-center justify-between rounded-xl bg-terracotta px-3.5 py-2 text-sm font-mono font-bold text-white hover:bg-terracotta-hover transition-colors"
+                          className="flex-1 min-w-[9rem] inline-flex items-center justify-between rounded-xl bg-terracotta px-3.5 py-2 text-sm font-mono font-bold text-white hover:bg-terracotta-hover transition-colors"
                         >
                           <span>Dial {emg.number}</span>
-                          <Phone className="h-4 w-4" aria-hidden="true" />
+                          <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
                         </a>
                         <button
                           type="button"

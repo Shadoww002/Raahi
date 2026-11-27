@@ -18,11 +18,11 @@ export function FadeInUp({ children, delay = 0, className }: FadeInUpProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 4 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
-        duration: 0.28,
-        delay,
+        duration: 0.16,
+        delay: Math.min(delay, 0.05),
         ease: [0.22, 1, 0.36, 1],
       }}
       className={className}

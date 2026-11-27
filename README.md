@@ -27,8 +27,11 @@ python scripts/manage.py setup
 
 ### 2. Run the App (Backend + Frontend Together)
 ```bash
-# Using Make or cross-platform runner:
+# Development mode (hot reload):
 python scripts/manage.py dev
+
+# Optimized Production mode (recommended for mobile USB testing & live demo):
+python scripts/manage.py start
 ```
 - **Onboarding & 1-Click Demo Mode:** `http://localhost:3000` (`Padharo!` onboarding + **Launch Pre-Loaded Demo Trip**)
 - **Getting to Jaipur (Transport):** `http://localhost:3000/transport` (Ranked trains, flights, buses & highway cabs + `EST` badges + booking links)

@@ -127,12 +127,12 @@ export function PlaceCard({
   return (
     <article
       className={cn(
-        "group flex flex-col justify-between overflow-hidden rounded-2xl border border-borderSubtle bg-surface shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-terracotta/40",
+        "group min-w-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-borderSubtle bg-surface shadow-card transition-transform duration-200 hover:-translate-y-0.5 hover:border-terracotta/40",
         demoMode && !place.verified && "opacity-95 border-dashed",
         className
       )}
     >
-      <div>
+      <div className="min-w-0">
         {/* Visual Header: License-safe Wikimedia Commons photo or architectural Jaipur placeholder */}
         <div
           className={cn(
@@ -211,7 +211,7 @@ export function PlaceCard({
             )}
           </div>
 
-          <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-ink">
+          <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-ink break-words">
             {place.name}
           </h3>
 

@@ -455,8 +455,8 @@ export function BudgetView({
                 </div>
 
                 {origins.length > 0 && (
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
-                    <div>
+                  <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end min-w-0 w-full lg:w-auto">
+                    <div className="min-w-0 w-full sm:w-auto">
                       <label
                         htmlFor="budget-origin-select"
                         className="block text-xs font-semibold uppercase tracking-wide text-inkMuted mb-1"
@@ -467,7 +467,7 @@ export function BudgetView({
                         id="budget-origin-select"
                         value={selectedOriginId}
                         onChange={(e) => void handleOriginSelect(e.target.value)}
-                        className="rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-xs font-medium text-ink"
+                        className="w-full sm:w-auto min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm sm:text-xs font-medium text-ink"
                       >
                         <option value="">Local Jaipur only (no intercity ticket)</option>
                         {origins.map((o) => (
@@ -479,7 +479,7 @@ export function BudgetView({
                     </div>
 
                     {originOptions.length > 0 && (
-                      <div>
+                      <div className="min-w-0 w-full sm:w-auto">
                         <label
                           htmlFor="budget-transport-option-select"
                           className="block text-xs font-semibold uppercase tracking-wide text-inkMuted mb-1"
@@ -490,7 +490,7 @@ export function BudgetView({
                           id="budget-transport-option-select"
                           value={selectedTransportId}
                           onChange={(e) => void handleTransportOptionSelect(e.target.value)}
-                          className="rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-xs font-medium text-ink"
+                          className="w-full sm:w-auto min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm sm:text-xs font-medium text-ink"
                         >
                           {originOptions.map((item) => (
                             <option key={item.option.option_id} value={item.option.option_id}>
@@ -609,9 +609,9 @@ export function BudgetView({
           )}
 
           {/* Main Grid: Category Planned vs Actual Chart + Add Expense Form */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-5 min-w-0">
             {/* Left 3 cols: Planned Allocation Donut + Category Planned vs Actual Bars + Day Breakdown */}
-            <div className="space-y-6 lg:col-span-3">
+            <div className="space-y-6 lg:col-span-3 min-w-0">
               <Card>
                 <CardHeader>
                   <CardTitle className="text-base">Planned Budget Allocation</CardTitle>
@@ -757,7 +757,7 @@ export function BudgetView({
             </div>
 
             {/* Right 2 cols: Log Expense Form + Recorded Expenses */}
-            <div className="space-y-6 lg:col-span-2">
+            <div className="space-y-6 lg:col-span-2 min-w-0">
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-base">
@@ -784,7 +784,7 @@ export function BudgetView({
                       <span className="block text-[11px] font-semibold uppercase tracking-wide text-inkMuted">
                         Quick-fill from your plan:
                       </span>
-                      <div className="flex flex-wrap gap-1.5">
+                      <div className="flex flex-wrap gap-1.5 min-w-0">
                         {quickChips.map((chip, idx) => (
                           <button
                             key={`${chip.title}-${idx}`}
@@ -795,9 +795,9 @@ export function BudgetView({
                               setTitle(chip.title);
                               setAmountInput(String(chip.amount));
                             }}
-                            className="rounded-full border border-borderSubtle bg-mutedSurface/60 px-2.5 py-1 text-[11px] text-ink hover:border-terracotta/50 transition-colors"
+                            className="max-w-full truncate rounded-full border border-borderSubtle bg-mutedSurface/60 px-2.5 py-1 text-[11px] text-ink hover:border-terracotta/50 transition-colors"
                           >
-                            + {chip.title.slice(0, 26)} ({formatInr(chip.amount)})
+                            + {chip.title.slice(0, 24)} ({formatInr(chip.amount)})
                           </button>
                         ))}
                       </div>

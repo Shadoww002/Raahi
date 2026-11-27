@@ -141,6 +141,8 @@ export const RouteMapCanvas = React.forwardRef<
   polylineRef.current = polyline;
   const corridorFoodRef = React.useRef(corridorFood);
   corridorFoodRef.current = corridorFood;
+  const lastStopStateRef = React.useRef<string>("");
+  const lastFoodStateRef = React.useRef<string>("");
 
   const pushGeoJsonFrame = React.useCallback(
     (p: number, followCamera: boolean) => {
@@ -158,12 +160,25 @@ export const RouteMapCanvas = React.forwardRef<
         geometry: { type: "Point", coordinates: frame.markerCoord },
         properties: {},
       });
-      (map.getSource("stops") as maplibregl.GeoJSONSource | undefined)?.setData(
-        buildStopsFeatureCollection(dayRef.current, frame.activeStopIndex)
-      );
-      (map.getSource("corridor-food") as maplibregl.GeoJSONSource | undefined)?.setData(
-        buildFoodFeatureCollection(corridorFoodRef.current, p)
-      );
+
+      const stopKey = `${dayRef.current.day_number}:${frame.activeStopIndex}`;
+      if (stopKey !== lastStopStateRef.current) {
+        lastStopStateRef.current = stopKey;
+        (map.getSource("stops") as maplibregl.GeoJSONSource | undefined)?.setData(
+          buildStopsFeatureCollection(dayRef.current, frame.activeStopIndex)
+        );
+      }
+
+      const revealedCount = corridorFoodRef.current.filter(
+        (f) => p + 0.015 >= f.route_progress
+      ).length;
+      const foodKey = `${dayRef.current.day_number}:${revealedCount}:${corridorFoodRef.current.length}`;
+      if (foodKey !== lastFoodStateRef.current) {
+        lastFoodStateRef.current = foodKey;
+        (map.getSource("corridor-food") as maplibregl.GeoJSONSource | undefined)?.setData(
+          buildFoodFeatureCollection(corridorFoodRef.current, p)
+        );
+      }
 
       if (followCamera) {
         map.jumpTo({ center: frame.markerCoord });
@@ -203,6 +218,7 @@ export const RouteMapCanvas = React.forwardRef<
         center: polyline.coords[0] ?? [75.7873, 26.9124],
         zoom: 12.6,
         pitch: 18,
+        touchPitch: false,
       });
     } catch {
       setWebglUnavailable(true);
@@ -493,7 +509,7 @@ export const RouteMapCanvas = React.forwardRef<
     <div
       ref={containerRef}
       data-testid="maplibre-container"
-      className="h-full w-full rounded-2xl overflow-hidden"
+      className="h-full w-full rounded-2xl overflow-hidden touch-pan-y overscroll-contain"
       aria-label={`Animated route map for Day ${day.day_number}`}
     />
   );

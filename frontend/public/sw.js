@@ -1,5 +1,5 @@
-/* Raahi Offline Service Worker (Network-First pages/API GET, Cache-First static assets) */
-const CACHE_VERSION = "raahi-pwa-v1";
+/* Raahi Offline Service Worker (v2: never caches unhashed Next dev bundles; Network-First pages/API GET) */
+const CACHE_VERSION = "raahi-pwa-v2";
 const SHELL_ROUTES = [
   "/",
   "/transport",
@@ -12,6 +12,7 @@ const SHELL_ROUTES = [
   "/icon-192.png",
   "/icon-512.png",
 ];
+const HASHED_ASSET_RE = /^\/_next\/static\/(?:chunks|css|media)\/.*[.-][a-f0-9]{8,}\./i;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -36,8 +37,34 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Static Next.js chunks & icons: Cache-First with background refresh
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.endsWith(".png")) {
+  // Never intercept Next.js dev HMR, webpack hot updates, or unhashed dev chunks
+  if (
+    url.pathname.includes("webpack") ||
+    url.pathname.includes("hot-update") ||
+    url.pathname.startsWith("/_next/static/development/")
+  ) {
+    return;
+  }
+
+  // Immutable content-hashed Next production chunks: Cache-First cleanly
+  if (HASHED_ASSET_RE.test(url.pathname)) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        if (cached) return cached;
+        return fetch(request).then((resp) => {
+          if (resp && resp.status === 200) {
+            const clone = resp.clone();
+            caches.open(CACHE_VERSION).then((c) => c.put(request, clone));
+          }
+          return resp;
+        });
+      })
+    );
+    return;
+  }
+
+  // Static icons & manifest: Stale-While-Revalidate
+  if (url.pathname.endsWith(".png") || url.pathname === "/manifest.webmanifest") {
     event.respondWith(
       caches.match(request).then((cached) => {
         const fetched = fetch(request)
@@ -55,7 +82,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // App pages & GET API responses (saved itinerary, safety helplines, budget ledger): Network-First + Cache Fallback
+  // App pages & GET API responses: Network-First + Cache Fallback (prevents stale dev UI)
   event.respondWith(
     fetch(request)
       .then((resp) => {

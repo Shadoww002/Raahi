@@ -60,14 +60,14 @@ export function PlaceDetailDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4 sm:backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="place-detail-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl rounded-t-2xl sm:rounded-2xl border border-borderSubtle bg-surface p-6 shadow-2xl max-h-[90vh] overflow-y-auto"
+        className="w-full max-w-xl min-w-0 rounded-t-2xl sm:rounded-2xl border border-borderSubtle bg-surface p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto overscroll-contain"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -216,22 +216,22 @@ export function PlaceDetailDialog({
         </dl>
 
         {(place.phone || place.website || place.address) && (
-          <div className="mt-4 space-y-1.5 text-xs text-inkMuted border-t border-borderSubtle pt-3">
-            {place.address && <p>Address (OSM): {place.address}</p>}
+          <div className="mt-4 space-y-1.5 text-xs text-inkMuted border-t border-borderSubtle pt-3 min-w-0">
+            {place.address && <p className="break-words">Address (OSM): {place.address}</p>}
             {place.phone && (
-              <p className="flex items-center gap-1.5">
-                <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+              <p className="flex items-center gap-1.5 break-all">
+                <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 {place.phone}
               </p>
             )}
             {place.website && (
-              <p>
+              <p className="break-all">
                 Website:{" "}
                 <a
                   href={place.website}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-terracotta underline"
+                  className="text-terracotta underline break-all"
                 >
                   {place.website}
                 </a>
@@ -240,7 +240,7 @@ export function PlaceDetailDialog({
           </div>
         )}
 
-        <div className="mt-5 rounded-xl border border-borderSubtle bg-canvas p-3 text-xs text-inkMuted">
+        <div className="mt-5 rounded-xl border border-borderSubtle bg-canvas p-3 text-xs text-inkMuted break-words">
           <p>
             <strong className="text-ink">Data Provenance:</strong> Source{" "}
             <code>{place.source}</code>.{" "}

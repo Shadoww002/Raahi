@@ -104,7 +104,7 @@ export function DayReplanPanel({ planId, day, onPlanUpdated }: DayReplanPanelPro
               id={`replan-closed-${day.day_number}`}
               value={closedStopId}
               onChange={(e) => setClosedStopId(e.target.value)}
-              className="w-full rounded-lg border border-borderSubtle bg-surface px-2.5 py-1.5 text-xs text-ink"
+              className="w-full min-w-0 max-w-full rounded-lg border border-borderSubtle bg-surface px-2.5 py-2 text-sm sm:text-xs text-ink"
             >
               {repairableStops.map((stop) => (
                 <option key={stop.place.place_id} value={stop.place.place_id}>
@@ -162,7 +162,7 @@ export function DayReplanPanel({ planId, day, onPlanUpdated }: DayReplanPanelPro
               id={`replan-delay-${day.day_number}`}
               value={delayMinutes}
               onChange={(e) => setDelayMinutes(Number(e.target.value))}
-              className="w-full rounded-lg border border-borderSubtle bg-surface px-2.5 py-1.5 text-xs text-ink"
+              className="w-full min-w-0 max-w-full rounded-lg border border-borderSubtle bg-surface px-2.5 py-2 text-sm sm:text-xs text-ink"
             >
               <option value={60}>+60 minutes later start</option>
               <option value={90}>+90 minutes later start</option>

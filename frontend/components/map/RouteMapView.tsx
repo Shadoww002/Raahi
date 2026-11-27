@@ -267,7 +267,7 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
       : null;
 
   return (
-    <div className="space-y-5 overflow-x-hidden">
+    <div className="space-y-5 min-w-0">
       {/* Header + Day Scrubber Switcher */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -330,7 +330,11 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
       ) : (
         <>
           {/* Day Tabs */}
-          <div role="tablist" aria-label="Route map days" className="flex flex-wrap gap-2">
+          <div
+            role="tablist"
+            aria-label="Route map days"
+            className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap min-w-0"
+          >
             {mapData.plan.days.map((day) => {
               const selected = day.day_number === currentDay.day_number;
               return (
@@ -346,7 +350,7 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
                     setFitTrigger((n) => n + 1);
                   }}
                   className={cn(
-                    "rounded-2xl border px-4 py-2 text-left transition-colors min-h-[44px]",
+                    "shrink-0 rounded-2xl border px-4 py-2 text-left transition-colors min-h-[44px]",
                     selected
                       ? "border-terracotta bg-terracotta text-white shadow-sm"
                       : "border-borderSubtle bg-surface text-ink hover:bg-mutedSurface"
@@ -362,16 +366,16 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
           </div>
 
           {/* Main Map + Active Stop Grid (Mobile-first stacked, Desktop split) */}
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 min-w-0">
             {/* Map Stage */}
-            <div className="lg:col-span-8 space-y-3">
+            <div className="lg:col-span-8 space-y-3 min-w-0">
               <div
                 ref={stageRef}
                 className={cn(
                   "relative w-full border border-borderSubtle bg-surface shadow-card overflow-hidden",
                   isFullscreen
-                    ? "fixed inset-0 z-50 h-screen w-screen rounded-none"
-                    : "h-[50vh] min-h-[320px] max-h-[580px] rounded-2xl"
+                    ? "fixed inset-0 z-50 h-[100dvh] w-full rounded-none"
+                    : "h-[46vh] sm:h-[50vh] min-h-[290px] max-h-[580px] rounded-2xl"
                 )}
               >
                 <RouteMapCanvas
@@ -387,8 +391,8 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
                   onUserPan={() => setCameraFollow(false)}
                 />
 
-                <div className="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5 max-w-[78%]">
-                  <Badge variant="indigo" className="bg-surface/95 backdrop-blur">
+                <div className="absolute top-2.5 left-2.5 z-10 flex flex-wrap items-center gap-1.5 max-w-[78%]">
+                  <Badge variant="indigo" className="bg-surface/[0.96] md:backdrop-blur max-w-[140px] sm:max-w-xs truncate">
                     {currentDay.title}
                   </Badge>
                   <button
@@ -397,7 +401,7 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
                       setCameraFollow(false);
                       setFitTrigger((n) => n + 1);
                     }}
-                    className="inline-flex items-center gap-1 rounded-full border border-borderSubtle bg-surface/95 px-2.5 py-1 text-[11px] font-semibold text-ink shadow-sm hover:bg-mutedSurface backdrop-blur"
+                    className="inline-flex items-center gap-1 rounded-full border border-borderSubtle bg-surface/[0.96] md:backdrop-blur px-2.5 py-1 text-[11px] font-semibold text-ink shadow-sm hover:bg-mutedSurface"
                   >
                     <LocateFixed className="h-3 w-3 text-terracotta" aria-hidden="true" />
                     Fit Day
@@ -406,7 +410,7 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
                     type="button"
                     onClick={() => void toggleFullscreen()}
                     aria-label={isFullscreen ? "Exit fullscreen map" : "Fullscreen map"}
-                    className="inline-flex items-center gap-1 rounded-full border border-borderSubtle bg-surface/95 px-2.5 py-1 text-[11px] font-semibold text-ink shadow-sm hover:bg-mutedSurface backdrop-blur"
+                    className="inline-flex items-center gap-1 rounded-full border border-borderSubtle bg-surface/[0.96] md:backdrop-blur px-2.5 py-1 text-[11px] font-semibold text-ink shadow-sm hover:bg-mutedSurface"
                   >
                     {isFullscreen ? (
                       <>
@@ -425,7 +429,7 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
                 {isOffline && (
                   <div
                     role="status"
-                    className="absolute bottom-3 left-3 right-3 z-10 flex items-center gap-2 rounded-xl border border-gold/50 bg-surface/95 px-3 py-2 text-xs text-ink shadow-md backdrop-blur"
+                    className="absolute bottom-3 left-3 right-3 z-10 flex items-center gap-2 rounded-xl border border-gold/50 bg-surface/[0.97] px-3 py-2 text-xs text-ink shadow-md"
                   >
                     <WifiOff className="h-4 w-4 text-estimate shrink-0" aria-hidden="true" />
                     <span>
@@ -603,7 +607,7 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
             </div>
 
             {/* Right / Mobile Stacked Column: Active Stop Card + Food Stops Along Route */}
-            <div className="lg:col-span-4 space-y-4">
+            <div className="lg:col-span-4 space-y-4 min-w-0">
               {activeStop && (
                 <Card className="border-terracotta/40">
                   <CardContent className="p-4 sm:p-5 space-y-3">

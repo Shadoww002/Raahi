@@ -407,18 +407,18 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
       </div>
 
       {/* View-specific contextual filters (still powered by ONE recommender) */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-borderSubtle bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-inkMuted">{activeTabMeta.subtitle}</p>
+      <div className="flex flex-col gap-3 rounded-2xl border border-borderSubtle bg-surface p-4 sm:flex-row sm:items-center sm:justify-between min-w-0">
+        <p className="text-sm text-inkMuted min-w-0">{activeTabMeta.subtitle}</p>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 w-full sm:w-auto min-w-0">
           {anchors.length > 0 && category !== "tip" && (
-            <label className="inline-flex items-center gap-1.5 text-xs font-medium text-inkMuted">
-              <span>Near:</span>
+            <label className="flex items-center gap-1.5 text-xs font-medium text-inkMuted min-w-0 w-full sm:w-auto">
+              <span className="shrink-0">Near:</span>
               <select
                 aria-label="Distance anchor stop"
                 value={anchorPlaceId}
                 onChange={(e) => setAnchorPlaceId(e.target.value)}
-                className="rounded-xl border border-borderSubtle bg-canvas px-2.5 py-1.5 text-xs text-ink"
+                className="w-full sm:w-auto min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-2.5 py-2 text-sm sm:text-xs text-ink"
               >
                 <option value="">Jaipur city center</option>
                 {anchors.map((a) => (
@@ -431,13 +431,13 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
           )}
 
           {category === "food" && (
-            <label className="inline-flex items-center gap-1.5 text-xs font-medium text-inkMuted">
-              <span>Diet:</span>
+            <label className="flex items-center gap-1.5 text-xs font-medium text-inkMuted min-w-0 w-full sm:w-auto">
+              <span className="shrink-0">Diet:</span>
               <select
                 aria-label="Food diet filter"
                 value={dietFilter}
                 onChange={(e) => setDietFilter(e.target.value as DietPreference | "")}
-                className="rounded-xl border border-borderSubtle bg-canvas px-2.5 py-1.5 text-xs text-ink"
+                className="w-full sm:w-auto min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-2.5 py-2 text-sm sm:text-xs text-ink"
               >
                 <option value="">From profile</option>
                 {DIET_OPTIONS.map((opt) => (
@@ -450,13 +450,13 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
           )}
 
           {category === "stay" && (
-            <label className="inline-flex items-center gap-1.5 text-xs font-medium text-inkMuted">
-              <span>Stay tier:</span>
+            <label className="flex items-center gap-1.5 text-xs font-medium text-inkMuted min-w-0 w-full sm:w-auto">
+              <span className="shrink-0">Stay tier:</span>
               <select
                 aria-label="Stay tier filter"
                 value={stayTierFilter}
                 onChange={(e) => setStayTierFilter(e.target.value as StayTierPref | "")}
-                className="rounded-xl border border-borderSubtle bg-canvas px-2.5 py-1.5 text-xs text-ink"
+                className="w-full sm:w-auto min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-2.5 py-2 text-sm sm:text-xs text-ink"
               >
                 <option value="">All tiers</option>
                 {STAY_TIER_OPTIONS.map((opt) => (

@@ -3,7 +3,6 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
 import {
   CalendarDays,
   Compass,
@@ -47,7 +46,6 @@ const MOBILE_BOTTOM_TABS = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const shouldReduceMotion = useReducedMotion();
   const [darkMode, setDarkMode] = React.useState(false);
   const [isOffline, setIsOffline] = React.useState(false);
   const [isDemoMode, setIsDemoMode] = React.useState(false);
@@ -129,30 +127,30 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-30 border-b border-borderSubtle bg-surface/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <header className="sticky top-0 z-30 border-b border-borderSubtle bg-surface/[0.98] md:bg-surface/95 md:backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3">
           <Link
             href="/"
-            className="flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+            className="flex min-w-0 items-center gap-2 sm:gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
           >
             <span
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-terracotta text-white font-display text-lg font-bold shadow-sm shrink-0"
+              className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-terracotta text-white font-display text-base sm:text-lg font-bold shadow-sm shrink-0"
               aria-hidden="true"
             >
               R
             </span>
-            <div>
-              <span className="font-display text-xl font-bold tracking-tight text-ink">
+            <div className="min-w-0">
+              <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-ink truncate block">
                 Raahi
               </span>
-              <span className="hidden sm:block text-xs text-inkMuted">
+              <span className="hidden sm:block text-xs text-inkMuted truncate">
                 Welcome. Your trip, sorted.
               </span>
             </div>
           </Link>
 
           {/* Desktop / Tablet Primary Nav */}
-          <nav aria-label="Primary navigation" className="flex items-center gap-1.5">
+          <nav aria-label="Primary navigation" className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             <div className="hidden md:flex items-center gap-1">
               {DESKTOP_NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
@@ -178,31 +176,31 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
 
             {/* Mobile Header Shortcuts for secondary routes not in bottom bar */}
-            <div className="flex md:hidden items-center gap-1.5">
+            <div className="flex md:hidden items-center gap-1">
               <Link
                 href="/explore"
                 aria-current={pathname === "/explore" ? "page" : undefined}
                 className={cn(
-                  "inline-flex items-center gap-1 rounded-xl border border-borderSubtle px-2.5 py-1.5 text-xs font-semibold transition-colors min-h-[36px]",
+                  "inline-flex items-center gap-1 rounded-xl border border-borderSubtle px-2 py-1.5 text-[11px] font-semibold transition-colors min-h-[36px]",
                   pathname === "/explore"
                     ? "bg-mutedSurface text-terracotta border-terracotta/40"
                     : "bg-canvas text-ink"
                 )}
               >
-                <Sparkles className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
+                <Sparkles className="h-3 w-3 text-terracotta shrink-0" aria-hidden="true" />
                 Explore
               </Link>
               <Link
                 href="/transport"
                 aria-current={pathname === "/transport" ? "page" : undefined}
                 className={cn(
-                  "inline-flex items-center gap-1 rounded-xl border border-borderSubtle px-2.5 py-1.5 text-xs font-semibold transition-colors min-h-[36px]",
+                  "inline-flex items-center gap-1 rounded-xl border border-borderSubtle px-2 py-1.5 text-[11px] font-semibold transition-colors min-h-[36px]",
                   pathname === "/transport"
                     ? "bg-mutedSurface text-terracotta border-terracotta/40"
                     : "bg-canvas text-ink"
                 )}
               >
-                <TrainFront className="h-3.5 w-3.5 text-indigo" aria-hidden="true" />
+                <TrainFront className="h-3 w-3 text-indigo shrink-0" aria-hidden="true" />
                 Transport
               </Link>
             </div>
@@ -286,26 +284,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-10 pb-24 md:pb-10 focus:outline-none"
+        className="mx-auto w-full max-w-6xl min-w-0 flex-1 px-4 py-5 sm:px-6 sm:py-10 pb-24 md:pb-10 focus:outline-none"
       >
-        {shouldReduceMotion ? (
-          children
-        ) : (
-          <motion.div
-            key={pathname}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {children}
-          </motion.div>
-        )}
+        <div
+          key={pathname}
+          className="min-w-0 animate-[raahiFadeIn_140ms_ease-out]"
+        >
+          {children}
+        </div>
       </main>
 
       {/* Fixed Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Mobile bottom navigation"
-        className="fixed bottom-0 left-0 right-0 z-30 flex md:hidden border-t border-borderSubtle bg-surface/95 backdrop-blur px-1 py-1"
+        className="fixed bottom-0 left-0 right-0 z-30 flex md:hidden border-t border-borderSubtle bg-surface/[0.98] px-1 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]"
       >
         {MOBILE_BOTTOM_TABS.map((tab) => {
           const Icon = tab.icon;

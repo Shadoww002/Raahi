@@ -531,7 +531,11 @@ export function PlanView({
           </div>
 
           {/* Day Selector Tabs */}
-          <div role="tablist" aria-label="Itinerary days" className="flex flex-wrap gap-2">
+          <div
+            role="tablist"
+            aria-label="Itinerary days"
+            className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap min-w-0"
+          >
             {plan.days.map((day) => {
               const selected = day.day_number === currentDay.day_number;
               const themeLabel = getDayCharacterLabel(day);
@@ -543,7 +547,7 @@ export function PlanView({
                   type="button"
                   onClick={() => setActiveDay(day.day_number)}
                   className={cn(
-                    "rounded-2xl border px-4 py-2.5 text-left transition-all",
+                    "shrink-0 rounded-2xl border px-4 py-2.5 text-left transition-colors",
                     selected
                       ? "border-terracotta bg-terracotta text-white shadow-sm"
                       : "border-borderSubtle bg-surface text-ink hover:bg-mutedSurface"
@@ -611,8 +615,8 @@ export function PlanView({
                 <React.Fragment key={`${stop.role}-${stop.place.place_id}-${idx}`}>
                   <Card className="overflow-hidden">
                     <CardContent className="p-4 sm:p-5">
-                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                        <div className="space-y-1.5 flex-1">
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between min-w-0">
+                        <div className="space-y-1.5 flex-1 min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="inline-flex items-center gap-1 rounded-lg bg-mutedSurface px-2.5 py-1 text-xs font-mono font-semibold text-ink">
                               <Clock className="h-3 w-3 text-terracotta" aria-hidden="true" />
@@ -653,9 +657,9 @@ export function PlanView({
                           )}
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0 min-w-0">
                           {isSwappable && (
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex items-center gap-1.5 w-full sm:w-auto min-w-0">
                               <select
                                 aria-label={`Swap ${stop.place.name}`}
                                 value={
@@ -668,7 +672,7 @@ export function PlanView({
                                     [stop.place.place_id]: e.target.value,
                                   }))
                                 }
-                                className="max-w-[11rem] rounded-xl border border-borderSubtle bg-canvas px-2.5 py-1.5 text-xs text-ink"
+                                className="min-w-0 flex-1 sm:flex-none sm:max-w-[11rem] max-w-full rounded-xl border border-borderSubtle bg-canvas px-2.5 py-2 text-sm sm:text-xs text-ink"
                               >
                                 {currentDay.alternatives.map((alt) => (
                                   <option key={alt.place_id} value={alt.place_id}>

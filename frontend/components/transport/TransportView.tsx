@@ -418,8 +418,8 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
       )}
 
       {!isLoading && rankData && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="space-y-4 lg:col-span-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 min-w-0">
+          <div className="space-y-4 lg:col-span-2 min-w-0">
             {rankData.results.map((item, idx) => (
               <TransportOptionCard
                 key={item.option.option_id}
@@ -433,7 +433,7 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
           </div>
 
           {/* Arrival Hubs & Honest Estimate Note */}
-          <aside className="space-y-4">
+          <aside className="space-y-4 min-w-0">
             <Card>
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-base">

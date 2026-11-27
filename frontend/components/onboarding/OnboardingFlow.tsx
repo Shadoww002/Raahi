@@ -274,7 +274,7 @@ export function OnboardingFlow() {
     <div className="space-y-8">
       {/* Warm Padharo Hero */}
       <FadeInUp>
-        <section className="relative overflow-hidden rounded-3xl border border-borderSubtle bg-surface p-6 sm:p-10 shadow-card">
+        <section className="relative overflow-hidden rounded-3xl border border-borderSubtle bg-surface p-5 sm:p-10 shadow-card">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="terracotta">Padharo!</Badge>
@@ -408,7 +408,7 @@ export function OnboardingFlow() {
                   value={nlText}
                   onChange={(e) => setNlText(e.target.value)}
                   placeholder="e.g., 3 days in Jaipur with parents, love forts and street food, relaxed pace, ₹18,000"
-                  className="w-full rounded-xl border border-borderSubtle bg-canvas px-4 py-3 text-sm text-ink placeholder:text-inkMuted/70 focus:border-terracotta focus:outline-none"
+                  className="w-full min-w-0 rounded-xl border border-borderSubtle bg-canvas px-4 py-3 text-base sm:text-sm text-ink placeholder:text-inkMuted/70 focus:border-terracotta focus:outline-none"
                 />
               </div>
 
@@ -468,7 +468,7 @@ export function OnboardingFlow() {
             <CardContent className="space-y-7">
               {/* Name & Duration */}
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor="traveler-name"
                     className="block text-sm font-medium text-ink"
@@ -483,7 +483,7 @@ export function OnboardingFlow() {
                       setProfile((p) => ({ ...p, traveler_name: e.target.value }))
                     }
                     placeholder="e.g., Sanjay"
-                    className="mt-1.5 w-full rounded-xl border border-borderSubtle bg-canvas px-3.5 py-2.5 text-sm text-ink"
+                    className="mt-1.5 w-full min-w-0 rounded-xl border border-borderSubtle bg-canvas px-3.5 py-2.5 text-base sm:text-sm text-ink"
                   />
                 </div>
 
@@ -720,7 +720,7 @@ export function OnboardingFlow() {
 
               {/* Pace, Mobility, Diet, Stay, Season */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                <div>
+                <div className="min-w-0">
                   <label htmlFor="pace-select" className="block text-sm font-medium text-ink">
                     Daily pace
                   </label>
@@ -733,7 +733,7 @@ export function OnboardingFlow() {
                         pace: e.target.value as TripProfileInput["pace"],
                       }))
                     }
-                    className="mt-1.5 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-sm text-ink"
+                    className="mt-1.5 w-full min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-base sm:text-sm text-ink"
                   >
                     {PACE_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -743,7 +743,7 @@ export function OnboardingFlow() {
                   </select>
                 </div>
 
-                <div>
+                <div className="min-w-0">
                   <label htmlFor="mobility-select" className="block text-sm font-medium text-ink">
                     Mobility comfort
                   </label>
@@ -756,7 +756,7 @@ export function OnboardingFlow() {
                         mobility: e.target.value as TripProfileInput["mobility"],
                       }))
                     }
-                    className="mt-1.5 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-sm text-ink"
+                    className="mt-1.5 w-full min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-base sm:text-sm text-ink"
                   >
                     {MOBILITY_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -766,7 +766,7 @@ export function OnboardingFlow() {
                   </select>
                 </div>
 
-                <div>
+                <div className="min-w-0">
                   <label htmlFor="diet-select" className="block text-sm font-medium text-ink">
                     Food preference
                   </label>
@@ -779,7 +779,7 @@ export function OnboardingFlow() {
                         diet: e.target.value as TripProfileInput["diet"],
                       }))
                     }
-                    className="mt-1.5 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-sm text-ink"
+                    className="mt-1.5 w-full min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-base sm:text-sm text-ink"
                   >
                     {DIET_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -789,7 +789,7 @@ export function OnboardingFlow() {
                   </select>
                 </div>
 
-                <div>
+                <div className="min-w-0">
                   <label htmlFor="stay-select" className="block text-sm font-medium text-ink">
                     Preferred stay style
                   </label>
@@ -802,7 +802,7 @@ export function OnboardingFlow() {
                         stay_tier: e.target.value as TripProfileInput["stay_tier"],
                       }))
                     }
-                    className="mt-1.5 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-sm text-ink"
+                    className="mt-1.5 w-full min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-base sm:text-sm text-ink"
                   >
                     {STAY_TIER_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -812,7 +812,7 @@ export function OnboardingFlow() {
                   </select>
                 </div>
 
-                <div>
+                <div className="min-w-0">
                   <label htmlFor="season-select" className="block text-sm font-medium text-ink">
                     Travel season
                   </label>
@@ -825,7 +825,7 @@ export function OnboardingFlow() {
                         season: e.target.value as TripProfileInput["season"],
                       }))
                     }
-                    className="mt-1.5 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-sm text-ink"
+                    className="mt-1.5 w-full min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-base sm:text-sm text-ink"
                   >
                     {SEASON_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -836,7 +836,7 @@ export function OnboardingFlow() {
                 </div>
               </div>
 
-              <div className="sticky bottom-[58px] md:static z-20 -mx-6 px-6 py-3.5 md:mx-0 md:px-0 md:pb-0 md:pt-4 border-t border-borderSubtle bg-surface/95 backdrop-blur space-y-2 rounded-b-2xl">
+              <div className="sticky bottom-[59px] md:static z-20 -mx-5 sm:-mx-6 px-5 sm:px-6 py-3.5 md:mx-0 md:px-0 md:pb-0 md:pt-4 border-t border-borderSubtle bg-surface/[0.98] md:backdrop-blur space-y-2 rounded-b-2xl">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <Button type="submit" size="lg" isLoading={isSaving}>
                     {savedProfile ? "Update Trip Profile" : "Save Trip Profile"}
@@ -942,7 +942,7 @@ export function OnboardingFlow() {
                 </div>
               </div>
               {showJsonPreview && (
-                <pre className="mt-2 overflow-x-auto rounded-xl bg-mutedSurface p-3 text-xs text-ink">
+                <pre className="mt-2 w-full min-w-0 max-w-full overflow-x-auto rounded-xl bg-mutedSurface p-3 text-xs text-ink">
                   {JSON.stringify(savedProfile, null, 2)}
                 </pre>
               )}

@@ -22,7 +22,7 @@ def _npm_exe() -> str:
     return shutil.which("npm.cmd") or shutil.which("npm") or "npm"
 
 
-def _run_dev() -> int:
+def _run_dev(production: bool = False) -> int:
     backend_env = dict(os.environ)
     existing_pp = backend_env.get("PYTHONPATH", "")
     backend_path = str(REPO_ROOT / "backend")
@@ -39,11 +39,14 @@ def _run_dev() -> int:
         "127.0.0.1",
         "--port",
         "8000",
-        "--reload",
     ]
-    frontend_cmd = [_npm_exe(), "run", "dev"]
+    if not production:
+        backend_cmd.append("--reload")
 
-    print("Starting Raahi backend (http://127.0.0.1:8000) and frontend (http://localhost:3000)...")
+    frontend_cmd = [_npm_exe(), "run", "start" if production else "dev"]
+
+    mode_label = "production" if production else "dev"
+    print(f"Starting Raahi ({mode_label}) backend (http://127.0.0.1:8000) and frontend (http://localhost:3000)...")
     print("Press Ctrl+C to stop both servers.")
 
     p_back = subprocess.Popen(backend_cmd, cwd=REPO_ROOT, env=backend_env)
@@ -73,7 +76,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Raahi project task runner")
     parser.add_argument(
         "command",
-        choices=["setup", "seed", "clean", "validate", "test", "dev", "all"],
+        choices=["setup", "seed", "clean", "validate", "test", "dev", "start", "all"],
         help="Task to execute",
     )
     parser.add_argument("--city", default="jaipur", help="City ID (default: jaipur)")
@@ -99,7 +102,12 @@ def main() -> int:
             return rc
         return _run([npm, "test"], cwd=REPO_ROOT / "frontend")
     if args.command == "dev":
-        return _run_dev()
+        return _run_dev(production=False)
+    if args.command == "start":
+        build_rc = _run([npm, "run", "build"], cwd=REPO_ROOT / "frontend")
+        if build_rc != 0:
+            return build_rc
+        return _run_dev(production=True)
     if args.command == "all":
         for cmd, cwd in (
             ([py, "scripts/clean_places.py", "--city", args.city], REPO_ROOT),
