@@ -127,7 +127,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-30 border-b border-borderSubtle bg-surface/[0.98] md:bg-surface/95 md:backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-borderSubtle bg-surface shadow-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3">
           <Link
             href="/"
@@ -226,7 +226,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
 
         {showStatusStrip && (
-          <div className="border-t border-borderSubtle bg-mutedSurface/80 px-4 py-1.5 text-xs">
+          <div className="border-t border-borderSubtle bg-mutedSurface px-4 py-1.5 text-xs">
             <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 sm:px-2">
               {isOffline ? (
                 <span role="status" className="inline-flex items-center gap-1.5 font-semibold text-estimate">
@@ -297,7 +297,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Fixed Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Mobile bottom navigation"
-        className="fixed bottom-0 left-0 right-0 z-30 flex md:hidden border-t border-borderSubtle bg-surface/[0.98] px-1 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]"
+        className="fixed bottom-0 left-0 right-0 z-30 flex md:hidden border-t border-borderSubtle bg-surface shadow-[0_-4px_16px_-4px_rgba(27,36,64,0.12)] px-1 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]"
       >
         {MOBILE_BOTTOM_TABS.map((tab) => {
           const Icon = tab.icon;

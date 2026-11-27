@@ -16,6 +16,21 @@
   --status-verified: #1f6e43;
   --status-estimate: #9a5b0a;
   --status-danger: #b42318;
+
+  /* RGB channels so Tailwind alpha modifiers (/10, /40, /95) work in light & dark mode */
+  --rgb-bg-canvas: 250 245 236;
+  --rgb-bg-surface: 255 253 249;
+  --rgb-bg-muted: 241 230 210;
+  --rgb-border-subtle: 226 211 184;
+  --rgb-text-primary: 27 36 64;
+  --rgb-text-muted: 92 85 73;
+  --rgb-accent-terracotta: 184 68 32;
+  --rgb-accent-terracotta-hover: 154 55 23;
+  --rgb-accent-indigo: 27 36 64;
+  --rgb-accent-gold: 200 141 35;
+  --rgb-status-verified: 31 110 67;
+  --rgb-status-estimate: 154 91 10;
+  --rgb-status-danger: 180 35 24;
 }
 
 .dark {
@@ -32,6 +47,20 @@
   --status-verified: #4ade80;
   --status-estimate: #fbbf24;
   --status-danger: #f87171;
+
+  --rgb-bg-canvas: 17 22 41;
+  --rgb-bg-surface: 24 32 56;
+  --rgb-bg-muted: 34 43 71;
+  --rgb-border-subtle: 47 58 92;
+  --rgb-text-primary: 247 241 229;
+  --rgb-text-muted: 184 178 166;
+  --rgb-accent-terracotta: 224 108 70;
+  --rgb-accent-terracotta-hover: 200 89 54;
+  --rgb-accent-indigo: 147 168 232;
+  --rgb-accent-gold: 230 179 76;
+  --rgb-status-verified: 74 222 128;
+  --rgb-status-estimate: 251 191 36;
+  --rgb-status-danger: 248 113 113;
 }
 
 @keyframes raahiFadeIn {

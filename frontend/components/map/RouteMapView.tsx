@@ -392,7 +392,7 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
                 />
 
                 <div className="absolute top-2.5 left-2.5 z-10 flex flex-wrap items-center gap-1.5 max-w-[78%]">
-                  <Badge variant="indigo" className="bg-surface/[0.96] md:backdrop-blur max-w-[140px] sm:max-w-xs truncate">
+                  <Badge variant="indigo" className="bg-surface shadow-sm max-w-[140px] sm:max-w-xs truncate">
                     {currentDay.title}
                   </Badge>
                   <button
@@ -401,7 +401,7 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
                       setCameraFollow(false);
                       setFitTrigger((n) => n + 1);
                     }}
-                    className="inline-flex items-center gap-1 rounded-full border border-borderSubtle bg-surface/[0.96] md:backdrop-blur px-2.5 py-1 text-[11px] font-semibold text-ink shadow-sm hover:bg-mutedSurface"
+                    className="inline-flex items-center gap-1 rounded-full border border-borderSubtle bg-surface px-2.5 py-1 text-[11px] font-semibold text-ink shadow-sm hover:bg-mutedSurface"
                   >
                     <LocateFixed className="h-3 w-3 text-terracotta" aria-hidden="true" />
                     Fit Day
@@ -410,7 +410,7 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
                     type="button"
                     onClick={() => void toggleFullscreen()}
                     aria-label={isFullscreen ? "Exit fullscreen map" : "Fullscreen map"}
-                    className="inline-flex items-center gap-1 rounded-full border border-borderSubtle bg-surface/[0.96] md:backdrop-blur px-2.5 py-1 text-[11px] font-semibold text-ink shadow-sm hover:bg-mutedSurface"
+                    className="inline-flex items-center gap-1 rounded-full border border-borderSubtle bg-surface px-2.5 py-1 text-[11px] font-semibold text-ink shadow-sm hover:bg-mutedSurface"
                   >
                     {isFullscreen ? (
                       <>
@@ -429,7 +429,7 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
                 {isOffline && (
                   <div
                     role="status"
-                    className="absolute bottom-3 left-3 right-3 z-10 flex items-center gap-2 rounded-xl border border-gold/50 bg-surface/[0.97] px-3 py-2 text-xs text-ink shadow-md"
+                    className="absolute bottom-3 left-3 right-3 z-10 flex items-center gap-2 rounded-xl border border-gold/50 bg-surface px-3 py-2 text-xs text-ink shadow-md"
                   >
                     <WifiOff className="h-4 w-4 text-estimate shrink-0" aria-hidden="true" />
                     <span>

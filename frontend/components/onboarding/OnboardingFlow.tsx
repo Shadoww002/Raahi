@@ -836,7 +836,7 @@ export function OnboardingFlow() {
                 </div>
               </div>
 
-              <div className="sticky bottom-[59px] md:static z-20 -mx-5 sm:-mx-6 px-5 sm:px-6 py-3.5 md:mx-0 md:px-0 md:pb-0 md:pt-4 border-t border-borderSubtle bg-surface/[0.98] md:backdrop-blur space-y-2 rounded-b-2xl">
+              <div className="pt-4 border-t border-borderSubtle space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <Button type="submit" size="lg" isLoading={isSaving}>
                     {savedProfile ? "Update Trip Profile" : "Save Trip Profile"}
