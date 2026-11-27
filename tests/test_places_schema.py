@@ -114,3 +114,7 @@ def test_jaipur_dataset_passes_m0_gate() -> None:
     assert all(p.verified is False for p in places)
     assert len(tip_places) >= 10
     assert all(p.source == "curated:raahi" for p in tip_places)
+
+    with_media = [p for p in osm_places if p.wikimedia_commons.startswith("https://")]
+    assert len(with_media) >= 10
+    assert all(bool(p.image_attribution) for p in with_media)

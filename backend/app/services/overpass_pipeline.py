@@ -810,14 +810,47 @@ def _merge_duplicate_metadata(winner: Place, donor: Place) -> Place:
     return winner.model_copy(update=updates)
 
 
-def clean_overpass_payload(payload: dict[str, Any], city_cfg: CityConfig) -> list[Place]:
+def _load_media_map(
+    city_cfg: CityConfig, repo_root: Path | None = None
+) -> dict[str, dict[str, str]]:
+    """Load optional city Wikimedia Commons attribution snapshot if present."""
+    if not getattr(city_cfg, "curated_media_json", ""):
+        return {}
+    path = city_cfg.resolve_path(city_cfg.curated_media_json, repo_root=repo_root)
+    if not path.exists():
+        return {}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        by_qid = payload.get("by_wikidata_id", {})
+        return by_qid if isinstance(by_qid, dict) else {}
+    except Exception:
+        return {}
+
+
+def clean_overpass_payload(
+    payload: dict[str, Any],
+    city_cfg: CityConfig,
+    repo_root: Path | None = None,
+) -> list[Place]:
     """Transform raw Overpass JSON elements into deduplicated, validated Place records."""
+    media_by_qid = _load_media_map(city_cfg, repo_root=repo_root)
     candidates: list[tuple[Place, int, set[str]]] = []
     for element in payload.get("elements", []):
         converted = _element_to_candidate(element, city_cfg)
         if converted is None:
             continue
         place, _tags, type_priority = converted
+        if place.wikidata_id and not place.wikimedia_commons:
+            media = media_by_qid.get(place.wikidata_id)
+            if isinstance(media, dict) and media.get("thumb_url"):
+                place = place.model_copy(
+                    update={
+                        "wikimedia_commons": str(media["thumb_url"]),
+                        "image_attribution": str(
+                            media.get("attribution", "Wikimedia Commons (license-verified)")
+                        ),
+                    }
+                )
         tokens = _normalize_name_tokens(place.name, city_cfg.display_name)
         candidates.append((place, type_priority, tokens))
 

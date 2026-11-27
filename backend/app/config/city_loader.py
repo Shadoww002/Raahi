@@ -75,6 +75,7 @@ class CityConfig(BaseModel):
     curated_tips_json: str = ""
     curated_transport_json: str = ""
     curated_safety_json: str = ""
+    curated_media_json: str = ""
     default_area: str = "City Center"
     min_places_threshold: int = Field(default=150, ge=1)
     zones: list[ZoneConfig] = Field(default_factory=list)

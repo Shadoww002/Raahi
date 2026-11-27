@@ -23,6 +23,7 @@ Every supported city has a JSON manifest defining its geographic bounds, zones, 
 | `curated_tips_json` | `string` | Optional path to curated tips/scams/etiquette JSON for `tip` places. |
 | `curated_transport_json` | `string` | Optional path to owner-editable intercity transport corridors JSON (M5). |
 | `curated_safety_json` | `string` | Optional path to curated emergency helplines, area cautions, and scam warnings JSON (M7). |
+| `curated_media_json` | `string` | Optional path to verified Wikimedia Commons thumbnails & attributions JSON resolved from OSM `wikidata_id` tags. |
 | `default_area` | `string` | Fallback zone label if a point is outside all defined zone radii. |
 | `zones` | `list[ZoneConfig]` | List of `{name, lat, lon, radius_km, aliases, vibe_note}` used for neighborhood assignment. |
 

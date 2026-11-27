@@ -20,6 +20,7 @@
   "curated_tips_json": "data/curated/jaipur_tips.json",
   "curated_transport_json": "data/curated/jaipur_transport.json",
   "curated_safety_json": "data/curated/jaipur_safety.json",
+  "curated_media_json": "data/curated/jaipur_media.json",
   "default_area": "Greater Jaipur",
   "min_places_threshold": 150,
   "zones": [

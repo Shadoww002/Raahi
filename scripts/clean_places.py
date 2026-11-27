@@ -31,7 +31,7 @@ def main() -> int:
         return 1
 
     payload = json.loads(raw_path.read_text(encoding="utf-8"))
-    places = clean_overpass_payload(payload, city_cfg)
+    places = clean_overpass_payload(payload, city_cfg, repo_root=REPO_ROOT)
 
     csv_path = city_cfg.resolve_path(city_cfg.places_csv, repo_root=REPO_ROOT)
     verify_path = city_cfg.resolve_path(city_cfg.verify_md, repo_root=REPO_ROOT)
