@@ -371,7 +371,7 @@ export function BudgetView({
               Jaipur Budget &amp; Expense Tracker
             </h1>
             <p className="mt-1 text-sm sm:text-base text-inkMuted">
-              Compare your 5-category pre-trip estimate (stay, food, transport, entries, contingency buffer) against real in-trip spending.
+              Compare your estimated trip budget against your actual spending in Jaipur.
             </p>
           </div>
 
@@ -429,9 +429,9 @@ export function BudgetView({
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="space-y-1.5">
                   <span className="block text-xs font-semibold uppercase tracking-wide text-inkMuted">
-                    Contingency Buffer Reserve
+                    Emergency Buffer
                   </span>
-                  <div className="flex flex-wrap gap-2" role="group" aria-label="Contingency buffer percentage">
+                  <div className="flex flex-wrap gap-2" role="group" aria-label="Emergency buffer percentage">
                     {BUFFER_PRESETS.map((pct) => {
                       const active = Math.abs(bufferPct - pct) < 1e-4;
                       return (
@@ -469,7 +469,7 @@ export function BudgetView({
                         onChange={(e) => void handleOriginSelect(e.target.value)}
                         className="w-full sm:w-auto min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm sm:text-xs font-medium text-ink"
                       >
-                        <option value="">Local Jaipur only (no intercity ticket)</option>
+                        <option value="">Jaipur trip only (exclude travel to Jaipur)</option>
                         {origins.map((o) => (
                           <option key={o.origin_id} value={o.origin_id}>
                             From {o.origin_name} ({o.distance_km} km)
@@ -547,7 +547,7 @@ export function BudgetView({
             <Card>
               <CardContent className="pt-5 space-y-1">
                 <span className="text-xs font-medium text-inkMuted">
-                  {budget.remaining_inr >= 0 ? "Remaining Allowance" : "Overspent Variance"}
+                  {budget.remaining_inr >= 0 ? "Remaining Budget" : "Over Budget By"}
                 </span>
                 <p
                   className={cn(
@@ -560,10 +560,10 @@ export function BudgetView({
                     : `+${formatInr(Math.abs(budget.remaining_inr))}`}
                 </p>
                 <p className="text-xs text-inkMuted">
-                  Profile cap: {formatInr(budget.trip_budget_cap_inr)} (
+                  Your trip limit: {formatInr(budget.trip_budget_cap_inr)} (
                   {budget.cap_headroom_inr >= 0
-                    ? `${formatInr(budget.cap_headroom_inr)} headroom`
-                    : `${formatInr(Math.abs(budget.cap_headroom_inr))} above cap`}
+                    ? `${formatInr(budget.cap_headroom_inr)} under limit`
+                    : `${formatInr(Math.abs(budget.cap_headroom_inr))} over limit`}
                   )
                 </p>
               </CardContent>
@@ -692,11 +692,11 @@ export function BudgetView({
                         </div>
 
                         <div className="flex items-center justify-between text-[11px] text-inkMuted">
-                          <span>Utilization: {cat.utilization_pct.toFixed(1)}%</span>
+                          <span>{cat.utilization_pct.toFixed(0)}% spent</span>
                           <span>
                             {cat.status === "over_budget"
-                              ? "Exceeded estimate"
-                              : `${formatInr(Math.max(0, cat.planned_inr - cat.actual_inr))} left in bucket`}
+                              ? "Over estimate"
+                              : `${formatInr(Math.max(0, cat.planned_inr - cat.actual_inr))} left`}
                           </span>
                         </div>
                       </div>
@@ -710,7 +710,7 @@ export function BudgetView({
                 <CardHeader className="pb-3">
                   <CardTitle className="text-base">Day-by-Day Spend Breakdown</CardTitle>
                   <CardDescription>
-                    Local itinerary budget vs expenses logged per trip day.
+                    Estimated daily budget vs. what you&apos;ve spent so far.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>

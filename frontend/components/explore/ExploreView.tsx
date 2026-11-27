@@ -289,7 +289,7 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
         >
           <span>
             <strong className="font-semibold">Viewing sample traveler persona.</strong>{" "}
-            Complete quick onboarding so Raahi scores Jaipur specifically for your group, vibes &amp; budget.
+            Complete quick onboarding so Raahi tailors Jaipur picks to your group, vibes &amp; budget.
           </span>
           <Link
             href="/"
@@ -402,7 +402,7 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
             <label className="flex items-center gap-1.5 text-xs font-medium text-inkMuted min-w-0 w-full sm:w-auto">
               <span className="shrink-0">Near:</span>
               <select
-                aria-label="Distance anchor stop"
+                aria-label="Choose starting area"
                 value={anchorPlaceId}
                 onChange={(e) => setAnchorPlaceId(e.target.value)}
                 className="w-full sm:w-auto min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-2.5 py-2 text-sm sm:text-xs text-ink"

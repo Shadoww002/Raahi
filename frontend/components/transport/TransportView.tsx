@@ -99,12 +99,6 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
           preferred_mode: modePref,
         });
         setRankData(res);
-        if (res.results.length > 0) {
-          setExpandedFactors((prev) => ({
-            ...prev,
-            [res.results[0].option.option_id]: true,
-          }));
-        }
       } catch (err) {
         setErrorMsg(
           err instanceof Error
@@ -196,7 +190,7 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
               Getting to Jaipur
             </h1>
             <p className="mt-1 text-sm sm:text-base text-inkMuted">
-              Ranked transparently across budget, comfort, door-to-door time, season weather, and safety — with official booking links.
+              Best ways to reach Jaipur matched to your budget, schedule, and group — with official booking links.
             </p>
           </div>
 
@@ -327,7 +321,7 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
           {/* Preferred Mode Filter */}
           <div className="space-y-2">
             <span className="block text-xs font-semibold uppercase tracking-wide text-inkMuted">
-              Preferred Mode Boost
+              Preferred Mode
             </span>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Preferred transport mode">
               {MODE_OPTIONS.map((m) => {
@@ -442,10 +436,10 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
               <CardContent className="pt-5 space-y-2 text-xs text-inkMuted">
                 <p className="font-semibold text-ink flex items-center gap-1.5">
                   <ShieldCheck className="h-4 w-4 text-gold" aria-hidden="true" />
-                  No Invented Live Prices
+                  Fares Are Estimates
                 </p>
                 <p>
-                  Raahi intentionally avoids brittle scraping or paid travel APIs. All fares and travel hours below are owner-editable curated estimates badged <strong>EST</strong>; click any official portal button to check live availability before booking.
+                  All fares and travel times are curated estimates to help you plan. Always check live availability and final prices on the official booking site before you book.
                 </p>
               </CardContent>
             </Card>
@@ -564,7 +558,7 @@ function TransportOptionCard({
             </span>
             <span className="block text-[11px] text-inkMuted">
               {option.safety_rating.toFixed(1)}/5 safety
-              {item.arrival_hub ? ` · ${item.arrival_hub.distance_to_center_km} km hub` : " · Door-to-door"}
+              {item.arrival_hub ? ` · ${item.arrival_hub.distance_to_center_km} km from center` : " · Door-to-door"}
             </span>
           </div>
         </div>
@@ -575,7 +569,7 @@ function TransportOptionCard({
           {item.why_this}
         </div>
 
-        {/* Toggle Score Math Breakdown */}
+        {/* Toggle Fit Breakdown */}
         <div>
           <button
             type="button"
@@ -604,14 +598,9 @@ function TransportOptionCard({
                 return (
                   <div key={f.key} className="space-y-1 text-xs">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-medium text-ink">
-                        {f.label}{" "}
-                        <span className="text-inkMuted">
-                          ({Math.round(f.weight * 100)}% wt)
-                        </span>
-                      </span>
+                      <span className="font-medium text-ink">{f.label}</span>
                       <span className="font-mono font-semibold text-terracotta">
-                        +{f.contribution.toFixed(1)} pts
+                        {pct}%
                       </span>
                     </div>
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-borderSubtle">

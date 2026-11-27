@@ -118,7 +118,7 @@ def bootstrap_demo_trip(db: Session, city_id: str = "jaipur") -> DemoBootstrapRe
         expenses_seeded=len(sample_expenses),
         demo_mode=True,
         message=(
-            f"Loaded 3-day {city_cfg.display_name} Demo Trip ({saved_plan.plan_id}) "
-            "with verified schedule and sample expenses."
+            f"Loaded 3-day {city_cfg.display_name} Demo Trip "
+            "with a ready itinerary and sample expenses."
         ),
     )

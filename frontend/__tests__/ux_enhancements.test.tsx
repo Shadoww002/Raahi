@@ -122,7 +122,7 @@ describe("Raahi Post-M9 UX Enhancements", () => {
         <PlaceCard
           place={PHOTO_PLACE}
           score={86}
-          whyThis="Matches heritage vibes (+27.0)."
+          whyThis="Matches heritage vibes."
           factors={FACTORS}
         />
         <PlaceDetailDialog place={PHOTO_PLACE} onClose={() => {}} />

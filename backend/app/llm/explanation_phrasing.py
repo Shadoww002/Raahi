@@ -29,17 +29,18 @@ def build_template_why_this(
     top_reasons = [f for f in sorted_factors if f.contribution >= 2.0][:2]
 
     if not top_reasons:
-        base = f"Located in {place.area} ({distance_km:.1f} km from anchor)."
+        base = f"Located in {place.area} ({distance_km:.1f} km away)."
     else:
-        clauses = [f"{f.detail} (+{f.contribution:.1f})" for f in top_reasons]
-        joined = " and ".join(clauses)
-        if place.category in {PlaceCategory.STAY, PlaceCategory.FOOD}:
-            base = f"{joined}, {distance_km:.1f} km from anchor in {place.area}."
+        clauses = [f.detail.rstrip(".") for f in top_reasons]
+        joined = " · ".join(clauses)
+        has_loc = any(f.key == "location_proximity" for f in top_reasons)
+        if place.category in {PlaceCategory.STAY, PlaceCategory.FOOD} and not has_loc:
+            base = f"{joined} · {distance_km:.1f} km away in {place.area}."
         else:
             base = f"{joined} in {place.area}."
 
     if demo_mode and not place.verified:
-        return f"{base} (Unverified OSM data — de-prioritized in demo mode.)"
+        return f"{base} (Unverified hours/pricing — confirm locally.)"
     return base
 
 

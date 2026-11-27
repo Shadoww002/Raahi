@@ -113,14 +113,14 @@ def _score_budget_fit(place: Place, profile: TripProfileInput) -> tuple[float, s
         return raw, "Free entry / zero-cost stop"
 
     if place.budget_tier == BudgetTier.UNKNOWN:
-        return 0.50, "Budget unverified (neutral score)"
+        return 0.50, "Pricing unconfirmed"
 
     diff = abs(_BUDGET_ORDINAL[place.budget_tier] - _USER_BUDGET_ORDINAL[profile.budget_tier])
     if diff < 0.1:
         return 1.0, f"Fits your {profile.budget_tier.value} budget"
     if diff <= 1.0:
-        return 0.55, f"Slightly offset from {profile.budget_tier.value} budget"
-    return 0.10, f"Mismatch with {profile.budget_tier.value} budget"
+        return 0.55, f"Close to your {profile.budget_tier.value} budget"
+    return 0.10, f"Outside your {profile.budget_tier.value} budget"
 
 
 def _score_group_and_mobility(place: Place, profile: TripProfileInput) -> tuple[float, str]:
@@ -252,7 +252,7 @@ def _score_diet_and_style(place: Place, profile: TripProfileInput) -> tuple[floa
         season_score = 0.95 if place.indoor_outdoor != IndoorOutdoor.OUTDOOR else 0.70
 
     raw = 0.5 * pace_score + 0.5 * season_score
-    return raw, f"Suits {profile.pace.value} pace & {profile.season.value.replace('_', ' ')} timing"
+    return raw, f"Suits {profile.pace.value} pace & {profile.season.value.replace('_', ' ')} visits"
 
 
 def _score_location(
@@ -270,20 +270,20 @@ def _score_location(
 def _score_prominence(place: Place) -> tuple[float, str]:
     raw = min(1.0, max(0.0, place.popularity_rank_score / 100.0))
     if place.wikidata_id:
-        return raw, f"Notable landmark (Wikidata {place.wikidata_id})"
+        return raw, "Iconic landmark"
     if place.popularity_rank_score >= 40:
-        return raw, "Well-documented place"
-    return raw, "Standard local listing"
+        return raw, "Popular local spot"
+    return raw, "Local listing"
 
 
 def _score_data_trust(place: Place) -> tuple[float, str]:
     if place.verified:
-        return 1.0, "Human-verified details"
+        return 1.0, "Verified details"
     if place.confidence == ConfidenceLevel.HIGH:
-        return 0.75, "High OSM tag richness (unverified)"
+        return 0.75, "Listed on OpenStreetMap (unverified)"
     if place.confidence == ConfidenceLevel.MEDIUM:
-        return 0.50, "Medium OSM confidence (unverified)"
-    return 0.25, "Low OSM metadata (verify before visit)"
+        return 0.50, "Partial map details (confirm locally)"
+    return 0.25, "Limited info — confirm before visiting"
 
 
 def score_place(
@@ -311,13 +311,13 @@ def score_place(
     trust_raw, trust_detail = _score_data_trust(place)
 
     specs = [
-        ("vibe_match", "Vibe alignment", vibe_raw, w.vibe_match, vibe_detail),
+        ("vibe_match", "Vibe match", vibe_raw, w.vibe_match, vibe_detail),
         ("budget_fit", "Budget fit", budget_raw, w.budget_fit, budget_detail),
         ("group_and_mobility", "Group & mobility", group_raw, w.group_and_mobility, group_detail),
         ("diet_and_style", "Diet & style fit", style_raw, w.diet_and_style, style_detail),
-        ("location_proximity", "Location proximity", loc_raw, w.location_proximity, loc_detail),
-        ("prominence_richness", "Landmark richness", prom_raw, w.prominence_richness, prom_detail),
-        ("data_trust", "Data verification", trust_raw, w.data_trust, trust_detail),
+        ("location_proximity", "Location", loc_raw, w.location_proximity, loc_detail),
+        ("prominence_richness", "Popularity", prom_raw, w.prominence_richness, prom_detail),
+        ("data_trust", "Listing reliability", trust_raw, w.data_trust, trust_detail),
     ]
 
     factors: list[ScoreFactorContribution] = []

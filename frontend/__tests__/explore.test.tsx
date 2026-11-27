@@ -126,7 +126,7 @@ function makeResponse(category: Place["category"]): RecommendationResponse {
             detail: "Fits your mid budget",
           },
         ],
-        why_this: "Matches your heritage vibes (+22.5) and Fits your mid budget (+20.0) in Amer & Jal Mahal.",
+        why_this: "Matches your heritage vibes · Fits your mid budget in Amer & Jal Mahal.",
         explanation_mode: "template",
       },
     ],
@@ -161,7 +161,7 @@ describe("Raahi Milestone 2 Unified Explore Views", () => {
     await waitFor(() => {
       expect(screen.getByRole("heading", { name: "Amber Fort" })).toBeInTheDocument();
       expect(screen.getByText(/78% Match/i)).toBeInTheDocument();
-      expect(screen.getByText(/Matches your heritage vibes \(\+22\.5\)/i)).toBeInTheDocument();
+      expect(screen.getByText(/Matches your heritage vibes · Fits your mid budget/i)).toBeInTheDocument();
     });
 
     // Open PlaceDetailDialog and inspect factor breakdown

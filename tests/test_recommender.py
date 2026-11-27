@@ -150,7 +150,9 @@ def test_explanations_cite_real_computed_factors_and_respect_custom_weights() ->
     )
     assert abs(sum(f.contribution for f in scored.factors) - scored.base_score) < 0.08
     top_factor = max(scored.factors, key=lambda f: f.contribution)
-    assert f"+{top_factor.contribution:.1f}" in scored.why_this
+    assert top_factor.detail.rstrip(".") in scored.why_this
+    assert "pts" not in scored.why_this.lower()
+    assert "(+" not in scored.why_this
 
     # Changing config weights must deterministically change the score (not hardcoded)
     proximity_heavy = RecommenderConfig(
@@ -251,7 +253,9 @@ def test_llm_explanation_phrasing_falls_back_cleanly() -> None:
             amber, _family_senior_profile(), scored.factors, scored.distance_km, settings=cfg, allow_llm=True
         )
         assert mode_fb == "template"
-        assert "+" in text_fb
+        assert amber.area in text_fb
+        assert "pts" not in text_fb.lower()
+        assert "(+" not in text_fb
 
 
 def test_recommendations_api_all_four_categories_and_saved_profile(tmp_path: Path) -> None:

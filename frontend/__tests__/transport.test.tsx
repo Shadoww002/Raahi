@@ -114,7 +114,7 @@ const MOCK_DELHI_RANK: TransportRankResponse = {
           detail: "Est. ₹7,600 round-trip for 4",
         },
       ],
-      why_this: "Led by Budget Fit (+23.0 pts): Est. ₹3,800 one-way group (~₹950/person).",
+      why_this: "Strong on budget fit and travel time fit — Est. ₹3,800 one-way group (~₹950/person).",
       arrival_hub: MOCK_ORIGINS.arrival_hubs[0],
     },
   ],
@@ -168,8 +168,14 @@ describe("Raahi Milestone 5 Transport UI", () => {
     await waitFor(() => {
       expect(screen.getByText(/Vande Bharat \/ Shatabdi Express/i)).toBeInTheDocument();
       expect(screen.getByText(/88%/i)).toBeInTheDocument();
-      expect(screen.getByText(/Est\. ₹7,600 round-trip for 4/i)).toBeInTheDocument();
+      expect(screen.getByText(/Strong on budget fit and travel time fit/i)).toBeInTheDocument();
     });
+
+    fireEvent.click(screen.getByRole("button", { name: /See why this ranks #1/i }));
+    expect(screen.getByText(/Est\. ₹7,600 round-trip for 4/i)).toBeInTheDocument();
+    expect(screen.getByText("92%")).toBeInTheDocument();
+    expect(screen.queryByText(/pts/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/% wt/i)).not.toBeInTheDocument();
 
     const bookingLink = screen.getByRole("link", { name: /Search trains on IRCTC/i });
     expect(bookingLink).toHaveAttribute("href", "https://www.irctc.co.in/nget/train-search");

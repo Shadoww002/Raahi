@@ -124,10 +124,14 @@ def _score_budget_fit(
     tier_distance = abs(_TIER_ORDINAL[option.budget_tier] - _TIER_ORDINAL[profile.budget_tier])
     tier_score = 1.0 if tier_distance == 0 else (0.60 if tier_distance == 1 else 0.15)
     raw = 0.55 * affordability + 0.45 * tier_score
+    tier_note = (
+        f"Matches your {profile.budget_tier.value} budget"
+        if tier_distance == 0
+        else f"{option.budget_tier.value.title()} travel option"
+    )
     detail = (
         f"Est. ₹{round_trip_group_inr:,} round-trip for {profile.group_size} "
-        f"(~{round(share * 100)}% of ₹{trip_budget:,} trip budget); "
-        f"{option.budget_tier.value} vs {profile.budget_tier.value} tier"
+        f"(~{round(share * 100)}% of ₹{trip_budget:,} trip budget); {tier_note}"
     )
     return _clamp(raw, 0.0, 1.0), detail
 
@@ -137,7 +141,7 @@ def _score_comfort(
     profile: TripProfileInput,
 ) -> tuple[float, str]:
     raw = option.comfort_rating / 5.0
-    notes: list[str] = [f"base comfort {option.comfort_rating:.1f}/5"]
+    notes: list[str] = [f"Comfort {option.comfort_rating:.1f}/5"]
     needs_gentle = (
         profile.has_seniors
         or profile.has_kids
@@ -146,10 +150,10 @@ def _score_comfort(
     if needs_gentle:
         if option.mode == TransportMode.BUS and option.door_to_door_hours > 8.0:
             raw -= 0.30
-            notes.append("-0.30 long overnight bus caution for seniors/kids/accessibility")
+            notes.append("Overnight bus can be tiring for seniors or kids")
         if option.sub_mode == TransportSubMode.TRAIN_BUDGET:
             raw -= 0.25
-            notes.append("-0.25 unreserved/non-AC sleeper caution")
+            notes.append("Unreserved/non-AC sleeper may feel uncomfortable")
     return _clamp(raw, 0.05, 1.0), "; ".join(notes)
 
 
@@ -176,7 +180,7 @@ def _score_season_weather(
     raw = float(
         option.season_scores.get(season_key, option.season_scores.get("any", 0.8))
     )
-    detail = f"{season_key.replace('_', ' ')} reliability {round(raw * 100)}%"
+    detail = f"{season_key.replace('_', ' ').title()} suitability: {round(raw * 100)}%"
     if option.season_note:
         detail = f"{detail} — {option.season_note}"
     return _clamp(raw, 0.0, 1.0), detail
@@ -187,14 +191,14 @@ def _score_safety(
     profile: TripProfileInput,
 ) -> tuple[float, str]:
     raw = option.safety_rating / 5.0
-    detail = f"curated safety {option.safety_rating:.1f}/5"
+    detail = f"Safety {option.safety_rating:.1f}/5"
     if (
         profile.group_type == TravelGroupType.SOLO
         and option.mode == TransportMode.BUS
         and option.door_to_door_hours > 8.0
     ):
         raw -= 0.10
-        detail += " (-0.10 solo overnight highway transfer caution)"
+        detail += " (Overnight highway caution for solo travelers)"
     return _clamp(raw, 0.05, 1.0), detail
 
 
@@ -203,10 +207,10 @@ def _score_preference(
     preferred_mode: PreferredTransportMode,
 ) -> tuple[float, str]:
     if preferred_mode == PreferredTransportMode.ANY:
-        return 1.0, "open to any transport mode"
+        return 1.0, "Open to any transport mode"
     if preferred_mode.value == option.mode.value:
-        return 1.0, f"matches preferred mode ({option.mode.value})"
-    return 0.25, f"differs from preferred mode ({preferred_mode.value})"
+        return 1.0, f"Matches your {option.mode.value} preference"
+    return 0.25, f"Differs from your {preferred_mode.value} preference"
 
 
 def _build_why_this(
@@ -218,7 +222,7 @@ def _build_why_this(
 ) -> str:
     ranked_factors = sorted(factors, key=lambda f: f.contribution, reverse=True)
     top_two = ranked_factors[:2]
-    top_str = " & ".join(f"{f.label} (+{f.contribution:.1f} pts)" for f in top_two)
+    top_str = " and ".join(f.label.lower() for f in top_two)
 
     cost_part = (
         f"Est. ₹{one_way_group_inr:,} one-way group"
@@ -228,7 +232,7 @@ def _build_why_this(
     if profile.group_size > 1:
         cost_part += f" (~₹{one_way_per_person_inr:,}/person)"
 
-    summary = f"Led by {top_str}: {cost_part}, ~{option.door_to_door_hours:.1f}h door-to-door."
+    summary = f"Strong on {top_str} — {cost_part}, ~{option.door_to_door_hours:.1f}h door-to-door."
     if option.season_note:
         summary += f" {option.season_note}"
     return summary

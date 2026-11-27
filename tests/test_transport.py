@@ -127,7 +127,10 @@ def test_solo_budget_vs_family_seniors_from_delhi() -> None:
     assert solo_ranked[0].option.mode.value == "train"
     assert solo_by_id["del-train-express"].score > solo_by_id["del-flight"].score
     assert all(r.is_estimate for r in solo_ranked)
-    assert all("+" in r.why_this for r in solo_ranked)
+    assert all(
+        r.why_this and "pts" not in r.why_this.lower() and "(+" not in r.why_this
+        for r in solo_ranked
+    )
 
     family_ranked, _ = rank_transport_options(
         catalog=catalog,
