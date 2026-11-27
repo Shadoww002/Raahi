@@ -4,11 +4,18 @@ import * as React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Camera,
   CheckCircle2,
+  Landmark,
   Minus,
+  MoonStar,
+  Palette,
   Plus,
   RotateCcw,
+  ShoppingBag,
   Sparkles,
+  Trees,
+  Utensils,
   Wand2,
 } from "lucide-react";
 
@@ -81,6 +88,17 @@ const DEFAULT_PROFILE: TripProfileInput = {
 };
 
 const STORAGE_KEY = "raahi_active_profile_id";
+
+const VIBE_ICON_MAP: Record<VibeTag, React.ComponentType<{ className?: string }>> = {
+  heritage: Landmark,
+  food: Utensils,
+  shopping: ShoppingBag,
+  spiritual: Sparkles,
+  nature: Trees,
+  photography: Camera,
+  art_culture: Palette,
+  nightlife: MoonStar,
+};
 
 export function OnboardingFlow() {
   const [nlText, setNlText] = React.useState("");
@@ -305,6 +323,55 @@ export function OnboardingFlow() {
         </div>
       )}
 
+      {/* 3-Step Onboarding Progress Indicator */}
+      <nav aria-label="Onboarding progress" className="rounded-2xl border border-borderSubtle bg-surface p-3.5 sm:px-5 shadow-sm">
+        <ol className="grid grid-cols-3 gap-2 text-xs">
+          <li className="flex items-center gap-2">
+            <span
+              className={cn(
+                "flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-bold",
+                parseResult || savedProfile
+                  ? "bg-verified text-white"
+                  : "bg-terracotta text-white"
+              )}
+            >
+              {parseResult || savedProfile ? "✓" : "1"}
+            </span>
+            <span className="font-semibold text-ink truncate">Describe Trip</span>
+          </li>
+          <li className="flex items-center gap-2">
+            <span
+              className={cn(
+                "flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-bold",
+                savedProfile
+                  ? "bg-verified text-white"
+                  : parseResult
+                    ? "bg-terracotta text-white"
+                    : "bg-mutedSurface text-inkMuted"
+              )}
+            >
+              {savedProfile ? "✓" : "2"}
+            </span>
+            <span className={cn("truncate", savedProfile || parseResult ? "font-semibold text-ink" : "text-inkMuted")}>
+              Fine-tune
+            </span>
+          </li>
+          <li className="flex items-center gap-2">
+            <span
+              className={cn(
+                "flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-bold",
+                savedProfile ? "bg-verified text-white" : "bg-mutedSurface text-inkMuted"
+              )}
+            >
+              {savedProfile ? "✓" : "3"}
+            </span>
+            <span className={cn("truncate", savedProfile ? "font-semibold text-verified" : "text-inkMuted")}>
+              Plan Ready
+            </span>
+          </li>
+        </ol>
+      </nav>
+
       {/* Step 1: Natural Language Input */}
       <FadeInUp delay={0.05}>
         <Card>
@@ -345,18 +412,20 @@ export function OnboardingFlow() {
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-medium text-inkMuted">Try an example:</span>
-                {EXAMPLE_PROMPTS.map((example) => (
-                  <button
-                    key={example}
-                    type="button"
-                    onClick={() => setNlText(example)}
-                    className="rounded-full border border-borderSubtle bg-mutedSurface/60 px-3 py-1 text-left text-xs text-inkMuted hover:border-terracotta/40 hover:text-ink transition-colors"
-                  >
-                    {example.length > 52 ? `${example.slice(0, 52)}…` : example}
-                  </button>
-                ))}
+              <div className="space-y-2">
+                <span className="block text-xs font-medium text-inkMuted">Try an example prompt:</span>
+                <div className="flex flex-wrap gap-2">
+                  {EXAMPLE_PROMPTS.map((example) => (
+                    <button
+                      key={example}
+                      type="button"
+                      onClick={() => setNlText(example)}
+                      className="rounded-xl border border-borderSubtle bg-mutedSurface/60 px-3 py-1.5 text-left text-xs text-inkMuted hover:border-terracotta/40 hover:text-ink transition-colors"
+                    >
+                      {example}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -618,6 +687,7 @@ export function OnboardingFlow() {
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                   {VIBE_OPTIONS.map((vibe) => {
                     const selected = profile.vibes.includes(vibe.value);
+                    const VibeIcon = VIBE_ICON_MAP[vibe.value];
                     return (
                       <button
                         key={vibe.value}
@@ -631,7 +701,16 @@ export function OnboardingFlow() {
                             : "border-borderSubtle bg-canvas text-inkMuted hover:bg-mutedSurface/60 hover:text-ink"
                         )}
                       >
-                        <div className="text-sm font-semibold">{vibe.label}</div>
+                        <div className="flex items-center gap-1.5 text-sm font-semibold">
+                          <VibeIcon
+                            className={cn(
+                              "h-4 w-4 shrink-0",
+                              selected ? "text-terracotta" : "text-inkMuted"
+                            )}
+                            aria-hidden="true"
+                          />
+                          <span>{vibe.label}</span>
+                        </div>
                         <div className="text-[11px] opacity-80 mt-0.5">{vibe.hint}</div>
                       </button>
                     );
@@ -757,22 +836,27 @@ export function OnboardingFlow() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-borderSubtle">
-                <Button type="submit" size="lg" isLoading={isSaving}>
-                  {savedProfile ? "Update Trip Profile" : "Save Trip Profile"}
-                </Button>
-
-                {savedProfile && (
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={handleStartFresh}
-                  >
-                    <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                    Start a new profile
+              <div className="sticky bottom-[58px] md:static z-20 -mx-6 px-6 py-3.5 md:mx-0 md:px-0 md:pb-0 md:pt-4 border-t border-borderSubtle bg-surface/95 backdrop-blur space-y-2 rounded-b-2xl">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <Button type="submit" size="lg" isLoading={isSaving}>
+                    {savedProfile ? "Update Trip Profile" : "Save Trip Profile"}
                   </Button>
-                )}
+
+                  {savedProfile && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={handleStartFresh}
+                    >
+                      <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                      Start a new profile
+                    </Button>
+                  )}
+                </div>
+                <p className="text-xs text-inkMuted">
+                  What happens next: Raahi scores Jaipur stays, dining &amp; sights for this profile, then builds your personalized day-by-day plan.
+                </p>
               </div>
             </CardContent>
           </Card>
@@ -789,10 +873,12 @@ export function OnboardingFlow() {
                   <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
                   Trip profile saved!
                 </CardTitle>
-                <Badge variant="indigo">ID: {savedProfile.profile_id}</Badge>
+                <Badge variant="indigo" className="capitalize">
+                  {savedProfile.duration_days} days · {savedProfile.group_type}
+                </Badge>
               </div>
               <CardDescription>
-                Saved cleanly to SQLite. Next in Milestone 2, Raahi will score and explain the best stays, food stops, and sights for this profile.
+                Saved locally in Raahi. View your personalized day-by-day Jaipur itinerary or explore ranked picks below.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -819,8 +905,14 @@ export function OnboardingFlow() {
                     href={`/plan?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
                     className="inline-flex items-center gap-2 rounded-xl bg-terracotta px-5 py-2.5 text-sm font-semibold text-white hover:bg-terracotta-hover transition-colors shadow-sm"
                   >
-                    Build Day-by-Day Itinerary
+                    View My Itinerary
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href={`/explore?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
+                    className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-mutedSurface transition-colors"
+                  >
+                    Explore Ranked Picks
                   </Link>
                   <Link
                     href={`/transport?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
@@ -829,32 +921,25 @@ export function OnboardingFlow() {
                     Getting to Jaipur
                   </Link>
                   <Link
-                    href={`/transport?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
-                    className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-mutedSurface transition-colors"
-                  >
-                    Compare Transport
-                  </Link>
-                  <Link
                     href={`/budget`}
                     className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-mutedSurface transition-colors"
                   >
                     Budget Tracker
                   </Link>
-                  <Link
-                    href={`/explore?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
-                    className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-mutedSurface transition-colors"
-                  >
-                    Explore Ranked Picks
-                  </Link>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setShowJsonPreview((s) => !s)}
-                  className="text-xs font-semibold text-terracotta hover:underline"
-                >
-                  {showJsonPreview ? "Hide validated JSON" : "Inspect validated JSON"}
-                </button>
+                <div className="flex items-center gap-3">
+                  <span className="text-[11px] font-mono text-inkMuted">
+                    Ref: {savedProfile.profile_id}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowJsonPreview((s) => !s)}
+                    className="text-xs font-semibold text-terracotta hover:underline"
+                  >
+                    {showJsonPreview ? "Hide validated JSON" : "Inspect validated JSON"}
+                  </button>
+                </div>
               </div>
               {showJsonPreview && (
                 <pre className="mt-2 overflow-x-auto rounded-xl bg-mutedSurface p-3 text-xs text-ink">
@@ -866,7 +951,7 @@ export function OnboardingFlow() {
         </FadeInUp>
       )}
 
-      {/* Live M0/M1 Preview Strip using canonical PlaceCard */}
+      {/* Live Preview Strip using canonical PlaceCard */}
       {previewPlaces.length > 0 && (
         <FadeInUp delay={0.15}>
           <section className="space-y-4">
@@ -876,7 +961,7 @@ export function OnboardingFlow() {
                   Inside Raahi&apos;s Jaipur Data
                 </h2>
                 <p className="text-sm text-inkMuted">
-                  Sample stops loaded live from SQLite using Raahi&apos;s single Place Card pattern. Personalized ranking arrives in Milestone 2.
+                  Sample Jaipur highlights loaded live from SQLite with transparent source &amp; verification badges.
                 </p>
               </div>
             </div>

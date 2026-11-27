@@ -22,6 +22,7 @@ import {
 
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { SkeletonGrid } from "@/components/ui/SkeletonCard";
 import {
   Card,
   CardContent,
@@ -393,16 +394,27 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
         </div>
       )}
 
+      {!savedProfile && !isLoading && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3 text-xs sm:text-sm text-ink"
+        >
+          <span>
+            <strong className="font-semibold">Ranking with a sample persona.</strong>{" "}
+            Save your own trip profile so transit comfort, budget, and group size reflect your group.
+          </span>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1 rounded-xl bg-terracotta px-3 py-1.5 text-xs font-semibold text-white hover:bg-terracotta-hover transition-colors shrink-0"
+          >
+            Set My Profile →
+          </Link>
+        </div>
+      )}
+
       {/* Ranked Transport Options */}
       {isLoading && (
-        <div className="space-y-4">
-          {[1, 2, 3].map((i) => (
-            <div
-              key={i}
-              className="h-44 animate-pulse rounded-2xl border border-borderSubtle bg-mutedSurface/50"
-            />
-          ))}
-        </div>
+        <SkeletonGrid count={3} colsClass="grid-cols-1 gap-4" hasMedia={false} />
       )}
 
       {!isLoading && rankData && (
@@ -675,7 +687,7 @@ function TransportOptionCard({
           </div>
 
           <span className="text-[11px] text-inkMuted">
-            Source: {option.source} · Verify live fare on portal
+            Opens official site in a new tab (search your dates there) · {option.source} · Fares are curated estimates
           </span>
         </div>
       </CardContent>

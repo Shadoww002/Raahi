@@ -16,6 +16,7 @@ import {
 import { PlaceCard } from "@/components/places/PlaceCard";
 import { PlaceDetailDialog } from "@/components/places/PlaceDetailDialog";
 import { Badge } from "@/components/ui/Badge";
+import { SkeletonGrid } from "@/components/ui/SkeletonCard";
 import {
   Card,
   CardContent,
@@ -280,6 +281,25 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
         </div>
       </FadeInUp>
 
+      {/* Sample Persona Banner when no saved profile exists */}
+      {!savedProfile && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3 text-xs sm:text-sm text-ink"
+        >
+          <span>
+            <strong className="font-semibold">Viewing sample traveler persona.</strong>{" "}
+            Complete quick onboarding so Raahi scores Jaipur specifically for your group, vibes &amp; budget.
+          </span>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1 rounded-xl bg-terracotta px-3 py-1.5 text-xs font-semibold text-white hover:bg-terracotta-hover transition-colors shrink-0"
+          >
+            Personalize Profile →
+          </Link>
+        </div>
+      )}
+
       {/* Profile / Persona Switcher & Demo Mode Bar */}
       <Card>
         <CardHeader className="pb-3">
@@ -460,14 +480,7 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
       )}
 
       {isLoading ? (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3" aria-busy="true">
-          {[1, 2, 3, 4, 5, 6].map((n) => (
-            <div
-              key={n}
-              className="h-56 animate-pulse rounded-2xl border border-borderSubtle bg-mutedSurface/60"
-            />
-          ))}
-        </div>
+        <SkeletonGrid count={6} />
       ) : response && response.results.length > 0 ? (
         <div className="space-y-3">
           <p className="text-xs text-inkMuted">
@@ -483,6 +496,7 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
                 place={scored.place}
                 whyThis={scored.why_this}
                 score={scored.score}
+                factors={scored.factors}
                 distanceKm={scored.distance_km}
                 anchorLabel={
                   anchorPlaceId ? response.anchor_name : undefined

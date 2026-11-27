@@ -7,14 +7,16 @@ import {
   ArrowLeftRight,
   BedDouble,
   CalendarDays,
+  Check,
   CheckCircle2,
-  ChevronRight,
   Clock,
   Compass,
   Landmark,
   Map as MapIcon,
   Navigation,
+  Plus,
   RefreshCw,
+  Share2,
   ShieldCheck,
   Utensils,
 } from "lucide-react";
@@ -32,15 +34,19 @@ import {
   CardTitle,
 } from "@/components/ui/Card";
 import { FadeInUp } from "@/components/ui/MotionPrimitives";
+import { SkeletonGrid } from "@/components/ui/SkeletonCard";
 import {
   fetchLatestPlanForProfile,
+  fetchPlanById,
   generatePlan,
   getProfile,
   swapPlanStop,
 } from "@/lib/api";
 import { QUICK_PERSONAS } from "@/lib/personas";
 import type {
+  BudgetCategory,
   Place,
+  PlanDay,
   SavedTripProfile,
   ScheduledStop,
   StopRole,
@@ -61,11 +67,45 @@ const ROLE_META: Record<
 
 const STORAGE_KEY = "raahi_active_profile_id";
 
-export function PlanView({ initialProfileId }: { initialProfileId?: string }) {
+function getDayCharacterLabel(day: PlanDay): string {
+  const counts: Record<string, number> = {};
+  for (const stop of day.stops) {
+    if (stop.role !== "attraction") continue;
+    const sub = stop.place.subcategory;
+    if (sub === "fort_palace" || sub === "monument" || sub === "heritage_site") {
+      counts["Forts & Heritage"] = (counts["Forts & Heritage"] ?? 0) + 1;
+    } else if (sub === "bazaar_shopping") {
+      counts["Markets & Craft"] = (counts["Markets & Craft"] ?? 0) + 1;
+    } else if (sub === "temple_spiritual") {
+      counts["Temples & Calm"] = (counts["Temples & Calm"] ?? 0) + 1;
+    } else if (sub === "park_garden" || sub === "viewpoint") {
+      counts["Gardens & Views"] = (counts["Gardens & Views"] ?? 0) + 1;
+    } else if (sub === "museum" || sub === "art_gallery") {
+      counts["Arts & Museums"] = (counts["Arts & Museums"] ?? 0) + 1;
+    }
+  }
+  const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  return ranked[0]?.[0] ?? "Jaipur Mix";
+}
+
+function stopExpenseCategory(role: StopRole): BudgetCategory {
+  if (role === "stay_start" || role === "stay_end") return "stay";
+  if (role === "lunch" || role === "dinner") return "food";
+  return "entry";
+}
+
+export function PlanView({
+  initialProfileId,
+  initialPlanId,
+}: {
+  initialProfileId?: string;
+  initialPlanId?: string;
+}) {
   const [savedProfile, setSavedProfile] = React.useState<SavedTripProfile | null>(null);
   const [personaId, setPersonaId] = React.useState<string>("saved");
   const [plan, setPlan] = React.useState<TripPlan | null>(null);
   const [activeDay, setActiveDay] = React.useState<number>(1);
+  const [copiedShare, setCopiedShare] = React.useState<boolean>(false);
 
   const [demoMode, setDemoMode] = React.useState(false);
   const [useOsrm, setUseOsrm] = React.useState(false);
@@ -109,44 +149,81 @@ export function PlanView({ initialProfileId }: { initialProfileId?: string }) {
 
   React.useEffect(() => {
     let active = true;
-    const targetId =
-      initialProfileId ||
-      (typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY) : null);
-
-    if (targetId) {
-      getProfile(targetId)
-        .then(async (prof) => {
+    const bootstrap = async () => {
+      if (initialPlanId) {
+        try {
+          const loaded = await fetchPlanById(initialPlanId);
           if (!active) return;
-          setSavedProfile(prof);
-          setPersonaId("saved");
-          try {
-            const existing = await fetchLatestPlanForProfile(prof.profile_id);
-            if (active) {
-              setPlan(existing);
-              setIsLoading(false);
-              return;
+          setPlan(loaded);
+          if (loaded.profile_id) {
+            getProfile(loaded.profile_id)
+              .then((p) => {
+                if (active) {
+                  setSavedProfile(p);
+                  setPersonaId("saved");
+                }
+              })
+              .catch(() => {});
+          }
+          setIsLoading(false);
+          return;
+        } catch {
+          // Fall through to profile/default lookup if shared plan_id does not exist
+        }
+      }
+
+      const targetId =
+        initialProfileId ||
+        (typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY) : null);
+
+      if (targetId) {
+        getProfile(targetId)
+          .then(async (prof) => {
+            if (!active) return;
+            setSavedProfile(prof);
+            setPersonaId("saved");
+            try {
+              const existing = await fetchLatestPlanForProfile(prof.profile_id);
+              if (active) {
+                setPlan(existing);
+                setIsLoading(false);
+                return;
+              }
+            } catch {
+              // No saved plan yet -> generate one cleanly
             }
-          } catch {
-            // No saved plan yet -> generate one cleanly
-          }
-          if (active) {
-            await runPlanGeneration("saved", prof, false, false);
-          }
-        })
-        .catch(() => {
-          if (!active) return;
-          setPersonaId("family_senior");
-          void runPlanGeneration("family_senior", null, false, false);
-        });
-    } else {
-      setPersonaId("family_senior");
-      void runPlanGeneration("family_senior", null, false, false);
-    }
+            if (active) {
+              await runPlanGeneration("saved", prof, false, false);
+            }
+          })
+          .catch(() => {
+            if (!active) return;
+            setPersonaId("family_senior");
+            void runPlanGeneration("family_senior", null, false, false);
+          });
+      } else {
+        setPersonaId("family_senior");
+        void runPlanGeneration("family_senior", null, false, false);
+      }
+    };
 
+    void bootstrap();
     return () => {
       active = false;
     };
-  }, [initialProfileId, runPlanGeneration]);
+  }, [initialProfileId, initialPlanId, runPlanGeneration]);
+
+  const handleShareLink = async () => {
+    if (!plan?.plan_id || typeof window === "undefined") return;
+    const shareUrl = `${window.location.origin}/plan?plan_id=${encodeURIComponent(plan.plan_id)}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedShare(true);
+      setTimeout(() => setCopiedShare(false), 2500);
+    } catch {
+      // Clipboard API unavailable in non-HTTPS or headless environments
+    }
+  };
 
   const handlePersonaSelect = (nextId: string) => {
     setPersonaId(nextId);
@@ -216,6 +293,23 @@ export function PlanView({ initialProfileId }: { initialProfileId?: string }) {
                 >
                   Track Budget
                 </Link>
+                <button
+                  type="button"
+                  onClick={() => void handleShareLink()}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-mutedSurface transition-colors"
+                >
+                  {copiedShare ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-verified" aria-hidden="true" />
+                      Link Copied!
+                    </>
+                  ) : (
+                    <>
+                      <Share2 className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
+                      Share Plan
+                    </>
+                  )}
+                </button>
               </>
             )}
             <Link
@@ -250,6 +344,24 @@ export function PlanView({ initialProfileId }: { initialProfileId?: string }) {
           </div>
         </div>
       </FadeInUp>
+
+      {!savedProfile && !isLoading && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3 text-xs sm:text-sm text-ink"
+        >
+          <span>
+            <strong className="font-semibold">Previewing sample itinerary persona.</strong>{" "}
+            Create your own trip profile to tailor days, pace, diet, and stay comfort.
+          </span>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1 rounded-xl bg-terracotta px-3 py-1.5 text-xs font-semibold text-white hover:bg-terracotta-hover transition-colors shrink-0"
+          >
+            Set My Profile →
+          </Link>
+        </div>
+      )}
 
       {/* Controls & Persona Bar */}
       <Card>
@@ -344,10 +456,7 @@ export function PlanView({ initialProfileId }: { initialProfileId?: string }) {
       )}
 
       {isLoading ? (
-        <div className="space-y-4" aria-busy="true">
-          <div className="h-32 animate-pulse rounded-2xl border border-borderSubtle bg-mutedSurface/60" />
-          <div className="h-72 animate-pulse rounded-2xl border border-borderSubtle bg-mutedSurface/60" />
-        </div>
+        <SkeletonGrid count={3} colsClass="grid-cols-1 gap-4" hasMedia={false} />
       ) : plan && currentDay ? (
         <>
           {/* Summary + Validator Status + Base Stay */}
@@ -425,6 +534,7 @@ export function PlanView({ initialProfileId }: { initialProfileId?: string }) {
           <div role="tablist" aria-label="Itinerary days" className="flex flex-wrap gap-2">
             {plan.days.map((day) => {
               const selected = day.day_number === currentDay.day_number;
+              const themeLabel = getDayCharacterLabel(day);
               return (
                 <button
                   key={day.day_number}
@@ -439,8 +549,20 @@ export function PlanView({ initialProfileId }: { initialProfileId?: string }) {
                       : "border-borderSubtle bg-surface text-ink hover:bg-mutedSurface"
                   )}
                 >
-                  <div className="text-xs font-bold">Day {day.day_number}</div>
-                  <div className={cn("text-[11px]", selected ? "text-white/90" : "text-inkMuted")}>
+                  <div className="flex items-center gap-2 text-xs font-bold">
+                    <span>Day {day.day_number}</span>
+                    <span
+                      className={cn(
+                        "rounded-full px-2 py-0.5 text-[10px] font-semibold",
+                        selected
+                          ? "bg-white/20 text-white"
+                          : "bg-mutedSurface text-inkMuted"
+                      )}
+                    >
+                      {themeLabel}
+                    </span>
+                  </div>
+                  <div className={cn("mt-0.5 text-[11px]", selected ? "text-white/90" : "text-inkMuted")}>
                     {day.zone_focus} · {day.attractions_count} stops
                   </div>
                 </button>
@@ -566,6 +688,18 @@ export function PlanView({ initialProfileId }: { initialProfileId?: string }) {
                               </Button>
                             </div>
                           )}
+
+                          {plan.plan_id &&
+                            stop.estimated_cost_inr > 0 &&
+                            stop.role !== "stay_end" && (
+                              <Link
+                                href={`/budget?plan_id=${encodeURIComponent(plan.plan_id)}&day=${currentDay.day_number}&category=${stopExpenseCategory(stop.role)}&title=${encodeURIComponent(stop.place.name)}&amount=${stop.estimated_cost_inr}`}
+                                className="inline-flex items-center gap-1 rounded-xl border border-borderSubtle bg-canvas px-2.5 py-1.5 text-xs font-semibold text-ink hover:border-terracotta/50 hover:text-terracotta transition-colors"
+                              >
+                                <Plus className="h-3 w-3" aria-hidden="true" />
+                                Log ₹
+                              </Link>
+                            )}
 
                           <Button
                             type="button"
