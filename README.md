@@ -112,5 +112,6 @@ Travel/
 - [Design System Specification](docs/DESIGN_SYSTEM.md)
 - [Unified Place Schema & Data Dictionary](docs/SCHEMA.md)
 - [Dependency Log](docs/DEPS.md)
+- [Cloud Deployment Guide (Render + Vercel)](docs/DEPLOY.md)
 - [Project Progress Tracker](PROGRESS.md)
 - Concept Walkthroughs: [M0](docs/concepts/M0-data-foundation.md) · [M1](docs/concepts/M1-design-system-and-onboarding.md) · [M2](docs/concepts/M2-recommender-and-views.md) · [M3](docs/concepts/M3-itinerary-planner.md) · [M4](docs/concepts/M4-animated-route-map.md) · [M5](docs/concepts/M5-transport-module.md) · [M6](docs/concepts/M6-budget-and-expenses.md) · [M7](docs/concepts/M7-replan-and-safety.md) · [M8](docs/concepts/M8-polish-pwa-and-demo.md) · [M9](docs/concepts/M9-evaluation-and-deliverables.md)

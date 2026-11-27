@@ -39,6 +39,7 @@ class Settings:
     cors_origins: list[str] = field(
         default_factory=lambda: ["http://localhost:3000", "http://127.0.0.1:3000"]
     )
+    cors_origin_regex: str = r"https://.*\.vercel\.app"
 
     @property
     def llm_configured(self) -> bool:
@@ -56,6 +57,10 @@ def get_settings(repo_root: Path | None = None) -> Settings:
         "http://localhost:3000,http://127.0.0.1:3000",
     )
     cors_origins = [origin.strip() for origin in cors_raw.split(",") if origin.strip()]
+    cors_origin_regex = os.getenv(
+        "RAAHI_CORS_ORIGIN_REGEX",
+        r"https://.*\.vercel\.app",
+    ).strip()
 
     return Settings(
         default_city=os.getenv("RAAHI_DEFAULT_CITY", "jaipur").strip() or "jaipur",
@@ -67,4 +72,5 @@ def get_settings(repo_root: Path | None = None) -> Settings:
         ),
         llm_model=os.getenv("RAAHI_LLM_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini",
         cors_origins=cors_origins,
+        cors_origin_regex=cors_origin_regex,
     )

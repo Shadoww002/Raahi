@@ -22,16 +22,25 @@ import type {
   TripProfileInput,
 } from "./types";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
 
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, {
+  const isGet = !init?.method || init.method.toUpperCase() === "GET";
+  const url = `${API_BASE}${path}`;
+  const reqInit: RequestInit = {
     ...init,
     headers: {
       "Content-Type": "application/json",
       ...(init?.headers || {}),
     },
-  });
+  };
+
+  let res = await fetch(url, reqInit);
+  if (isGet && (res.status === 502 || res.status === 503 || res.status === 504)) {
+    // Brief retry to ride through cold-start wakeups on free-tier hosting.
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    res = await fetch(url, reqInit);
+  }
 
   if (!res.ok) {
     let message = `Request failed (${res.status})`;

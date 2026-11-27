@@ -22,8 +22,19 @@ def _make_test_client(tmp_path: Path) -> TestClient:
 
 def test_health_cities_and_places_preview(tmp_path: Path) -> None:
     with _make_test_client(tmp_path) as client:
-        health = client.get("/api/health")
+        root = client.get("/")
+        assert root.status_code == 200
+        assert root.json()["status"] == "ok"
+
+        health = client.get(
+            "/api/health",
+            headers={"Origin": "https://raahi-demo.vercel.app"},
+        )
         assert health.status_code == 200
+        assert (
+            health.headers.get("access-control-allow-origin")
+            == "https://raahi-demo.vercel.app"
+        )
         body = health.json()
         assert body["status"] == "ok"
         assert body["app"] == "Raahi"

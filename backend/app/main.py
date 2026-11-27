@@ -42,10 +42,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=cfg.cors_origins,
+        allow_origin_regex=cfg.cors_origin_regex or None,
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    @app.get("/", tags=["health"])
+    def root_status() -> dict[str, str]:
+        return {
+            "status": "ok",
+            "app": cfg.app_name,
+            "tagline": cfg.tagline,
+            "health": "/api/health",
+            "docs": "/docs",
+        }
 
     app.include_router(health.router)
     app.include_router(cities.router)
