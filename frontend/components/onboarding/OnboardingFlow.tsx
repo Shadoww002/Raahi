@@ -275,40 +275,53 @@ export function OnboardingFlow() {
       {/* Warm Padharo Hero */}
       <FadeInUp>
         <section className="relative overflow-hidden rounded-3xl border border-borderSubtle bg-surface p-5 sm:p-10 shadow-card">
-          <div className="max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="terracotta">Padharo!</Badge>
-              {cityInfo && (
-                <Badge variant="gold">
-                  {cityInfo.stats.total} Jaipur spots mapped (OSM)
-                </Badge>
-              )}
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="terracotta">Padharo!</Badge>
+                {cityInfo && (
+                  <Badge variant="gold">
+                    {cityInfo.stats.total} Jaipur spots mapped (OSM)
+                  </Badge>
+                )}
+              </div>
+
+              <h1 className="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink">
+                Padharo! Let&apos;s shape your Jaipur journey.
+              </h1>
+              <p className="mt-3 text-base sm:text-lg text-inkMuted max-w-2xl">
+                Describe your ideal trip in plain words or tune every detail below.
+                You stay in control — we suggest, you decide.
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  isLoading={isBootstrappingDemo}
+                  onClick={() => void handleLaunchDemoTrip()}
+                >
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  Launch Pre-Loaded Demo Trip (3-Day Jaipur)
+                </Button>
+                {demoNotice && (
+                  <span role="status" className="text-xs font-semibold text-verified">
+                    {demoNotice}
+                  </span>
+                )}
+              </div>
             </div>
 
-            <h1 className="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink">
-              Padharo! Let&apos;s shape your Jaipur journey.
-            </h1>
-            <p className="mt-3 text-base sm:text-lg text-inkMuted max-w-2xl">
-              Describe your ideal trip in plain words or tune every detail below.
-              You stay in control — we suggest, you decide.
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                isLoading={isBootstrappingDemo}
-                onClick={() => void handleLaunchDemoTrip()}
-              >
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
-                Launch Pre-Loaded Demo Trip (3-Day Jaipur)
-              </Button>
-              {demoNotice && (
-                <span role="status" className="text-xs font-semibold text-verified">
-                  {demoNotice}
-                </span>
-              )}
+            <div className="hidden sm:flex shrink-0 items-center justify-center rounded-2xl border border-borderSubtle bg-[#f6f7f1] p-3.5 shadow-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo.png"
+                alt="Raahi — Jaipur Travel Companion"
+                width={156}
+                height={118}
+                className="h-24 md:h-28 w-auto object-contain"
+              />
             </div>
           </div>
         </section>

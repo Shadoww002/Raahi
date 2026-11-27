@@ -133,12 +133,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             href="/"
             className="flex min-w-0 items-center gap-2 sm:gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
           >
-            <span
-              className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-terracotta text-white font-display text-base sm:text-lg font-bold shadow-sm shrink-0"
-              aria-hidden="true"
-            >
-              R
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.png"
+              alt="Raahi logo"
+              width={53}
+              height={40}
+              className="h-9 sm:h-10 w-auto rounded-xl border border-borderSubtle/80 bg-[#f6f7f1] px-1 py-0.5 object-contain shadow-sm shrink-0"
+            />
             <div className="min-w-0">
               <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-ink truncate block">
                 Raahi

@@ -102,6 +102,9 @@ describe("Raahi Post-M9 UX Enhancements", () => {
       </AppShell>
     );
 
+    const logoImg = screen.getByRole("img", { name: /Raahi logo/i });
+    expect(logoImg).toHaveAttribute("src", "/logo.png");
+
     const mobileNav = screen.getByRole("navigation", { name: /Mobile bottom navigation/i });
     expect(mobileNav).toBeInTheDocument();
 
