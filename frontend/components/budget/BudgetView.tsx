@@ -4,10 +4,12 @@ import * as React from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
+  ArrowLeft,
   BedDouble,
   CalendarDays,
   CheckCircle2,
   Landmark,
+  Map as MapIcon,
   Plus,
   Receipt,
   ShieldAlert,
@@ -17,6 +19,7 @@ import {
   Wallet,
 } from "lucide-react";
 
+import { BudgetDonutChart } from "@/components/budget/BudgetDonutChart";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import {
@@ -27,6 +30,7 @@ import {
   CardTitle,
 } from "@/components/ui/Card";
 import { FadeInUp } from "@/components/ui/MotionPrimitives";
+import { SkeletonGrid } from "@/components/ui/SkeletonCard";
 import {
   deleteExpense,
   fetchBudgetSummary,
@@ -87,7 +91,20 @@ interface QuickStopChip {
   amount: number;
 }
 
-export function BudgetView({ initialPlanId }: { initialPlanId?: string }) {
+export interface InitialExpenseDraft {
+  dayNumber?: number;
+  category?: BudgetCategory;
+  title?: string;
+  amountInr?: number;
+}
+
+export function BudgetView({
+  initialPlanId,
+  initialExpenseDraft,
+}: {
+  initialPlanId?: string;
+  initialExpenseDraft?: InitialExpenseDraft;
+}) {
   const [plan, setPlan] = React.useState<TripPlan | null>(null);
   const [budget, setBudget] = React.useState<BudgetSummaryResponse | null>(null);
   const [bufferPct, setBufferPct] = React.useState<number>(0.1);
@@ -97,11 +114,20 @@ export function BudgetView({ initialPlanId }: { initialPlanId?: string }) {
   const [originOptions, setOriginOptions] = React.useState<ScoredTransportOption[]>([]);
   const [selectedTransportId, setSelectedTransportId] = React.useState<string>("");
 
-  const [dayNumber, setDayNumber] = React.useState<number>(1);
-  const [category, setCategory] = React.useState<BudgetCategory>("food");
-  const [title, setTitle] = React.useState<string>("");
-  const [amountInput, setAmountInput] = React.useState<string>("");
+  const [dayNumber, setDayNumber] = React.useState<number>(
+    initialExpenseDraft?.dayNumber ?? 1
+  );
+  const [category, setCategory] = React.useState<BudgetCategory>(
+    initialExpenseDraft?.category ?? "food"
+  );
+  const [title, setTitle] = React.useState<string>(initialExpenseDraft?.title ?? "");
+  const [amountInput, setAmountInput] = React.useState<string>(
+    initialExpenseDraft?.amountInr !== undefined ? String(initialExpenseDraft.amountInr) : ""
+  );
   const [note, setNote] = React.useState<string>("");
+  const [prefilledNotice, setPrefilledNotice] = React.useState<boolean>(
+    Boolean(initialExpenseDraft?.title)
+  );
 
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
   const [isSubmitting, setIsSubmitting] = React.useState<boolean>(false);
@@ -164,7 +190,11 @@ export function BudgetView({ initialPlanId }: { initialPlanId?: string }) {
 
         if (!active || !resolvedPlan) return;
         setPlan(resolvedPlan);
-        setDayNumber(resolvedPlan.days[0]?.day_number ?? 1);
+        setDayNumber((prev) =>
+          initialExpenseDraft?.dayNumber
+            ? Math.min(resolvedPlan.days.length, Math.max(1, initialExpenseDraft.dayNumber))
+            : resolvedPlan.days[0]?.day_number ?? prev
+        );
         await reloadSummary(resolvedPlan.plan_id, 0.1, "", "");
       } catch (err) {
         if (active) {
@@ -253,6 +283,7 @@ export function BudgetView({ initialPlanId }: { initialPlanId?: string }) {
       setTitle("");
       setAmountInput("");
       setNote("");
+      setPrefilledNotice(false);
       await reloadSummary(plan.plan_id, bufferPct, selectedOriginId, selectedTransportId);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Failed saving expense.");
@@ -349,9 +380,19 @@ export function BudgetView({ initialPlanId }: { initialPlanId?: string }) {
               href={plan?.plan_id ? `/plan?plan_id=${encodeURIComponent(plan.plan_id)}` : "/plan"}
               className="inline-flex items-center gap-1.5 rounded-xl bg-terracotta px-4 py-2 text-xs font-semibold text-white hover:bg-terracotta-hover transition-colors shadow-sm"
             >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
-              View Itinerary
+              Back to Itinerary
             </Link>
+            {plan?.plan_id && (
+              <Link
+                href={`/map?plan_id=${encodeURIComponent(plan.plan_id)}`}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-mutedSurface transition-colors"
+              >
+                <MapIcon className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
+                Route Map
+              </Link>
+            )}
             <Link
               href="/transport"
               className="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-mutedSurface transition-colors"
@@ -373,14 +414,11 @@ export function BudgetView({ initialPlanId }: { initialPlanId?: string }) {
       )}
 
       {isLoading && (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[1, 2, 3, 4].map((n) => (
-            <div
-              key={n}
-              className="h-28 animate-pulse rounded-2xl border border-borderSubtle bg-mutedSurface/50"
-            />
-          ))}
-        </div>
+        <SkeletonGrid
+          count={4}
+          colsClass="grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          hasMedia={false}
+        />
       )}
 
       {!isLoading && budget && plan && (
@@ -572,8 +610,23 @@ export function BudgetView({ initialPlanId }: { initialPlanId?: string }) {
 
           {/* Main Grid: Category Planned vs Actual Chart + Add Expense Form */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
-            {/* Left 3 cols: Category Planned vs Actual Bars + Day Breakdown */}
+            {/* Left 3 cols: Planned Allocation Donut + Category Planned vs Actual Bars + Day Breakdown */}
             <div className="space-y-6 lg:col-span-3">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-base">Planned Budget Allocation</CardTitle>
+                  <CardDescription>
+                    Interactive share across Stay, Food, Transport, Monument Entries &amp; Contingency Buffer.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <BudgetDonutChart
+                    categories={budget.categories}
+                    totalPlannedInr={budget.total_planned_inr}
+                  />
+                </CardContent>
+              </Card>
+
               <Card>
                 <CardHeader>
                   <CardTitle>Planned vs Actual by Category</CardTitle>
@@ -623,7 +676,7 @@ export function BudgetView({ initialPlanId }: { initialPlanId?: string }) {
                             title={`Planned: ${formatInr(cat.planned_inr)}`}
                           >
                             <div
-                              className="h-full rounded-full bg-borderSubtle"
+                              className="h-full rounded-full bg-borderSubtle transition-all duration-500 ease-out"
                               style={{ width: `${plannedWidth}%` }}
                             />
                           </div>
@@ -632,7 +685,7 @@ export function BudgetView({ initialPlanId }: { initialPlanId?: string }) {
                             title={`Actual: ${formatInr(cat.actual_inr)} (${cat.utilization_pct}%)`}
                           >
                             <div
-                              className={cn("h-full rounded-full transition-all duration-300", st.barClass)}
+                              className={cn("h-full rounded-full transition-all duration-500 ease-out", st.barClass)}
                               style={{ width: `${actualWidth}%` }}
                             />
                           </div>
@@ -717,6 +770,15 @@ export function BudgetView({ initialPlanId }: { initialPlanId?: string }) {
                 </CardHeader>
 
                 <CardContent className="space-y-4">
+                  {prefilledNotice && (
+                    <div
+                      role="status"
+                      className="rounded-xl border border-terracotta/35 bg-terracotta/10 px-3 py-2 text-xs text-ink"
+                    >
+                      Pre-filled from your itinerary stop — adjust actual INR paid and click Add Expense.
+                    </div>
+                  )}
+
                   {quickChips.length > 0 && (
                     <div className="space-y-1.5">
                       <span className="block text-[11px] font-semibold uppercase tracking-wide text-inkMuted">

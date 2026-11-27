@@ -4,17 +4,21 @@ import * as React from "react";
 import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
 import {
+  ArrowLeft,
   CalendarDays,
   ChevronLeft,
   ChevronRight,
   Clock,
   LocateFixed,
   Map as MapIcon,
+  Maximize2,
+  Minimize2,
   Navigation,
   Pause,
   Play,
   Sparkles,
   Utensils,
+  WifiOff,
 } from "lucide-react";
 
 import {
@@ -25,6 +29,7 @@ import { PlaceDetailDialog } from "@/components/places/PlaceDetailDialog";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
+import { SkeletonCard } from "@/components/ui/SkeletonCard";
 import {
   fetchLatestPlanForProfile,
   fetchPlanMapData,
@@ -52,7 +57,10 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
   const [cameraFollow, setCameraFollow] = React.useState<boolean>(true);
   const [fitTrigger, setFitTrigger] = React.useState<number>(0);
   const [useOsrm, setUseOsrm] = React.useState<boolean>(false);
+  const [isFullscreen, setIsFullscreen] = React.useState<boolean>(false);
+  const [isOffline, setIsOffline] = React.useState<boolean>(false);
 
+  const stageRef = React.useRef<HTMLDivElement>(null);
   const canvasRef = React.useRef<RouteMapCanvasHandle>(null);
   const progressRef = React.useRef<number>(0);
   const cameraFollowRef = React.useRef<boolean>(true);
@@ -70,6 +78,51 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
     setProgress(0);
     setIsPlaying(false);
   }, []);
+
+  React.useEffect(() => {
+    const syncOnline = () => setIsOffline(!window.navigator.onLine);
+    syncOnline();
+    window.addEventListener("online", syncOnline);
+    window.addEventListener("offline", syncOnline);
+
+    const handleFsChange = () => {
+      if (!document.fullscreenElement) {
+        setIsFullscreen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsFullscreen(false);
+    };
+    document.addEventListener("fullscreenchange", handleFsChange);
+    window.addEventListener("keydown", handleEsc);
+    return () => {
+      window.removeEventListener("online", syncOnline);
+      window.removeEventListener("offline", syncOnline);
+      document.removeEventListener("fullscreenchange", handleFsChange);
+      window.removeEventListener("keydown", handleEsc);
+    };
+  }, []);
+
+  const toggleFullscreen = async () => {
+    if (isFullscreen) {
+      if (typeof document !== "undefined" && document.fullscreenElement) {
+        await document.exitFullscreen().catch(() => {});
+      }
+      setIsFullscreen(false);
+      return;
+    }
+    const el = stageRef.current;
+    if (el && typeof el.requestFullscreen === "function") {
+      try {
+        await el.requestFullscreen();
+        setIsFullscreen(true);
+        return;
+      } catch {
+        // Fall back to fixed viewport overlay when fullscreen API is unavailable
+      }
+    }
+    setIsFullscreen(true);
+  };
 
   React.useEffect(() => {
     let active = true;
@@ -241,11 +294,16 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
             OSRM Road Geometry
           </label>
           <Link
-            href="/plan"
+            href={
+              mapData?.plan.plan_id
+                ? `/plan?plan_id=${encodeURIComponent(mapData.plan.plan_id)}`
+                : "/plan"
+            }
             className="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-mutedSurface transition-colors min-h-[40px]"
           >
+            <ArrowLeft className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
             <CalendarDays className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
-            Full Timeline
+            Back to Itinerary
           </Link>
         </div>
       </div>
@@ -260,7 +318,15 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
       )}
 
       {isLoading || !mapData || !currentDay || !polyline || !frame ? (
-        <div className="h-[55vh] animate-pulse rounded-3xl border border-borderSubtle bg-mutedSurface/60" />
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12" aria-busy="true">
+          <div className="lg:col-span-8">
+            <SkeletonCard className="h-[50vh]" hasMedia={false} />
+          </div>
+          <div className="lg:col-span-4 space-y-4">
+            <SkeletonCard hasMedia={false} />
+            <SkeletonCard hasMedia={false} />
+          </div>
+        </div>
       ) : (
         <>
           {/* Day Tabs */}
@@ -299,7 +365,15 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
             {/* Map Stage */}
             <div className="lg:col-span-8 space-y-3">
-              <div className="relative h-[50vh] min-h-[320px] max-h-[580px] w-full rounded-2xl border border-borderSubtle bg-surface shadow-card overflow-hidden">
+              <div
+                ref={stageRef}
+                className={cn(
+                  "relative w-full border border-borderSubtle bg-surface shadow-card overflow-hidden",
+                  isFullscreen
+                    ? "fixed inset-0 z-50 h-screen w-screen rounded-none"
+                    : "h-[50vh] min-h-[320px] max-h-[580px] rounded-2xl"
+                )}
+              >
                 <RouteMapCanvas
                   ref={canvasRef}
                   day={currentDay}
@@ -313,7 +387,7 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
                   onUserPan={() => setCameraFollow(false)}
                 />
 
-                <div className="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5">
+                <div className="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5 max-w-[78%]">
                   <Badge variant="indigo" className="bg-surface/95 backdrop-blur">
                     {currentDay.title}
                   </Badge>
@@ -328,7 +402,37 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
                     <LocateFixed className="h-3 w-3 text-terracotta" aria-hidden="true" />
                     Fit Day
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => void toggleFullscreen()}
+                    aria-label={isFullscreen ? "Exit fullscreen map" : "Fullscreen map"}
+                    className="inline-flex items-center gap-1 rounded-full border border-borderSubtle bg-surface/95 px-2.5 py-1 text-[11px] font-semibold text-ink shadow-sm hover:bg-mutedSurface backdrop-blur"
+                  >
+                    {isFullscreen ? (
+                      <>
+                        <Minimize2 className="h-3 w-3 text-terracotta" aria-hidden="true" />
+                        Exit
+                      </>
+                    ) : (
+                      <>
+                        <Maximize2 className="h-3 w-3 text-terracotta" aria-hidden="true" />
+                        Fullscreen
+                      </>
+                    )}
+                  </button>
                 </div>
+
+                {isOffline && (
+                  <div
+                    role="status"
+                    className="absolute bottom-3 left-3 right-3 z-10 flex items-center gap-2 rounded-xl border border-gold/50 bg-surface/95 px-3 py-2 text-xs text-ink shadow-md backdrop-blur"
+                  >
+                    <WifiOff className="h-4 w-4 text-estimate shrink-0" aria-hidden="true" />
+                    <span>
+                      <strong>Offline ·</strong> Map tiles need internet. Your route path and stop sequence below remain available.
+                    </span>
+                  </div>
+                )}
               </div>
 
               {/* Playback Controls + Day Scrubber */}
@@ -457,6 +561,43 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
                       ))}
                     </div>
                   </div>
+                </CardContent>
+              </Card>
+
+              {/* Stop Sequence Card (always helpful, especially when offline tiles cannot load) */}
+              <Card>
+                <CardContent className="p-4 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-sm font-bold text-ink">
+                      Day {currentDay.day_number} Route Sequence {isOffline ? "(Offline Ready)" : ""}
+                    </h3>
+                    <span className="text-[11px] text-inkMuted">
+                      {currentDay.total_distance_km.toFixed(1)} km · {currentDay.total_travel_min} min transit
+                    </span>
+                  </div>
+                  <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 text-xs">
+                    {currentDay.stops.map((stop, idx) => (
+                      <li key={`seq-${stop.place.place_id}-${idx}`}>
+                        <button
+                          type="button"
+                          onClick={() => jumpToStop(idx)}
+                          className={cn(
+                            "w-full text-left rounded-xl border px-3 py-2 transition-colors flex items-center justify-between gap-2",
+                            idx === frame.activeStopIndex
+                              ? "border-terracotta bg-terracotta/10 text-ink font-semibold"
+                              : "border-borderSubtle bg-canvas text-inkMuted hover:text-ink"
+                          )}
+                        >
+                          <span className="truncate">
+                            {idx + 1}. {stop.place.name}
+                          </span>
+                          <span className="font-mono text-[11px] shrink-0">
+                            {stop.arrival_time}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
                 </CardContent>
               </Card>
             </div>

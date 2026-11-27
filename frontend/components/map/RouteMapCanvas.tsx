@@ -27,29 +27,43 @@ interface RouteMapCanvasProps {
   onUserPan?: () => void;
 }
 
-const OSM_RASTER_STYLE: maplibregl.StyleSpecification = {
-  version: 8,
-  sources: {
-    osm: {
-      type: "raster",
-      tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-      tileSize: 256,
-      attribution: "© OpenStreetMap contributors",
-      maxzoom: 19,
-    },
-  },
-  layers: [
-    {
-      id: "osm-tiles",
-      type: "raster",
-      source: "osm",
-      paint: {
-        "raster-saturation": -0.15,
-        "raster-brightness-min": 0.04,
+const LIGHT_TILES = ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"];
+const DARK_TILES = ["https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png"];
+
+function buildRasterStyle(isDark: boolean): maplibregl.StyleSpecification {
+  return {
+    version: 8,
+    sources: {
+      osm: {
+        type: "raster",
+        tiles: isDark ? DARK_TILES : LIGHT_TILES,
+        tileSize: 256,
+        attribution: isDark
+          ? "© OpenStreetMap contributors © CARTO"
+          : "© OpenStreetMap contributors",
+        maxzoom: 19,
       },
     },
-  ],
-};
+    layers: [
+      {
+        id: "osm-background",
+        type: "background",
+        paint: {
+          "background-color": isDark ? "#111629" : "#FAF5EC",
+        },
+      },
+      {
+        id: "osm-tiles",
+        type: "raster",
+        source: "osm",
+        paint: {
+          "raster-saturation": isDark ? 0 : -0.15,
+          "raster-brightness-min": isDark ? 0.0 : 0.04,
+        },
+      },
+    ],
+  };
+}
 
 function buildStopsFeatureCollection(day: PlanDay, activeStopIndex: number) {
   return {
@@ -177,12 +191,15 @@ export const RouteMapCanvas = React.forwardRef<
   React.useEffect(() => {
     const el = containerRef.current;
     if (!el || mapRef.current) return;
+    const initialDark =
+      typeof document !== "undefined" &&
+      document.documentElement.classList.contains("dark");
 
     let map: maplibregl.Map;
     try {
       map = new maplibregl.Map({
         container: el,
-        style: OSM_RASTER_STYLE,
+        style: buildRasterStyle(initialDark),
         center: polyline.coords[0] ?? [75.7873, 26.9124],
         zoom: 12.6,
         pitch: 18,
@@ -191,6 +208,27 @@ export const RouteMapCanvas = React.forwardRef<
       setWebglUnavailable(true);
       return;
     }
+
+    const observer = new MutationObserver(() => {
+      if (!readyRef.current || !mapRef.current) return;
+      const isDarkNow = document.documentElement.classList.contains("dark");
+      const src = mapRef.current.getSource("osm") as maplibregl.RasterTileSource | undefined;
+      src?.setTiles(isDarkNow ? DARK_TILES : LIGHT_TILES);
+      mapRef.current.setPaintProperty(
+        "osm-background",
+        "background-color",
+        isDarkNow ? "#111629" : "#FAF5EC"
+      );
+      mapRef.current.setPaintProperty(
+        "route-full-line",
+        "line-color",
+        isDarkNow ? "#93A8E8" : "#1B2440"
+      );
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
 
     map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-right");
 
@@ -346,6 +384,7 @@ export const RouteMapCanvas = React.forwardRef<
 
     mapRef.current = map;
     return () => {
+      observer.disconnect();
       readyRef.current = false;
       map.remove();
       mapRef.current = null;

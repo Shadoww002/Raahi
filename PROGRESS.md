@@ -5,8 +5,16 @@
 ---
 
 ## Current Status
-- **Active Milestone:** **Milestone 9 — Final Usability Kit & Project Deliverables** (**ALL MILESTONES M0–M9 COMPLETE**)
+- **Active Milestone:** **Milestone 9 — Final Usability Kit & Project Deliverables (+ Post-M9 UX Polish)** (**ALL MILESTONES M0–M9 COMPLETE**)
 - **Last Updated:** 2026-11-27
+
+---
+
+## Post-M9 UX Polish Summary
+- **License-Safe Place Photography (`scripts/fetch_wikimedia_images.py` + `data/curated/jaipur_media.json`):** Enriched `15` Wikidata-linked Jaipur landmarks in `data/places.csv` with real Wikimedia Commons thumbnail URLs (`thumb_url`) and exact artist + CC/PD attributions (`image_attribution`), alongside bespoke Jaipur architectural gradient fallback headers in [PlaceCard.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/places/PlaceCard.tsx) and attributed banners in [PlaceDetailDialog.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/places/PlaceDetailDialog.tsx).
+- **Mobile-First Navigation, Transitions & Clean Chrome ([AppShell.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/AppShell.tsx)):** Added fixed 5-tab mobile bottom navigation (`Home`, `Plan`, `Map`, `Budget`, `Safety`) + mobile `Explore`/`Transport` header shortcuts, removed developer `System` link from traveler primary nav (moved to footer), cleaned dev milestone notes from footer, added subtle Framer Motion route transitions (`useReducedMotion`-aware), and added PWA `beforeinstallprompt` install banner.
+- **Onboarding & Card Clarity ([OnboardingFlow.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/onboarding/OnboardingFlow.tsx), [ExploreView.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/explore/ExploreView.tsx), [TransportView.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/transport/TransportView.tsx)):** Added 3-step onboarding progress stepper, Lucide vibe icons, untruncated example prompts, sticky mobile Save bar with "What happens next" cue, deduplicated saved-card CTAs (`View My Itinerary` primary button + quiet ref ID), structured `<SkeletonCard />` / `<SkeletonGrid />` loading states, top-2 factor mini-bars on `PlaceCard`, sample-persona callout banners, and clearer transport deep-link hints.
+- **Itinerary, Map HERO, Budget Chart & Safety Desktop UX ([PlanView.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/plan/PlanView.tsx), [RouteMapView.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/map/RouteMapView.tsx), [RouteMapCanvas.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/map/RouteMapCanvas.tsx), [BudgetView.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/budget/BudgetView.tsx), [BudgetDonutChart.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/budget/BudgetDonutChart.tsx), [SafetyView.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/safety/SafetyView.tsx)):** Added day theme labels, `?plan_id=...` shareable links, and 1-tap `Log ₹` quick-add expense buttons from itinerary stops (pre-filling `/budget` form); fullscreen toggle, dark-mode CARTO OSM raster tiles, and offline route-sequence fallback on `/map`; zero-dependency interactive SVG Donut Chart + smooth bar animations on `/budget`; and desktop `Copy` buttons + `+91` overseas calling guidance on `/safety`.
 
 ---
 

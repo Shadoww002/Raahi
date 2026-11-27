@@ -4,8 +4,11 @@ import * as React from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
+  ArrowLeft,
   CalendarDays,
+  Check,
   Compass,
+  Copy,
   MapPin,
   Phone,
   ShieldAlert,
@@ -21,6 +24,7 @@ import {
   CardTitle,
 } from "@/components/ui/Card";
 import { FadeInUp } from "@/components/ui/MotionPrimitives";
+import { SkeletonGrid } from "@/components/ui/SkeletonCard";
 import {
   fetchCitySafety,
   fetchLatestPlanForProfile,
@@ -44,8 +48,19 @@ export function SafetyView() {
   const [safety, setSafety] = React.useState<CitySafetyResponse | null>(null);
   const [activeAreas, setActiveAreas] = React.useState<string[]>([]);
   const [onlyMyZones, setOnlyMyZones] = React.useState(false);
+  const [copiedId, setCopiedId] = React.useState<string | null>(null);
   const [isLoading, setIsLoading] = React.useState(true);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
+
+  const handleCopyNumber = async (id: string, number: string) => {
+    try {
+      await navigator.clipboard.writeText(number);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 2000);
+    } catch {
+      // Clipboard unavailable in unsupported contexts
+    }
+  };
 
   React.useEffect(() => {
     let active = true;
@@ -122,6 +137,7 @@ export function SafetyView() {
               href="/plan"
               className="inline-flex items-center gap-1.5 rounded-xl bg-terracotta px-4 py-2 text-xs font-semibold text-white hover:bg-terracotta-hover transition-colors shadow-sm"
             >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
               Back to Itinerary
             </Link>
@@ -146,10 +162,11 @@ export function SafetyView() {
       )}
 
       {isLoading && (
-        <div className="space-y-4">
-          <div className="h-36 animate-pulse rounded-2xl border border-borderSubtle bg-mutedSurface/50" />
-          <div className="h-56 animate-pulse rounded-2xl border border-borderSubtle bg-mutedSurface/50" />
-        </div>
+        <SkeletonGrid
+          count={3}
+          colsClass="grid-cols-1 gap-4 md:grid-cols-3"
+          hasMedia={false}
+        />
       )}
 
       {!isLoading && safety && (
@@ -164,7 +181,7 @@ export function SafetyView() {
                     Emergency Helplines (Rajasthan &amp; India)
                   </CardTitle>
                   <CardDescription>
-                    Tap any helpline on mobile to dial directly. Unverified entries are badged for local confirmation.
+                    Tap Dial on mobile or Copy on desktop. When calling India city numbers from overseas SIMs, prefix +91. Unverified entries are badged for local confirmation.
                   </CardDescription>
                 </div>
                 <Badge variant="estimate">Curated · Verify locally</Badge>
@@ -173,33 +190,56 @@ export function SafetyView() {
 
             <CardContent>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {safety.emergency_numbers.map((emg) => (
-                  <div
-                    key={emg.id}
-                    className="rounded-2xl border border-borderSubtle bg-canvas p-4 flex flex-col justify-between gap-3"
-                  >
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <Badge variant="default">{emg.availability}</Badge>
-                        <Badge variant={emg.verified ? "verified" : "estimate"}>
-                          {emg.verified ? "Verified" : `${emg.confidence} conf.`}
-                        </Badge>
-                      </div>
-                      <h2 className="font-display text-base font-bold text-ink">
-                        {emg.label}
-                      </h2>
-                      <p className="text-xs text-inkMuted">{emg.description}</p>
-                    </div>
-
-                    <a
-                      href={`tel:${emg.number}`}
-                      className="inline-flex items-center justify-between rounded-xl bg-terracotta px-3.5 py-2 text-sm font-mono font-bold text-white hover:bg-terracotta-hover transition-colors"
+                {safety.emergency_numbers.map((emg) => {
+                  const isCopied = copiedId === emg.id;
+                  return (
+                    <div
+                      key={emg.id}
+                      className="rounded-2xl border border-borderSubtle bg-canvas p-4 flex flex-col justify-between gap-3"
                     >
-                      <span>Dial {emg.number}</span>
-                      <Phone className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  </div>
-                ))}
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <Badge variant="default">{emg.availability}</Badge>
+                          <Badge variant={emg.verified ? "verified" : "estimate"}>
+                            {emg.verified ? "Verified" : `${emg.confidence} conf.`}
+                          </Badge>
+                        </div>
+                        <h2 className="font-display text-base font-bold text-ink">
+                          {emg.label}
+                        </h2>
+                        <p className="text-xs text-inkMuted">{emg.description}</p>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <a
+                          href={`tel:${emg.number}`}
+                          className="flex-1 inline-flex items-center justify-between rounded-xl bg-terracotta px-3.5 py-2 text-sm font-mono font-bold text-white hover:bg-terracotta-hover transition-colors"
+                        >
+                          <span>Dial {emg.number}</span>
+                          <Phone className="h-4 w-4" aria-hidden="true" />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => void handleCopyNumber(emg.id, emg.number)}
+                          aria-label={`Copy ${emg.label} number ${emg.number}`}
+                          className="inline-flex items-center gap-1 rounded-xl border border-borderSubtle bg-surface px-3 py-2 text-xs font-semibold text-ink hover:bg-mutedSurface transition-colors min-h-[38px]"
+                        >
+                          {isCopied ? (
+                            <>
+                              <Check className="h-3.5 w-3.5 text-verified" aria-hidden="true" />
+                              Copied
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3.5 w-3.5 text-inkMuted" aria-hidden="true" />
+                              Copy
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </CardContent>
           </Card>

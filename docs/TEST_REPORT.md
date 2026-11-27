@@ -2,7 +2,7 @@
 
 ---
 
-## 1. Automated Test Suite Inventory (`68` Backend + `12` Frontend Tests)
+## 1. Automated Test Suite Inventory (`68` Backend + `17` Frontend Tests)
 
 All suites executed via a single command (`python scripts/manage.py all`) plus TypeScript (`npx tsc --noEmit`) and Next.js production build (`npm run build`), with **zero skipped or relaxed assertions**.
 
@@ -18,7 +18,7 @@ All suites executed via a single command (`python scripts/manage.py all`) plus T
 
 | Test File | Scope Verified | Cases |
 |---|---|---|
-| `tests/test_places_schema.py` | Unified `Place` invariants, bbox validation, hours/price flags | 4 passed |
+| `tests/test_places_schema.py` | Unified `Place` invariants, bbox validation, hours/price flags & Commons media provenance | 4 passed |
 | `tests/test_overpass_pipeline.py` | Offline Overpass fixture cleaning, deduplication, `VERIFY_ME.md` generation | 5 passed |
 | `tests/test_profile_parser.py` | NL parser extraction accuracy on 10+ diverse trip descriptions (rule fallback + mocked LLM) | 12 passed |
 | `tests/test_api_profiles.py` | SQLite profile CRUD & OpenAPI city stats endpoints | 3 passed |
@@ -30,7 +30,7 @@ All suites executed via a single command (`python scripts/manage.py all`) plus T
 | `tests/test_replan_and_safety.py` | Closed/Rain/Late replanning invariants & curated safety endpoint provenance | 3 passed |
 | `tests/test_demo.py` | One-click Demo bootstrap creating sample profile, 3-day plan & 3 seeded expenses | 1 passed |
 
-### 1.3 Frontend Suite (`vitest` — **8 files / 12 tests passed**) + TypeScript + Next.js Build
+### 1.3 Frontend Suite (`vitest` — **9 files / 17 tests passed**) + TypeScript + Next.js Build
 - `__tests__/onboarding.test.tsx` (`2` tests): `Padharo!` hero render, NL parse + SQLite profile save
 - `__tests__/explore.test.tsx` (`1` test): Category tabs + factor math drawer
 - `__tests__/plan.test.tsx` (`1` test): Multi-day timeline, constraint badge, travel legs, day switching
@@ -39,8 +39,9 @@ All suites executed via a single command (`python scripts/manage.py all`) plus T
 - `__tests__/budget.test.tsx` (`1` test): Pre-trip category bars, adding & deleting expenses live
 - `__tests__/replan_safety.test.tsx` (`2` tests): Rain replanning & safety dial/scam cards
 - `__tests__/demo_pwa.test.tsx` (`2` tests): Skip link, Service Worker registration, 1-click Demo Trip bootstrap
+- `__tests__/ux_enhancements.test.tsx` (`5` tests): Mobile bottom nav, clean footer, Wikimedia image + attribution, mini factor bars, 3-step stepper, Budget Donut Chart + query pre-fill, Safety Copy button, Plan Day Theme + Quick Log link, Map Fullscreen + Route Sequence
 - **TypeScript (`npx tsc --noEmit`):** Exit code `0`
-- **Production Build (`npm run build`):** `11/11` static/dynamic Next.js App Router pages compiled cleanly
+- **Production Build (`npm run build`):** `11/11` static/dynamic Next.js App Router pages compiled cleanly (`next build` zero warnings/errors)
 
 ### 1.4 Headless Chrome Mobile Lighthouse Audit (`/`, Production Build M8)
 - **Performance:** **`96 / 100`** (target `>= 85`)
