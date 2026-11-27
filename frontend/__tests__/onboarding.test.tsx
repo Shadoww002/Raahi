@@ -143,22 +143,26 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
 
     await waitFor(() => {
       expect(screen.getByText(/Trip profile saved!/i)).toBeInTheDocument();
-      expect(screen.getByText(/prof_test123/i)).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: /View My Itinerary/i })
+      ).toHaveAttribute("href", "/plan?profile_id=prof_test123");
     });
   });
 
-  it("displays unverified OSM badges on PlaceCard and opens/closes PlaceDetailDialog", () => {
+  it("displays unverified badges on PlaceCard and opens/closes PlaceDetailDialog", () => {
     const onClose = vi.fn();
     const { rerender } = render(
       <PlaceCard place={SAMPLE_PLACE} onSelect={() => {}} />
     );
 
     expect(screen.getByText("Hawa Mahal")).toBeInTheDocument();
-    expect(screen.getByText(/Unverified · OSM/i)).toBeInTheDocument();
+    expect(screen.getByText(/Unverified/i)).toBeInTheDocument();
 
     rerender(<PlaceDetailDialog place={SAMPLE_PLACE} onClose={onClose} />);
     expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(screen.getByText(/osm:overpass/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /View on OpenStreetMap/i })
+    ).toBeInTheDocument();
 
     fireEvent.keyDown(window, { key: "Escape" });
     expect(onClose).toHaveBeenCalledTimes(1);

@@ -267,13 +267,13 @@ export function PlanView({
           <div>
             <Badge variant="terracotta">
               <CalendarDays className="h-3 w-3" aria-hidden="true" />
-              Deterministic Itinerary
+              Your Jaipur Itinerary
             </Badge>
             <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-ink">
               Your Jaipur Day-by-Day Plan
             </h1>
             <p className="mt-1 text-sm sm:text-base text-inkMuted">
-              Built with greedy construction + local-search optimization, respecting opening hours, travel times, meals, mobility, and budget.
+              Thoughtfully paced around opening hours, meals, comfort, and your daily budget.
             </p>
           </div>
 
@@ -368,9 +368,9 @@ export function PlanView({
         <CardHeader className="pb-3">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <CardTitle className="text-base">Plan Controls</CardTitle>
+              <CardTitle className="text-base">Plan Options</CardTitle>
               <CardDescription>
-                Same input produces the exact same plan every run. Toggle options and regenerate anytime.
+                Customize your trip style or refresh your itinerary anytime.
               </CardDescription>
             </div>
 
@@ -382,7 +382,7 @@ export function PlanView({
                   onChange={(e) => setDemoMode(e.target.checked)}
                   className="h-4 w-4 accent-terracotta rounded"
                 />
-                Demo Mode
+                Prefer verified places
               </label>
 
               <label className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs text-ink cursor-pointer">
@@ -392,7 +392,7 @@ export function PlanView({
                   onChange={(e) => setUseOsrm(e.target.checked)}
                   className="h-4 w-4 accent-terracotta rounded"
                 />
-                Use OSRM road route (fallback: Haversine)
+                Detailed road paths
               </label>
 
               <Button
@@ -464,17 +464,16 @@ export function PlanView({
             <Card className="lg:col-span-2">
               <CardHeader className="pb-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Badge variant="indigo">Base Stay · {plan.base_stay.area}</Badge>
+                  <Badge variant="indigo">Your Base Stay · {plan.base_stay.area}</Badge>
                   {plan.validation.passed ? (
                     <Badge variant="verified">
                       <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                      {plan.validation.checks_run.length}/
-                      {plan.validation.checks_run.length} Constraints Verified
+                      Balanced Schedule
                     </Badge>
                   ) : (
                     <Badge variant="danger">
                       <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                      Constraint Warning
+                      Tight Schedule
                     </Badge>
                   )}
                 </div>
@@ -503,10 +502,7 @@ export function PlanView({
               <CardHeader className="pb-2">
                 <CardTitle className="text-base">Trip Overview</CardTitle>
                 <CardDescription>
-                  Routing:{" "}
-                  {plan.routing_mode === "osrm"
-                    ? "OSRM live road geometry"
-                    : "Estimated (Haversine × 1.35 @ 22 km/h)"}
+                  Includes stay, meal slots, entry estimates &amp; travel time
                 </CardDescription>
               </CardHeader>
               <CardContent className="grid grid-cols-2 gap-3 text-xs">
@@ -523,8 +519,8 @@ export function PlanView({
                   </div>
                 </div>
                 <div className="col-span-2 flex items-center justify-between text-[11px] text-inkMuted">
-                  <span>Pace: {plan.profile_used.pace}</span>
-                  <span>2-opt swaps applied: {plan.local_search_swaps_applied}</span>
+                  <span className="capitalize">Pace: {plan.profile_used.pace}</span>
+                  <span>{plan.days.length} days planned</span>
                 </div>
               </CardContent>
             </Card>
@@ -635,7 +631,7 @@ export function PlanView({
                                 Verified
                               </Badge>
                             ) : (
-                              <Badge variant="estimate">Unverified · OSM</Badge>
+                              <Badge variant="estimate">Est. timings/price</Badge>
                             )}
                           </div>
 
@@ -724,7 +720,7 @@ export function PlanView({
                       <Navigation className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
                       <span>
                         {leg.travel_min} min · {leg.distance_km.toFixed(1)} km (
-                        {leg.travel_is_estimate ? "Est. road time" : "OSRM road route"})
+                        {leg.travel_is_estimate ? "est. drive" : "road route"})
                       </span>
                     </div>
                   )}

@@ -249,13 +249,13 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
           <div>
             <Badge variant="terracotta">
               <Sparkles className="h-3 w-3" aria-hidden="true" />
-              Unified Recommender
+              Curated for You
             </Badge>
             <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-ink">
               Personalized Jaipur Picks
             </h1>
             <p className="mt-1 text-sm sm:text-base text-inkMuted">
-              One weighted scoring engine across Attractions, Stays, Food, and Don&apos;t-Miss Tips — every pick shows its real score factors.
+              Top attractions, stays, dining, and local tips matched to your trip style — with clear reasons why each fits.
             </p>
           </div>
 
@@ -307,10 +307,10 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
             <div>
               <CardTitle className="text-base flex items-center gap-2">
                 <SlidersHorizontal className="h-4 w-4 text-terracotta" aria-hidden="true" />
-                Active Scoring Profile
+                Traveler Style
               </CardTitle>
               <CardDescription>
-                Switch between your saved trip profile and contrasting sample personas to see rankings and explanations adapt live.
+                Switch between your saved trip profile and sample travel styles to see recommendations adapt live.
               </CardDescription>
             </div>
 
@@ -322,7 +322,7 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
                 className="h-4 w-4 accent-terracotta rounded"
               />
               <ShieldAlert className="h-3.5 w-3.5 text-estimate" aria-hidden="true" />
-              Demo Mode (de-prioritize unverified)
+              Prioritize verified spots
             </label>
           </div>
         </CardHeader>
@@ -360,19 +360,6 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
               </button>
             ))}
           </div>
-
-          {response && (
-            <div className="flex flex-wrap items-center gap-2 rounded-xl bg-mutedSurface/60 px-3 py-2 text-[11px] text-inkMuted">
-              <span className="font-semibold text-ink">Config Weights:</span>
-              <span>Vibes {Math.round((response.weights_used.vibe_match ?? 0) * 100)}%</span>
-              <span>· Budget {Math.round((response.weights_used.budget_fit ?? 0) * 100)}%</span>
-              <span>· Group/Mobility {Math.round((response.weights_used.group_and_mobility ?? 0) * 100)}%</span>
-              <span>· Style/Diet {Math.round((response.weights_used.diet_and_style ?? 0) * 100)}%</span>
-              <span>· Distance {Math.round((response.weights_used.location_proximity ?? 0) * 100)}%</span>
-              <span>· Richness {Math.round((response.weights_used.prominence_richness ?? 0) * 100)}%</span>
-              <span>· Trust {Math.round((response.weights_used.data_trust ?? 0) * 100)}%</span>
-            </div>
-          )}
         </CardContent>
       </Card>
 
@@ -485,7 +472,7 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
         <div className="space-y-3">
           <p className="text-xs text-inkMuted">
             Showing top <strong className="text-ink">{response.results.length}</strong>{" "}
-            of {response.total_candidates} candidates · Anchor:{" "}
+            of {response.total_candidates} picks · Near{" "}
             <strong className="text-ink">{response.anchor_name}</strong>
           </p>
 

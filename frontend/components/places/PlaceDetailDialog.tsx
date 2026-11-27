@@ -29,7 +29,6 @@ export function PlaceDetailDialog({
   whyThis,
   score,
   factors,
-  demoPenaltyApplied,
   onClose,
 }: PlaceDetailDialogProps) {
   const closeBtnRef = React.useRef<HTMLButtonElement>(null);
@@ -79,16 +78,16 @@ export function PlaceDetailDialog({
               {place.verified ? (
                 <Badge variant="verified">
                   <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                  Verified ({place.last_verified_date})
+                  Verified
                 </Badge>
               ) : (
                 <Badge variant="estimate">
                   <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-                  Unverified · Confidence: {place.confidence}
+                  Unverified
                 </Badge>
               )}
               {typeof score === "number" && (
-                <Badge variant="gold">Score: {score.toFixed(1)}/100</Badge>
+                <Badge variant="gold">{score.toFixed(0)}% Match</Badge>
               )}
             </div>
             <h2
@@ -143,12 +142,7 @@ export function PlaceDetailDialog({
         {factors && factors.length > 0 && (
           <div className="mt-4 rounded-xl border border-borderSubtle bg-canvas p-4">
             <div className="flex items-center justify-between text-xs font-semibold text-ink">
-              <span>Transparent Score Factor Breakdown</span>
-              {demoPenaltyApplied ? (
-                <span className="text-estimate">
-                  Demo penalty: −{demoPenaltyApplied.toFixed(1)} pts
-                </span>
-              ) : null}
+              <span>Why this fits your trip</span>
             </div>
             <div className="mt-3 space-y-2">
               {factors.map((f) => {
@@ -157,15 +151,8 @@ export function PlaceDetailDialog({
                 return (
                   <div key={f.key} className="text-xs">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-medium text-ink">
-                        {f.label}{" "}
-                        <span className="text-inkMuted font-normal">
-                          ({Math.round(f.weight * 100)}%)
-                        </span>
-                      </span>
-                      <span className="font-mono text-ink">
-                        +{f.contribution.toFixed(1)} / {maxPts.toFixed(0)}
-                      </span>
+                      <span className="font-medium text-ink">{f.label}</span>
+                      <span className="font-mono text-ink">{pct}%</span>
                     </div>
                     <div className="mt-1 h-1.5 w-full rounded-full bg-mutedSurface overflow-hidden">
                       <div
@@ -183,21 +170,16 @@ export function PlaceDetailDialog({
 
         <dl className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 text-sm">
           <div className="rounded-xl bg-mutedSurface/60 p-3">
-            <dt className="text-xs font-medium text-inkMuted">Zone &amp; Coordinates</dt>
+            <dt className="text-xs font-medium text-inkMuted">Neighborhood</dt>
             <dd className="mt-1 font-medium text-ink flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5 text-terracotta shrink-0" aria-hidden="true" />
-              {place.area} ({place.lat.toFixed(4)}, {place.lon.toFixed(4)})
+              {place.area}
             </dd>
           </div>
 
           <div className="rounded-xl bg-mutedSurface/60 p-3">
             <dt className="text-xs font-medium text-inkMuted">Timing / Opening Hours</dt>
             <dd className="mt-1 font-medium text-ink">{formatHoursBadge(place)}</dd>
-            {place.opening_hours_osm && (
-              <dd className="mt-0.5 text-xs font-mono text-inkMuted">
-                OSM raw: {place.opening_hours_osm}
-              </dd>
-            )}
           </div>
 
           <div className="rounded-xl bg-mutedSurface/60 p-3">
@@ -206,7 +188,7 @@ export function PlaceDetailDialog({
           </div>
 
           <div className="rounded-xl bg-mutedSurface/60 p-3">
-            <dt className="text-xs font-medium text-inkMuted">Planning Metadata</dt>
+            <dt className="text-xs font-medium text-inkMuted">Visit Info</dt>
             <dd className="mt-1 text-xs text-ink">
               Best: <span className="capitalize">{place.best_time_of_day}</span> ·{" "}
               Setting: <span className="capitalize">{place.indoor_outdoor}</span> ·{" "}
@@ -217,7 +199,7 @@ export function PlaceDetailDialog({
 
         {(place.phone || place.website || place.address) && (
           <div className="mt-4 space-y-1.5 text-xs text-inkMuted border-t border-borderSubtle pt-3 min-w-0">
-            {place.address && <p className="break-words">Address (OSM): {place.address}</p>}
+            {place.address && <p className="break-words">Address: {place.address}</p>}
             {place.phone && (
               <p className="flex items-center gap-1.5 break-all">
                 <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -239,21 +221,6 @@ export function PlaceDetailDialog({
             )}
           </div>
         )}
-
-        <div className="mt-5 rounded-xl border border-borderSubtle bg-canvas p-3 text-xs text-inkMuted break-words">
-          <p>
-            <strong className="text-ink">Data Provenance:</strong> Source{" "}
-            <code>{place.source}</code>.{" "}
-            {place.estimated_fields.length > 0 ? (
-              <>
-                Estimated planning fields:{" "}
-                <code>{place.estimated_fields.join(", ")}</code>.
-              </>
-            ) : (
-              "No estimated fields."
-            )}
-          </p>
-        </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           {osmUrl ? (

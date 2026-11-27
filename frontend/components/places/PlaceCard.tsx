@@ -74,15 +74,15 @@ export function formatPriceBadge(place: Place): string {
     return place.budget_tier === "free" ? "Advisory" : "Tip";
   }
   if (place.category === "attraction") {
-    if (place.entry_fee_inr === 0) return "Free (OSM)";
+    if (place.entry_fee_inr === 0) return "Free entry";
     if (place.entry_fee_inr !== null) return formatInr(place.entry_fee_inr);
-    return "Entry fee: Verify";
+    return "Entry fee: Check gate";
   }
   if (place.price_min_inr !== null && place.price_max_inr !== null) {
-    const prefix = place.price_is_estimate ? "EST " : "";
+    const prefix = place.price_is_estimate ? "Est. " : "";
     return `${prefix}${formatInr(place.price_min_inr)}–${formatInr(place.price_max_inr)}`;
   }
-  return "Price: Verify";
+  return "Price: Varies";
 }
 
 export function formatHoursBadge(place: Place): string {
@@ -90,12 +90,12 @@ export function formatHoursBadge(place: Place): string {
     return `Best: ${place.best_time_of_day}`;
   }
   if (place.opening_hours_osm && !place.hours_is_estimate) {
-    return `${place.typical_open_time}–${place.typical_close_time} (OSM)`;
+    return `${place.typical_open_time}–${place.typical_close_time}`;
   }
   if (place.typical_open_time && place.typical_close_time) {
-    return `EST ${place.typical_open_time}–${place.typical_close_time}`;
+    return `Est. ${place.typical_open_time}–${place.typical_close_time}`;
   }
-  return "Hours: Verify";
+  return "Hours: Verify locally";
 }
 
 export function PlaceCard({
@@ -190,7 +190,7 @@ export function PlaceCard({
               {typeof score === "number" && (
                 <Badge variant="gold">
                   <Sparkles className="h-3 w-3" aria-hidden="true" />
-                  {score.toFixed(0)}/100 Match
+                  {score.toFixed(0)}% Match
                 </Badge>
               )}
             </div>
@@ -203,10 +203,10 @@ export function PlaceCard({
             ) : (
               <Badge
                 variant="estimate"
-                title="Unverified record; verify hours and prices before visiting"
+                title="Estimated hours or pricing; please confirm locally"
               >
                 <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-                {demoMode ? "Unverified · Demo Penalty" : "Unverified · OSM"}
+                Unverified
               </Badge>
             )}
           </div>
@@ -252,7 +252,7 @@ export function PlaceCard({
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-medium text-ink truncate">{f.label}</span>
                       <span className="font-mono text-terracotta shrink-0">
-                        +{f.contribution.toFixed(1)}
+                        {pct}%
                       </span>
                     </div>
                     <div className="h-1 w-full overflow-hidden rounded-full bg-borderSubtle/80">

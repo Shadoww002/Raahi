@@ -95,7 +95,7 @@ describe("Raahi Post-M9 UX Enhancements", () => {
     vi.restoreAllMocks();
   });
 
-  it("renders mobile bottom navigation, clean footer, and Design System link outside primary nav", () => {
+  it("renders mobile bottom navigation, clean footer, and hides developer links", () => {
     render(
       <AppShell>
         <div>Body Content</div>
@@ -112,10 +112,8 @@ describe("Raahi Post-M9 UX Enhancements", () => {
     expect(primaryNav.textContent).not.toMatch(/System/i);
 
     expect(screen.queryByText(/Milestone 8/i)).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Design System/i })).toHaveAttribute(
-      "href",
-      "/design-system"
-    );
+    expect(screen.queryByRole("link", { name: /Design System/i })).not.toBeInTheDocument();
+    expect(screen.getByText(/Your Jaipur travel companion · Padharo!/i)).toBeInTheDocument();
   });
 
   it("renders Wikimedia photo with attribution and mini factor bars on PlaceCard & PlaceDetailDialog", () => {
@@ -135,7 +133,7 @@ describe("Raahi Post-M9 UX Enhancements", () => {
     expect(images).toHaveLength(2);
     expect(images[0]).toHaveAttribute("src", PHOTO_PLACE.wikimedia_commons);
     expect(screen.getByText("Vibe Alignment")).toBeInTheDocument();
-    expect(screen.getByText("+27.0")).toBeInTheDocument();
+    expect(screen.getByText("90%")).toBeInTheDocument();
     expect(screen.getAllByText(/Photo: A\.Savin/i).length).toBeGreaterThanOrEqual(1);
   });
 

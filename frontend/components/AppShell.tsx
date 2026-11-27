@@ -238,7 +238,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               ) : isDemoMode ? (
                 <span role="status" className="inline-flex items-center gap-1.5 font-medium text-ink">
                   <Sparkles className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
-                  Pre-loaded Sample Demo Trip active (unverified places visually badged).
+                  Sample Jaipur Demo Trip active — feel free to customize or start fresh.
                 </span>
               ) : (
                 <span role="status" className="inline-flex items-center gap-1.5 font-medium text-ink">
@@ -326,17 +326,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <footer className="border-t border-borderSubtle bg-surface/70 py-5 pb-24 md:pb-5 text-xs text-inkMuted">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
-            <strong className="font-semibold text-ink">Raahi</strong> — Your AI-powered Jaipur
-            travel companion. Free &amp; open source.
+            <strong className="font-semibold text-ink">Raahi</strong> — Your Jaipur travel
+            companion · Padharo!
           </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <span>
-              Map data from OpenStreetMap (Overpass API). Estimates are badged.
-            </span>
-            <Link href="/design-system" className="text-inkMuted underline hover:text-ink">
-              Design System
-            </Link>
-          </div>
+          <p>
+            Map data © OpenStreetMap contributors · Prices &amp; hours marked EST are estimates.
+          </p>
         </div>
       </footer>
     </div>

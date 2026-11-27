@@ -365,7 +365,7 @@ export function BudgetView({
           <div>
             <Badge variant="terracotta">
               <Wallet className="h-3 w-3" aria-hidden="true" />
-              Pre-Trip Budget &amp; Live Expenses
+              Trip Budget &amp; Expenses
             </Badge>
             <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-ink">
               Jaipur Budget &amp; Expense Tracker
@@ -461,7 +461,7 @@ export function BudgetView({
                         htmlFor="budget-origin-select"
                         className="block text-xs font-semibold uppercase tracking-wide text-inkMuted mb-1"
                       >
-                        Include Intercity Round-Trip (M5)
+                        Include Travel to Jaipur (Round-Trip)
                       </label>
                       <select
                         id="budget-origin-select"
@@ -631,7 +631,7 @@ export function BudgetView({
                 <CardHeader>
                   <CardTitle>Planned vs Actual by Category</CardTitle>
                   <CardDescription>
-                    Comparing curated estimate baselines (sandstone track) against your recorded expenses (colored bar).
+                    Comparing estimated budgets against what you&apos;ve actually spent so far.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-5">
@@ -765,7 +765,7 @@ export function BudgetView({
                     Log In-Trip Expense
                   </CardTitle>
                   <CardDescription>
-                    Saved directly to SQLite against your itinerary.
+                    Track your in-trip expenses against your Jaipur plan.
                   </CardDescription>
                 </CardHeader>
 

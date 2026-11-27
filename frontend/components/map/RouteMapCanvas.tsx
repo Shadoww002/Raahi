@@ -499,7 +499,7 @@ export const RouteMapCanvas = React.forwardRef<
           />
         </svg>
         <span className="absolute bottom-2 right-3 text-[10px] text-inkMuted">
-          Route Preview (OpenStreetMap WebGL disabled in headless browser)
+          Route Preview
         </span>
       </div>
     );

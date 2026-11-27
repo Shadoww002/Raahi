@@ -1,5 +1,5 @@
-/* Raahi Offline Service Worker (v4: only caches hashed production bundles; Network-First pages/API GET) */
-const CACHE_VERSION = "raahi-pwa-v4";
+/* Raahi Offline Service Worker (v5: only caches hashed production bundles; Network-First pages/API GET) */
+const CACHE_VERSION = "raahi-pwa-v5";
 const SHELL_ROUTES = [
   "/",
   "/transport",

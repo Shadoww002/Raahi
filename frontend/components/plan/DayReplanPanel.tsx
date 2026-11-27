@@ -76,7 +76,7 @@ export function DayReplanPanel({ planId, day, onPlanUpdated }: DayReplanPanelPro
               Adapt Day {day.day_number} for Surprises
             </CardTitle>
             <CardDescription>
-              Re-optimizes opening hours, shelter, and meal windows deterministically without losing constraints.
+              Instantly adapts your schedule around unexpected closures, rain, or a late start.
             </CardDescription>
           </div>
           <Link
@@ -204,7 +204,7 @@ export function DayReplanPanel({ planId, day, onPlanUpdated }: DayReplanPanelPro
                 Day {lastResult.day_number} Adapted ({lastResult.reason})
               </span>
               <Badge variant={lastResult.plan.validation.passed ? "verified" : "danger"}>
-                {lastResult.plan.validation.passed ? "Constraints Verified" : "Check Warning"}
+                {lastResult.plan.validation.passed ? "Schedule Updated" : "Check Timing"}
               </Badge>
             </div>
             <ul className="list-disc pl-5 space-y-0.5">

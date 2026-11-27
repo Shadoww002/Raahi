@@ -167,7 +167,7 @@ describe("Raahi Milestone 5 Transport UI", () => {
 
     await waitFor(() => {
       expect(screen.getByText(/Vande Bharat \/ Shatabdi Express/i)).toBeInTheDocument();
-      expect(screen.getByText(/88\.4/i)).toBeInTheDocument();
+      expect(screen.getByText(/88%/i)).toBeInTheDocument();
       expect(screen.getByText(/Est\. ₹7,600 round-trip for 4/i)).toBeInTheDocument();
     });
 
@@ -178,7 +178,7 @@ describe("Raahi Milestone 5 Transport UI", () => {
 
     await waitFor(() => {
       expect(screen.getByText(/Direct Flight \(BLR -> JAI\)/i)).toBeInTheDocument();
-      expect(screen.getByText(/90\.1/i)).toBeInTheDocument();
+      expect(screen.getByText(/90%/i)).toBeInTheDocument();
     });
   });
 });

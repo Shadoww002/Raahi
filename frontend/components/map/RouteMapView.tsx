@@ -273,7 +273,7 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
         <div>
           <Badge variant="terracotta">
             <MapIcon className="h-3 w-3" aria-hidden="true" />
-            HERO · Animated Route Map
+            Interactive Route Map
           </Badge>
           <h1 className="mt-2 font-display text-2xl sm:text-4xl font-bold text-ink">
             Watch Your Jaipur Day Unfold
@@ -291,7 +291,7 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
               onChange={(e) => void handleToggleOsrm(e.target.checked)}
               className="h-4 w-4 accent-terracotta rounded"
             />
-            OSRM Road Geometry
+            Detailed Road Path
           </label>
           <Link
             href={
@@ -524,7 +524,7 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
                           <Navigation className="h-3 w-3 text-terracotta" aria-hidden="true" />
                           Leg {frame.activeLegIndex + 1}: {activeLeg.travel_min} min ·{" "}
                           {activeLeg.distance_km.toFixed(1)} km (
-                          {activeLeg.travel_is_estimate ? "Est." : "OSRM"})
+                          {activeLeg.travel_is_estimate ? "est." : "road"})
                         </span>
                       )}
                     </div>

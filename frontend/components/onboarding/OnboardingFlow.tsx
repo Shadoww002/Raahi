@@ -105,7 +105,6 @@ export function OnboardingFlow() {
   const [profile, setProfile] = React.useState<TripProfileInput>(DEFAULT_PROFILE);
   const [parseResult, setParseResult] = React.useState<NLParseResponse | null>(null);
   const [savedProfile, setSavedProfile] = React.useState<SavedTripProfile | null>(null);
-  const [showJsonPreview, setShowJsonPreview] = React.useState(false);
 
   const [cityInfo, setCityInfo] = React.useState<CityInfo | null>(null);
   const [previewPlaces, setPreviewPlaces] = React.useState<Place[]>([]);
@@ -281,7 +280,7 @@ export function OnboardingFlow() {
                 <Badge variant="terracotta">Padharo!</Badge>
                 {cityInfo && (
                   <Badge variant="gold">
-                    {cityInfo.stats.total} Jaipur spots mapped (OSM)
+                    {cityInfo.stats.total} Jaipur spots curated
                   </Badge>
                 )}
               </div>
@@ -396,14 +395,12 @@ export function OnboardingFlow() {
                   1. Describe your trip (optional shortcut)
                 </CardTitle>
                 <CardDescription>
-                  Write naturally — Raahi extracts duration, group, budget, vibes, and pace locally even without an AI key.
+                  Write naturally — Raahi automatically fills in your duration, group, budget, vibes, and pace below.
                 </CardDescription>
               </div>
               {parseResult && (
                 <Badge variant="verified">
-                  {parseResult.parser_mode === "llm"
-                    ? "Parsed with LLM"
-                    : "Parsed locally · No API key needed"}
+                  Ready · Preferences detected
                 </Badge>
               )}
             </div>
@@ -448,18 +445,9 @@ export function OnboardingFlow() {
                 </Button>
 
                 {parseResult && (
-                  <div className="text-xs text-inkMuted">
-                    Detected{" "}
-                    <strong className="text-ink">
-                      {Math.round(parseResult.parse_confidence * 100)}%
-                    </strong>{" "}
-                    ({parseResult.matched_fields.join(", ") || "defaults"}).{" "}
-                    {parseResult.defaulted_fields.length > 0 && (
-                      <span>
-                        Defaulted: {parseResult.defaulted_fields.join(", ")}.
-                      </span>
-                    )}
-                  </div>
+                  <p className="text-xs font-medium text-verified">
+                    Updated your preferences below — tweak anything anytime.
+                  </p>
                 )}
               </div>
             </form>
@@ -474,7 +462,7 @@ export function OnboardingFlow() {
             <CardHeader>
               <CardTitle>2. Fine-tune your trip profile</CardTitle>
               <CardDescription>
-                Every option below updates immediately and saves directly to your Raahi trip profile.
+                Everything below saves automatically to your current Raahi trip profile.
               </CardDescription>
             </CardHeader>
 
@@ -891,7 +879,7 @@ export function OnboardingFlow() {
                 </Badge>
               </div>
               <CardDescription>
-                Saved locally in Raahi. View your personalized day-by-day Jaipur itinerary or explore ranked picks below.
+                Your Jaipur preferences are saved. Jump straight into your day-by-day plan or explore curated picks below.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -912,53 +900,33 @@ export function OnboardingFlow() {
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <Link
-                    href={`/plan?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
-                    className="inline-flex items-center gap-2 rounded-xl bg-terracotta px-5 py-2.5 text-sm font-semibold text-white hover:bg-terracotta-hover transition-colors shadow-sm"
-                  >
-                    View My Itinerary
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                  <Link
-                    href={`/explore?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
-                    className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-mutedSurface transition-colors"
-                  >
-                    Explore Ranked Picks
-                  </Link>
-                  <Link
-                    href={`/transport?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
-                    className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-mutedSurface transition-colors"
-                  >
-                    Getting to Jaipur
-                  </Link>
-                  <Link
-                    href={`/budget`}
-                    className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-mutedSurface transition-colors"
-                  >
-                    Budget Tracker
-                  </Link>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <span className="text-[11px] font-mono text-inkMuted">
-                    Ref: {savedProfile.profile_id}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setShowJsonPreview((s) => !s)}
-                    className="text-xs font-semibold text-terracotta hover:underline"
-                  >
-                    {showJsonPreview ? "Hide validated JSON" : "Inspect validated JSON"}
-                  </button>
-                </div>
+              <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                <Link
+                  href={`/plan?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
+                  className="inline-flex items-center gap-2 rounded-xl bg-terracotta px-5 py-2.5 text-sm font-semibold text-white hover:bg-terracotta-hover transition-colors shadow-sm"
+                >
+                  View My Itinerary
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href={`/explore?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
+                  className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-mutedSurface transition-colors"
+                >
+                  Explore Ranked Picks
+                </Link>
+                <Link
+                  href={`/transport?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
+                  className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-mutedSurface transition-colors"
+                >
+                  Getting to Jaipur
+                </Link>
+                <Link
+                  href={`/budget`}
+                  className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-mutedSurface transition-colors"
+                >
+                  Budget Tracker
+                </Link>
               </div>
-              {showJsonPreview && (
-                <pre className="mt-2 w-full min-w-0 max-w-full overflow-x-auto rounded-xl bg-mutedSurface p-3 text-xs text-ink">
-                  {JSON.stringify(savedProfile, null, 2)}
-                </pre>
-              )}
             </CardContent>
           </Card>
         </FadeInUp>
@@ -971,10 +939,10 @@ export function OnboardingFlow() {
             <div className="flex items-end justify-between gap-4">
               <div>
                 <h2 className="font-display text-2xl font-bold text-ink">
-                  Inside Raahi&apos;s Jaipur Data
+                  Inside Jaipur
                 </h2>
                 <p className="text-sm text-inkMuted">
-                  Sample Jaipur highlights loaded live from SQLite with transparent source &amp; verification badges.
+                  Sample highlights and landmarks across Jaipur.
                 </p>
               </div>
             </div>

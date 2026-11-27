@@ -271,7 +271,7 @@ describe("Raahi Milestone 3 Plan View UI", () => {
     render(<PlanView />);
 
     await waitFor(() => {
-      expect(screen.getByText(/3\/3 Constraints Verified/i)).toBeInTheDocument();
+      expect(screen.getByText(/Balanced Schedule/i)).toBeInTheDocument();
       expect(screen.getByRole("heading", { name: "Amber Fort" })).toBeInTheDocument();
       expect(screen.getByText(/31 min · 11\.2 km/i)).toBeInTheDocument();
     });

@@ -122,13 +122,13 @@ export function SafetyView() {
           <div>
             <Badge variant="terracotta">
               <ShieldAlert className="h-3 w-3" aria-hidden="true" />
-              Safety &amp; Street Smarts · Curated Guide
+              Safety &amp; Street Smarts
             </Badge>
             <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-ink">
               Jaipur Safety Panel
             </h1>
             <p className="mt-1 text-sm sm:text-base text-inkMuted">
-              Emergency helplines, neighborhood cautions, and common tourist scam warnings — kept transparent with explicit provenance.
+              Emergency helplines, neighborhood cautions, and common tourist scam warnings for a stress-free trip.
             </p>
           </div>
 
@@ -200,9 +200,7 @@ export function SafetyView() {
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between gap-2">
                           <Badge variant="default">{emg.availability}</Badge>
-                          <Badge variant={emg.verified ? "verified" : "estimate"}>
-                            {emg.verified ? "Verified" : `${emg.confidence} conf.`}
-                          </Badge>
+                          {emg.verified && <Badge variant="verified">Verified</Badge>}
                         </div>
                         <h2 className="font-display text-base font-bold text-ink">
                           {emg.label}

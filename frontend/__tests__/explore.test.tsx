@@ -160,13 +160,13 @@ describe("Raahi Milestone 2 Unified Explore Views", () => {
 
     await waitFor(() => {
       expect(screen.getByRole("heading", { name: "Amber Fort" })).toBeInTheDocument();
-      expect(screen.getByText(/78\/100 Match/i)).toBeInTheDocument();
+      expect(screen.getByText(/78% Match/i)).toBeInTheDocument();
       expect(screen.getByText(/Matches your heritage vibes \(\+22\.5\)/i)).toBeInTheDocument();
     });
 
     // Open PlaceDetailDialog and inspect factor breakdown
     fireEvent.click(screen.getByRole("button", { name: /Details →/i }));
-    expect(screen.getByText(/Transparent Score Factor Breakdown/i)).toBeInTheDocument();
+    expect(screen.getByText(/Why this fits your trip/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /^Close$/i }));
 
     // Switch to Stays, Food, and Don't-Miss Tips tabs

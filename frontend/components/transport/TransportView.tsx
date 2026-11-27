@@ -68,15 +68,6 @@ const MODE_ICON: Record<TransportMode, React.ComponentType<{ className?: string 
   car: Car,
 };
 
-const WEIGHT_LABELS: { key: string; label: string }[] = [
-  { key: "budget_fit", label: "Budget" },
-  { key: "comfort_score", label: "Comfort" },
-  { key: "duration_efficiency", label: "Time Fit" },
-  { key: "season_weather_fit", label: "Season" },
-  { key: "safety_rating", label: "Safety" },
-  { key: "preference_match", label: "Preference" },
-];
-
 export function TransportView({ initialProfileId }: { initialProfileId?: string }) {
   const [savedProfile, setSavedProfile] = React.useState<SavedTripProfile | null>(null);
   const [personaId, setPersonaId] = React.useState<string>("family_senior");
@@ -199,7 +190,7 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
           <div>
             <Badge variant="terracotta">
               <TrainFront className="h-3 w-3" aria-hidden="true" />
-              Intercity Transport · Curated Estimates
+              Getting to Jaipur · Estimates
             </Badge>
             <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-ink">
               Getting to Jaipur
@@ -239,7 +230,7 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
             <div>
               <CardTitle className="text-base">Choose Your Starting City & Preferences</CardTitle>
               <CardDescription>
-                Curated corridor estimates — switch origin or traveler profile to see rankings update with full score math.
+                Compare budget, comfort, duration, season suitability, and safety across routes to Jaipur.
               </CardDescription>
             </div>
             <Button
@@ -362,26 +353,6 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
               })}
             </div>
           </div>
-
-          {/* Transparent Config Weights */}
-          {rankData && (
-            <div className="rounded-xl border border-borderSubtle bg-mutedSurface/45 px-3.5 py-2.5 text-xs text-inkMuted">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                <span className="font-semibold text-ink">Active Scoring Weights:</span>
-                {WEIGHT_LABELS.map((item) => {
-                  const pct = Math.round((rankData.weights_used[item.key] ?? 0) * 100);
-                  return (
-                    <span key={item.key}>
-                      {item.label} <strong className="text-ink">{pct}%</strong>
-                    </span>
-                  );
-                })}
-                {rankData.last_curated && (
-                  <span className="sm:ml-auto">Curated {rankData.last_curated}</span>
-                )}
-              </div>
-            </div>
-          )}
         </CardContent>
       </Card>
 
@@ -523,11 +494,8 @@ function TransportOptionCard({
                 {option.mode}
               </Badge>
               {!option.verified && (
-                <Badge variant="estimate">EST · Curated Estimate</Badge>
+                <Badge variant="estimate">Est. fare &amp; time</Badge>
               )}
-              <Badge variant="default" className="capitalize">
-                {option.confidence} confidence
-              </Badge>
             </div>
 
             <CardTitle className="text-lg sm:text-xl">{option.title}</CardTitle>
@@ -536,10 +504,10 @@ function TransportOptionCard({
 
           <div className="flex items-center gap-2 sm:flex-col sm:items-end sm:text-right">
             <span className="font-mono text-2xl font-bold text-terracotta">
-              {item.score.toFixed(1)}
+              {item.score.toFixed(0)}%
             </span>
             <span className="text-[11px] uppercase tracking-wide text-inkMuted">
-              / 100 match
+              match
             </span>
           </div>
         </div>
@@ -618,12 +586,12 @@ function TransportOptionCard({
             {expanded ? (
               <>
                 <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-                Hide 6-factor score breakdown
+                Hide why this ranks #{rank}
               </>
             ) : (
               <>
                 <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-                Inspect 6-factor score breakdown
+                See why this ranks #{rank}
               </>
             )}
           </button>
@@ -687,7 +655,7 @@ function TransportOptionCard({
           </div>
 
           <span className="text-[11px] text-inkMuted">
-            Opens official site in a new tab (search your dates there) · {option.source} · Fares are curated estimates
+            Opens official site in a new tab (search your dates there) · Fares are estimates
           </span>
         </div>
       </CardContent>
