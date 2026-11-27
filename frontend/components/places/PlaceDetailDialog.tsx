@@ -33,6 +33,11 @@ export function PlaceDetailDialog({
   onClose,
 }: PlaceDetailDialogProps) {
   const closeBtnRef = React.useRef<HTMLButtonElement>(null);
+  const [imgFailed, setImgFailed] = React.useState(false);
+
+  React.useEffect(() => {
+    setImgFailed(false);
+  }, [place?.place_id]);
 
   React.useEffect(() => {
     if (!place) return;
@@ -48,6 +53,7 @@ export function PlaceDetailDialog({
 
   if (!place) return null;
 
+  const hasPhotoUrl = /^https?:\/\//i.test(place.wikimedia_commons) && !imgFailed;
   const osmUrl = place.osm_id
     ? `https://www.openstreetmap.org/${place.osm_type}/${place.osm_id}`
     : null;
@@ -106,6 +112,24 @@ export function PlaceDetailDialog({
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
+
+        {hasPhotoUrl && (
+          <figure className="mt-4 overflow-hidden rounded-xl border border-borderSubtle bg-mutedSurface/40">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={place.wikimedia_commons}
+              alt={`${place.name} in ${place.area}`}
+              loading="lazy"
+              onError={() => setImgFailed(true)}
+              className="h-44 sm:h-52 w-full object-cover"
+            />
+            {place.image_attribution && (
+              <figcaption className="px-3 py-1.5 text-[11px] text-inkMuted border-t border-borderSubtle/60">
+                {place.image_attribution}
+              </figcaption>
+            )}
+          </figure>
+        )}
 
         <p className="mt-4 text-sm text-inkMuted">{place.short_description}</p>
 

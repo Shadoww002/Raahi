@@ -3,24 +3,31 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   CalendarDays,
   Compass,
+  Download,
   Map as MapIcon,
   MapPin,
   Moon,
-  Palette,
   ShieldAlert,
   Sparkles,
   Sun,
   TrainFront,
   Wallet,
   WifiOff,
+  X,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-const NAV_ITEMS = [
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
+
+const DESKTOP_NAV_ITEMS = [
   { href: "/", label: "Onboarding", icon: Compass },
   { href: "/transport", label: "Transport", icon: TrainFront },
   { href: "/explore", label: "Explore", icon: Sparkles },
@@ -28,14 +35,26 @@ const NAV_ITEMS = [
   { href: "/map", label: "Map", icon: MapIcon },
   { href: "/budget", label: "Budget", icon: Wallet },
   { href: "/safety", label: "Safety", icon: ShieldAlert },
-  { href: "/design-system", label: "System", icon: Palette },
+];
+
+const MOBILE_BOTTOM_TABS = [
+  { href: "/", label: "Home", icon: Compass },
+  { href: "/plan", label: "Plan", icon: CalendarDays },
+  { href: "/map", label: "Map", icon: MapIcon },
+  { href: "/budget", label: "Budget", icon: Wallet },
+  { href: "/safety", label: "Safety", icon: ShieldAlert },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const shouldReduceMotion = useReducedMotion();
   const [darkMode, setDarkMode] = React.useState(false);
   const [isOffline, setIsOffline] = React.useState(false);
   const [isDemoMode, setIsDemoMode] = React.useState(false);
+  const [installPrompt, setInstallPrompt] = React.useState<BeforeInstallPromptEvent | null>(
+    null
+  );
+  const [installDismissed, setInstallDismissed] = React.useState(false);
 
   React.useEffect(() => {
     const saved = window.localStorage.getItem("raahi_theme");
@@ -58,6 +77,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     window.addEventListener("online", syncOnlineStatus);
     window.addEventListener("offline", syncOnlineStatus);
 
+    const handleBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e as BeforeInstallPromptEvent);
+    };
+    window.addEventListener("beforeinstallprompt", handleBeforeInstall);
+
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {
         // Non-blocking in browsers/tests without SW support
@@ -68,6 +93,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       window.removeEventListener("raahi-demo-changed", syncDemoFlag);
       window.removeEventListener("online", syncOnlineStatus);
       window.removeEventListener("offline", syncOnlineStatus);
+      window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
     };
   }, []);
 
@@ -85,6 +111,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     window.dispatchEvent(new Event("raahi-demo-changed"));
   };
 
+  const handleInstallClick = async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    await installPrompt.userChoice;
+    setInstallPrompt(null);
+  };
+
+  const showStatusStrip = isOffline || isDemoMode || (installPrompt && !installDismissed);
+
   return (
     <div className="min-h-screen flex flex-col bg-canvas text-ink">
       <a
@@ -95,13 +130,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </a>
 
       <header className="sticky top-0 z-30 border-b border-borderSubtle bg-surface/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link
             href="/"
             className="flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
           >
             <span
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-terracotta text-white font-display text-lg font-bold shadow-sm"
+              className="flex h-10 w-10 items-center justify-center rounded-xl bg-terracotta text-white font-display text-lg font-bold shadow-sm shrink-0"
               aria-hidden="true"
             >
               R
@@ -110,36 +145,69 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <span className="font-display text-xl font-bold tracking-tight text-ink">
                 Raahi
               </span>
-              <span className="block text-xs text-inkMuted">
+              <span className="hidden sm:block text-xs text-inkMuted">
                 Welcome. Your trip, sorted.
               </span>
             </div>
           </Link>
 
-          <nav aria-label="Primary navigation" className="flex items-center gap-1">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  aria-label={item.label}
-                  className={cn(
-                    "inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-sm font-medium transition-colors",
-                    active
-                      ? "bg-mutedSurface text-terracotta"
-                      : "text-inkMuted hover:bg-mutedSurface/60 hover:text-ink"
-                  )}
-                >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                  <span className="hidden xl:inline">{item.label}</span>
-                </Link>
-              );
-            })}
+          {/* Desktop / Tablet Primary Nav */}
+          <nav aria-label="Primary navigation" className="flex items-center gap-1.5">
+            <div className="hidden md:flex items-center gap-1">
+              {DESKTOP_NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                const active = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    aria-label={item.label}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-sm font-medium transition-colors",
+                      active
+                        ? "bg-mutedSurface text-terracotta font-semibold"
+                        : "text-inkMuted hover:bg-mutedSurface/60 hover:text-ink"
+                    )}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                    <span className="hidden lg:inline">{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
 
-            <span className="hidden md:inline-flex items-center gap-1 rounded-full border border-borderSubtle bg-mutedSurface px-3 py-1 text-xs font-medium text-ink">
+            {/* Mobile Header Shortcuts for secondary routes not in bottom bar */}
+            <div className="flex md:hidden items-center gap-1.5">
+              <Link
+                href="/explore"
+                aria-current={pathname === "/explore" ? "page" : undefined}
+                className={cn(
+                  "inline-flex items-center gap-1 rounded-xl border border-borderSubtle px-2.5 py-1.5 text-xs font-semibold transition-colors min-h-[36px]",
+                  pathname === "/explore"
+                    ? "bg-mutedSurface text-terracotta border-terracotta/40"
+                    : "bg-canvas text-ink"
+                )}
+              >
+                <Sparkles className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
+                Explore
+              </Link>
+              <Link
+                href="/transport"
+                aria-current={pathname === "/transport" ? "page" : undefined}
+                className={cn(
+                  "inline-flex items-center gap-1 rounded-xl border border-borderSubtle px-2.5 py-1.5 text-xs font-semibold transition-colors min-h-[36px]",
+                  pathname === "/transport"
+                    ? "bg-mutedSurface text-terracotta border-terracotta/40"
+                    : "bg-canvas text-ink"
+                )}
+              >
+                <TrainFront className="h-3.5 w-3.5 text-indigo" aria-hidden="true" />
+                Transport
+              </Link>
+            </div>
+
+            <span className="hidden lg:inline-flex items-center gap-1 rounded-full border border-borderSubtle bg-mutedSurface px-3 py-1 text-xs font-medium text-ink">
               <MapPin className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
               Jaipur
             </span>
@@ -148,7 +216,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={toggleTheme}
               aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-borderSubtle bg-surface text-inkMuted hover:bg-mutedSurface hover:text-ink transition-colors"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-borderSubtle bg-surface text-inkMuted hover:bg-mutedSurface hover:text-ink transition-colors shrink-0"
             >
               {darkMode ? (
                 <Sun className="h-4 w-4" aria-hidden="true" />
@@ -159,7 +227,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </nav>
         </div>
 
-        {(isOffline || isDemoMode) && (
+        {showStatusStrip && (
           <div className="border-t border-borderSubtle bg-mutedSurface/80 px-4 py-1.5 text-xs">
             <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 sm:px-2">
               {isOffline ? (
@@ -167,21 +235,49 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
                   Offline mode — showing cached itinerary, safety helplines &amp; budget views.
                 </span>
-              ) : (
+              ) : isDemoMode ? (
                 <span role="status" className="inline-flex items-center gap-1.5 font-medium text-ink">
                   <Sparkles className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
                   Pre-loaded Sample Demo Trip active (unverified places visually badged).
                 </span>
+              ) : (
+                <span role="status" className="inline-flex items-center gap-1.5 font-medium text-ink">
+                  <Download className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
+                  Install Raahi for instant offline Jaipur access.
+                </span>
               )}
-              {isDemoMode && (
-                <button
-                  type="button"
-                  onClick={exitDemoMode}
-                  className="font-semibold text-terracotta hover:underline"
-                >
-                  Exit Demo Mode
-                </button>
-              )}
+
+              <div className="flex items-center gap-3">
+                {installPrompt && !installDismissed && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => void handleInstallClick()}
+                      className="rounded-lg bg-terracotta px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-terracotta-hover"
+                    >
+                      Install App
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setInstallDismissed(true)}
+                      aria-label="Dismiss install prompt"
+                      className="text-inkMuted hover:text-ink p-0.5"
+                    >
+                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </span>
+                )}
+
+                {isDemoMode && (
+                  <button
+                    type="button"
+                    onClick={exitDemoMode}
+                    className="font-semibold text-terracotta hover:underline"
+                  >
+                    Exit Demo Mode
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         )}
@@ -190,20 +286,63 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-10 focus:outline-none"
+        className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-10 pb-24 md:pb-10 focus:outline-none"
       >
-        {children}
+        {shouldReduceMotion ? (
+          children
+        ) : (
+          <motion.div
+            key={pathname}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {children}
+          </motion.div>
+        )}
       </main>
 
-      <footer className="border-t border-borderSubtle bg-surface/70 py-5 text-xs text-inkMuted">
+      {/* Fixed Mobile Bottom Navigation Bar */}
+      <nav
+        aria-label="Mobile bottom navigation"
+        className="fixed bottom-0 left-0 right-0 z-30 flex md:hidden border-t border-borderSubtle bg-surface/95 backdrop-blur px-1 py-1"
+      >
+        {MOBILE_BOTTOM_TABS.map((tab) => {
+          const Icon = tab.icon;
+          const active = pathname === tab.href;
+          return (
+            <Link
+              key={tab.href}
+              href={tab.href}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "flex flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-medium transition-colors min-h-[50px]",
+                active
+                  ? "text-terracotta font-semibold bg-terracotta/10"
+                  : "text-inkMuted hover:text-ink"
+              )}
+            >
+              <Icon className="h-4 w-4" aria-hidden="true" />
+              <span>{tab.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+
+      <footer className="border-t border-borderSubtle bg-surface/70 py-5 pb-24 md:pb-5 text-xs text-inkMuted">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
-            <strong className="font-semibold text-ink">Raahi</strong> — Jaipur Travel Companion
-            (Milestone 8: PWA Offline, Accessibility &amp; Demo Mode).
+            <strong className="font-semibold text-ink">Raahi</strong> — Your AI-powered Jaipur
+            travel companion. Free &amp; open source.
           </p>
-          <p>
-            Map facts sourced from OpenStreetMap (Overpass API). Estimates are always badged.
-          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <span>
+              Map data from OpenStreetMap (Overpass API). Estimates are badged.
+            </span>
+            <Link href="/design-system" className="text-inkMuted underline hover:text-ink">
+              Design System
+            </Link>
+          </div>
         </div>
       </footer>
     </div>
