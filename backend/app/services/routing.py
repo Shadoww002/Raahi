@@ -80,7 +80,7 @@ def fetch_osrm_route_leg(
     )
     try:
         with httpx.Client(timeout=timeout_s) as client:
-            resp = client.get(url, headers={"User-Agent": "Raahi-Jaipur/0.1"})
+            resp = client.get(url, headers={"User-Agent": "Raahi-Travel/0.1"})
             resp.raise_for_status()
             data = resp.json()
         routes = data.get("routes") or []

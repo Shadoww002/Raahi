@@ -64,6 +64,7 @@ class CityConfig(BaseModel):
 
     city_id: str = Field(..., min_length=1, pattern=r"^[a-z0-9_-]+$")
     display_name: str = Field(..., min_length=1)
+    tagline: str = ""
     state: str = ""
     country: str = Field(..., min_length=1)
     currency: str = "INR"
@@ -86,13 +87,19 @@ class CityConfig(BaseModel):
         return (root / relative_path).resolve()
 
 
+_CITY_DISPLAY_ORDER = ["jaipur", "udaipur", "jodhpur", "jaisalmer", "pushkar"]
+
+
 def list_city_ids(repo_root: Path | None = None) -> list[str]:
-    """Return sorted list of configured city IDs under data/cities/."""
+    """Return configured city IDs under data/cities/ with flagship destinations ordered first."""
     root = repo_root or get_repo_root()
     cities_dir = root / "data" / "cities"
     if not cities_dir.exists():
         return []
-    return sorted(p.stem for p in cities_dir.glob("*.json"))
+    found = {p.stem for p in cities_dir.glob("*.json")}
+    ordered = [cid for cid in _CITY_DISPLAY_ORDER if cid in found]
+    remaining = sorted(cid for cid in found if cid not in _CITY_DISPLAY_ORDER)
+    return ordered + remaining
 
 
 def load_city_config(city_id: str, repo_root: Path | None = None) -> CityConfig:

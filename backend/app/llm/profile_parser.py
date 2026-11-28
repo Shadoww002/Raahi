@@ -131,12 +131,35 @@ def _normalize_text(raw: str) -> str:
     return text
 
 
+_CITY_ALIASES: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("jaipur", ("jaipur", "pink city", "amer")),
+    ("udaipur", ("udaipur", "city of lakes", "pichola")),
+    ("jodhpur", ("jodhpur", "blue city", "mehrangarh")),
+    ("jaisalmer", ("jaisalmer", "golden city", "sam dunes", "sonar quila")),
+    ("pushkar", ("pushkar", "brahma temple")),
+)
+
+
+def _detect_city_id(norm_text: str, default_city: str) -> str:
+    """Detect an explicitly mentioned supported Rajasthan city from normalized text."""
+    from app.config.city_loader import list_city_ids
+
+    available = set(list_city_ids())
+    for cid, phrases in _CITY_ALIASES:
+        if cid in available and _contains_any(norm_text, phrases):
+            return cid
+    return default_city
+
+
 def parse_profile_rule_based(text: str, city_id: str = "jaipur") -> NLParseResponse:
     """Deterministically extract a validated TripProfileInput from natural language."""
     norm = _normalize_text(text)
+    resolved_city_id = _detect_city_id(norm, city_id)
     matched_fields: list[str] = []
     defaulted_fields: list[str] = []
     notes: list[str] = []
+    if resolved_city_id != city_id:
+        notes.append(f"Detected destination city '{resolved_city_id}' from description.")
 
     # 1. Duration (days)
     duration_days = 3
@@ -342,7 +365,7 @@ def parse_profile_rule_based(text: str, city_id: str = "jaipur") -> NLParseRespo
     parse_confidence = round(len(matched_fields) / 6.0, 2)
 
     profile = TripProfileInput(
-        city_id=city_id,
+        city_id=resolved_city_id,
         duration_days=duration_days,
         group_type=group_type,
         group_size=group_size,

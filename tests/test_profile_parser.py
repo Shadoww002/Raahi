@@ -217,3 +217,15 @@ def test_llm_mode_validates_json_and_falls_back_on_error() -> None:
         assert res_fb.profile.duration_days == 3
         assert res_fb.profile.group_type == TravelGroupType.FAMILY
         assert any("fallback" in n.lower() for n in res_fb.notes)
+
+
+def test_rule_based_parser_detects_rajasthan_cities() -> None:
+    cases = [
+        ("3 days in Udaipur by the lakes with family", "udaipur"),
+        ("Weekend trip to Jodhpur Blue City forts", "jodhpur"),
+        ("2 days desert camp in Jaisalmer", "jaisalmer"),
+        ("Solo spiritual weekend in Pushkar", "pushkar"),
+    ]
+    for prompt, expected_city in cases:
+        res = parse_profile_rule_based(prompt, city_id="jaipur")
+        assert res.profile.city_id == expected_city

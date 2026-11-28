@@ -39,10 +39,10 @@ class DemoBootstrapResponse(BaseModel):
     message: str
 
 
-def _default_demo_profile(city_id: str) -> TripProfileInput:
+def _default_demo_profile(city_id: str, city_display_name: str = "Jaipur") -> TripProfileInput:
     return TripProfileInput(
         city_id=city_id,
-        traveler_name="Aarav & Family (Demo)",
+        traveler_name=f"Aarav & Family ({city_display_name} Demo)",
         duration_days=3,
         group_type=TravelGroupType.FAMILY,
         group_size=4,
@@ -57,7 +57,10 @@ def _default_demo_profile(city_id: str) -> TripProfileInput:
         diet=DietPreference.VEG,
         stay_tier=StayTierPref.HERITAGE_HAVELI,
         season=SeasonPref.POST_MONSOON,
-        source_text="3 days family trip with parents in Jaipur, forts, street food and temples, relaxed veg heritage haveli",
+        source_text=(
+            f"3 days family trip with parents in {city_display_name}, "
+            "heritage sights, local food and calm temples, relaxed veg stay"
+        ),
         parser_mode=ParserMode.MANUAL,
     )
 
@@ -65,7 +68,7 @@ def _default_demo_profile(city_id: str) -> TripProfileInput:
 def bootstrap_demo_trip(db: Session, city_id: str = "jaipur") -> DemoBootstrapResponse:
     """Create and persist a deterministic sample trip with initial tracked expenses."""
     city_cfg = load_city_config(city_id)
-    profile_input = _default_demo_profile(city_id)
+    profile_input = _default_demo_profile(city_id, city_cfg.display_name)
     saved_profile = create_profile(db, profile_input)
 
     places = load_places_from_db(db, city_id=city_id)
@@ -95,7 +98,7 @@ def bootstrap_demo_trip(db: Session, city_id: str = "jaipur") -> DemoBootstrapRe
             plan_id=saved_plan.plan_id,
             day_number=1,
             category=BudgetCategory.FOOD,
-            title=f"Lunch & Kachori ({lunch_stop.place.name if lunch_stop else 'Pink City'})",
+            title=f"Lunch ({lunch_stop.place.name if lunch_stop else city_cfg.default_area})",
             amount_inr=950,
             note="Demo sample veg meal for 4",
         ),

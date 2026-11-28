@@ -109,3 +109,26 @@ def test_invalid_city_or_profile_returns_404_or_422(tmp_path: Path) -> None:
             client.post("/api/profiles", json={"city_id": "jaipur", "duration_days": 99}).status_code
             == 422
         )
+
+
+def test_rajasthan_cities_catalog_transport_and_safety(tmp_path: Path) -> None:
+    expected_cities = ["jaipur", "udaipur", "jodhpur", "jaisalmer", "pushkar"]
+    with _make_test_client(tmp_path) as client:
+        cities_res = client.get("/api/cities")
+        assert cities_res.status_code == 200
+        cities = cities_res.json()
+        city_ids = [c["city_id"] for c in cities]
+        assert city_ids[:5] == expected_cities
+        for city in cities:
+            assert city["tagline"]
+            assert city["stats"]["total"] >= 75
+
+        for cid in ("udaipur", "jodhpur", "jaisalmer", "pushkar"):
+            tr_res = client.get(f"/api/transport?city_id={cid}&origin=delhi")
+            assert tr_res.status_code == 200
+            assert len(tr_res.json()["results"]) >= 2
+
+            sf_res = client.get(f"/api/safety?city_id={cid}")
+            assert sf_res.status_code == 200
+            assert len(sf_res.json()["emergency_numbers"]) >= 3
+            assert len(sf_res.json()["scam_warnings"]) >= 2

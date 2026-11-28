@@ -24,6 +24,7 @@ def get_cities(db: Session = Depends(get_db)) -> list[dict]:
             {
                 "city_id": cfg.city_id,
                 "display_name": cfg.display_name,
+                "tagline": cfg.tagline,
                 "state": cfg.state,
                 "country": cfg.country,
                 "currency": cfg.currency,
@@ -45,6 +46,7 @@ def get_city(city_id: str, db: Session = Depends(get_db)) -> dict:
     return {
         "city_id": cfg.city_id,
         "display_name": cfg.display_name,
+        "tagline": cfg.tagline,
         "state": cfg.state,
         "country": cfg.country,
         "currency": cfg.currency,

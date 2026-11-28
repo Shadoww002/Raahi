@@ -34,3 +34,18 @@ def test_demo_bootstrap_creates_profile_plan_and_expenses(tmp_path: Path) -> Non
         assert budget["total_actual_inr"] > 0
 
         assert client.post("/api/demo/bootstrap?city_id=unknown").status_code == 404
+
+
+def test_demo_bootstrap_supports_additional_rajasthan_cities(tmp_path: Path) -> None:
+    db_file = tmp_path / "m8_demo_multi.db"
+    settings = Settings(database_url=f"sqlite:///{db_file.as_posix()}", llm_api_key="")
+    with TestClient(create_app(settings=settings)) as client:
+        for cid in ("udaipur", "jodhpur", "jaisalmer", "pushkar"):
+            res = client.post(f"/api/demo/bootstrap?city_id={cid}")
+            assert res.status_code == 200
+            body = res.json()
+            assert body["city_id"] == cid
+            assert body["profile"]["city_id"] == cid
+            assert body["plan"]["city_id"] == cid
+            assert body["plan"]["validation"]["passed"] is True
+            assert len(body["plan"]["days"]) == 3
