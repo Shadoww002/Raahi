@@ -1,0 +1,116 @@
+{
+  "city_id": "jodhpur",
+  "meta": {
+    "description": "Curated emergency helplines, Jodhpur area cautions, and common tourist warnings. Owner-editable; every item tracks provenance and verification.",
+    "last_curated": "2026-11-28"
+  },
+  "emergency_numbers": [
+    {
+      "id": "jdh-emg-112",
+      "label": "All-in-One Emergency Helpline (ERSS)",
+      "number": "112",
+      "description": "Single national emergency dispatch for Police, Ambulance, and Fire in Jodhpur and Rajasthan.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "jdh-emg-100",
+      "label": "Police Control Room (Jodhpur)",
+      "number": "100",
+      "description": "Direct police helpline for theft, urgent assistance, or traffic incidents.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "jdh-emg-108",
+      "label": "Medical Emergency / Ambulance",
+      "number": "108",
+      "description": "24x7 emergency medical ambulance response across Jodhpur city and highways.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "jdh-emg-1091",
+      "label": "Women's Safety Helpline",
+      "number": "1091",
+      "description": "Dedicated helpline for solo female travelers and women in distress.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "medium"
+    },
+    {
+      "id": "jdh-emg-1363",
+      "label": "Tourist Helpline (24x7)",
+      "number": "1363",
+      "description": "Multilingual India Tourism support line for visitors.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "medium"
+    }
+  ],
+  "area_cautions": [
+    {
+      "id": "jdh-caution-old-city",
+      "area": "Old City & Clock Tower",
+      "severity": "moderate",
+      "best_hours_note": "Morning before 10:30 AM or calm evening before 9:00 PM",
+      "summary": "Bustling market traffic, tight pedestrian alleys, and speeding two-wheelers between Clock Tower and Nai Sarak.",
+      "advice": "Wear comfortable closed shoes on uneven stone lanes and watch out for scooters behind you in narrow alleys.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "jdh-caution-blue-lanes",
+      "area": "Mehrangarh & Blue Lanes",
+      "severity": "moderate",
+      "best_hours_note": "Daylight hours; descend from Pachetia Hill before full dark",
+      "summary": "Steep stepped alleys and stray dogs/cows along hillside shortcuts leading down from Mehrangarh.",
+      "advice": "Carry a phone light after dusk and stick to well-lit main lanes between Navchowkiya and Clock Tower.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    }
+  ],
+  "scam_warnings": [
+    {
+      "id": "jdh-scam-spice-commission",
+      "title": "'Oldest Spice Shop' Auto Commission Stops",
+      "risk_level": "moderate",
+      "where_common": "Near Jodhpur Junction, Clock Tower gates, and Sardarpura",
+      "how_it_works": "Unrequested guides or auto drivers steer tourists toward high-commission spice/textile rooms claiming exclusive royal patronage.",
+      "how_to_avoid": "Visit Clock Tower stalls directly on foot and compare weight/pricing openly across multiple stalls.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "jdh-scam-guide-fee",
+      "title": "Informal Fort / Stepwell Photography Guides",
+      "risk_level": "low",
+      "where_common": "Outside Toorji Ka Jhalra and Pachetia viewpoints",
+      "how_it_works": "Locals offer 'secret blue-house terrace views' or unsolicited history narration, then demand high fees afterward.",
+      "how_to_avoid": "Use official audio guides inside Mehrangarh Fort or agree clearly on any guide fee upfront.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "medium"
+    }
+  ]
+}

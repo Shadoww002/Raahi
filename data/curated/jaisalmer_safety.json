@@ -1,0 +1,116 @@
+{
+  "city_id": "jaisalmer",
+  "meta": {
+    "description": "Curated emergency helplines, Jaisalmer & Thar desert cautions, and common tourist warnings. Owner-editable; every item tracks provenance and verification.",
+    "last_curated": "2026-11-28"
+  },
+  "emergency_numbers": [
+    {
+      "id": "jsa-emg-112",
+      "label": "All-in-One Emergency Helpline (ERSS)",
+      "number": "112",
+      "description": "National single emergency dispatch across Jaisalmer town, highways, and desert corridors.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "jsa-emg-100",
+      "label": "Police Control Room (Jaisalmer)",
+      "number": "100",
+      "description": "Direct police response in Jaisalmer district.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "jsa-emg-108",
+      "label": "Medical Emergency / Ambulance",
+      "number": "108",
+      "description": "Free emergency medical ambulance response across Rajasthan.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "jsa-emg-1091",
+      "label": "Women's Safety Helpline",
+      "number": "1091",
+      "description": "Dedicated Rajasthan support line for women travelers.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "medium"
+    },
+    {
+      "id": "jsa-emg-1363",
+      "label": "Tourist Helpline (24x7)",
+      "number": "1363",
+      "description": "India Tourism multilingual helpline for guidance or grievances.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "medium"
+    }
+  ],
+  "area_cautions": [
+    {
+      "id": "jsa-caution-sam-dunes",
+      "area": "Sam Sand Dunes",
+      "severity": "high",
+      "best_hours_note": "Arrange round-trip camp/driver transfers before dark; mobile signal weakens beyond dunes",
+      "summary": "Sam lies ~40 km west of Jaisalmer city with minimal night public transport and variable mobile reception.",
+      "advice": "Share your camp name and driver contact with companions, download offline maps, carry water, and confirm return transport timing upfront.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "jsa-caution-fort-lanes",
+      "area": "Golden Fort & Old Town",
+      "severity": "moderate",
+      "best_hours_note": "Watch steep cobbled ramps especially after twilight",
+      "summary": "Slick worn sandstone ramps at Suraj Pol and narrow ramparts without side rails in places.",
+      "advice": "Wear grippy footwear and stay away from unrailed fort parapet edges during breezy sunsets.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    }
+  ],
+  "scam_warnings": [
+    {
+      "id": "jsa-scam-desert-package",
+      "title": "Hidden Add-Ons in 'All-Inclusive' Desert Safari Packages",
+      "risk_level": "high",
+      "where_common": "Around Hanuman Circle, Station Road, and Sam Dunes approaches",
+      "how_it_works": "Cheap initial desert quotes omit camel/jeep rides, cultural dinners, or sunrise breakfast, billing steep extras on site.",
+      "how_to_avoid": "Get an itemized written message listing camel/jeep duration, tent meals, and round-trip transport before paying.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "jsa-scam-station-hotel-touts",
+      "title": "'Your Guesthouse Closed / Shifted' Station Pickup Claim",
+      "risk_level": "moderate",
+      "where_common": "Outside Jaisalmer Railway Station",
+      "how_it_works": "Commission touts intercept travelers arriving off overnight trains with stories that booked fort hotels closed or flooded.",
+      "how_to_avoid": "Call your booked stay directly if needed and arrange pickup from your hotel beforehand.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    }
+  ]
+}

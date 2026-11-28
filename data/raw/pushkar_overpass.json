@@ -1,0 +1,2110 @@
+{
+  "city_id": "pushkar",
+  "fetched_at_utc": "2026-11-28T17:50:28.907671+00:00",
+  "endpoint_used": "https://overpass.openstreetmap.fr/api/interpreter",
+  "bbox": {
+    "south": 26.44,
+    "west": 74.5,
+    "north": 26.54,
+    "east": 74.63
+  },
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-28T17:48:50Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "element_count": 182,
+  "elements": [
+    {
+      "type": "node",
+      "id": 1030663717,
+      "lat": 26.4859324,
+      "lon": 74.5549156,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Ras Brahma"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1030663750,
+      "lat": 26.4882784,
+      "lon": 74.54348,
+      "tags": {
+        "amenity": "marketplace",
+        "name": "Camel Market",
+        "name:de": "Kamelmarkt",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1030664161,
+      "lat": 26.4920962,
+      "lon": 74.5547222,
+      "tags": {
+        "addr:city": "Pushkar",
+        "addr:country": "IN",
+        "addr:place": "Mali Mohalla",
+        "addr:postcode": "305022",
+        "contact:facebook": "MilkmanPushkar",
+        "email": "vinodmilkman@hotmail.com",
+        "name": "Milkman",
+        "phone": "0145-2773452",
+        "phone2": "9828355245",
+        "phone3": "8094878899",
+        "tourism": "guest_house",
+        "website": "http://www.hotelmilkman.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1030664216,
+      "lat": 26.4868372,
+      "lon": 74.5562137,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Sunset Cafe",
+        "name:en": "sunset cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1030664627,
+      "lat": 26.492306,
+      "lon": 74.5546993,
+      "tags": {
+        "name": "White House",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1465187495,
+      "lat": 26.4886223,
+      "lon": 74.5578553,
+      "tags": {
+        "amenity": "restaurant",
+        "cuisine": "regional;breakfast;indian;tea;local;curry;thali",
+        "diet:vegetarian": "yes",
+        "name": "Heart Rock Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855628,
+      "lat": 26.4879314,
+      "lon": 74.556551,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Alpine Pizzeria"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855638,
+      "lat": 26.4890459,
+      "lon": 74.5484391,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Aroma Royal"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855652,
+      "lat": 26.4918689,
+      "lon": 74.5540166,
+      "tags": {
+        "name": "Hari Om",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855656,
+      "lat": 26.4887914,
+      "lon": 74.5494041,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Hotel Akash",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855662,
+      "lat": 26.4888995,
+      "lon": 74.5485074,
+      "tags": {
+        "name": "Hotel Aroma",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855668,
+      "lat": 26.4886946,
+      "lon": 74.5494846,
+      "tags": {
+        "name": "Hotel Khrisna Villas",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855672,
+      "lat": 26.4887101,
+      "lon": 74.5481705,
+      "tags": {
+        "name": "Hotel Marudhar",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855676,
+      "lat": 26.4916955,
+      "lon": 74.5540571,
+      "tags": {
+        "name": "Hotel Relax",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855680,
+      "lat": 26.4875087,
+      "lon": 74.5580373,
+      "tags": {
+        "name": "Hotel Sarovar",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855693,
+      "lat": 26.492435,
+      "lon": 74.5547275,
+      "tags": {
+        "name": "Maharaja",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855710,
+      "lat": 26.4878389,
+      "lon": 74.5492435,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Mamta"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855713,
+      "lat": 26.4906313,
+      "lon": 74.5535236,
+      "tags": {
+        "name": "Mayur",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855715,
+      "lat": 26.4876191,
+      "lon": 74.5580408,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Moon Dance",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855718,
+      "lat": 26.4874148,
+      "lon": 74.5499574,
+      "tags": {
+        "name": "Navratan Palace",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855723,
+      "lat": 26.4898128,
+      "lon": 74.5518436,
+      "tags": {
+        "name": "OK Palace",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855725,
+      "lat": 26.4880942,
+      "lon": 74.5570631,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Om Shiva Garden Resaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855728,
+      "lat": 26.4891648,
+      "lon": 74.55119,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Paramount Palace",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855729,
+      "lat": 26.4890343,
+      "lon": 74.5487876,
+      "tags": {
+        "name": "Prince House",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855731,
+      "lat": 26.4874439,
+      "lon": 74.556486,
+      "tags": {
+        "name": "Pushkar Inns",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855732,
+      "lat": 26.4877904,
+      "lon": 74.5563666,
+      "tags": {
+        "name": "Pushkar Palace",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855734,
+      "lat": 26.4858917,
+      "lon": 74.5551529,
+      "tags": {
+        "name": "Radhika",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855737,
+      "lat": 26.4924416,
+      "lon": 74.5561409,
+      "tags": {
+        "name": "Raghav Resort",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855739,
+      "lat": 26.4908615,
+      "lon": 74.553772,
+      "tags": {
+        "name": "Rajguru¸Guesthouse",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855742,
+      "lat": 26.4913885,
+      "lon": 74.55404,
+      "tags": {
+        "name": "Red Rose",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855744,
+      "lat": 26.4923594,
+      "lon": 74.5546487,
+      "tags": {
+        "name": "Rising Star",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855747,
+      "lat": 26.4882291,
+      "lon": 74.5574607,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Shiva Buffet"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2199855750,
+      "lat": 26.4883099,
+      "lon": 74.5493517,
+      "tags": {
+        "name": "Sky Moon",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2592749199,
+      "lat": 26.4897864,
+      "lon": 74.5548857,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Honey & Spice"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2592749201,
+      "lat": 26.4897791,
+      "lon": 74.5541598,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "The Sixth Sense;Hotel Amar",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2592749202,
+      "lat": 26.4908885,
+      "lon": 74.555713,
+      "tags": {
+        "name": "Inn Seventh Heaven",
+        "tourism": "hotel",
+        "url": "http://inn-seventh-heaven.com/ish/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3912751511,
+      "lat": 26.4903306,
+      "lon": 74.5554376,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Tyagi's Roof top"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4040275603,
+      "lat": 26.4885782,
+      "lon": 74.5526498,
+      "tags": {
+        "name": "Bataphur Palace",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4040275724,
+      "lat": 26.4893107,
+      "lon": 74.5568993,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "shree krishna restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4065551448,
+      "lat": 26.488774,
+      "lon": 74.5580417,
+      "tags": {
+        "name": "Shyam Krishna Guest House",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4235186102,
+      "lat": 26.4896275,
+      "lon": 74.5551169,
+      "tags": {
+        "amenity": "fast_food",
+        "name": "Falafel Wrap Stalls"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4285895090,
+      "lat": 26.4851071,
+      "lon": 74.5523035,
+      "tags": {
+        "addr:postcode": "305022",
+        "addr:street": "Pushkar Lake",
+        "email": "pushkarlakepalace@ymail.com",
+        "internet_access": "wlan",
+        "name": "Pushkar Lake Palace",
+        "phone": "8875887888",
+        "tourism": "hotel",
+        "website": "www.pushkarlakepalace.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4306140089,
+      "lat": 26.5188039,
+      "lon": 74.5864861,
+      "tags": {
+        "name": "Old Pushkar",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4306152089,
+      "lat": 26.4918935,
+      "lon": 74.5886009,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Pandu Beri"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4306152389,
+      "lat": 26.4711639,
+      "lon": 74.5644095,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Shri Vishnavitra Ashram"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4306152889,
+      "lat": 26.4685479,
+      "lon": 74.5585144,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Meditation Cave"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4306153989,
+      "lat": 26.4419267,
+      "lon": 74.6178626,
+      "tags": {
+        "alt_name": "Tara Garh Fort",
+        "name": "Castle",
+        "name:en": "Taragarh Fort",
+        "tourism": "attraction",
+        "wikidata": "Q10691071"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4355663743,
+      "lat": 26.4864595,
+      "lon": 74.5625803,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Little Italy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4361190289,
+      "lat": 26.4903567,
+      "lon": 74.558019,
+      "tags": {
+        "name": "Narayan palace",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4483164723,
+      "lat": 26.4898576,
+      "lon": 74.5561032,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Nirvana rooftop and hotel",
+        "name:hi": "Nirvana"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4496308189,
+      "lat": 26.4890991,
+      "lon": 74.552373,
+      "tags": {
+        "addr:city": "Pushkar",
+        "addr:street": "बदी बस्ती",
+        "amenity": "restaurant",
+        "cuisine": "indian",
+        "diet:vegan": "yes",
+        "name": "The Laughing Buddha",
+        "smoking": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4500296390,
+      "lat": 26.4886542,
+      "lon": 74.552141,
+      "tags": {
+        "addr:street": "Brahma Temple Road",
+        "amenity": "restaurant",
+        "cuisine": "indian",
+        "diet:vegetarian": "yes",
+        "name": "Honey Dew",
+        "opening_hours": "Mo-Su 07:00-21:00",
+        "phone": "+91 94607 89699"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4503528705,
+      "lat": 26.4927998,
+      "lon": 74.5565948,
+      "tags": {
+        "addr:street": "Behind High School, Keshav Nagar",
+        "name": "Keshav Palace",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4571339493,
+      "lat": 26.4851418,
+      "lon": 74.5666976,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "indian",
+        "diet:vegetarian": "yes",
+        "name": "Cafe Nature's Blessing",
+        "name:de": "Cafe Nature's Blessing"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4571339494,
+      "lat": 26.4895841,
+      "lon": 74.5549886,
+      "tags": {
+        "amenity": "fast_food",
+        "diet:vegetarian": "yes",
+        "name": "Ganga Restaurant (Laffa & Falafel)",
+        "name:de": "Ganga Restaurant (Laffa & Falafel)",
+        "name:en": "Ganga Restaurant (Laffa & Falafel)",
+        "name:hi": "Ganga Restaurant (Laffa & Falafel)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4793262223,
+      "lat": 26.4856722,
+      "lon": 74.5569728,
+      "tags": {
+        "name": "Raj Moon café guesthouse",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5076515099,
+      "lat": 26.4847755,
+      "lon": 74.5669937,
+      "tags": {
+        "addr:street": "Panch Kund Road",
+        "name": "Master Paradise",
+        "phone": "+911452773931",
+        "tourism": "hotel",
+        "website": "https://www.masterparadise.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5162503624,
+      "lat": 26.4827217,
+      "lon": 74.5471833,
+      "tags": {
+        "amenity": "restaurant",
+        "cuisine": "breakfast;tea;indian;local;coffee_shop",
+        "diet:vegetarian": "yes",
+        "name": "Base Camp Sandeep",
+        "phone": "+91 95296 40501"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5177308822,
+      "lat": 26.4901601,
+      "lon": 74.5567085,
+      "tags": {
+        "amenity": "restaurant",
+        "cuisine": "indian",
+        "diet:vegetarian": "yes",
+        "internet_access": "wlan",
+        "name": "Buddha Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5216467723,
+      "lat": 26.4900062,
+      "lon": 74.5564586,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "regional;international;breakfast;tea;local;coffee_shop;indian",
+        "diet:vegetarian": "yes",
+        "name": "Shiva Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5217433424,
+      "lat": 26.4875749,
+      "lon": 74.5503531,
+      "tags": {
+        "addr:street": "Brahma Temple Road",
+        "name": "मारवाड़ी मक्खनिया लस्सी",
+        "name:en": "Rose Lassi Stall",
+        "shop": "confectionery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5217592922,
+      "lat": 26.4901882,
+      "lon": 74.55692,
+      "tags": {
+        "addr:street": "Varah Ghat",
+        "amenity": "cafe",
+        "cuisine": "regional;breakfast;tea;local;coffee_shop;diner;indian",
+        "diet:vegetarian": "yes",
+        "internet_access": "wlan",
+        "name": "Murkh Vanar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5224609322,
+      "lat": 26.462251,
+      "lon": 74.6277571,
+      "tags": {
+        "amenity": "restaurant",
+        "cuisine": "regional;breakfast;tea;local;chinese;indian;curry",
+        "diet:vegetarian": "yes",
+        "name": "Roopmahal"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5235977522,
+      "lat": 26.4892845,
+      "lon": 74.5568431,
+      "tags": {
+        "amenity": "restaurant",
+        "cuisine": "regional;breakfast;tea;local;friture;chinese;indian;curry",
+        "diet:vegetarian": "yes",
+        "name": "Shri Maheshwari"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5240696531,
+      "lat": 26.4871539,
+      "lon": 74.560107,
+      "tags": {
+        "addr:street": "Pushkar Road",
+        "amenity": "restaurant",
+        "cuisine": "regional;breakfast;tea;indian;local;coffee_shop",
+        "diet:vegetarian": "yes",
+        "name": "श्री विनायक रेस्टोरेन्ट",
+        "name:en": "Shri Vinayak Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5243891422,
+      "lat": 26.4914538,
+      "lon": 74.5507624,
+      "tags": {
+        "check_date": "2025-01-31",
+        "name": "Hotel Poonam Pushkar",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5244053321,
+      "lat": 26.487146,
+      "lon": 74.5601489,
+      "tags": {
+        "addr:street": "Pushkar Road",
+        "amenity": "restaurant",
+        "cuisine": "regional;breakfast;tea;local;coffee_shop;indian;curry",
+        "diet:vegetarian": "yes",
+        "name": "श्री राम रेस्टेरोन्ट",
+        "name:en": "Shree Ram Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5251731924,
+      "lat": 26.490074,
+      "lon": 74.5564094,
+      "tags": {
+        "addr:street": "Varaha Ghat",
+        "internet_access": "wlan",
+        "name": "साई बाबा हावेली",
+        "name:en": "Sai Baba Haveli",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5262962127,
+      "lat": 26.4914942,
+      "lon": 74.550677,
+      "tags": {
+        "check_date": "2025-01-31",
+        "internet_access": "wlan",
+        "name": "Hotel Poonam Pushkar",
+        "name:en": "Hotel Poonam Pushkar",
+        "name:hi": "Hotel Poonam Pushkar",
+        "name:hu": "Hotel Poonam Pushkar",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5302869430,
+      "lat": 26.4807243,
+      "lon": 74.5232515,
+      "tags": {
+        "name": "Pushkar Resorts",
+        "name:en": "Pushkar Resorts",
+        "tourism": "hotel",
+        "website": "https://www.sewara.com/property/history-pushkar-resort"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5369738721,
+      "lat": 26.4820939,
+      "lon": 74.5628483,
+      "tags": {
+        "addr:city": "Pushkar",
+        "addr:postcode": "305022",
+        "addr:postcode_1": "305022",
+        "addr:street": "Vam Dev Road",
+        "email": "pushkarpineapple@gmail.com",
+        "internet_access": "wlan",
+        "name": "The Pineapple Express Hostel",
+        "opening_hours": "24/7",
+        "operator": "Martin Cullmann",
+        "phone": "+917300575722",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5421642422,
+      "lat": 26.4894458,
+      "lon": 74.5567516,
+      "tags": {
+        "amenity": "cafe",
+        "email": "meckeysadhnani@gmail.com",
+        "internet_access": "wlan",
+        "name": "Nayaran Café & Restaurant",
+        "phone": "9983052502"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5422073321,
+      "lat": 26.4893537,
+      "lon": 74.5558718,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Coffee Temple",
+        "opening_hours": "Mo-Su 09:00-20:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5439462988,
+      "lat": 26.4888174,
+      "lon": 74.5521669,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Out of the Blue"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5455890611,
+      "lat": 26.4860805,
+      "lon": 74.5566783,
+      "tags": {
+        "name": "Moon lake",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5524793221,
+      "lat": 26.4853816,
+      "lon": 74.5632787,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Old Peacock",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5912982490,
+      "lat": 26.4891297,
+      "lon": 74.5535039,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Raju Terrace Garden"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5914301085,
+      "lat": 26.4897692,
+      "lon": 74.5557485,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Energy Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6027995985,
+      "lat": 26.4876684,
+      "lon": 74.5489484,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Kami maa restaurant",
+        "name:en": "Karni maa restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6263838409,
+      "lat": 26.4568588,
+      "lon": 74.6277941,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Khawaja Moinuddin Chisti Dargah",
+        "name:hi": "अजमेर शरीफ़",
+        "religion": "muslim"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6341081685,
+      "lat": 26.4894701,
+      "lon": 74.5571219,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Funky Monkey"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6357613485,
+      "lat": 26.4902175,
+      "lon": 74.557351,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Lovely Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6372228186,
+      "lat": 26.5030298,
+      "lon": 74.5431792,
+      "tags": {
+        "addr:postcode": "305022",
+        "addr:street": "Nagour Road",
+        "amenity": "restaurant",
+        "cuisine": "chicken;indian",
+        "internet_access": "wlan",
+        "name": "RR Restaurant Hotel and Bar",
+        "name:pl": "RR Restauracja Hotel i Bar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6442441385,
+      "lat": 26.4877036,
+      "lon": 74.5492058,
+      "tags": {
+        "amenity": "fast_food",
+        "name": "Local restaurants"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6693390585,
+      "lat": 26.4880689,
+      "lon": 74.5525231,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "ब्रह्म घाट",
+        "name:en": "Brahma Ghat"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6700472304,
+      "lat": 26.4890896,
+      "lon": 74.5571363,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "टिबेटन रसोई",
+        "name:en": "Tibetan Kitchen"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6742123517,
+      "lat": 26.4842653,
+      "lon": 74.5674505,
+      "tags": {
+        "building": "hotel",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Brahma Horizon",
+        "stars": "4",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6975945585,
+      "lat": 26.4880373,
+      "lon": 74.5516357,
+      "tags": {
+        "addr:postcode": "305022",
+        "addr:street": "Brahma Temple Road",
+        "amenity": "restaurant",
+        "cuisine": "italian_pizza;regional;noodles;pancake;italian;sandwich;curry;coffee_shop;ice_cream;local;tea;chinese;pizza;burger;cake;pasta;international;breakfast;french;indian;grill",
+        "diet:vegan": "yes",
+        "email": "rajasthantour30@gmail.com",
+        "internet_access": "wlan",
+        "name": "Alka Restaurant & Pizzeria",
+        "opening_hours": "Mo-Su 08:00-22:00",
+        "operator": "Vikram Parashar",
+        "phone": "+919460091090"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7006171185,
+      "lat": 26.4878159,
+      "lon": 74.5514582,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Shiva Restaurant & Juice"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7006171285,
+      "lat": 26.4896162,
+      "lon": 74.5550675,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Pawan Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7227134185,
+      "lat": 26.4859413,
+      "lon": 74.5567608,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Old moon",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7360184578,
+      "lat": 26.4893198,
+      "lon": 74.5540367,
+      "tags": {
+        "addr:city": "Pushkar",
+        "addr:street": "बदी बस्ती",
+        "amenity": "restaurant",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Lake View",
+        "smoking": "separated",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7606593485,
+      "lat": 26.4873527,
+      "lon": 74.5488305,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "ब्रह्म मंदिर, पुष्कर",
+        "name:en": "Brahma Temple, Pushkar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8917777024,
+      "lat": 26.4664304,
+      "lon": 74.6055071,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Cafe Cave cc"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8917777035,
+      "lat": 26.4690013,
+      "lon": 74.6060024,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Siddhi Vinayak mandir",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8917798256,
+      "lat": 26.4671504,
+      "lon": 74.6059209,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Atlantica restaurant and hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8917807881,
+      "lat": 26.4695589,
+      "lon": 74.6068666,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Star Town Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8917811456,
+      "lat": 26.4675821,
+      "lon": 74.6062574,
+      "tags": {
+        "name": "Hotel Atlantica Ajmer",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8917813898,
+      "lat": 26.4663402,
+      "lon": 74.6058543,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Tamasha The cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8917822441,
+      "lat": 26.4665973,
+      "lon": 74.6015116,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Shree Ram Mandir",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8917822603,
+      "lat": 26.466997,
+      "lon": 74.6053008,
+      "tags": {
+        "amenity": "fast_food",
+        "name": "Balaji Fast Food & Pizza Point"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8917828297,
+      "lat": 26.4642982,
+      "lon": 74.6058949,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Shiv mandir Ambe Vihar",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8917839636,
+      "lat": 26.4690984,
+      "lon": 74.6061277,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Ptaachin Bal Veer Hanuman Mandir Dham",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10575927441,
+      "lat": 26.4902613,
+      "lon": 74.5575041,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Pink Floyd Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10575927541,
+      "lat": 26.4873923,
+      "lon": 74.5589327,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Shubham restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12314277663,
+      "lat": 26.4903409,
+      "lon": 74.5660439,
+      "tags": {
+        "name": "Jagat Palace Pushkar",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12635790201,
+      "lat": 26.4841714,
+      "lon": 74.5616195,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Prakriti Cafe by Ecolivinghomes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12669430847,
+      "lat": 26.4894672,
+      "lon": 74.5569389,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "महादेव मंदिर",
+        "name:en": "Mahadev temple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13257013001,
+      "lat": 26.4889401,
+      "lon": 74.5533149,
+      "tags": {
+        "addr:postcode": "305022",
+        "addr:street": "Chir Ghat",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop;sandwich",
+        "level": "2",
+        "name": "La Manjaare Café",
+        "name:hi": "ला मंजरी कैफे",
+        "opening_hours": "Mo-Su 09:30-23:00",
+        "phone": "095490 66204"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13609743573,
+      "lat": 26.4901701,
+      "lon": 74.5496543,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Pandit Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13612250834,
+      "lat": 26.4885724,
+      "lon": 74.5524968,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Day & Night Rooftop"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13612250894,
+      "lat": 26.4892215,
+      "lon": 74.5521333,
+      "tags": {
+        "name": "Ganpati Homestay",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13612250925,
+      "lat": 26.489334,
+      "lon": 74.5478805,
+      "tags": {
+        "name": "Holy Pushkar",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13612250938,
+      "lat": 26.4892454,
+      "lon": 74.5476303,
+      "tags": {
+        "name": "Sweets abd Nameen",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13612250939,
+      "lat": 26.489001,
+      "lon": 74.547347,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Massala King"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13612250940,
+      "lat": 26.4888066,
+      "lon": 74.5465926,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "New Manta"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13612250941,
+      "lat": 26.4883644,
+      "lon": 74.5452883,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Panghat"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13612250946,
+      "lat": 26.4874802,
+      "lon": 74.5447586,
+      "tags": {
+        "name": "Sterling Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13612250948,
+      "lat": 26.4845138,
+      "lon": 74.5476986,
+      "tags": {
+        "name": "Kanika Resort Garden",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614118321,
+      "lat": 26.4877855,
+      "lon": 74.5436204,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Mahal Hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614118329,
+      "lat": 26.4881934,
+      "lon": 74.5503929,
+      "tags": {
+        "name": "Nomad Nest Homestay",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614118330,
+      "lat": 26.4880712,
+      "lon": 74.5504374,
+      "tags": {
+        "name": "Hotel Neeland",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614118331,
+      "lat": 26.4878083,
+      "lon": 74.5502011,
+      "tags": {
+        "name": "GS Bhawan",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614118338,
+      "lat": 26.4869123,
+      "lon": 74.5501752,
+      "tags": {
+        "name": "Hotel signature town",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614118363,
+      "lat": 26.4865399,
+      "lon": 74.5509236,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Sand est restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614118364,
+      "lat": 26.4864069,
+      "lon": 74.5514484,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Divya Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614137119,
+      "lat": 26.4859697,
+      "lon": 74.5547372,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "mamasita Café"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614137132,
+      "lat": 26.4872822,
+      "lon": 74.5565163,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Sunset Café"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614190648,
+      "lat": 26.4899438,
+      "lon": 74.5557149,
+      "tags": {
+        "name": "Hotel Natraj",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614190649,
+      "lat": 26.4898568,
+      "lon": 74.5557288,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "The Dollars Café rooftop"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614190650,
+      "lat": 26.4899837,
+      "lon": 74.555856,
+      "tags": {
+        "name": "Hotel 1947",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614190656,
+      "lat": 26.4904048,
+      "lon": 74.5556178,
+      "tags": {
+        "name": "Vidhya Homestay",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614190661,
+      "lat": 26.4898972,
+      "lon": 74.5559565,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Radhey JI restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614190662,
+      "lat": 26.4899389,
+      "lon": 74.5562457,
+      "tags": {
+        "name": "Pawan's guesthouse",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614190663,
+      "lat": 26.4900351,
+      "lon": 74.5565229,
+      "tags": {
+        "name": "Shiva Guesthouse",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614190672,
+      "lat": 26.4901523,
+      "lon": 74.5575897,
+      "tags": {
+        "name": "Pink Floyds",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614190673,
+      "lat": 26.4900468,
+      "lon": 74.5573927,
+      "tags": {
+        "name": "Nest & Rest",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614661705,
+      "lat": 26.4881187,
+      "lon": 74.557219,
+      "tags": {
+        "name": "Chotus French Bakery",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614661724,
+      "lat": 26.4875211,
+      "lon": 74.5582284,
+      "tags": {
+        "name": "Hotel OM",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13614661725,
+      "lat": 26.4875074,
+      "lon": 74.5583649,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Sanskar restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13617355568,
+      "lat": 26.4909335,
+      "lon": 74.5540833,
+      "tags": {
+        "name": "Hotel GP Palace",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13617355571,
+      "lat": 26.4907631,
+      "lon": 74.5542387,
+      "tags": {
+        "name": "Hotel Ambey palace",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13617355584,
+      "lat": 26.4925626,
+      "lon": 74.5546831,
+      "tags": {
+        "name": "Maharaja Guesthouse",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13617369508,
+      "lat": 26.4924815,
+      "lon": 74.5520252,
+      "tags": {
+        "name": "hotel modi palace",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13617369509,
+      "lat": 26.4923715,
+      "lon": 74.5522783,
+      "tags": {
+        "name": "Hotel kamal",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13618205468,
+      "lat": 26.4835708,
+      "lon": 74.5450367,
+      "tags": {
+        "name": "Rawai hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14323910259,
+      "lat": 26.5005122,
+      "lon": 74.5484403,
+      "tags": {
+        "name": "Bamboo Saa Mulberry Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14380457601,
+      "lat": 26.4919366,
+      "lon": 74.5791093,
+      "tags": {
+        "name": "Deer's",
+        "tourism": "zoo"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14380828301,
+      "lat": 26.4805286,
+      "lon": 74.5617045,
+      "tags": {
+        "name": "Moustache",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14383576601,
+      "lat": 26.4819223,
+      "lon": 74.5621337,
+      "tags": {
+        "name": "New Golden Haveli",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14390564401,
+      "lat": 26.4883011,
+      "lon": 74.5569252,
+      "tags": {
+        "amenity": "food_court",
+        "name": "AmigoMango"
+      }
+    },
+    {
+      "type": "way",
+      "id": 319619324,
+      "center": {
+        "lat": 26.4562934,
+        "lon": 74.6278467
+      },
+      "tags": {
+        "addr:city": "Ajmer",
+        "addr:housenumber": "Ajmer, Rajasthan",
+        "addr:postcode": "305001",
+        "amenity": "place_of_worship",
+        "denomination": "sunni",
+        "name": "Dargah-e-Khawaja Garib Nawaz Hazrat Moinuddin Chishti (RAH) - Ajmer Sharif",
+        "name:bn": "দরগাহ-ই-খাজা গরীব নওয়াজ হযরত মঈনুদ্দিন চিশতি (রাঃ) - আজমীর শরীফ",
+        "religion": "muslim",
+        "tomb": "yes",
+        "wikidata": "Q741545",
+        "wikipedia": "en:Moinuddin_Chishti"
+      }
+    },
+    {
+      "type": "way",
+      "id": 436899014,
+      "center": {
+        "lat": 26.4902229,
+        "lon": 74.5549122
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Old Rangji Temple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 436903132,
+      "center": {
+        "lat": 26.4861695,
+        "lon": 74.5514374
+      },
+      "tags": {
+        "building": "yes",
+        "name": "Pushkar Dream",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "way",
+      "id": 436916159,
+      "center": {
+        "lat": 26.4890734,
+        "lon": 74.5497414
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Shri Yademantha",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 436916169,
+      "center": {
+        "lat": 26.4889348,
+        "lon": 74.549215
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Shri Lashmi Narayam",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 436917596,
+      "center": {
+        "lat": 26.4871826,
+        "lon": 74.5517181
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Shri Girdhar Gopala",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 436924395,
+      "center": {
+        "lat": 26.4882539,
+        "lon": 74.5495464
+      },
+      "tags": {
+        "building": "yes",
+        "name": "Hotel Krishna Villa",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "way",
+      "id": 437247948,
+      "center": {
+        "lat": 26.4869878,
+        "lon": 74.5594542
+      },
+      "tags": {
+        "addr:city": "Pushkar",
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Nanak Dev Ji Gurudwara",
+        "name:en": "Gurudwara",
+        "religion": "sikh"
+      }
+    },
+    {
+      "type": "way",
+      "id": 437247958,
+      "center": {
+        "lat": 26.4881748,
+        "lon": 74.5587288
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Naya Rangji Temple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 437262313,
+      "center": {
+        "lat": 26.485598,
+        "lon": 74.5526049
+      },
+      "tags": {
+        "building": "yes",
+        "name": "Hotel Kotak Kunj Heritage",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 437267136,
+      "center": {
+        "lat": 26.487663,
+        "lon": 74.5501316
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "temple",
+        "name": "Shri Narsingh Temple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 437300632,
+      "center": {
+        "lat": 26.489442,
+        "lon": 74.5552507
+      },
+      "tags": {
+        "amenity": "restaurant",
+        "building": "yes",
+        "name": "Mama Restaurant rooftop"
+      }
+    },
+    {
+      "type": "way",
+      "id": 437302827,
+      "center": {
+        "lat": 26.4869429,
+        "lon": 74.5564935
+      },
+      "tags": {
+        "building": "yes",
+        "name": "Sarovar",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 437326142,
+      "center": {
+        "lat": 26.4910134,
+        "lon": 74.5507708
+      },
+      "tags": {
+        "building": "yes",
+        "name": "Suri Guest House",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 437351974,
+      "center": {
+        "lat": 26.4906658,
+        "lon": 74.5499676
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Ganga Maiya Mandir",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 437357242,
+      "center": {
+        "lat": 26.4925196,
+        "lon": 74.5542844
+      },
+      "tags": {
+        "building": "yes",
+        "name": "Hotel Shivam",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 437529661,
+      "center": {
+        "lat": 26.4859821,
+        "lon": 74.5460571
+      },
+      "tags": {
+        "addr:city": "Pushkar",
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Savitri Temple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 438293492,
+      "center": {
+        "lat": 26.4873394,
+        "lon": 74.5489297
+      },
+      "tags": {
+        "addr:city": "Pushkar",
+        "addr:street": "Brahma Temple Road",
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Brahma Temple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 462253969,
+      "center": {
+        "lat": 26.4750092,
+        "lon": 74.5399279
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Savitri Temple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 540643667,
+      "center": {
+        "lat": 26.4963717,
+        "lon": 74.5542556
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Pap Mochani Temple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 540644837,
+      "center": {
+        "lat": 26.4905995,
+        "lon": 74.5577153
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Varaha Temple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 544956881,
+      "center": {
+        "lat": 26.4892822,
+        "lon": 74.5463177
+      },
+      "tags": {
+        "addr:city": "Pushkar",
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Kali Temple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 641877932,
+      "center": {
+        "lat": 26.4685935,
+        "lon": 74.63149
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Subash Bagh"
+      }
+    },
+    {
+      "type": "way",
+      "id": 689306064,
+      "center": {
+        "lat": 26.5369805,
+        "lon": 74.500168
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Club Area",
+        "operator": "The Resort Farms Pushkar"
+      }
+    },
+    {
+      "type": "way",
+      "id": 964101460,
+      "center": {
+        "lat": 26.4687435,
+        "lon": 74.6033441
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Gyan Vihar Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 964101502,
+      "center": {
+        "lat": 26.4699199,
+        "lon": 74.6043808
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "B.K. Kaul Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1033184823,
+      "center": {
+        "lat": 26.4816523,
+        "lon": 74.5321526
+      },
+      "tags": {
+        "addr:city": "Pushkar",
+        "addr:housenumber": "123",
+        "addr:postcode": "305022",
+        "addr:street": "Motisar Road",
+        "area": "yes",
+        "name": "Maharaja Surajmal Desert Ground",
+        "name:hi": "महाराजा सूरजमल डेजर्ट ग्राउंड",
+        "name:ur": "مہاراجہ سورجمل صحرائی میدان",
+        "operator": "PMN India",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1167671004,
+      "center": {
+        "lat": 26.4825425,
+        "lon": 74.5466786
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "house",
+        "name": "Santoshi Mata Mandir",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1484644450,
+      "center": {
+        "lat": 26.4884068,
+        "lon": 74.5491121
+      },
+      "tags": {
+        "building": "yes",
+        "name": "Kohti Pushkar Heritage Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1484889089,
+      "center": {
+        "lat": 26.4867373,
+        "lon": 74.5505026
+      },
+      "tags": {
+        "building": "yes",
+        "name": "Hotel",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1485321239,
+      "center": {
+        "lat": 26.4916168,
+        "lon": 74.5538805
+      },
+      "tags": {
+        "building": "yes",
+        "name": "Hotel Komal Inn",
+        "tourism": "guest_house"
+      }
+    }
+  ]
+}

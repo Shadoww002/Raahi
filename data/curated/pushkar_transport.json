@@ -1,0 +1,181 @@
+{
+  "city_id": "pushkar",
+  "meta": {
+    "description": "Curated intercity transport estimates to Pushkar (via Ajmer rail gateway & road links). Owner-editable; all prices and durations are estimates.",
+    "last_curated": "2026-11-28"
+  },
+  "arrival_hubs": [
+    {
+      "hub_id": "ajmer-junction",
+      "name": "Ajmer Junction Railway Station (AII)",
+      "mode": "train",
+      "area": "Ajmer Gateway (~14 km over Nag Pahar)",
+      "distance_to_center_km": 14.0,
+      "last_mile_note": "25–30 min cab/auto/shuttle bus up the scenic Nag Pahar ghat road into Pushkar."
+    },
+    {
+      "hub_id": "kishangarh-jaipur-air",
+      "name": "Kishangarh Airport (KQH) / Jaipur Airport (JAI)",
+      "mode": "flight",
+      "area": "Kishangarh (~40 km) / Jaipur (~145 km)",
+      "distance_to_center_km": 40.0,
+      "last_mile_note": "KQH sits ~45–60 min east via NH-8; JAI offers far more flights with a 2.5–3h cab ride."
+    },
+    {
+      "hub_id": "pushkar-marwar-bus",
+      "name": "Pushkar Marwar Bus Stand",
+      "mode": "bus",
+      "area": "Pushkar Lake & Ghats",
+      "distance_to_center_km": 0.9,
+      "last_mile_note": "Frequent shuttle buses to Ajmer every ~20 minutes and walking/auto access to ghats."
+    }
+  ],
+  "origins": [
+    {
+      "origin_id": "jaipur",
+      "origin_name": "Jaipur",
+      "distance_km": 145,
+      "options": [
+        {
+          "option_id": "pus-jp-train-ajmer",
+          "mode": "train",
+          "sub_mode": "train_express",
+          "title": "Shatabdi / Vande Bharat to Ajmer + Shuttle Cab",
+          "operator_hint": "Indian Railways (JP → AII) + 30 min cab/bus",
+          "budget_tier": "budget",
+          "pricing_unit": "per_person",
+          "price_min_inr": 250,
+          "price_max_inr": 950,
+          "duration_hours": 2.5,
+          "door_to_door_hours": 3.4,
+          "comfort_rating": 4.4,
+          "safety_rating": 4.7,
+          "season_scores": { "any": 0.94, "winter": 0.92, "summer": 0.95, "monsoon": 0.9, "post_monsoon": 0.96 },
+          "season_note": "Fastest and smoothest weekend hop from Jaipur.",
+          "booking_label": "Search trains on IRCTC",
+          "deep_link": "https://www.irctc.co.in/nget/train-search",
+          "secondary_label": "",
+          "secondary_link": "",
+          "source": "curated:raahi",
+          "verified": false,
+          "last_verified_date": "",
+          "confidence": "high"
+        },
+        {
+          "option_id": "pus-jp-car",
+          "mode": "car",
+          "sub_mode": "car_highway",
+          "title": "Private Cab via NH-48 (Jaipur–Kishangarh)",
+          "operator_hint": "2.5–3h six-lane expressway drive",
+          "budget_tier": "mid",
+          "pricing_unit": "per_vehicle",
+          "price_min_inr": 2400,
+          "price_max_inr": 4200,
+          "duration_hours": 2.75,
+          "door_to_door_hours": 3.0,
+          "comfort_rating": 4.6,
+          "safety_rating": 4.5,
+          "season_scores": { "any": 0.9, "winter": 0.88, "summer": 0.9, "monsoon": 0.84, "post_monsoon": 0.94 },
+          "season_note": "Direct door-to-door ride with zero station transfers.",
+          "booking_label": "Preview route on OpenStreetMap",
+          "deep_link": "https://www.openstreetmap.org/directions?from=26.9124,75.7873&to=26.4899,74.5511",
+          "secondary_label": "",
+          "secondary_link": "",
+          "source": "curated:raahi",
+          "verified": false,
+          "last_verified_date": "",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "origin_id": "delhi",
+      "origin_name": "Delhi NCR",
+      "distance_km": 415,
+      "options": [
+        {
+          "option_id": "pus-del-train",
+          "mode": "train",
+          "sub_mode": "train_express",
+          "title": "Ajmer Shatabdi / Vande Bharat + Nag Pahar Transfer",
+          "operator_hint": "Indian Railways (NDLS / DEE → AII) + 30 min cab",
+          "budget_tier": "mid",
+          "pricing_unit": "per_person",
+          "price_min_inr": 500,
+          "price_max_inr": 1900,
+          "duration_hours": 6.8,
+          "door_to_door_hours": 7.9,
+          "comfort_rating": 4.5,
+          "safety_rating": 4.7,
+          "season_scores": { "any": 0.91, "winter": 0.86, "summer": 0.94, "monsoon": 0.9, "post_monsoon": 0.94 },
+          "season_note": "Very comfortable AC daytime train right to nearby Ajmer Junction.",
+          "booking_label": "Search trains on IRCTC",
+          "deep_link": "https://www.irctc.co.in/nget/train-search",
+          "secondary_label": "",
+          "secondary_link": "",
+          "source": "curated:raahi",
+          "verified": false,
+          "last_verified_date": "",
+          "confidence": "high"
+        },
+        {
+          "option_id": "pus-del-bus",
+          "mode": "bus",
+          "sub_mode": "bus_ac",
+          "title": "Direct RSRTC / Private Volvo Coach to Ajmer/Pushkar",
+          "operator_hint": "Highway AC Coach (~8h)",
+          "budget_tier": "budget",
+          "pricing_unit": "per_person",
+          "price_min_inr": 650,
+          "price_max_inr": 1300,
+          "duration_hours": 8.0,
+          "door_to_door_hours": 8.8,
+          "comfort_rating": 3.7,
+          "safety_rating": 4.1,
+          "season_scores": { "any": 0.84, "winter": 0.82, "summer": 0.8, "monsoon": 0.78, "post_monsoon": 0.88 },
+          "season_note": "Frequent NH-48 coaches stopping at Ajmer / Pushkar bypass.",
+          "booking_label": "Book on RSRTC",
+          "deep_link": "https://rsrtconline.rajasthan.gov.in/",
+          "secondary_label": "",
+          "secondary_link": "",
+          "source": "curated:raahi",
+          "verified": false,
+          "last_verified_date": "",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "origin_id": "ahmedabad",
+      "origin_name": "Ahmedabad",
+      "distance_km": 540,
+      "options": [
+        {
+          "option_id": "pus-amd-train",
+          "mode": "train",
+          "sub_mode": "train_express",
+          "title": "Ashram / Yoga Express to Ajmer + Local Cab",
+          "operator_hint": "Indian Railways (ADI → AII) + 30 min cab",
+          "budget_tier": "mid",
+          "pricing_unit": "per_person",
+          "price_min_inr": 400,
+          "price_max_inr": 1900,
+          "duration_hours": 9.0,
+          "door_to_door_hours": 10.0,
+          "comfort_rating": 4.2,
+          "safety_rating": 4.6,
+          "season_scores": { "any": 0.9, "winter": 0.9, "summer": 0.9, "monsoon": 0.86, "post_monsoon": 0.93 },
+          "season_note": "Convenient overnight rail via Abu Road and Marwar.",
+          "booking_label": "Search trains on IRCTC",
+          "deep_link": "https://www.irctc.co.in/nget/train-search",
+          "secondary_label": "",
+          "secondary_link": "",
+          "source": "curated:raahi",
+          "verified": false,
+          "last_verified_date": "",
+          "confidence": "medium"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "city_id": "pushkar",
+  "meta": {
+    "description": "Curated emergency helplines, Pushkar cautions, and common tourist warnings. Owner-editable; every item tracks provenance and verification.",
+    "last_curated": "2026-11-28"
+  },
+  "emergency_numbers": [
+    {
+      "id": "pus-emg-112",
+      "label": "All-in-One Emergency Helpline (ERSS)",
+      "number": "112",
+      "description": "National single emergency number for Police, Ambulance, and Fire across Pushkar & Ajmer district.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "pus-emg-100",
+      "label": "Police Control Room (Ajmer / Pushkar)",
+      "number": "100",
+      "description": "Direct police response for urgent local incidents.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "pus-emg-108",
+      "label": "Medical Emergency / Ambulance",
+      "number": "108",
+      "description": "Emergency medical ambulance across Pushkar valley and Ajmer hospitals.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "pus-emg-1091",
+      "label": "Women's Safety Helpline",
+      "number": "1091",
+      "description": "Dedicated Rajasthan support line for women travelers.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "medium"
+    },
+    {
+      "id": "pus-emg-1363",
+      "label": "Tourist Helpline (24x7)",
+      "number": "1363",
+      "description": "Multilingual India Tourism visitor helpline.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "medium"
+    }
+  ],
+  "area_cautions": [
+    {
+      "id": "pus-caution-ghats",
+      "area": "Pushkar Lake & Ghats",
+      "severity": "moderate",
+      "best_hours_note": "Morning or evening aarti; watch wet marble steps",
+      "summary": "Slick lakeside marble steps, monkeys near Brahma/Gau Ghats, and persistent informal blessing touts.",
+      "advice": "Leave shoes only with staffed stalls outside official gates and step slowly near wet lakeside steps.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "pus-caution-savitri",
+      "area": "Savitri Hill & South",
+      "severity": "low",
+      "best_hours_note": "Visit around sunrise or daytime; avoid lone walks on back hill trails after dusk",
+      "summary": "Steep stone hill staircase + occasional langur/macaque monkeys carrying off open snacks.",
+      "advice": "Carry closed water bottles inside a backpack and return before dark or use the ropeway.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "medium"
+    }
+  ],
+  "scam_warnings": [
+    {
+      "id": "pus-scam-puja-donation",
+      "title": "Pressured 'Lake Puja / Red Thread' Cash Demand",
+      "risk_level": "high",
+      "where_common": "Around Gau Ghat, Varaha Ghat, and Brahma Temple approaches",
+      "how_it_works": "Someone hands you free flower petals and ties a red thread ('Pushkar passport'), then demands ₹500–₹2,000 per family member in cash.",
+      "how_to_avoid": "Firmly keep hands folded or decline unsolicited flowers upfront; only visit official temple sanctum desks if you want a traditional ritual.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "pus-scam-shoe-fee",
+      "title": "Informal Shoe-Minding Overcharges Outside Temples",
+      "risk_level": "low",
+      "where_common": "Main Brahma Temple market alley",
+      "how_it_works": "Shopkeepers offer 'free' shoe storage while quoting inflated souvenir prices or surprise fees on pickup.",
+      "how_to_avoid": "Use official temple locker counters or carry a light tote bag inside a backpack.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "city_id": "pushkar",
+  "display_name": "Pushkar",
+  "tagline": "Sacred Lake · Ghats, Brahma Temple & Aravalli hills",
+  "state": "Rajasthan",
+  "country": "India",
+  "currency": "INR",
+  "center": {
+    "lat": 26.4899,
+    "lon": 74.5511
+  },
+  "bbox": {
+    "south": 26.44,
+    "west": 74.5,
+    "north": 26.54,
+    "east": 74.63
+  },
+  "places_csv": "data/pushkar_places.csv",
+  "raw_overpass_json": "data/raw/pushkar_overpass.json",
+  "verify_md": "data/VERIFY_ME_PUSHKAR.md",
+  "curated_tips_json": "data/curated/pushkar_tips.json",
+  "curated_transport_json": "data/curated/pushkar_transport.json",
+  "curated_safety_json": "data/curated/pushkar_safety.json",
+  "curated_media_json": "data/curated/pushkar_media.json",
+  "default_area": "Pushkar Valley",
+  "min_places_threshold": 75,
+  "zones": [
+    {
+      "name": "Pushkar Lake & Ghats",
+      "lat": 26.4875,
+      "lon": 74.554,
+      "radius_km": 1.2,
+      "aliases": ["ghat", "varaha", "gau ghat", "jaipur ghat", "sarovar", "lake", "sadar bazar"],
+      "vibe_note": "52 sacred bathing ghats, evening aarti, and colorful bazaar lane"
+    },
+    {
+      "name": "Brahma Temple & West",
+      "lat": 26.4876,
+      "lon": 74.547,
+      "radius_km": 1.5,
+      "aliases": ["brahma", "choti basti", "badi basti", "panchkund"],
+      "vibe_note": "Historic Jagatpita Brahma Mandir, cozy cafes, and backpacker lanes"
+    },
+    {
+      "name": "Savitri Hill & South",
+      "lat": 26.481,
+      "lon": 74.539,
+      "radius_km": 2.2,
+      "aliases": ["savitri", "ratnagiri", "gayatri", "ropeway", "south pushkar"],
+      "vibe_note": "Sunrise hilltop temple, ropeway viewpoints, and desert edge trails"
+    },
+    {
+      "name": "Rose Farms & East Valley",
+      "lat": 26.498,
+      "lon": 74.568,
+      "radius_km": 3.5,
+      "aliases": ["budha pushkar", "gura", "mela ground", "ajmer road", "foysagar", "ana sagar"],
+      "vibe_note": "Quiet resort gardens, desert rose farms, and scenic valley edge"
+    }
+  ]
+}

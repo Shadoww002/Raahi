@@ -1,0 +1,4396 @@
+{
+  "city_id": "jodhpur",
+  "fetched_at_utc": "2026-11-28T17:50:19.688889+00:00",
+  "endpoint_used": "https://overpass.openstreetmap.fr/api/interpreter",
+  "bbox": {
+    "south": 26.18,
+    "west": 72.93,
+    "north": 26.38,
+    "east": 73.12
+  },
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-28T17:48:50Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "element_count": 351,
+  "elements": [
+    {
+      "type": "node",
+      "id": 354966708,
+      "lat": 26.2807207,
+      "lon": 73.0477046,
+      "tags": {
+        "name": "Umaid Bhawan Palace",
+        "tourism": "museum"
+      }
+    },
+    {
+      "type": "node",
+      "id": 354966725,
+      "lat": 26.2961974,
+      "lon": 73.0170606,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Chamuda DeviTemple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 354966730,
+      "lat": 26.2991338,
+      "lon": 73.0191599,
+      "tags": {
+        "name": "Moti Mahal",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "type": "node",
+      "id": 355025171,
+      "lat": 26.2880849,
+      "lon": 73.0219991,
+      "tags": {
+        "historic": "ruins",
+        "name": "City Wall"
+      }
+    },
+    {
+      "type": "node",
+      "id": 355028996,
+      "lat": 26.2918318,
+      "lon": 73.032263,
+      "tags": {
+        "name": "सरदार राजकीय संग्रहालय",
+        "name:en": "Sardar Government Museum",
+        "tourism": "museum"
+      }
+    },
+    {
+      "type": "node",
+      "id": 746494643,
+      "lat": 26.2975592,
+      "lon": 73.0227651,
+      "tags": {
+        "addr:postcode": "342001",
+        "internet_access": "wlan",
+        "name": "RAAS",
+        "phone": "+912912636455",
+        "stars": "5",
+        "tourism": "hotel",
+        "website": "http://www.raasjodhpur.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1296889403,
+      "lat": 26.265058,
+      "lon": 73.0348305,
+      "tags": {
+        "name": "Newtons Manor",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1296898944,
+      "lat": 26.2617015,
+      "lon": 73.0364791,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Gregorios",
+        "religion": "christian"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1296898949,
+      "lat": 26.2645322,
+      "lon": 73.0349878,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:country": "IN",
+        "addr:housenumber": "78",
+        "addr:postcode": "342001",
+        "addr:street": "Sardar Club Scheme",
+        "internet_access:fee": "yes",
+        "name": "Heena Guest House | हीना गेस्ट हाउस | पुरी जी री ढाणी",
+        "operator": "Yogesh Puri",
+        "rooms": "20",
+        "smoking": "yes",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1296898950,
+      "lat": 26.2644226,
+      "lon": 73.0351712,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Mandir",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1326894471,
+      "lat": 26.2863,
+      "lon": 73.02283,
+      "tags": {
+        "name": "Govind",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1952801835,
+      "lat": 26.2956273,
+      "lon": 73.0151153,
+      "tags": {
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Singhvi's Haveli",
+        "phone": "*91-291-2624293",
+        "tourism": "guest_house",
+        "website": "https://www.singhvihaveli.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1997275923,
+      "lat": 26.2954253,
+      "lon": 73.0214453,
+      "tags": {
+        "name": "Heaven Guest House",
+        "phone": "91 2912639283",
+        "tourism": "guest_house",
+        "website": "www.heavenguesthousenisha.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2001309130,
+      "lat": 26.2927321,
+      "lon": 73.0210161,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Blue House",
+        "name:ur": "بلیو ہاؤس",
+        "phone": "912912621396",
+        "tourism": "guest_house",
+        "website": "https://www.bluehousejodhpur.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2008637312,
+      "lat": 26.2998093,
+      "lon": 73.020549,
+      "tags": {
+        "name": "City View",
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2008637322,
+      "lat": 26.2962429,
+      "lon": 73.0227387,
+      "tags": {
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Hotel Shivam",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2208339229,
+      "lat": 26.2621259,
+      "lon": 73.0038552,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Krishna Softee & Softee"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2328792517,
+      "lat": 26.2939551,
+      "lon": 73.0390841,
+      "tags": {
+        "name": "Mapple Abhay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2328793642,
+      "lat": 26.2962389,
+      "lon": 73.0412349,
+      "tags": {
+        "name": "Vishnoi Hostal paota",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2328793681,
+      "lat": 26.296768,
+      "lon": 73.0432626,
+      "tags": {
+        "name": "Hanuwant Hostel",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2377236245,
+      "lat": 26.2965844,
+      "lon": 73.0223691,
+      "tags": {
+        "name": "Gopal",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2377236247,
+      "lat": 26.2966949,
+      "lon": 73.0225539,
+      "tags": {
+        "name": "Sunrise",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2567537563,
+      "lat": 26.2659998,
+      "lon": 73.0057315,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Krishna temple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2592750324,
+      "lat": 26.2965755,
+      "lon": 73.0225174,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Jhankar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2595261572,
+      "lat": 26.2962017,
+      "lon": 73.0240979,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Sheesh Mahal"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2595261573,
+      "lat": 26.2964113,
+      "lon": 73.0240235,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Indique"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2688046087,
+      "lat": 26.2968396,
+      "lon": 73.0240767,
+      "tags": {
+        "name": "गुलाब सागर यहाँ से देखें",
+        "name:en": "Gulab Sagar viewpoint",
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2688072308,
+      "lat": 26.2892262,
+      "lon": 73.0286876,
+      "tags": {
+        "amenity": "fast_food",
+        "brand": "McDonald's",
+        "brand:pa": "ਮੈਕਡੋਨਲਡ’ਜ਼",
+        "brand:ur": "مکڈونلڈز",
+        "brand:wikidata": "Q38076",
+        "brand:wikipedia:pa": "ਮੈਕਡੋਨਲਡ’ਜ਼",
+        "brand:wikipedia:ur": "مکڈونلڈز",
+        "cuisine": "burger",
+        "name": "McDonald's",
+        "name:pa": "ਮੈਕਡੋਨਲਡ’ਜ਼",
+        "name:ur": "مکڈونلڈز",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2803462738,
+      "lat": 26.296515,
+      "lon": 73.0239782,
+      "tags": {
+        "email": "info@haveliinnpal.com",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Haveli Inn Pal",
+        "phone": "+91-9828077510",
+        "tourism": "hotel",
+        "website": "https://haveliinnpal.com/index.php",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2932295889,
+      "lat": 26.3060629,
+      "lon": 73.0572641,
+      "tags": {
+        "addr:city": "jodhpur",
+        "addr:street": "Paota C Road",
+        "amenity": "restaurant",
+        "cuisine": "pizza",
+        "name": "marwar residency"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2933702449,
+      "lat": 26.2952963,
+      "lon": 73.0391636,
+      "tags": {
+        "addr:street": "Paota se Paota B Road",
+        "name": "Mapple Abhay",
+        "smoking": "no",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2936450709,
+      "lat": 26.2177467,
+      "lon": 73.0203772,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:housenumber": "54",
+        "addr:place": "Madan Singh Arya Nagar",
+        "addr:postcode": "342005",
+        "name": "Kissan Boys Hostel",
+        "operator": "Manvendra Singh Rathore (Wadiya)",
+        "smoking": "no",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2936470871,
+      "lat": 26.2495008,
+      "lon": 73.0179676,
+      "tags": {
+        "addr:city": "jodhpur",
+        "addr:postcode": "34201",
+        "addr:street": "Jai nayain vyas university",
+        "name": "SLA HOSTEL",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2940139472,
+      "lat": 26.2662293,
+      "lon": 73.0382936,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:postcode": "342011",
+        "addr:street": "Paanch Batti",
+        "name": "Hotel Rajputana",
+        "operator": "international",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3007195499,
+      "lat": 26.2642665,
+      "lon": 73.0403819,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:housenumber": "A-67 2nd Floor",
+        "addr:postcode": "342011",
+        "addr:street": "Sir Pratap Colony, Main Airport Road, Ratanada",
+        "name": "Zostel Jodhpur",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3125232141,
+      "lat": 26.2735014,
+      "lon": 72.9874403,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:housenumber": "in maulana azad campus",
+        "addr:postcode": "342001",
+        "addr:street": "PAL LINK ROAD KAMLA NEHRU NAGAR JODHPUR",
+        "internet_access": "yes",
+        "name": "Boys Hostel;Barktullah khan hostal",
+        "operator": "College hostel;MARWAD MUSLIM WELFAR SOCAITY JODHPUR",
+        "smoking": "no",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3125299253,
+      "lat": 26.2752384,
+      "lon": 72.9868759,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:housenumber": "near maulana azad university",
+        "amenity": "place_of_worship",
+        "denomination": "hinduism",
+        "name": "Juna Khedapati Temple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3125466501,
+      "lat": 26.2709951,
+      "lon": 72.9926987,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:postcode": "342001",
+        "addr:street": "Masuriya Hills,Dalle Khan Ki Chakki,",
+        "amenity": "place_of_worship",
+        "denomination": "All_Communities",
+        "name": "Baba Ramdev Temple | बाबा रामदेव मंदिर । गुरू बालीनाथ समाधी स्थल",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3127063739,
+      "lat": 26.2642193,
+      "lon": 72.9869039,
+      "tags": {
+        "leisure": "garden",
+        "name": "Sisodia Garden"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3209386500,
+      "lat": 26.2957111,
+      "lon": 73.0213167,
+      "tags": {
+        "name": "Hotel Sarvar",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3282021036,
+      "lat": 26.2817132,
+      "lon": 73.0378539,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:postcode": "342011",
+        "amenity": "restaurant",
+        "name": "On the Rocks",
+        "phone": "+91 98 29 810376"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3282021037,
+      "lat": 26.2829622,
+      "lon": 73.0376703,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:postcode": "342006",
+        "addr:street": "Circuit House Road",
+        "name": "Ajit Bhawan",
+        "phone": "+91 291 2513333",
+        "tourism": "hotel",
+        "website": "https://www.ajitbhawan.com/ajit-bhawan/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3285525727,
+      "lat": 26.2748336,
+      "lon": 73.0391737,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:postcode": "342001",
+        "addr:street": "Ratanada Street",
+        "amenity": "place_of_worship",
+        "name": "Ganesh Temple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3343560684,
+      "lat": 26.3014777,
+      "lon": 73.0601261,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "RadhaKrishna Temple"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3349879183,
+      "lat": 26.302015,
+      "lon": 73.0427146,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Hanuman mandir"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3359170735,
+      "lat": 26.2692117,
+      "lon": 73.0429115,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "BABA  RAMDEV TEMPLE"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3476095719,
+      "lat": 26.2944201,
+      "lon": 73.0245241,
+      "tags": {
+        "amenity": "restaurant",
+        "cuisine": "regional",
+        "name": "Mishrilala Sweets and Lassi"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3476095728,
+      "lat": 26.2940734,
+      "lon": 73.0196151,
+      "tags": {
+        "addr:postcode": "342002",
+        "addr:street": "Katla Ka Chowk, Katla Bazaar",
+        "amenity": "place_of_worship",
+        "name": "Achalnath Ji Temple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3476098655,
+      "lat": 26.2934386,
+      "lon": 73.019878,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:postcode": "342002",
+        "addr:street": "Katla Chowk, Katla Bazar",
+        "amenity": "place_of_worship",
+        "name": "Kunj Bihari Ji Temple",
+        "name:hi": "जय श्री कुंज बिहारी सा",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3476130395,
+      "lat": 26.2937794,
+      "lon": 73.0242029,
+      "tags": {
+        "amenity": "restaurant",
+        "cuisine": "regional",
+        "name": "Shahi Samosa"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3596434826,
+      "lat": 26.2816398,
+      "lon": 73.014508,
+      "tags": {
+        "addr:city": "jodhpur",
+        "addr:postcode": "342001",
+        "addr:street": "Sardarpura",
+        "amenity": "place_of_worship",
+        "name": "Jabreshwar Mahadev Mandir",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3616998420,
+      "lat": 26.2871638,
+      "lon": 73.0345048,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "college canteen"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3624613138,
+      "lat": 26.2786743,
+      "lon": 73.0154141,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:postcode": "342001",
+        "amenity": "place_of_worship",
+        "name": "Bheru Bagh",
+        "religion": "jain"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3624626504,
+      "lat": 26.2778555,
+      "lon": 73.0156122,
+      "tags": {
+        "name": "Oswal boys hostel",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3685028732,
+      "lat": 26.2809449,
+      "lon": 73.0470149,
+      "tags": {
+        "check_date": "2026-08-14",
+        "name": "Umaid Bhawan Palace",
+        "stars": "5",
+        "tourism": "hotel",
+        "website": "https://www.tajhotels.com/en-in/hotels/umaid-bhawan-palace-jodhpur"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3725754565,
+      "lat": 26.2755449,
+      "lon": 73.0078391,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Gypsy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3725754567,
+      "lat": 26.2754916,
+      "lon": 73.0078092,
+      "tags": {
+        "name": "Jodhpur Sweets",
+        "shop": "confectionery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3725755357,
+      "lat": 26.2756826,
+      "lon": 73.0078334,
+      "tags": {
+        "name": "15 A.D",
+        "shop": "confectionery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3726083514,
+      "lat": 26.2798841,
+      "lon": 73.0305734,
+      "tags": {
+        "name": "Fern Residency",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3736991359,
+      "lat": 26.2771952,
+      "lon": 73.0445396,
+      "tags": {
+        "addr:street": "The Umaid Hills, Circuit House Road, Jodhpur 342006",
+        "amenity": "restaurant",
+        "name": "Hanwant Mahal",
+        "opening_hours": "Mo-Su 11:00-23:00",
+        "phone": "+919829066688",
+        "website": "www.hanwantmahal.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3800362063,
+      "lat": 26.2941147,
+      "lon": 73.0166084,
+      "tags": {
+        "name": "Shahi Guest House",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3800534710,
+      "lat": 26.294843,
+      "lon": 73.0201684,
+      "tags": {
+        "amenity": "marketplace",
+        "name": "Lakhara Bazaar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3802033902,
+      "lat": 26.2942386,
+      "lon": 73.0166579,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Sri Lakshmi Nrisingh Mandir",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3802038642,
+      "lat": 26.2940739,
+      "lon": 73.0169286,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:postcode": "342001",
+        "addr:street": "City Police",
+        "amenity": "place_of_worship",
+        "name": "Hanuman Mandir",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3802084920,
+      "lat": 26.2948104,
+      "lon": 73.0238553,
+      "tags": {
+        "amenity": "marketplace",
+        "name": "Sardar market",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3802633851,
+      "lat": 26.3007638,
+      "lon": 73.01579,
+      "tags": {
+        "leisure": "park",
+        "name": "Rao Jodha Desert Rock park"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3804259940,
+      "lat": 26.293698,
+      "lon": 73.0174761,
+      "tags": {
+        "amenity": "marketplace",
+        "name": "Kapda Bazaar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3900209096,
+      "lat": 26.2841436,
+      "lon": 73.0212814,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Kalinga Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3902482135,
+      "lat": 26.2952242,
+      "lon": 73.02329,
+      "tags": {
+        "addr:housenumber": "209-B",
+        "addr:street": "Sardar Market",
+        "amenity": "marketplace",
+        "description": "Original shop of MV Spices, a Manufacturer of all kind of spices run by women",
+        "name": "Mohanlal Verhomal (MV) Spices",
+        "phone": "+919314951961",
+        "website": "https://www.mvspices.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3902482566,
+      "lat": 26.2971336,
+      "lon": 73.0209622,
+      "tags": {
+        "name": "Kesar Heritage Guest House",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3902482668,
+      "lat": 26.2971521,
+      "lon": 73.0209559,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Kesar Heritage Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3956781735,
+      "lat": 26.2959364,
+      "lon": 72.9569531,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:postcode": "342001",
+        "addr:street": "Near Airfirt area ,Kaylana Lake",
+        "amenity": "place_of_worship",
+        "fixme": "name tag should be split into multiple name tags. Tag for Hindi name should be annotated.",
+        "name": "संत श्री स्वरूपानन्द जी महाराज आश्रम । भीम भीड़क | Bheem Bhadak",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3956786444,
+      "lat": 26.2966048,
+      "lon": 72.9573714,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:postcode": "342008",
+        "addr:street": "संत श्री स्वरूपानन्द जी महाराज आश्रम । भीम भीड़क | Bheem Bhadak Road",
+        "amenity": "place_of_worship",
+        "name": "माँ वन देवी मंदिर । भीम भीड़क | Bheem Bhadak",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3956786931,
+      "lat": 26.2961721,
+      "lon": 72.9567171,
+      "tags": {
+        "fixme": "Strange name for a park, should be verified.",
+        "leisure": "park",
+        "name": "वानर हाउस । My Dear's Moneky House | भीम भीड़क"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4040274119,
+      "lat": 26.2940055,
+      "lon": 73.0226044,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Nirvana restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4041200968,
+      "lat": 26.2887769,
+      "lon": 73.0258882,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Restaurante Priya Niwas"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4045582751,
+      "lat": 26.295825,
+      "lon": 73.0236207,
+      "tags": {
+        "amenity": "fast_food",
+        "name": "King of Omelettes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4107083492,
+      "lat": 26.2986386,
+      "lon": 73.0244266,
+      "tags": {
+        "email": "imbaba857@gmail.com",
+        "internet_access": "wlan",
+        "name": "Baba Haveli Guesthouse",
+        "phone": "+91 88 90 366857",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4191406856,
+      "lat": 26.2962665,
+      "lon": 73.0144626,
+      "tags": {
+        "addr:city": "Jodhpur, Rajasthan",
+        "addr:postcode": "342001",
+        "addr:street": "Navchokiya, Fateh Pol Rd, Sodagaran Mohalla,",
+        "amenity": "restaurant",
+        "cuisine": "indian",
+        "name": "Jeeman restaurant",
+        "website": "http://www.theranimahal.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4191409642,
+      "lat": 26.296192,
+      "lon": 73.0144519,
+      "tags": {
+        "name": "Rani Mahal",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4226198390,
+      "lat": 26.2919603,
+      "lon": 73.0137511,
+      "tags": {
+        "name": "Kuna Mahal Haveli",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4360238093,
+      "lat": 26.2974164,
+      "lon": 73.0132897,
+      "tags": {
+        "name": "Cosy Guest House",
+        "opening_hours": "24/7",
+        "tourism": "hotel",
+        "website": "https://www.cosyguesthouse.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4500039091,
+      "lat": 26.2953602,
+      "lon": 73.0240593,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "coffee_shop;tea;sandwich;indian;pancake;breakfast",
+        "internet_access": "wlan",
+        "name": "Café Royale",
+        "name:ur": "کیفے رائل",
+        "opening_hours": "Mo-Su 09:00-21:00",
+        "phone": "7726823777",
+        "website": "https://www.facebook.com/caferoyaleclocktower"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4506112681,
+      "lat": 26.3500492,
+      "lon": 73.0400314,
+      "tags": {
+        "addr:postcode": "342006",
+        "addr:street": "Dadawari Lane Near, Mandore Rd, Mandore, Jodhpur, Rajasthan",
+        "email": "contact@mandore.com",
+        "internet_access": "yes",
+        "internet_access:fee": "customers",
+        "name": "Mandore Guest House",
+        "phone": "+91-9983347470",
+        "rooms": "15",
+        "tourism": "hotel",
+        "website": "https://mandore.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4506128329,
+      "lat": 26.348866,
+      "lon": 73.0377834,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:housenumber": "01",
+        "addr:postcode": "342001",
+        "addr:street": "01, Mandore Rd, near Marwar hospital, Mandore, Jodhpur, Rajasthan 342001",
+        "air_conditioning": "yes",
+        "amenity": "restaurant",
+        "cuisine": "pizza;regional;coffee_shop;burger;italian;chinese;sandwich;indian;ice_cream;dessert",
+        "diet:healthy": "yes",
+        "diet:vegetarian": "yes",
+        "image": "https://lh5.googleusercontent.com/p/AF1QipNTp4qsJP0hI3oQfmNtUIyx8WuWgC_QQlKNmjHe=w408-h306-k-no",
+        "local_ref": "Mandore Bus Stop",
+        "name": "Rishi Excellency Jodhpur | Multi cuisine Restro |",
+        "opening_hours": "Mo-Su 09:00-23:30",
+        "phone": "+91 8560037000",
+        "website": "https://rishi-excellency.business.site"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4546327889,
+      "lat": 26.2936959,
+      "lon": 73.0241558,
+      "tags": {
+        "amenity": "restaurant",
+        "cuisine": "indian",
+        "name": "आरोड़ा चाट भण्डार",
+        "name:ur": "اروڑا چاٹ بھنڈر"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4547501389,
+      "lat": 26.2936026,
+      "lon": 73.0246011,
+      "tags": {
+        "amenity": "restaurant",
+        "cuisine": "indian",
+        "name": "janta restraunt",
+        "name:en": "Janta Restaurant",
+        "name:hi": "जगता रेस्टोरेंट"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4552274793,
+      "lat": 26.2938721,
+      "lon": 73.0239938,
+      "tags": {
+        "addr:street": "Nai Sarak",
+        "addr:street:ur": "نئی سرک",
+        "amenity": "cafe",
+        "cuisine": "tea",
+        "name": "Best Chai",
+        "name:hi": "धाकड़ चाय",
+        "name:ur": "دھکاد چائے",
+        "smoking": "separated",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4552433498,
+      "lat": 26.2983085,
+      "lon": 73.020841,
+      "tags": {
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Hill View",
+        "name:ur": "ہل ویو",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4554020681,
+      "lat": 26.2981689,
+      "lon": 73.020727,
+      "tags": {
+        "amenity": "restaurant",
+        "cuisine": "indian,_tea,_coffee,_breakfast",
+        "name": "Hill View Restaurant",
+        "smoking": "separated",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4588997289,
+      "lat": 26.2971814,
+      "lon": 73.021452,
+      "tags": {
+        "check_date": "2026-07-31",
+        "email": "info@kpheritage.com",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "mobile": "+91 9829241547; +91 9928819979",
+        "name": "Krishna Prakesh Heritage Haveli",
+        "phone": "+91 291 264 4077; +91 291 263 3448",
+        "short_name": "KP",
+        "stars": "3",
+        "start_date": "1902",
+        "swimming_pool": "yes",
+        "tourism": "hotel",
+        "website": "https://www.kpheritage.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4685660693,
+      "lat": 26.2885999,
+      "lon": 73.0239832,
+      "tags": {
+        "name": "Sojati Gate",
+        "name:en": "Sojati gate",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4720015292,
+      "lat": 26.2970644,
+      "lon": 73.0219472,
+      "tags": {
+        "addr:street": "Kill Khana, Fort Road",
+        "internet_access": "wlan",
+        "name": "Hostel La Vie",
+        "name:es": "Hostel La Vie",
+        "name:hi": "Hostel La Vie",
+        "phone": "02912611001",
+        "tourism": "hotel",
+        "website": "https://www.hostelavie.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4780316514,
+      "lat": 26.2884837,
+      "lon": 73.0240128,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Ganesh Temple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4780325628,
+      "lat": 26.2855546,
+      "lon": 73.0202363,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Ranchod das Krishna Temple",
+        "name:hi": "रणछोड़ दास कृष्ण मन्दिर",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4780397686,
+      "lat": 26.2860323,
+      "lon": 73.0143559,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Lord Shiva Temple"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4780398257,
+      "lat": 26.2865445,
+      "lon": 73.0143809,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Lord Shiva Temple"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4780402344,
+      "lat": 26.2840074,
+      "lon": 73.0167359,
+      "tags": {
+        "historic": "monument",
+        "name": "Late Shri Bal Mukund Memorial"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5001010787,
+      "lat": 26.2780717,
+      "lon": 73.0049828,
+      "tags": {
+        "name": "Hotel Prateek",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5001042956,
+      "lat": 26.2746867,
+      "lon": 72.9875927,
+      "tags": {
+        "name": "Maulana Azad Girls Hostel",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5002850121,
+      "lat": 26.2944084,
+      "lon": 73.0241828,
+      "tags": {
+        "amenity": "cafe",
+        "internet_access": "wlan",
+        "name": "Misrilal hotel Lassi",
+        "name:hi": "Misrilal hotel Lassi"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5007471221,
+      "lat": 26.2980341,
+      "lon": 73.021117,
+      "tags": {
+        "amenity": "restaurant",
+        "cuisine": "regional;breakfast;tea;local;coffee_shop;curry;indian",
+        "diet:vegetarian": "yes",
+        "name": "अचार्या",
+        "name:en": "Acharya",
+        "name:es": "terracita de pm thali 35INR",
+        "phone": "+91 99281 44924"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5046479021,
+      "lat": 26.2969931,
+      "lon": 73.0143405,
+      "tags": {
+        "addr:street": "Navchokiya Road",
+        "internet_access": "wlan",
+        "name": "Castle View Guesthouse",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5054364989,
+      "lat": 26.2845813,
+      "lon": 73.0285618,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:postcode": "342001",
+        "addr:street": "sunaro ki bagechi",
+        "amenity": "place_of_worship",
+        "description": "A place of Shri Bhrahman Swarnkar Samajh, Jodhpur",
+        "name": "Shri Ganesh Mandir,",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5054364994,
+      "lat": 26.2848328,
+      "lon": 73.0276851,
+      "tags": {
+        "amenity": "restaurant",
+        "description": "here people enjoy jodhpur's famous food i.e. Samosa Mirchi vada, Kachori, Kofta. and must try kadi kachori\n",
+        "name": "Chandra Shahi Samosa"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5054364996,
+      "lat": 26.2848601,
+      "lon": 73.0275473,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:postcode": "342001",
+        "addr:street": "Oposite, JNVU old compus",
+        "amenity": "place_of_worship",
+        "name": "Pipleshwar Mahadev Mandir",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5068407015,
+      "lat": 26.2139375,
+      "lon": 73.0284755,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Subhdhra"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5068503735,
+      "lat": 26.2093995,
+      "lon": 73.0338426,
+      "tags": {
+        "amenity": "place_of_worship",
+        "denomination": "shaivism",
+        "name": "Mahadev Mandir",
+        "name:hi": "महादेव मंदिर",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5076524514,
+      "lat": 26.2940903,
+      "lon": 73.0401917,
+      "tags": {
+        "addr:street": "Rasala Road",
+        "name": "Trulli Rudransh Inn",
+        "phone": "+919549123466",
+        "tourism": "hotel",
+        "website": "http://www.trullyindiahotels.com/trullyrudranshinn.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5076836610,
+      "lat": 26.2686182,
+      "lon": 72.9979062,
+      "tags": {
+        "amenity": "cafe",
+        "name": "balaji"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5081970828,
+      "lat": 26.296085,
+      "lon": 73.0237975,
+      "tags": {
+        "addr:housenumber": "1st floor",
+        "addr:postcode": "342001",
+        "addr:street": "Sardar Dhaan Mandi",
+        "amenity": "restaurant",
+        "cuisine": "burger;grill;asian;coffee_shop;pasta;pancake;diner;curry;italian_pizza;tea;chinese;japanese;italian;deli;tapas;sandwich;international;ice_cream;cake;korean;bagel;donut;pizza;indian;breakfast;french;irish;local;fine_dining",
+        "email": "frespressoclocktower@gmail.com",
+        "internet_access": "wlan",
+        "name": "Cafe Frespresso Coffee and Food",
+        "name:en": "Frespresso",
+        "name:hi": "फ्रेसप्रेसओ",
+        "opening_hours": "24/7",
+        "operator": "Ramesh Bhati",
+        "phone": "9166638023",
+        "website": "https://www.facebook.com/frespressoclocktower"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5176020621,
+      "lat": 26.2972229,
+      "lon": 73.0227977,
+      "tags": {
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "check_date": "2026-07-30",
+        "cuisine": "coffee_shop;pizza;sandwich;tea;deli",
+        "diet:vegetarian": "yes",
+        "internet_access": "wlan",
+        "name": "Stepwell Café",
+        "name:en": "Stepwell Café",
+        "operator": "Walled City Hotels P. Ltd",
+        "ref:vatin": "08AAACW7292D1Z6",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5226390137,
+      "lat": 26.2975479,
+      "lon": 73.0218074,
+      "tags": {
+        "name": "Gouri Heritage Haveli Guest House",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5226822674,
+      "lat": 26.294638,
+      "lon": 73.0221518,
+      "tags": {
+        "historic": "monument",
+        "name": "Sardar Mahal"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5255246321,
+      "lat": 26.3032164,
+      "lon": 73.0241884,
+      "tags": {
+        "name": "City View",
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5275329427,
+      "lat": 26.2924499,
+      "lon": 73.0154172,
+      "tags": {
+        "name": "Chatur bhuj",
+        "shop": "confectionery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5320180853,
+      "lat": 26.300851,
+      "lon": 73.0115635,
+      "tags": {
+        "leisure": "park",
+        "name": "Shiv badi"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5335461921,
+      "lat": 26.2955768,
+      "lon": 73.0237422,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Om Juice Corner"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5354108823,
+      "lat": 26.2970955,
+      "lon": 73.0227919,
+      "tags": {
+        "amenity": "restaurant",
+        "check_date": "2026-07-30",
+        "cuisine": "pasta;indian;pizza",
+        "name": "Open House",
+        "name:en": "Open House",
+        "start_date": "2017"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5657685123,
+      "lat": 26.2879346,
+      "lon": 73.0368155,
+      "tags": {
+        "amenity": "restaurant",
+        "capacity": "50",
+        "cuisine": "all_fast_food",
+        "name": "The food chain",
+        "outdoor_seating": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5657701760,
+      "lat": 26.275235,
+      "lon": 73.0394597,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:housenumber": "east patel nager",
+        "addr:postcode": "342001",
+        "addr:street": "manerode",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop;sandwich;pizza",
+        "name": "Cafe Coffee Day"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5657711003,
+      "lat": 26.2631606,
+      "lon": 73.0038861,
+      "tags": {
+        "amenity": "restaurant",
+        "baby_feeding": "no",
+        "bar": "no",
+        "capacity": "20",
+        "delivery": "yes",
+        "internet_access": "no",
+        "internet_access:fee": "no",
+        "name": "Aunty's Pizza",
+        "outdoor_seating": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5657868825,
+      "lat": 26.2667846,
+      "lon": 73.0394838,
+      "tags": {
+        "leisure": "park",
+        "name": "o[i"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5657875731,
+      "lat": 26.3001865,
+      "lon": 73.0321091,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:housenumber": "8890067443",
+        "addr:postcode": "0291",
+        "amenity": "cafe",
+        "cuisine": "tea;nmkin;milk",
+        "internet_access": "yes",
+        "name": "Babu khan tea snter",
+        "opening_hours": "Mo-Su 09:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5657907728,
+      "lat": 26.2665475,
+      "lon": 73.0391145,
+      "tags": {
+        "leisure": "park",
+        "name": "Pachbati maregi gerud"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5657933593,
+      "lat": 26.2663946,
+      "lon": 73.0415406,
+      "tags": {
+        "amenity": "fast_food",
+        "name": "suresh taelar",
+        "operator": "9928394890"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5705833523,
+      "lat": 26.3018269,
+      "lon": 73.0662615,
+      "tags": {
+        "addr:housenumber": "274",
+        "addr:street": "R.T.O. Road",
+        "email": "kd797642942@gmail.com",
+        "internet_access": "wlan",
+        "name": "karan house",
+        "name:en": "Karan house",
+        "opening_hours": "24/7",
+        "operator": "Karan singh  champawat",
+        "phone": "7976429427",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5733697453,
+      "lat": 26.2643746,
+      "lon": 73.0310529,
+      "tags": {
+        "building": "yes",
+        "name": "Radisson",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5745121555,
+      "lat": 26.2823085,
+      "lon": 73.0539467,
+      "tags": {
+        "brand": "Nikshay Home Stay",
+        "name": "Nikshay home stay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5745153619,
+      "lat": 26.2636468,
+      "lon": 72.9947856,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:housenumber": "00",
+        "addr:postcode": "342008",
+        "addr:street": "Milkmen Colony Road",
+        "amenity": "restaurant",
+        "capacity": "100",
+        "cuisine": "Hookah_Bar;cafe",
+        "name": "Cafe united",
+        "outdoor_seating": "no",
+        "phone": "7014863870",
+        "smoking": "yes",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5896419085,
+      "lat": 26.3012861,
+      "lon": 73.0354356,
+      "tags": {
+        "addr:housenumber": "1",
+        "addr:street": "Fort Road",
+        "internet_access": "wlan",
+        "name": "Moustache Hostel",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6085564685,
+      "lat": 26.3010437,
+      "lon": 73.025216,
+      "tags": {
+        "name": "Suryauday Guesthouse",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6135466548,
+      "lat": 26.2972836,
+      "lon": 73.0217183,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:postcode": "342001",
+        "addr:street": "Makrana Mohalla, Sodagaran Mohalla, Jodhpur, Rajasthan 342001",
+        "amenity": "restaurant",
+        "capacity": "25",
+        "cuisine": "fish_and_chips",
+        "description": "Best View of the fort with best dinner lunch and breakfast",
+        "email": "kamalbhati9636@gmail.com",
+        "name": "Blue Cafe",
+        "opening_hours": "08:00-23:00",
+        "phone": "+916376472824"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6180115785,
+      "lat": 26.287429,
+      "lon": 73.0417722,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Sparrow's pizzeria"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6266841785,
+      "lat": 26.289678,
+      "lon": 73.0288053,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Coffee Day",
+        "name:pa": "ਕੌਫੀ ਡੇ",
+        "name:ur": "کافی ڈے"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6353072585,
+      "lat": 26.2940092,
+      "lon": 73.0237098,
+      "tags": {
+        "amenity": "fast_food",
+        "name": "Puesto Callejero",
+        "name:es": "Puesto Callejero",
+        "name:ur": "پوئسٹو کالیخیرو"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6387976373,
+      "lat": 26.2787695,
+      "lon": 73.0022165,
+      "tags": {
+        "email": "info@thekothiheritage.com",
+        "name": "Kothi Heritage Inn",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6435944085,
+      "lat": 26.2988036,
+      "lon": 73.0151346,
+      "tags": {
+        "leisure": "swimming_pool",
+        "name": "Natural Pond (Swimming Allowed)",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6463716886,
+      "lat": 26.2968713,
+      "lon": 73.022132,
+      "tags": {
+        "amenity": "restaurant",
+        "check_date": "2026-07-31",
+        "cuisine": "indian;international",
+        "name": "The Men Cave"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6690293527,
+      "lat": 26.3043816,
+      "lon": 73.0148067,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Shri Rikteshwar Bherunath Temple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6690295041,
+      "lat": 26.306381,
+      "lon": 73.003489,
+      "tags": {
+        "leisure": "park",
+        "name": "Seth Sri Nathmal Gahlot park"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6690320642,
+      "lat": 26.2972939,
+      "lon": 73.0029577,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Pateshwar Mahadev Temple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6690362242,
+      "lat": 26.3005949,
+      "lon": 73.0123616,
+      "tags": {
+        "leisure": "park",
+        "name": "Eklavya Bheel Bhawan",
+        "wetland": "Eklavya_bheel_bhawan"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6715415685,
+      "lat": 26.2988973,
+      "lon": 73.0246157,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Hathai",
+        "opening_hours": "24/7",
+        "phone": "+91 91662 22525",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6734342194,
+      "lat": 26.2976221,
+      "lon": 73.0217774,
+      "tags": {
+        "amenity": "restaurant",
+        "check_date": "2026-07-30",
+        "cuisine": "indian",
+        "name": "Indigo"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6758753098,
+      "lat": 26.217178,
+      "lon": 73.0448858,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:country": "IN",
+        "addr:place": "Opposite New High Court, Near Shatabdi Circle",
+        "addr:postcode": "342013",
+        "addr:state": "Rajasthan",
+        "fax": "+91 291 711 2223",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Fairfield by Marriott Jodhpur",
+        "phone": "+91 291 711 2222",
+        "smoking": "isolated",
+        "tourism": "hotel",
+        "website": "http://fairfieldjodhpur.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6759131771,
+      "lat": 26.2206233,
+      "lon": 73.0419798,
+      "tags": {
+        "amenity": "restaurant",
+        "diet:vegetarian": "only",
+        "name": "The Grand Turf",
+        "phone": "+91 96193 19099",
+        "website": "https://www.thegrandturf.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6868367427,
+      "lat": 26.2640796,
+      "lon": 72.9542127,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:postcode": "342008",
+        "addr:street": "street 5, Shokshak colony",
+        "amenity": "place_of_worship",
+        "name": "Durga Mata Temple",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6971670485,
+      "lat": 26.2969378,
+      "lon": 73.0227808,
+      "tags": {
+        "name": "Zostel Jodhpur",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7023548947,
+      "lat": 26.301003,
+      "lon": 73.0386352,
+      "tags": {
+        "amenity": "fast_food",
+        "cuisine": "pizza",
+        "name": "pizza Hut"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7023548951,
+      "lat": 26.2586584,
+      "lon": 73.0073791,
+      "tags": {
+        "name": "VEGA by The Ozone Hotels",
+        "old_name": "Zone By The Park Jodhpur",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7023548952,
+      "lat": 26.2597963,
+      "lon": 73.0032637,
+      "tags": {
+        "name": "Mango Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7030319498,
+      "lat": 26.2690123,
+      "lon": 73.041653,
+      "tags": {
+        "name": "Hotel Lord Shiva",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7030319500,
+      "lat": 26.266197,
+      "lon": 73.0373962,
+      "tags": {
+        "name": "Hotel Niki International",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7037434085,
+      "lat": 26.2964664,
+      "lon": 73.0223489,
+      "tags": {
+        "name": "Gopal Guesthouse and Restaurant",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7067011725,
+      "lat": 26.2980248,
+      "lon": 73.0209014,
+      "tags": {
+        "addr:street": "Makrana Mohalla, Killi Khana Acharyon Ki Ghati,, Jodhpur, 342001, Inde",
+        "name": "MH Guest House",
+        "phone": "+91 82902 28068",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7745186275,
+      "lat": 26.2776752,
+      "lon": 73.033255,
+      "tags": {
+        "name": "Mango Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8050197426,
+      "lat": 26.2392882,
+      "lon": 72.9642227,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:housenumber": "82",
+        "addr:postcode": "342001",
+        "addr:street": "Prabhu Pravashnath Nagar pal balaji",
+        "leisure": "park",
+        "name": "(Shree Pravshnath park )Prabhu Pravshnath nagar pal balaji",
+        "opening_hours": "24/7",
+        "operator": "Puneet Rankawat",
+        "smoking": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8116671341,
+      "lat": 26.2999911,
+      "lon": 73.0185128,
+      "tags": {
+        "name": "Batman shooting Location",
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8133390517,
+      "lat": 26.2966077,
+      "lon": 73.0210141,
+      "tags": {
+        "name": "Tanus guesthouse",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8241078273,
+      "lat": 26.2488137,
+      "lon": 73.0171376,
+      "tags": {
+        "name": "Drashti Hostel",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9743292404,
+      "lat": 26.2778515,
+      "lon": 73.0361241,
+      "tags": {
+        "guest_house": "guest_house",
+        "name": "Central Government Touring Officers Guest House",
+        "operator": "Central Public Works Department",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9949585442,
+      "lat": 26.2707134,
+      "lon": 72.9997402,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Kabuleewala"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10029284218,
+      "lat": 26.2972768,
+      "lon": 73.0261464,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Jee Ri Guesthouse",
+        "name:de": "Jee Ri Haveli",
+        "name:en": "Jee Ri Haveli",
+        "name:hi": "Jee Ri Haveli",
+        "tourism": "hostel",
+        "website": "http://jeerihaveli.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10083765917,
+      "lat": 26.2969048,
+      "lon": 73.0227955,
+      "tags": {
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "check_date": "2026-07-31",
+        "contact:instagram": "https://www.instagram.com/samsartcafejodhpur",
+        "diet:vegetarian": "only",
+        "name": "Sam’s Art Café",
+        "name:en": "Sam’s Art Café",
+        "panoramax": "5888ca6e-c4bc-42c3-9b0f-738b7e911192",
+        "phone": "+91 70143 43978",
+        "toilets": "yes",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10225625720,
+      "lat": 26.2917467,
+      "lon": 73.0291937,
+      "tags": {
+        "amenity": "restaurant",
+        "cuisine": "indian",
+        "name": "beli chicken",
+        "name:en": "Beli chicken"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10261562486,
+      "lat": 26.2968153,
+      "lon": 73.0203308,
+      "tags": {
+        "addr:street": "Surya Colony",
+        "amenity": "restaurant",
+        "description": "Korean Website",
+        "name": "Kim Mohan's Restaurant",
+        "phone": "9983335449"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10261616711,
+      "lat": 26.2956806,
+      "lon": 73.0214342,
+      "tags": {
+        "addr:street": "manak chowak",
+        "name": "Golden dreams Guesthouse",
+        "phone": "9166989494",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10261620024,
+      "lat": 26.2968059,
+      "lon": 73.0203087,
+      "tags": {
+        "addr:street": "Surya Colony",
+        "description": "with sunrise room",
+        "name": "Sunshine Guesthouse",
+        "phone": "9928323523",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10264964749,
+      "lat": 26.2957471,
+      "lon": 73.0236687,
+      "tags": {
+        "addr:housenumber": "224",
+        "addr:street": "Sadar Market",
+        "name": "Neela House",
+        "phone": "+917976202392",
+        "shop": "craft"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10265093508,
+      "lat": 26.3504779,
+      "lon": 73.036346,
+      "tags": {
+        "leisure": "park",
+        "name": "Mandore Garden"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10265161070,
+      "lat": 26.3527405,
+      "lon": 73.0326026,
+      "tags": {
+        "description": "100 rupees fee",
+        "name": "State Museum Mandor",
+        "opening_hours": "Mo-Su 09:45-17:15",
+        "tourism": "museum"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10609366705,
+      "lat": 26.3016404,
+      "lon": 73.031246,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Non-veg zone"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10617456105,
+      "lat": 26.2993479,
+      "lon": 73.02292,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Cafe rooftop"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10617456205,
+      "lat": 26.28934,
+      "lon": 73.0229708,
+      "tags": {
+        "addr:street": "Tripolia Market",
+        "amenity": "restaurant",
+        "name": "Qureshi Kabab House"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10721195740,
+      "lat": 26.2724522,
+      "lon": 72.9762015,
+      "tags": {
+        "access": "yes",
+        "leisure": "park",
+        "name": "Jwala Vihar Park"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10751037509,
+      "lat": 26.2964371,
+      "lon": 73.022231,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Gopal Roof Top Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10751046126,
+      "lat": 26.2971705,
+      "lon": 73.0216483,
+      "tags": {
+        "addr:street": "Killi Khana Naya Bass",
+        "description": "Near Makrana Mohalla, Clock Tower Area",
+        "name": "Madhur Villa Guest House",
+        "phone": "+919772672354",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10885684392,
+      "lat": 26.2710068,
+      "lon": 73.0202716,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Brown Sugar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10885684502,
+      "lat": 26.2304141,
+      "lon": 73.0356171,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:street": "Navdurga Colony Jhalamand",
+        "amenity": "restaurant",
+        "diet:vegetarian": "yes",
+        "name": "Desi Bhoj"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10885688114,
+      "lat": 26.2709842,
+      "lon": 73.0201858,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Rigveda'"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10885696212,
+      "lat": 26.2740649,
+      "lon": 73.0195746,
+      "tags": {
+        "amenity": "place_of_worship",
+        "denomination": "catholic",
+        "name": "St. Theresa's Catholic Church",
+        "religion": "christian"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10885699715,
+      "lat": 26.2717256,
+      "lon": 73.0225601,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Rasraj"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10885704416,
+      "lat": 26.2717295,
+      "lon": 73.0224485,
+      "tags": {
+        "amenity": "ice_cream",
+        "name": "Havmor Parlour"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10886477905,
+      "lat": 26.2300193,
+      "lon": 73.035753,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Mandap Garden and Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11022268669,
+      "lat": 26.2965827,
+      "lon": 73.0141351,
+      "tags": {
+        "diet:vegetarian": "yes",
+        "internet_access": "yes",
+        "name": "Jewel Palace Haweli",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11111828032,
+      "lat": 26.3568629,
+      "lon": 73.0281202,
+      "tags": {
+        "description": "Complex consisting of cenotaphs of Jodhpur Queens",
+        "historic": "monument",
+        "name": "Panchkunda Cenotaphs"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11118948415,
+      "lat": 26.2505832,
+      "lon": 72.9598997,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:district": "Jodhpur",
+        "addr:postcode": "342008",
+        "addr:street": "Hari Nagar, jhanwar road",
+        "amenity": "restaurant",
+        "cuisine": "indian;chinese;south_indian",
+        "name": "The Royal Madrasi Restro",
+        "opening_hours": "Mo-Su 10:00-22:00",
+        "phone": "+91-8949-402995",
+        "website": "https://theroyalmadrasirestro.business.site/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11396088141,
+      "lat": 26.2954172,
+      "lon": 73.0284365,
+      "tags": {
+        "name": "Hotel Heritage Kuchaman",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11478839339,
+      "lat": 26.296596,
+      "lon": 73.0211055,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2024-01-02",
+        "name": "Blueberrys Cafe at Yogis",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11511924289,
+      "lat": 26.2190104,
+      "lon": 72.9792176,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:district": "jodhpur",
+        "addr:postcode": "342008",
+        "addr:street": "Jodhpur Bypass",
+        "amenity": "restaurant",
+        "cuisine": "italian;indian;chinese;coffee_shop",
+        "diet:vegetarian": "yes",
+        "name": "House of Arches",
+        "opening_hours": "24/7",
+        "phone": "+919414100102",
+        "website": "https://www.houseofarches.co.in/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11717110627,
+      "lat": 26.3136908,
+      "lon": 73.0952177,
+      "tags": {
+        "leisure": "garden",
+        "name": "Santosh Bhawan"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11717136924,
+      "lat": 26.3060784,
+      "lon": 73.094208,
+      "tags": {
+        "leisure": "park",
+        "name": "Anoop Vatika"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11717165670,
+      "lat": 26.3067399,
+      "lon": 73.0905223,
+      "tags": {
+        "name": "Royal Hostal",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11717167428,
+      "lat": 26.3074482,
+      "lon": 73.0944503,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Balaji Mandir",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11717191763,
+      "lat": 26.3057002,
+      "lon": 73.0960315,
+      "tags": {
+        "leisure": "garden",
+        "name": "Choti Marriage Garden"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11717207561,
+      "lat": 26.3113616,
+      "lon": 73.092209,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "THAR  family restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11951995991,
+      "lat": 26.2679237,
+      "lon": 73.0307721,
+      "tags": {
+        "addr:city": "Jodhpur, Rajasthan",
+        "addr:housenumber": "12th",
+        "addr:postcode": "342002",
+        "addr:street": "Old Residency Road, Bhanwari house",
+        "name": "Polo Heritage Hotel",
+        "tourism": "hotel",
+        "website": "https://poloheritage.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12037301118,
+      "lat": 26.2972345,
+      "lon": 73.0216038,
+      "tags": {
+        "check_date": "2026-07-31",
+        "name": "Kings Retreat Haveli",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12037304461,
+      "lat": 26.2808876,
+      "lon": 73.0485207,
+      "tags": {
+        "name": "Vintage cars display",
+        "tourism": "museum"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12059843706,
+      "lat": 26.2987473,
+      "lon": 73.0195342,
+      "tags": {
+        "name": "Suraj Pol",
+        "name:hi": "सूरज पोल",
+        "tourism": "museum"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12059843707,
+      "lat": 26.2988303,
+      "lon": 73.0195342,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Café Mehran"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12059843708,
+      "lat": 26.2982544,
+      "lon": 73.0194953,
+      "tags": {
+        "name": "Turban Gallery",
+        "tourism": "museum"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12059844038,
+      "lat": 26.3042964,
+      "lon": 73.0171906,
+      "tags": {
+        "name": "Vulture Room",
+        "tourism": "museum"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12368998444,
+      "lat": 26.2724337,
+      "lon": 73.0334757,
+      "tags": {
+        "amenity": "restaurant",
+        "check_date": "2024-11-24",
+        "name": "Rajwadi Tadka"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12376402239,
+      "lat": 26.3333112,
+      "lon": 73.0489889,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:country": "IN",
+        "addr:housenumber": "A 30, 31",
+        "addr:street": "Narsingh Vihar",
+        "addr:suburb": "Lal Sagar",
+        "email": "sudarshan.lalsagar@gmail.com",
+        "guest_house": "bed_and_breakfast",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "mobile": "+91 982 908 5440",
+        "name": "Sudarshan",
+        "operator": "Mr. Bhati, Mrs. Bhati",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "phone": "+91 701 498 0028",
+        "rooms": "9",
+        "smoking": "outside",
+        "tourism": "guest_house",
+        "website": "https://www.sudarshanhomestay.in",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12386446618,
+      "lat": 26.3009487,
+      "lon": 73.0380374,
+      "tags": {
+        "amenity": "restaurant",
+        "cuisine": "indian",
+        "name": "Ramji Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12386446619,
+      "lat": 26.3008261,
+      "lon": 73.0381031,
+      "tags": {
+        "name": "Ramji Sweets",
+        "shop": "confectionery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12386446620,
+      "lat": 26.3007599,
+      "lon": 73.0381058,
+      "tags": {
+        "name": "Ramji Food Bakers",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12390390739,
+      "lat": 26.2994122,
+      "lon": 73.0315116,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Babaram Devji",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12592454412,
+      "lat": 26.3071319,
+      "lon": 73.0426834,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "RAJ SCHOOL",
+        "religion": "hindu",
+        "service_times": "9-5"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12592454413,
+      "lat": 26.3083305,
+      "lon": 73.0426588,
+      "tags": {
+        "leisure": "park",
+        "name": "Manasgar park",
+        "opening_hours": "Mo-Su 09:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12592454414,
+      "lat": 26.3078067,
+      "lon": 73.0422984,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "SHIV BADI",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12592454431,
+      "lat": 26.3069329,
+      "lon": 73.0384444,
+      "tags": {
+        "leisure": "park",
+        "name": "BABU LAXMAN SINGH PARK"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12595009363,
+      "lat": 26.3080442,
+      "lon": 73.0439562,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "SUSWANI MATA MANDIR",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12595011190,
+      "lat": 26.3069406,
+      "lon": 73.0434694,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "MANDIR;HANUMANJI TEMPLE"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12595585885,
+      "lat": 26.3067672,
+      "lon": 73.0439849,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "SUH SADAN RAMDWARA"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12595626687,
+      "lat": 26.3023933,
+      "lon": 73.0436685,
+      "tags": {
+        "amenity": "food_court",
+        "name": "SATGURU VADA PAV"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12595627398,
+      "lat": 26.303598,
+      "lon": 73.0486567,
+      "tags": {
+        "amenity": "fast_food",
+        "name": "PAPA BURGER"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12595644864,
+      "lat": 26.3023786,
+      "lon": 73.043445,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "KOTHARI"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12595653401,
+      "lat": 26.3025051,
+      "lon": 73.0443131,
+      "tags": {
+        "leisure": "park",
+        "name": "RAM KRISHNAN"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12595699555,
+      "lat": 26.303835,
+      "lon": 73.0335384,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Muthaji Ka Mandir",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12595723136,
+      "lat": 26.3059083,
+      "lon": 73.0376584,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "BALAJI KA MANDIR"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12595724664,
+      "lat": 26.3041331,
+      "lon": 73.03476,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "FOOD SPOT"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12595769740,
+      "lat": 26.3028549,
+      "lon": 73.0384237,
+      "tags": {
+        "amenity": "restaurant",
+        "cuisine": "italian_pizza",
+        "name": "LA PINOZ PIZZA"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12595791622,
+      "lat": 26.3046166,
+      "lon": 73.0383173,
+      "tags": {
+        "name": "BRICKS",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12595800139,
+      "lat": 26.2999095,
+      "lon": 73.0387411,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "BRICKS VRINDAYAN"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12595808915,
+      "lat": 26.2997088,
+      "lon": 73.0391073,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "DOMINOS PIZZA"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12596207144,
+      "lat": 26.2842347,
+      "lon": 73.0157361,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:district": "Jodhpur",
+        "addr:postcode": "342001",
+        "addr:street": "Jalori Gate Circle",
+        "amenity": "fast_food",
+        "name": "Surya Namkeen"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12596241739,
+      "lat": 26.2875828,
+      "lon": 73.0173527,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:postcode": "342001",
+        "amenity": "place_of_worship",
+        "name": "Balaji Mandir",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12596298784,
+      "lat": 26.2925771,
+      "lon": 73.0148721,
+      "tags": {
+        "addr:district": "Jodhpur",
+        "addr:postcode": "342001",
+        "amenity": "fast_food",
+        "name": "Fast Food Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12596316753,
+      "lat": 26.2920578,
+      "lon": 73.0138795,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Hanuman Jii Mandir"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12622841501,
+      "lat": 26.2980284,
+      "lon": 73.025045,
+      "tags": {
+        "addr:housenumber": "72XG+62",
+        "addr:postcode": "342001",
+        "addr:street": "Gulab Sagar",
+        "internet_access": "wlan",
+        "name": "Kankariya Heritage Hotel",
+        "opening_hours": "24/7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12625084901,
+      "lat": 26.2952069,
+      "lon": 73.0195262,
+      "tags": {
+        "addr:street": "Holi Chowk",
+        "amenity": "cafe",
+        "contact:instagram": "sambhali_cafe_boutique",
+        "name": "Sambhali Cafe & Boutique"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12946758236,
+      "lat": 26.2988833,
+      "lon": 73.0112297,
+      "tags": {
+        "barrier": "sally_port",
+        "historic": "city_gate",
+        "name": "Chandpol Gate"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13072371241,
+      "lat": 26.3614089,
+      "lon": 73.0557844,
+      "tags": {
+        "amenity": "fast_food",
+        "diet:vegetarian": "yes",
+        "fast_food": "cafeteria",
+        "name": "New Mess"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13290652601,
+      "lat": 26.2970779,
+      "lon": 73.0218928,
+      "tags": {
+        "amenity": "cafe",
+        "contact:instagram": "musafircafe_jodhpur",
+        "name": "The Coffee Shop",
+        "opening_hours": "Mo-Su 08:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13296897601,
+      "lat": 26.2967777,
+      "lon": 73.0220589,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Namaste Cafe",
+        "opening_hours": "Mo-Su 08:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13371401576,
+      "lat": 26.2267125,
+      "lon": 72.9610522,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:district": "Jodhpur",
+        "addr:postcode": "342008",
+        "addr:street": "DPS Circle, Pal Bypass road",
+        "amenity": "cafe",
+        "cuisine": "tea;burger;indian;chinese;sandwich;coffee_shop",
+        "name": "Jain Chai",
+        "opening_hours": "Mo-Fr 08:00-17:00",
+        "outdoor_seating": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13410192284,
+      "lat": 26.2723202,
+      "lon": 73.037164,
+      "tags": {
+        "air_conditioning": "yes",
+        "amenity": "restaurant",
+        "brewery": "no",
+        "check_date": "2025-12-27",
+        "diet:vegetarian": "yes",
+        "internet_access": "no",
+        "name": "Hotel Sukh Sagar Restaurant",
+        "name:en": "Hotel Sukh Sagar Restaurant",
+        "name:hi": "Hotel Sukh Sagar Restaurant",
+        "name:mr": "Hotel Sukh Sagar Restaurant",
+        "outdoor_seating": "no",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "phone": "+91 95713 39333; +91 96948 80181",
+        "reservation": "yes",
+        "smoking": "no",
+        "toilets": "yes",
+        "toilets:menstrual_products": "no",
+        "toilets:wheelchair": "no",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13418009697,
+      "lat": 26.295614,
+      "lon": 73.0236547,
+      "tags": {
+        "amenity": "fast_food",
+        "cuisine": "indian;chinese;italian",
+        "name": "Mahadev Khana Khajana",
+        "opening_hours": "Mo-Su 07:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13423831013,
+      "lat": 26.2976133,
+      "lon": 73.0208078,
+      "tags": {
+        "email": "bhavyamheritage@gmail.com",
+        "internet_access": "wlan",
+        "name": "Bhavyam Heritage Guest House",
+        "phone": "+919784574640",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13423866653,
+      "lat": 26.2970769,
+      "lon": 73.021914,
+      "tags": {
+        "amenity": "restaurant",
+        "internet_access": "wlan",
+        "name": "Blue Bird Café & Restaurant",
+        "phone": "+916376472824"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13570006233,
+      "lat": 26.2764807,
+      "lon": 72.9996289,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:district": "Jodhpur",
+        "addr:housenumber": "221",
+        "addr:postcode": "342003",
+        "addr:street": "street no. 3, 12th residency road",
+        "name": "KB Art",
+        "opening_hours": "24/7",
+        "phone": "+91 80056 43456",
+        "shop": "craft",
+        "website": "https://kbart.in/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13620885981,
+      "lat": 26.2946115,
+      "lon": 73.0192552,
+      "tags": {
+        "name": "House of Raghuvansh Homestay",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13620885998,
+      "lat": 26.2969801,
+      "lon": 73.0213414,
+      "tags": {
+        "name": "Geel Heritage",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13620885999,
+      "lat": 26.2969876,
+      "lon": 73.0214733,
+      "tags": {
+        "name": "The Kutumb Villa",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13620905718,
+      "lat": 26.2968713,
+      "lon": 73.0202131,
+      "tags": {
+        "name": "LG Guesthouse",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13620905748,
+      "lat": 26.2977496,
+      "lon": 73.0206974,
+      "tags": {
+        "name": "Moon night Guesthouse",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13622456085,
+      "lat": 26.2956532,
+      "lon": 73.0236097,
+      "tags": {
+        "amenity": "fast_food",
+        "name": "Alibaba"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13622456095,
+      "lat": 26.2964321,
+      "lon": 73.0220966,
+      "tags": {
+        "name": "Ghomakkad Homestay",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13622456103,
+      "lat": 26.2958092,
+      "lon": 73.0211132,
+      "tags": {
+        "name": "Suraj Havely Homestay",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13626394783,
+      "lat": 26.2888826,
+      "lon": 73.0253483,
+      "tags": {
+        "name": "Baba Ramdev",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13626394784,
+      "lat": 26.2905583,
+      "lon": 73.0251204,
+      "tags": {
+        "name": "Hotel Guru international",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13626394785,
+      "lat": 26.2908158,
+      "lon": 73.0253007,
+      "tags": {
+        "name": "Hotel Pardeshi",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13626394786,
+      "lat": 26.2919538,
+      "lon": 73.0250304,
+      "tags": {
+        "name": "Hotel Ratnawali",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13626394788,
+      "lat": 26.2926558,
+      "lon": 73.0248079,
+      "tags": {
+        "name": "Al  Haq",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13626421303,
+      "lat": 26.293083,
+      "lon": 73.0248678,
+      "tags": {
+        "name": "Gulab guesthouse",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13626770194,
+      "lat": 26.2949752,
+      "lon": 73.0169472,
+      "tags": {
+        "name": "Marwar Mosaic homestay & restaurant",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13630191928,
+      "lat": 26.2950141,
+      "lon": 73.0147705,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Sunset Café & Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13720846501,
+      "lat": 26.3017996,
+      "lon": 73.0229461,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Anna Café and Restaurant",
+        "outdoor_seating": "yes",
+        "self_service": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14050514754,
+      "lat": 26.3069208,
+      "lon": 72.9999023,
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:district": "Jodhpur",
+        "addr:postcode": "342001",
+        "addr:street": "Soorsagar Main Road Near Bhavya juice",
+        "amenity": "fast_food",
+        "cuisine": "indian",
+        "diet:vegetarian": "yes",
+        "name": "Deepu Pani Puri"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14050893113,
+      "lat": 26.2135145,
+      "lon": 73.0222803,
+      "tags": {
+        "name": "Jeemann Restarurant",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14061141033,
+      "lat": 26.2972573,
+      "lon": 73.0212141,
+      "tags": {
+        "amenity": "restaurant",
+        "check_date": "2026-07-30",
+        "name": "KP's Restaurant",
+        "opening_hours": "07:00-10:00,12:30-15:30,19:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14061575397,
+      "lat": 26.2994207,
+      "lon": 73.0189522,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Palki",
+        "shop": "gift"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14061730698,
+      "lat": 26.2968309,
+      "lon": 73.022995,
+      "tags": {
+        "check_date": "2026-07-30",
+        "name": "Stepwell Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14061749719,
+      "lat": 26.2984049,
+      "lon": 73.0205885,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "विश्वेश्वरमहादेव कामन्दिर",
+        "name:hi": "विश्वेश्वरमहादेव कामन्दिर",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14061749726,
+      "lat": 26.298193,
+      "lon": 73.0207603,
+      "tags": {
+        "amenity": "fast_food",
+        "name": "Street Food Café"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14062028201,
+      "lat": 26.2968709,
+      "lon": 73.0229761,
+      "tags": {
+        "amenity": "restaurant",
+        "check_date": "2026-07-30",
+        "name": "Rooftop Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14063249295,
+      "lat": 26.2958625,
+      "lon": 73.0124913,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Shri Bujeshwar Bhairu Gath Mandir",
+        "name:en": "Temple of Shri Bujeshwar Bhairu Gath",
+        "name:hi": "श्री बुजेश्वर भैरु गाथ का मन्दिर",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14063271449,
+      "lat": 26.2967978,
+      "lon": 73.022814,
+      "tags": {
+        "amenity": "ice_cream",
+        "check_date": "2026-07-31",
+        "name": "Cold Love"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14063271450,
+      "lat": 26.2972515,
+      "lon": 73.0215795,
+      "tags": {
+        "amenity": "restaurant",
+        "check_date": "2026-07-31",
+        "cuisine": "pizza",
+        "name": "Dagley"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14063271451,
+      "lat": 26.2966212,
+      "lon": 73.0221054,
+      "tags": {
+        "amenity": "restaurant",
+        "check_date": "2026-07-31",
+        "name": "Blue Stay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14311359401,
+      "lat": 26.3004074,
+      "lon": 73.0250501,
+      "tags": {
+        "name": "Джодхур паласе.",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14311383801,
+      "lat": 26.3003866,
+      "lon": 73.0250659,
+      "tags": {
+        "name": "Jodhpur palace guest house",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14324911012,
+      "lat": 26.2719964,
+      "lon": 73.008816,
+      "tags": {
+        "addr:housenumber": "58",
+        "addr:state": "RJ",
+        "addr:street": "Residency Road",
+        "air_conditioning": "yes",
+        "amenity": "restaurant",
+        "bar": "yes",
+        "mobile": "+91 96021 00222",
+        "name": "The Recipe",
+        "opening_hours": "Mo-Su 07:00-23:00",
+        "phone": "+91 291 261 4100;+91 291 261 4101",
+        "toilets": "yes",
+        "toilets:access": "customers",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14405877500,
+      "lat": 26.2285961,
+      "lon": 72.9540336,
+      "tags": {
+        "addr:city": "jodhpur",
+        "addr:district": "jodhpur",
+        "addr:housenumber": "near Royal Resort",
+        "addr:postcode": "342001",
+        "addr:street": "Jodhpur Bypass",
+        "air_conditioning": "yes",
+        "amenity": "restaurant",
+        "cuisine": "indian;diner;fine_dining;lunch",
+        "diet:healthy": "yes",
+        "diet:vegetarian": "yes",
+        "name": "Rivora Heritage",
+        "opening_hours": "24 Hours",
+        "outdoor_seating": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14422255201,
+      "lat": 26.301497,
+      "lon": 73.031045,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "The Moon Guesthouse",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 31725305,
+      "center": {
+        "lat": 26.3003239,
+        "lon": 73.0332842
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Bajika Talab"
+      }
+    },
+    {
+      "type": "way",
+      "id": 31725311,
+      "center": {
+        "lat": 26.297999,
+        "lon": 73.0180391
+      },
+      "tags": {
+        "barrier": "city_wall",
+        "historic": "castle",
+        "material": "stone",
+        "name": "Mehrangarh",
+        "name:zh": "梅兰加尔古堡",
+        "tourism": "attraction",
+        "url": "https://www.mehrangarh.org/",
+        "wikidata": "Q1483099",
+        "wikipedia": "en:Mehrangarh"
+      }
+    },
+    {
+      "type": "way",
+      "id": 31732024,
+      "center": {
+        "lat": 26.2919048,
+        "lon": 73.0331019
+      },
+      "tags": {
+        "leisure": "garden",
+        "name": "umaid garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 31732115,
+      "center": {
+        "lat": 26.2753332,
+        "lon": 73.0135614
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Nehru Park",
+        "name:etymology:wikidata": "Q1047"
+      }
+    },
+    {
+      "type": "way",
+      "id": 114312280,
+      "center": {
+        "lat": 26.2812779,
+        "lon": 73.0227224
+      },
+      "tags": {
+        "building": "yes",
+        "name": "Newtons Manor",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 114495233,
+      "center": {
+        "lat": 26.265758,
+        "lon": 73.0381624
+      },
+      "tags": {
+        "amenity": "bar",
+        "leisure": "park",
+        "name": "Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 114495244,
+      "center": {
+        "lat": 26.2677776,
+        "lon": 73.0386731
+      },
+      "tags": {
+        "name": "Park Plaza",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 114495507,
+      "center": {
+        "lat": 26.264867,
+        "lon": 73.033978
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 114496031,
+      "center": {
+        "lat": 26.2656351,
+        "lon": 73.0344834
+      },
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Veevah Marriage Palace"
+      }
+    },
+    {
+      "type": "way",
+      "id": 131684629,
+      "center": {
+        "lat": 26.2513439,
+        "lon": 72.9763871
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Ashok Udyan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 223671914,
+      "center": {
+        "lat": 26.3083196,
+        "lon": 73.0498367
+      },
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:street": "Rajiv Nagar C Sector",
+        "amenity": "place_of_worship",
+        "name": "Nilkant Mahadev Mandir",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 250268904,
+      "center": {
+        "lat": 26.2781488,
+        "lon": 73.0097612
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Gandhi Maidan",
+        "name:etymology:wikidata": "Q1001",
+        "opening_hours": "sunrise-sunset"
+      }
+    },
+    {
+      "type": "way",
+      "id": 252604952,
+      "center": {
+        "lat": 26.281285,
+        "lon": 73.0471259
+      },
+      "tags": {
+        "barrier": "wall",
+        "historic": "castle",
+        "name": "Umaid Bhawan Palace",
+        "wikidata": "Q2307382"
+      }
+    },
+    {
+      "type": "way",
+      "id": 263095031,
+      "center": {
+        "lat": 26.2986086,
+        "lon": 73.0170758
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Chokelao Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 289832671,
+      "center": {
+        "lat": 26.2826441,
+        "lon": 73.0304427
+      },
+      "tags": {
+        "addr:city": "jodhpur",
+        "addr:street": "near, police line",
+        "building": "yes",
+        "name": "khass baag",
+        "smoking": "no",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 289834803,
+      "center": {
+        "lat": 26.3334929,
+        "lon": 73.0346834
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "BSF Ground",
+        "name:hi": "बी स फ ग्राउण्ड"
+      }
+    },
+    {
+      "type": "way",
+      "id": 290116369,
+      "center": {
+        "lat": 26.3068443,
+        "lon": 73.0622237
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "R.T.O GROUND"
+      }
+    },
+    {
+      "type": "way",
+      "id": 307410576,
+      "center": {
+        "lat": 26.2712061,
+        "lon": 72.9936339
+      },
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:postcode": "342001",
+        "addr:street": "Masuriya Hills,Dalle Khan Ki Chakki,Pal Road",
+        "amenity": "place_of_worship",
+        "denomination": "All_Communities",
+        "name": "Baba Ramdev Temple | बाबा रामदेव मंदिर । गुरू बालीनाथ समाधी स्थल लोक देवता बाबा रामदेव मंदिर",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 321459446,
+      "center": {
+        "lat": 26.2841686,
+        "lon": 73.0376532
+      },
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:street": "Circuit House Road",
+        "building": "yes",
+        "name": "Ranbanka Palace Hotel",
+        "phone": "+91-291-2512800-03",
+        "tourism": "hotel",
+        "website": "https://ranbankahotels.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 326697976,
+      "center": {
+        "lat": 26.2849956,
+        "lon": 73.0297738
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "commarce deparmant gardan jnvu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 329095195,
+      "center": {
+        "lat": 26.2681723,
+        "lon": 73.0357026
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 340390202,
+      "center": {
+        "lat": 26.2945461,
+        "lon": 73.0201688
+      },
+      "tags": {
+        "amenity": "marketplace",
+        "name": "Katla Bazar"
+      }
+    },
+    {
+      "type": "way",
+      "id": 373401671,
+      "center": {
+        "lat": 26.3043507,
+        "lon": 73.0253125
+      },
+      "tags": {
+        "historic": "memorial",
+        "name": "Jaswant Thada",
+        "name:hi": "जसवन्त थड़ा",
+        "operator": "Mehrangarh Museum Trust",
+        "tourism": "attraction",
+        "url": "https://www.mehrangarh.org/visit/jaswant-thada/",
+        "wikipedia:en": "Jaswant Thada"
+      }
+    },
+    {
+      "type": "way",
+      "id": 373793835,
+      "center": {
+        "lat": 26.2672607,
+        "lon": 73.0192473
+      },
+      "tags": {
+        "name": "Vivanta by Taj - Hari Mahal",
+        "source": "Bing",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 380720691,
+      "center": {
+        "lat": 26.2717003,
+        "lon": 72.9833009
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Shanti Priya Nagar, Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 383416913,
+      "center": {
+        "lat": 26.2726105,
+        "lon": 72.976
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Jwala Vihar Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 392457866,
+      "center": {
+        "lat": 26.2838439,
+        "lon": 72.9606867
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Shri Siddhnath Mahadev Temple",
+        "name:hi": "श्री सिद्धनाथ महादेव मन्दिर",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 459585887,
+      "center": {
+        "lat": 26.2861927,
+        "lon": 73.0243768
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Gurudwara Shri Guru Singh Sabha",
+        "religion": "sikh"
+      }
+    },
+    {
+      "type": "way",
+      "id": 511233490,
+      "center": {
+        "lat": 26.2797428,
+        "lon": 73.0154023
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Sardar Doon School Garden"
+      }
+    },
+    {
+      "type": "way",
+      "id": 517164887,
+      "center": {
+        "lat": 26.2888086,
+        "lon": 73.0255614
+      },
+      "tags": {
+        "amenity": "food_court",
+        "name": "janta"
+      }
+    },
+    {
+      "type": "way",
+      "id": 519881525,
+      "center": {
+        "lat": 26.2102876,
+        "lon": 73.0231547
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "PARK"
+      }
+    },
+    {
+      "type": "way",
+      "id": 571493301,
+      "center": {
+        "lat": 26.3536624,
+        "lon": 73.0331475
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "historic": "ruins",
+        "name": "brahma temple"
+      }
+    },
+    {
+      "type": "way",
+      "id": 571493303,
+      "center": {
+        "lat": 26.3536379,
+        "lon": 73.0322175
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "historic": "ruins",
+        "name": "nahar singh ji temple"
+      }
+    },
+    {
+      "type": "way",
+      "id": 629437124,
+      "center": {
+        "lat": 26.3134083,
+        "lon": 72.9794659
+      },
+      "tags": {
+        "historic": "fort",
+        "name": "Machia Fort"
+      }
+    },
+    {
+      "type": "way",
+      "id": 629441086,
+      "center": {
+        "lat": 26.3046155,
+        "lon": 72.9796377
+      },
+      "tags": {
+        "name": "Machia Biological Park",
+        "tourism": "zoo",
+        "website": "http://www.machiabiopark.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 648649322,
+      "center": {
+        "lat": 26.2845872,
+        "lon": 73.0285489
+      },
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:postcode": "342001",
+        "addr:street": "Inside Sunaro Ki Bagechi, Ratanada Road,",
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Ganesh Mandir",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 669389053,
+      "center": {
+        "lat": 26.3020183,
+        "lon": 73.0602287
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Maharana Pratap Children Park",
+        "name:etymology:wikidata": "Q2722956"
+      }
+    },
+    {
+      "type": "way",
+      "id": 682132522,
+      "center": {
+        "lat": 26.3542782,
+        "lon": 73.0321359
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Chamunda Mata Temple"
+      }
+    },
+    {
+      "type": "way",
+      "id": 753621772,
+      "center": {
+        "lat": 26.3083715,
+        "lon": 73.0426634
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Mansagar",
+        "opening_hours": "sunrise-sunset",
+        "operator": "JNN"
+      }
+    },
+    {
+      "type": "way",
+      "id": 761077035,
+      "center": {
+        "lat": 26.2732724,
+        "lon": 73.0295898
+      },
+      "tags": {
+        "building": "hotel",
+        "name": "Ratan Vilas",
+        "tourism": "hotel",
+        "website": "https://www.ratanvilas.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 989727127,
+      "center": {
+        "lat": 26.2885754,
+        "lon": 73.0393799
+      },
+      "tags": {
+        "castle_type": "palace",
+        "historic": "castle",
+        "name": "Raika Bagh"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1134280496,
+      "center": {
+        "lat": 26.2314027,
+        "lon": 73.0378922
+      },
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:postcode": "342005",
+        "addr:street": "Navdurga Colony Jhalamand",
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Navdurga Mandir",
+        "religion": "hindu",
+        "source": "local knowledge"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1134594393,
+      "center": {
+        "lat": 26.2918452,
+        "lon": 73.029198
+      },
+      "tags": {
+        "amenity": "restaurant",
+        "building": "yes",
+        "name": "Hanza Chiken",
+        "source": "microsoft/BuildingFootprints"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1134625319,
+      "center": {
+        "lat": 26.3024511,
+        "lon": 73.0315948
+      },
+      "tags": {
+        "building": "yes",
+        "name": "patistree bakery",
+        "shop": "bakery",
+        "source": "microsoft/BuildingFootprints"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1135537967,
+      "center": {
+        "lat": 26.2958018,
+        "lon": 73.0155259
+      },
+      "tags": {
+        "building": "yes",
+        "name": "Mohangarh Heritage",
+        "source": "microsoft/BuildingFootprints",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1135630483,
+      "center": {
+        "lat": 26.2919318,
+        "lon": 73.0133509
+      },
+      "tags": {
+        "addr:district": "Jodhpur",
+        "addr:postcode": "342001",
+        "building": "yes",
+        "name": "Sweet Shop",
+        "shop": "confectionery",
+        "source": "microsoft/BuildingFootprints"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1135630487,
+      "center": {
+        "lat": 26.2923049,
+        "lon": 73.0131845
+      },
+      "tags": {
+        "addr:district": "Jodhpur",
+        "addr:postcode": "342001",
+        "building": "yes",
+        "name": "Misthan Bhandar",
+        "shop": "confectionery",
+        "source": "microsoft/BuildingFootprints"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1135632039,
+      "center": {
+        "lat": 26.294911,
+        "lon": 73.0141569
+      },
+      "tags": {
+        "building": "yes",
+        "name": "Anar Nivas Guesthouse",
+        "source": "microsoft/BuildingFootprints",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1135856345,
+      "center": {
+        "lat": 26.3639099,
+        "lon": 73.0571496
+      },
+      "tags": {
+        "amenity": "fast_food",
+        "building": "yes",
+        "fast_food": "cafeteria",
+        "name": "Academic Tuck Shop",
+        "source": "microsoft/BuildingFootprints"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1171480265,
+      "center": {
+        "lat": 26.2374137,
+        "lon": 73.0145769
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Amrita Devi Bishnoi Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1258249483,
+      "center": {
+        "lat": 26.3098818,
+        "lon": 73.0953003
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Lod Shiva mandir",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1295719431,
+      "center": {
+        "lat": 26.261327,
+        "lon": 72.9659604
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Pancheshwar Park"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1307305276,
+      "center": {
+        "lat": 26.3522226,
+        "lon": 73.0329223
+      },
+      "tags": {
+        "building": "yes",
+        "name": "Devtaon Ki Sal and Hall of Heroes",
+        "tourism": "museum"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1360693727,
+      "center": {
+        "lat": 26.2927728,
+        "lon": 73.0153222
+      },
+      "tags": {
+        "addr:district": "Jodhpur",
+        "addr:postcode": "342001",
+        "addr:street": "कटला बाजार",
+        "building": "yes",
+        "name": "Mool Ji Hotel",
+        "shop": "confectionery"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1360696591,
+      "center": {
+        "lat": 26.2926567,
+        "lon": 73.0139245
+      },
+      "tags": {
+        "addr:district": "Jodhpur",
+        "addr:postcode": "342001",
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Ghanshyam Jii Mandir",
+        "religion": "hindu"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1360697430,
+      "center": {
+        "lat": 26.2928098,
+        "lon": 73.0148972
+      },
+      "tags": {
+        "addr:district": "Jodhpur",
+        "addr:postcode": "342001",
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Ganshyam Jii Mandir"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1360699177,
+      "center": {
+        "lat": 26.2919288,
+        "lon": 73.013504
+      },
+      "tags": {
+        "addr:district": "Jodhpur",
+        "addr:postcode": "342001",
+        "building": "yes",
+        "name": "Mohan Jii Sweets",
+        "shop": "confectionery"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1422458859,
+      "center": {
+        "lat": 26.3602779,
+        "lon": 73.0567825
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "fast_food",
+        "building": "yes",
+        "fast_food": "cafeteria",
+        "name": "Mess"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1422458863,
+      "center": {
+        "lat": 26.3604408,
+        "lon": 73.0572852
+      },
+      "tags": {
+        "building": "residential",
+        "building:levels": "4",
+        "layer": "-1",
+        "name": "Nagendra Singh Halls of Residence",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1422458864,
+      "center": {
+        "lat": 26.3604045,
+        "lon": 73.0575784
+      },
+      "tags": {
+        "building": "residential",
+        "building:levels": "4",
+        "name": "Dr. S.Radhakrishnan Halls of Residence",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1422458865,
+      "center": {
+        "lat": 26.3607536,
+        "lon": 73.057385
+      },
+      "tags": {
+        "building": "residential",
+        "building:levels": "4",
+        "name": "Amir Ali Halls of Residence",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1422458866,
+      "center": {
+        "lat": 26.3608082,
+        "lon": 73.0577665
+      },
+      "tags": {
+        "building": "residential",
+        "building:levels": "4",
+        "name": "M.C.Setalvad Halls of Residence",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1422458867,
+      "center": {
+        "lat": 26.3610909,
+        "lon": 73.0574768
+      },
+      "tags": {
+        "building": "residential",
+        "building:levels": "4",
+        "name": "Radha Binod Pal Halls of Residence",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1422458868,
+      "center": {
+        "lat": 26.3612603,
+        "lon": 73.0578802
+      },
+      "tags": {
+        "building": "residential",
+        "building:levels": "2",
+        "name": "Dr. Rajendra Prasad Halls of Residence",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1422458893,
+      "center": {
+        "lat": 26.3605384,
+        "lon": 73.0568178
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Mess Arc"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1422458912,
+      "center": {
+        "lat": 26.3641839,
+        "lon": 73.0586093
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Faculty Grounds"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1457120262,
+      "center": {
+        "lat": 26.3743196,
+        "lon": 73.0768398
+      },
+      "tags": {
+        "building": "yes",
+        "name": "Hotel Surpura Bagh",
+        "tourism": "hotel",
+        "website": "https://www.surpurabagh.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1485763164,
+      "center": {
+        "lat": 26.2945889,
+        "lon": 73.0216831
+      },
+      "tags": {
+        "building": "yes",
+        "historic": "city_gate",
+        "layer": "1",
+        "name": "Sumer Market"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1529011682,
+      "center": {
+        "lat": 26.2614794,
+        "lon": 73.0010008
+      },
+      "tags": {
+        "addr:city": "Jodhpur",
+        "addr:district": "Jodhpur",
+        "addr:housenumber": "21",
+        "addr:postcode": "342003",
+        "addr:street": "Cazri Road",
+        "bar": "yes",
+        "brand": "Novotel",
+        "brand:wikidata": "Q420545",
+        "building": "yes",
+        "contact:instagram": "https://www.instagram.com/novoteljodhpur/",
+        "email": "hb9j2-re@accor.com",
+        "internet_access": "yes",
+        "internet_access:fee": "customers",
+        "name": "Novotel Hotel",
+        "phone": "+91 291 244 2300",
+        "rooms": "93",
+        "tourism": "hotel",
+        "website": "https://all.accor.com/hotel/B9J2/index.en.shtml"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1546212433,
+      "center": {
+        "lat": 26.2960001,
+        "lon": 73.0120496
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Jayanarayan Vyas Garden",
+        "name:en": "Jayanarayan Vyas Garden",
+        "name:hi": "जयनारायण व्यास उद्यान",
+        "operator": "Jodhpur Municipal Corporation",
+        "operator:en": "Jodhpur Municipal Corporation",
+        "operator:hi": "जोधपुर नगर निगम"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1576036753,
+      "center": {
+        "lat": 26.268384,
+        "lon": 72.9792327
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Sant Shiromani Bhau Ramchand Park",
+        "name:hi": "संत शिरोमणी भाऊ रामचन्द पार्क"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 5496427,
+      "center": {
+        "lat": 26.2770836,
+        "lon": 73.0359546
+      },
+      "tags": {
+        "building": "yes",
+        "name": "Youth Hostel Jodhpur",
+        "tourism": "hostel",
+        "type": "multipolygon"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 17057745,
+      "center": {
+        "lat": 26.2965932,
+        "lon": 73.0211099
+      },
+      "tags": {
+        "building": "hotel",
+        "name": "Yogis Guesthouse",
+        "tourism": "guest_house",
+        "type": "multipolygon",
+        "wlan": "customers"
+      }
+    }
+  ]
+}

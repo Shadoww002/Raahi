@@ -1,0 +1,85 @@
+{
+  "city_id": "udaipur",
+  "display_name": "Udaipur",
+  "tagline": "City of Lakes · Sunset ghats, palaces & calm cafes",
+  "state": "Rajasthan",
+  "country": "India",
+  "currency": "INR",
+  "center": {
+    "lat": 24.5854,
+    "lon": 73.7125
+  },
+  "bbox": {
+    "south": 24.5,
+    "west": 73.6,
+    "north": 24.67,
+    "east": 73.79
+  },
+  "places_csv": "data/udaipur_places.csv",
+  "raw_overpass_json": "data/raw/udaipur_overpass.json",
+  "verify_md": "data/VERIFY_ME_UDAIPUR.md",
+  "curated_tips_json": "data/curated/udaipur_tips.json",
+  "curated_transport_json": "data/curated/udaipur_transport.json",
+  "curated_safety_json": "data/curated/udaipur_safety.json",
+  "curated_media_json": "data/curated/udaipur_media.json",
+  "default_area": "Greater Udaipur",
+  "min_places_threshold": 150,
+  "zones": [
+    {
+      "name": "Old City & Lake Pichola",
+      "lat": 24.5764,
+      "lon": 73.6835,
+      "radius_km": 2.3,
+      "aliases": ["old city", "city palace", "jagdish", "gangaur ghat", "lal ghat", "chandpole", "bhatiyani chohatta", "lake pichola", "amrai"],
+      "vibe_note": "Lakeside heritage havelis, City Palace, and rooftop sunset dining"
+    },
+    {
+      "name": "Fateh Sagar & Ambavgarh",
+      "lat": 24.5992,
+      "lon": 73.6725,
+      "radius_km": 3.0,
+      "aliases": ["fateh sagar", "ambavgarh", "moti magri", "nehru garden", "rani road", "panchwati"],
+      "vibe_note": "Lakefront promenade, parks, cafes, and quiet hillside stays"
+    },
+    {
+      "name": "Sajjangarh & Monsoon Hills",
+      "lat": 24.5936,
+      "lon": 73.6392,
+      "radius_km": 3.2,
+      "aliases": ["sajjangarh", "monsoon palace", "sisarma", "badi lake", "biological park"],
+      "vibe_note": "Aravalli viewpoints, Badi Lake, and panoramic sunsets"
+    },
+    {
+      "name": "Shilpgram & Hawala",
+      "lat": 24.6118,
+      "lon": 73.6495,
+      "radius_km": 2.5,
+      "aliases": ["shilpgram", "hawala", "badi"],
+      "vibe_note": "Folk art village, craft bazaars, and quiet rural edge"
+    },
+    {
+      "name": "Hathipole & Chetak Circle",
+      "lat": 24.588,
+      "lon": 73.6945,
+      "radius_km": 2.0,
+      "aliases": ["hathipole", "chetak circle", "saheliyon ki bari", "sukhadia circle", "ashwini bazar"],
+      "vibe_note": "Miniature painting markets, gardens, and lively local streets"
+    },
+    {
+      "name": "Surajpole & Station Road",
+      "lat": 24.5775,
+      "lon": 73.7005,
+      "radius_km": 2.4,
+      "aliases": ["surajpole", "bapu bazar", "udaipur city", "udaipole", "shastri circle", "delhi gate"],
+      "vibe_note": "Central markets, budget hotels, railway station & bus stand access"
+    },
+    {
+      "name": "Hiran Magri & South",
+      "lat": 24.552,
+      "lon": 73.708,
+      "radius_km": 4.0,
+      "aliases": ["hiran magri", "sector", "savina", "govardhan vilas"],
+      "vibe_note": "Modern neighborhoods, family hotels, and highway connectors"
+    }
+  ]
+}

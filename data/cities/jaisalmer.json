@@ -1,0 +1,85 @@
+{
+  "city_id": "jaisalmer",
+  "display_name": "Jaisalmer",
+  "tagline": "Golden City · Living fort, havelis & Thar dunes",
+  "state": "Rajasthan",
+  "country": "India",
+  "currency": "INR",
+  "center": {
+    "lat": 26.9157,
+    "lon": 70.9083
+  },
+  "bbox": {
+    "south": 26.8,
+    "west": 70.48,
+    "north": 27.0,
+    "east": 70.99
+  },
+  "places_csv": "data/jaisalmer_places.csv",
+  "raw_overpass_json": "data/raw/jaisalmer_overpass.json",
+  "verify_md": "data/VERIFY_ME_JAISALMER.md",
+  "curated_tips_json": "data/curated/jaisalmer_tips.json",
+  "curated_transport_json": "data/curated/jaisalmer_transport.json",
+  "curated_safety_json": "data/curated/jaisalmer_safety.json",
+  "curated_media_json": "data/curated/jaisalmer_media.json",
+  "default_area": "Jaisalmer Town & Desert",
+  "min_places_threshold": 100,
+  "zones": [
+    {
+      "name": "Golden Fort & Old Town",
+      "lat": 26.9124,
+      "lon": 70.9129,
+      "radius_km": 1.4,
+      "aliases": ["sonar quila", "jaisalmer fort", "dussehra chowk", "laxminath", "jain temple", "fort road"],
+      "vibe_note": "Living sandstone citadel, Jain temples, and sunset ramparts"
+    },
+    {
+      "name": "Patwon Haveli & Market",
+      "lat": 26.9165,
+      "lon": 70.9135,
+      "radius_km": 1.6,
+      "aliases": ["patwon", "patwa", "salim singh", "nathmal", "mandir palace", "panchayat", "sadar bazar"],
+      "vibe_note": "Carved sandstone merchant havelis, heritage hotels & bazaars"
+    },
+    {
+      "name": "Gadisar Lake & East",
+      "lat": 26.9068,
+      "lon": 70.9235,
+      "radius_km": 2.5,
+      "aliases": ["gadisar", "gadsisar", "tilon", "jethwai", "barmer road"],
+      "vibe_note": "Morning lake views, carved sandstone pavilions, and calm cafes"
+    },
+    {
+      "name": "Hanuman Circle & Station",
+      "lat": 26.9105,
+      "lon": 70.903,
+      "radius_km": 2.5,
+      "aliases": ["hanuman circle", "station road", "gandhi colony", "air force circle", "geeta ashram"],
+      "vibe_note": "Railway & bus access, central guesthouses, and family stays"
+    },
+    {
+      "name": "Bada Bagh & Vyas Chhatri",
+      "lat": 26.951,
+      "lon": 70.888,
+      "radius_km": 3.5,
+      "aliases": ["bada bagh", "badabagh", "vyas chhatri", "amar sagar", "lodurva", "ramgarh road"],
+      "vibe_note": "Royal desert cenotaphs, sunset photography spots, and peaceful plains"
+    },
+    {
+      "name": "Kuldhara Heritage Belt",
+      "lat": 26.869,
+      "lon": 70.728,
+      "radius_km": 7.0,
+      "aliases": ["kuldhara", "mool sagar", "damodra"],
+      "vibe_note": "Abandoned desert village ruins and open Thar desert highway"
+    },
+    {
+      "name": "Sam Sand Dunes",
+      "lat": 26.835,
+      "lon": 70.517,
+      "radius_km": 8.0,
+      "aliases": ["sam", "sand dunes", "sunset point", "kanoi", "desert camp"],
+      "vibe_note": "Rolling Thar desert dunes, folk evenings & stargazing camps"
+    }
+  ]
+}

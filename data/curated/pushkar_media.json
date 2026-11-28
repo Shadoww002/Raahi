@@ -1,0 +1,23 @@
+{
+  "city_id": "pushkar",
+  "fetched_at_utc": "2026-11-28T17:51:04.965767+00:00",
+  "source": "wikidata:P18 + commons.wikimedia.org",
+  "by_wikidata_id": {
+    "Q10691071": {
+      "filename": "Ajmer view.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Ajmer_view.jpg/960px-Ajmer_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Ajmer_view.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Shahrukhalam334",
+      "attribution": "Wikimedia Commons · Photo: Shahrukhalam334 · CC BY-SA 4.0"
+    },
+    "Q741545": {
+      "filename": "Medieval image of Muinuddin Chishti.tif",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Medieval_image_of_Muinuddin_Chishti.tif/lossless-page1-960px-Medieval_image_of_Muinuddin_Chishti.tif.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Medieval_image_of_Muinuddin_Chishti.tif",
+      "license": "Public domain",
+      "artist": "Bichitr",
+      "attribution": "Wikimedia Commons · Photo: Bichitr · Public domain"
+    }
+  }
+}

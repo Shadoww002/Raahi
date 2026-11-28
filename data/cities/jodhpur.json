@@ -1,0 +1,85 @@
+{
+  "city_id": "jodhpur",
+  "display_name": "Jodhpur",
+  "tagline": "Blue City · Mehrangarh Fort, stepwells & spices",
+  "state": "Rajasthan",
+  "country": "India",
+  "currency": "INR",
+  "center": {
+    "lat": 26.2889,
+    "lon": 73.0243
+  },
+  "bbox": {
+    "south": 26.18,
+    "west": 72.93,
+    "north": 26.38,
+    "east": 73.12
+  },
+  "places_csv": "data/jodhpur_places.csv",
+  "raw_overpass_json": "data/raw/jodhpur_overpass.json",
+  "verify_md": "data/VERIFY_ME_JODHPUR.md",
+  "curated_tips_json": "data/curated/jodhpur_tips.json",
+  "curated_transport_json": "data/curated/jodhpur_transport.json",
+  "curated_safety_json": "data/curated/jodhpur_safety.json",
+  "curated_media_json": "data/curated/jodhpur_media.json",
+  "default_area": "Greater Jodhpur",
+  "min_places_threshold": 150,
+  "zones": [
+    {
+      "name": "Old City & Clock Tower",
+      "lat": 26.2949,
+      "lon": 73.0242,
+      "radius_km": 2.0,
+      "aliases": ["clock tower", "ghanta ghar", "sardar market", "nai sarak", "sojati gate", "toorji", "stepwell", "gulab sagar"],
+      "vibe_note": "Spice bazaars, historic stepwells, street food, and lively alleys"
+    },
+    {
+      "name": "Mehrangarh & Blue Lanes",
+      "lat": 26.298,
+      "lon": 73.0185,
+      "radius_km": 2.2,
+      "aliases": ["mehrangarh", "jaswant thada", "navchowkiya", "brahmpuri", "rao jodha", "pachetia"],
+      "vibe_note": "Blue-painted heritage houses, hill fortress, and sunset walks"
+    },
+    {
+      "name": "Umaid Bhawan & Cantt",
+      "lat": 26.2809,
+      "lon": 73.0473,
+      "radius_km": 3.0,
+      "aliases": ["umaid bhawan", "circuit house", "ajit bhawan", "airport road", "ratanada"],
+      "vibe_note": "Royal palace museum, heritage luxury stays, and quiet avenues"
+    },
+    {
+      "name": "Paota & Station Road",
+      "lat": 26.2925,
+      "lon": 73.0355,
+      "radius_km": 2.4,
+      "aliases": ["paota", "station road", "rai ka bagh", "high court", "jalori gate"],
+      "vibe_note": "Transit hub, central mid-range stays, and classic sweet shops"
+    },
+    {
+      "name": "Sardarpura & Shastri Nagar",
+      "lat": 26.273,
+      "lon": 73.0065,
+      "radius_km": 3.2,
+      "aliases": ["sardarpura", "shastri nagar", "residency road", "c road", "b road", "medical"],
+      "vibe_note": "Cafes, restaurants, shopping avenues, and comfortable urban stays"
+    },
+    {
+      "name": "Mandore & North",
+      "lat": 26.351,
+      "lon": 73.0355,
+      "radius_km": 3.5,
+      "aliases": ["mandore", "balsamand", "mandore road"],
+      "vibe_note": "Ancient cenotaph gardens, Balsamand Lake, and shaded walks"
+    },
+    {
+      "name": "Kaylana & West",
+      "lat": 26.295,
+      "lon": 72.9685,
+      "radius_km": 4.0,
+      "aliases": ["kaylana", "machia", "chopasani", "soorsagar"],
+      "vibe_note": "Lakeside overlooks, wildlife park, and quiet western ridges"
+    }
+  ]
+}

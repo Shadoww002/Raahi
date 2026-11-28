@@ -1,0 +1,23 @@
+{
+  "city_id": "jodhpur",
+  "fetched_at_utc": "2026-11-28T17:50:59.205843+00:00",
+  "source": "wikidata:P18 + commons.wikimedia.org",
+  "by_wikidata_id": {
+    "Q1483099": {
+      "filename": "Mehrangarh Fort.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Mehrangarh_Fort.jpg/960px-Mehrangarh_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Mehrangarh_Fort.jpg",
+      "license": "Public domain",
+      "artist": "Knowledge Seeker",
+      "attribution": "Wikimedia Commons · Photo: Knowledge Seeker · Public domain"
+    },
+    "Q2307382": {
+      "filename": "Umaid Bhawan Palace long short.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Umaid_Bhawan_Palace_long_short.jpg/960px-Umaid_Bhawan_Palace_long_short.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Umaid_Bhawan_Palace_long_short.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Prashantkovhal",
+      "attribution": "Wikimedia Commons · Photo: Prashantkovhal · CC BY-SA 4.0"
+    }
+  }
+}

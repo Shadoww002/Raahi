@@ -1,0 +1,128 @@
+{
+  "city_id": "udaipur",
+  "meta": {
+    "description": "Curated emergency helplines, Udaipur neighborhood cautions, and common tourist warnings. Owner-editable; every item tracks provenance and verification.",
+    "last_curated": "2026-11-28"
+  },
+  "emergency_numbers": [
+    {
+      "id": "udz-emg-112",
+      "label": "All-in-One Emergency Helpline (ERSS)",
+      "number": "112",
+      "description": "National emergency number connecting Police, Fire, and Medical assistance across Udaipur and Rajasthan.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "udz-emg-100",
+      "label": "Police Control Room (Udaipur)",
+      "number": "100",
+      "description": "Direct police assistance for urgent disputes, lost valuables, or road incidents.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "udz-emg-108",
+      "label": "Medical Emergency / Ambulance",
+      "number": "108",
+      "description": "Emergency ambulance response across Udaipur city and highway routes.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "udz-emg-1091",
+      "label": "Women's Safety Helpline",
+      "number": "1091",
+      "description": "Dedicated Rajasthan support line for women travelers experiencing harassment or unsafe situations.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "medium"
+    },
+    {
+      "id": "udz-emg-1363",
+      "label": "Tourist Helpline (24x7)",
+      "number": "1363",
+      "description": "Multilingual India Tourism helpline for travel guidance and formal complaints.",
+      "availability": "24x7",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "medium"
+    }
+  ],
+  "area_cautions": [
+    {
+      "id": "udz-caution-old-city",
+      "area": "Old City & Lake Pichola",
+      "severity": "moderate",
+      "best_hours_note": "Best walked before 10:30 AM or calmly around sunset",
+      "summary": "Very narrow heritage streets around Jagdish Chowk, Lal Ghat, and Chandpole shared by pedestrians, two-wheelers, and autos.",
+      "advice": "Walk on the inner side of lanes, avoid rolling heavy suitcases long distances through alley traffic, and watch steps near unrailed lake ghats at night.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "udz-caution-sajjangarh",
+      "area": "Sajjangarh & Monsoon Hills",
+      "severity": "high",
+      "best_hours_note": "Descend right after sunset; avoid walking forest roads after dark",
+      "summary": "Steep, unlit Aravalli hill access road and sanctuary edge with limited late-evening cab pickups.",
+      "advice": "Pre-book a round-trip vehicle that waits while you visit Monsoon Palace, and keep gates' closing timetable in mind.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "udz-caution-station",
+      "area": "Surajpole & Station Road",
+      "severity": "low",
+      "best_hours_note": "Standard city precautions around Udaipur City Station & Udaipole Bus Stand",
+      "summary": "Commission auto drivers outside transit hubs sometimes suggest alternate 'better hotels' or craft emporiums.",
+      "advice": "Confirm point-to-point fares on a ride app or agree a clear fare beforehand and navigate directly to your booked hotel.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    }
+  ],
+  "scam_warnings": [
+    {
+      "id": "udz-scam-painting-class",
+      "title": "Commission Miniature Art & Textile Shops",
+      "risk_level": "moderate",
+      "where_common": "Around City Palace gates, Hathipole, and Udaipole",
+      "how_it_works": "Friendly touts or drivers promote a 'government cooperative / master artist workshop' with inflated markups baked into driver commissions.",
+      "how_to_avoid": "Compare prices across multiple independent shops in Hathipole or Shilpgram before buying paintings or textiles.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "high"
+    },
+    {
+      "id": "udz-scam-boat-ticket",
+      "title": "Informal Boat Ticket Resellers Near Lake Pichola",
+      "risk_level": "moderate",
+      "where_common": "Outside City Palace / Rameshwar Ghat approaches",
+      "how_it_works": "Intermediaries quote inflated 'private VIP boat' packages claiming official ferries are sold out.",
+      "how_to_avoid": "Purchase boat tickets directly at official counters inside City Palace complex or municipal jetty kiosks.",
+      "source": "curated:raahi",
+      "verified": false,
+      "last_verified_date": "",
+      "confidence": "medium"
+    }
+  ]
+}
