@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { useActiveCityId, useCityCatalog } from "@/lib/city";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -46,6 +47,10 @@ const MOBILE_BOTTOM_TABS = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const cities = useCityCatalog();
+  const [activeCityId, setActiveCityId] = useActiveCityId();
+  const activeCityName =
+    cities.find((c) => c.city_id === activeCityId)?.display_name ?? "Jaipur";
   const [darkMode, setDarkMode] = React.useState(false);
   const [isOffline, setIsOffline] = React.useState(false);
   const [isDemoMode, setIsDemoMode] = React.useState(false);
@@ -207,10 +212,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </Link>
             </div>
 
-            <span className="hidden lg:inline-flex items-center gap-1 rounded-full border border-borderSubtle bg-mutedSurface px-3 py-1 text-xs font-medium text-ink">
-              <MapPin className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
-              Jaipur
-            </span>
+            <label className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-mutedSurface px-3 py-1 text-xs font-medium text-ink">
+              <MapPin className="h-3.5 w-3.5 text-terracotta shrink-0" aria-hidden="true" />
+              <select
+                aria-label="Destination city"
+                value={activeCityId}
+                onChange={(e) => setActiveCityId(e.target.value)}
+                className="bg-transparent text-xs font-semibold text-ink focus:outline-none cursor-pointer"
+              >
+                {cities.map((c) => (
+                  <option key={c.city_id} value={c.city_id} className="bg-surface text-ink">
+                    {c.display_name}
+                  </option>
+                ))}
+              </select>
+            </label>
 
             <button
               type="button"
@@ -238,12 +254,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               ) : isDemoMode ? (
                 <span role="status" className="inline-flex items-center gap-1.5 font-medium text-ink">
                   <Sparkles className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
-                  Sample Jaipur Demo Trip active — feel free to customize or start fresh.
+                  Sample {activeCityName} Demo Trip active — feel free to customize or start fresh.
                 </span>
               ) : (
                 <span role="status" className="inline-flex items-center gap-1.5 font-medium text-ink">
                   <Download className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
-                  Install Raahi for instant offline Jaipur access.
+                  Install Raahi for instant offline Rajasthan access.
                 </span>
               )}
 
@@ -326,7 +342,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <footer className="border-t border-borderSubtle bg-surface/70 py-5 pb-24 md:pb-5 text-xs text-inkMuted">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
-            <strong className="font-semibold text-ink">Raahi</strong> — Your Jaipur travel
+            <strong className="font-semibold text-ink">Raahi</strong> — Your Rajasthan travel
             companion · Padharo!
           </p>
           <p>

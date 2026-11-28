@@ -40,7 +40,8 @@ import {
   buildDayRoutePolyline,
   interpolateRouteAtProgress,
 } from "@/lib/routeAnimation";
-import type { CorridorFoodStop, Place, PlanMapData } from "@/lib/types";
+import { getCityLabel, useActiveCityId, useCityCatalog } from "@/lib/city";
+import type { CorridorFoodStop, Place, PlanMapData, SavedTripProfile } from "@/lib/types";
 import { cn, formatInr } from "@/lib/utils";
 
 const STORAGE_KEY = "raahi_active_profile_id";
@@ -48,6 +49,8 @@ const SPEED_OPTIONS = [1, 2, 4] as const;
 
 export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
   const prefersReducedMotion = useReducedMotion();
+  const cities = useCityCatalog();
+  const [activeCityId] = useActiveCityId();
 
   const [mapData, setMapData] = React.useState<PlanMapData | null>(null);
   const [activeDayNum, setActiveDayNum] = React.useState<number>(1);
@@ -136,21 +139,32 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
         }
         const savedProfId =
           typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY) : null;
+        let profileForFallback: SavedTripProfile | null = null;
         if (savedProfId) {
           try {
-            await getProfile(savedProfId);
-            const existing = await fetchLatestPlanForProfile(savedProfId);
-            if (active && existing.plan_id) {
-              await loadMapForPlanId(existing.plan_id);
-              return;
+            const prof = await getProfile(savedProfId);
+            profileForFallback = prof;
+            if (prof.city_id === activeCityId) {
+              const existing = await fetchLatestPlanForProfile(savedProfId);
+              if (active && existing.plan_id) {
+                await loadMapForPlanId(existing.plan_id);
+                return;
+              }
             }
           } catch {
             // Fall through to generate a fresh plan
           }
         }
         const generated = await generatePlan({
-          city_id: "jaipur",
-          profile_id: savedProfId,
+          city_id: activeCityId,
+          profile_id:
+            profileForFallback && profileForFallback.city_id === activeCityId
+              ? savedProfId
+              : null,
+          profile:
+            profileForFallback && profileForFallback.city_id !== activeCityId
+              ? { ...profileForFallback, city_id: activeCityId }
+              : null,
           use_osrm: false,
         });
         if (active && generated.plan_id) {
@@ -170,7 +184,7 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
     return () => {
       active = false;
     };
-  }, [initialPlanId, loadMapForPlanId]);
+  }, [initialPlanId, activeCityId, loadMapForPlanId]);
 
   const currentDay =
     mapData?.plan.days.find((d) => d.day_number === activeDayNum) ??
@@ -266,6 +280,9 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
       ? currentDay.legs[frame.activeLegIndex] ?? null
       : null;
 
+  const resolvedCityId = mapData?.plan.city_id || activeCityId || "jaipur";
+  const cityLabel = getCityLabel(resolvedCityId, cities);
+
   return (
     <div className="space-y-5 min-w-0">
       {/* Header + Day Scrubber Switcher */}
@@ -276,7 +293,7 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
             Interactive Route Map
           </Badge>
           <h1 className="mt-2 font-display text-2xl sm:text-4xl font-bold text-ink">
-            Watch Your Jaipur Day Unfold
+            Watch Your {cityLabel} Day Unfold
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-inkMuted">
             Stop-by-stop route playback, leg travel times, and popular food stops along your corridor.

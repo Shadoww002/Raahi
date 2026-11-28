@@ -105,9 +105,11 @@ export interface NLParseResponse {
 export interface CityInfo {
   city_id: string;
   display_name: string;
+  tagline?: string;
   state: string;
   country: string;
   currency: string;
+  center?: { lat: number; lon: number };
   stats: {
     total: number;
     attraction: number;

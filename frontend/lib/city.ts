@@ -1,0 +1,202 @@
+"use client";
+
+import * as React from "react";
+
+import { fetchCities } from "@/lib/api";
+import type { CityInfo } from "@/lib/types";
+
+export const ACTIVE_CITY_KEY = "raahi_active_city_id";
+export const TRAVELER_SIGNED_IN_KEY = "raahi_signed_in";
+export const TRAVELER_NAME_KEY = "raahi_traveler_name";
+export const TRAVELER_EMAIL_KEY = "raahi_traveler_email";
+export const PROFILE_STORAGE_KEY = "raahi_active_profile_id";
+
+export const DEFAULT_CITY_CATALOG: CityInfo[] = [
+  {
+    city_id: "jaipur",
+    display_name: "Jaipur",
+    tagline: "Pink City · Forts, palaces & bustling bazaars",
+    state: "Rajasthan",
+    country: "India",
+    currency: "INR",
+    center: { lat: 26.9124, lon: 75.7873 },
+    stats: { total: 522, attraction: 0, food: 0, stay: 0, tip: 0, verified: 0 },
+  },
+  {
+    city_id: "udaipur",
+    display_name: "Udaipur",
+    tagline: "City of Lakes · Sunset ghats, palaces & calm cafes",
+    state: "Rajasthan",
+    country: "India",
+    currency: "INR",
+    center: { lat: 24.5854, lon: 73.7125 },
+    stats: { total: 222, attraction: 0, food: 0, stay: 0, tip: 0, verified: 0 },
+  },
+  {
+    city_id: "jodhpur",
+    display_name: "Jodhpur",
+    tagline: "Blue City · Mehrangarh Fort, stepwells & spices",
+    state: "Rajasthan",
+    country: "India",
+    currency: "INR",
+    center: { lat: 26.2889, lon: 73.0243 },
+    stats: { total: 205, attraction: 0, food: 0, stay: 0, tip: 0, verified: 0 },
+  },
+  {
+    city_id: "jaisalmer",
+    display_name: "Jaisalmer",
+    tagline: "Golden City · Living fort, havelis & Thar dunes",
+    state: "Rajasthan",
+    country: "India",
+    currency: "INR",
+    center: { lat: 26.9157, lon: 70.9083 },
+    stats: { total: 115, attraction: 0, food: 0, stay: 0, tip: 0, verified: 0 },
+  },
+  {
+    city_id: "pushkar",
+    display_name: "Pushkar",
+    tagline: "Sacred Lake · Ghats, Brahma Temple & Aravalli hills",
+    state: "Rajasthan",
+    country: "India",
+    currency: "INR",
+    center: { lat: 26.4899, lon: 74.5511 },
+    stats: { total: 84, attraction: 0, food: 0, stay: 0, tip: 0, verified: 0 },
+  },
+];
+
+const FALLBACK_LABELS: Record<string, string> = Object.fromEntries(
+  DEFAULT_CITY_CATALOG.map((c) => [c.city_id, c.display_name])
+);
+
+export function getCityLabel(cityId: string | undefined | null, cities?: CityInfo[]): string {
+  const cid = (cityId || "jaipur").toLowerCase();
+  const found = cities?.find((c) => c.city_id === cid);
+  if (found?.display_name) return found.display_name;
+  if (FALLBACK_LABELS[cid]) return FALLBACK_LABELS[cid];
+  return cid.charAt(0).toUpperCase() + cid.slice(1);
+}
+
+export function getCityExamplePrompt(cityId: string, cities?: CityInfo[]): string {
+  const name = getCityLabel(cityId, cities);
+  switch (cityId) {
+    case "udaipur":
+      return "3 days in Udaipur with parents, lakeside ghats, palaces and vegetarian cafes, relaxed pace";
+    case "jodhpur":
+      return "2 days in Jodhpur, Mehrangarh fort, blue city stepwells, spicy street food and hostels";
+    case "jaisalmer":
+      return "3 days in Jaisalmer with friends, Golden Fort, havelis and Sam desert camp sunset";
+    case "pushkar":
+      return "2 days peaceful getaway in Pushkar, ghats, sunrise hill temples and pure veg cafes";
+    default:
+      return `3 days in ${name} with parents, love forts and street food, relaxed pace, mid budget`;
+  }
+}
+
+export function getStoredCityId(): string {
+  if (typeof window === "undefined") return "jaipur";
+  const saved = window.localStorage.getItem(ACTIVE_CITY_KEY);
+  return saved && saved.trim() ? saved.trim() : "jaipur";
+}
+
+export function setStoredCityId(cityId: string): void {
+  if (typeof window === "undefined" || !cityId) return;
+  const prev = window.localStorage.getItem(ACTIVE_CITY_KEY);
+  window.localStorage.setItem(ACTIVE_CITY_KEY, cityId);
+  if (prev !== cityId) {
+    window.dispatchEvent(new CustomEvent("raahi-city-changed", { detail: cityId }));
+  }
+}
+
+export interface TravelerSession {
+  signedIn: boolean;
+  name: string;
+  contact: string;
+}
+
+export function getStoredTravelerSession(): TravelerSession {
+  if (typeof window === "undefined") {
+    return { signedIn: false, name: "", contact: "" };
+  }
+  const signedIn =
+    window.localStorage.getItem(TRAVELER_SIGNED_IN_KEY) === "true" ||
+    Boolean(window.localStorage.getItem(PROFILE_STORAGE_KEY));
+  return {
+    signedIn,
+    name: window.localStorage.getItem(TRAVELER_NAME_KEY) ?? "",
+    contact: window.localStorage.getItem(TRAVELER_EMAIL_KEY) ?? "",
+  };
+}
+
+export function setStoredTravelerSession(name: string, contact = ""): void {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(TRAVELER_SIGNED_IN_KEY, "true");
+  window.localStorage.setItem(TRAVELER_NAME_KEY, name.trim());
+  if (contact.trim()) {
+    window.localStorage.setItem(TRAVELER_EMAIL_KEY, contact.trim());
+  } else {
+    window.localStorage.removeItem(TRAVELER_EMAIL_KEY);
+  }
+  window.dispatchEvent(new Event("raahi-traveler-changed"));
+}
+
+export function clearTravelerSession(): void {
+  if (typeof window === "undefined") return;
+  window.localStorage.removeItem(TRAVELER_SIGNED_IN_KEY);
+  window.localStorage.removeItem(TRAVELER_NAME_KEY);
+  window.localStorage.removeItem(TRAVELER_EMAIL_KEY);
+  window.localStorage.removeItem(PROFILE_STORAGE_KEY);
+  window.localStorage.removeItem("raahi_demo_mode");
+  window.dispatchEvent(new Event("raahi-demo-changed"));
+  window.dispatchEvent(new Event("raahi-traveler-changed"));
+}
+
+export async function fetchCitiesSafe(): Promise<CityInfo[]> {
+  try {
+    const list = await fetchCities();
+    return Array.isArray(list) && list.length > 0 ? list : DEFAULT_CITY_CATALOG;
+  } catch {
+    return DEFAULT_CITY_CATALOG;
+  }
+}
+
+export function useCityCatalog(): CityInfo[] {
+  const [cities, setCities] = React.useState<CityInfo[]>(DEFAULT_CITY_CATALOG);
+
+  React.useEffect(() => {
+    let active = true;
+    fetchCities()
+      .then((list) => {
+        if (active && Array.isArray(list) && list.length > 0) {
+          setCities(list);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return cities;
+}
+
+export function useActiveCityId(): [string, (nextCityId: string) => void] {
+  const [cityId, setCityIdState] = React.useState<string>("jaipur");
+
+  React.useEffect(() => {
+    setCityIdState(getStoredCityId());
+    const onCityChanged = () => {
+      setCityIdState(getStoredCityId());
+    };
+    window.addEventListener("raahi-city-changed", onCityChanged);
+    return () => {
+      window.removeEventListener("raahi-city-changed", onCityChanged);
+    };
+  }, []);
+
+  const updateCityId = React.useCallback((nextCityId: string) => {
+    setCityIdState(nextCityId);
+    setStoredCityId(nextCityId);
+  }, []);
+
+  return [cityId, updateCityId];
+}

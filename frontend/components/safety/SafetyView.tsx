@@ -30,6 +30,7 @@ import {
   fetchLatestPlanForProfile,
   getProfile,
 } from "@/lib/api";
+import { getCityLabel, useActiveCityId, useCityCatalog } from "@/lib/city";
 import type { CitySafetyResponse, TripPlan } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -45,6 +46,10 @@ function severityBadge(level: "low" | "moderate" | "high"): {
 }
 
 export function SafetyView() {
+  const cities = useCityCatalog();
+  const [activeCityId] = useActiveCityId();
+  const cityLabel = getCityLabel(activeCityId, cities);
+
   const [safety, setSafety] = React.useState<CitySafetyResponse | null>(null);
   const [activeAreas, setActiveAreas] = React.useState<string[]>([]);
   const [onlyMyZones, setOnlyMyZones] = React.useState(false);
@@ -67,30 +72,37 @@ export function SafetyView() {
     const loadAll = async () => {
       setIsLoading(true);
       setErrorMsg(null);
+      setActiveAreas([]);
       try {
-        const res = await fetchCitySafety("jaipur");
-        if (!active) return;
-        setSafety(res);
-
         const savedProfileId =
           typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY) : null;
+        let targetCity = activeCityId;
+
         if (savedProfileId) {
           try {
-            await getProfile(savedProfileId);
+            const prof = await getProfile(savedProfileId);
+            if (!active) return;
+            targetCity = activeCityId || prof.city_id;
             const plan: TripPlan = await fetchLatestPlanForProfile(savedProfileId);
-            const areas = Array.from(
-              new Set(
-                plan.days.flatMap((d) => [
-                  d.zone_focus,
-                  ...d.stops.map((s) => s.place.area),
-                ])
-              )
-            ).filter(Boolean);
-            if (active) setActiveAreas(areas);
+            if (plan.city_id === targetCity) {
+              const areas = Array.from(
+                new Set(
+                  plan.days.flatMap((d) => [
+                    d.zone_focus,
+                    ...d.stops.map((s) => s.place.area),
+                  ])
+                )
+              ).filter(Boolean);
+              if (active) setActiveAreas(areas);
+            }
           } catch {
             // Active plan is optional context for safety highlighting
           }
         }
+
+        const res = await fetchCitySafety(targetCity);
+        if (!active) return;
+        setSafety(res);
       } catch (err) {
         if (active) {
           setErrorMsg(
@@ -105,7 +117,7 @@ export function SafetyView() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [activeCityId]);
 
   const visibleCautions = React.useMemo(() => {
     if (!safety) return [];
@@ -125,7 +137,7 @@ export function SafetyView() {
               Safety &amp; Street Smarts
             </Badge>
             <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-ink">
-              Jaipur Safety Panel
+              {cityLabel} Safety Panel
             </h1>
             <p className="mt-1 text-sm sm:text-base text-inkMuted">
               Emergency helplines, neighborhood cautions, and common tourist scam warnings for a stress-free trip.
@@ -252,7 +264,7 @@ export function SafetyView() {
                     Neighborhood &amp; Zone Cautions
                   </CardTitle>
                   <CardDescription>
-                    Specific area nuances aligned with your Jaipur itinerary neighborhoods.
+                    Specific area nuances aligned with your {cityLabel} itinerary neighborhoods.
                   </CardDescription>
                 </div>
 
@@ -319,7 +331,7 @@ export function SafetyView() {
                 Common Tourist Scams &amp; How to Handle Them
               </CardTitle>
               <CardDescription>
-                Jaipur is overwhelmingly welcoming — knowing these 4 recurring tourist scripts keeps decisions calm and stress-free.
+                {cityLabel} is overwhelmingly welcoming — knowing these common tourist scripts keeps decisions calm and stress-free.
               </CardDescription>
             </CardHeader>
 

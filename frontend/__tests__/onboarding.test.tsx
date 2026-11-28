@@ -1,5 +1,5 @@
 import React from "react";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { OnboardingFlow } from "@/components/onboarding/OnboardingFlow";
@@ -62,15 +62,41 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
   it("renders Padharo greeting and parses + saves a profile via API", async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
-      if (url.includes("/api/cities/jaipur")) {
+      if (url.endsWith("/api/cities") || url.includes("/api/cities?")) {
+        return new Response(
+          JSON.stringify([
+            {
+              city_id: "jaipur",
+              display_name: "Jaipur",
+              tagline: "Pink City · Forts, palaces & bustling bazaars",
+              state: "Rajasthan",
+              country: "India",
+              currency: "INR",
+              stats: { total: 510, attraction: 205, food: 170, stay: 135, tip: 12, verified: 0 },
+            },
+            {
+              city_id: "udaipur",
+              display_name: "Udaipur",
+              tagline: "City of Lakes · Sunset palaces & lakeside ghats",
+              state: "Rajasthan",
+              country: "India",
+              currency: "INR",
+              stats: { total: 215, attraction: 81, food: 49, stay: 85, tip: 7, verified: 0 },
+            },
+          ]),
+          { status: 200 }
+        );
+      }
+      if (url.includes("/api/cities/")) {
+        const isUdaipur = url.includes("/api/cities/udaipur");
         return new Response(
           JSON.stringify({
-            city_id: "jaipur",
-            display_name: "Jaipur",
+            city_id: isUdaipur ? "udaipur" : "jaipur",
+            display_name: isUdaipur ? "Udaipur" : "Jaipur",
             state: "Rajasthan",
             country: "India",
             currency: "INR",
-            stats: { total: 510, attraction: 205, food: 170, stay: 135, tip: 0, verified: 0 },
+            stats: { total: isUdaipur ? 215 : 510, attraction: 81, food: 49, stay: 85, tip: 7, verified: 0 },
           }),
           { status: 200 }
         );
@@ -110,6 +136,9 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
           { status: 200 }
         );
       }
+      if (url.includes("/api/profiles") && (!init?.method || init.method === "GET")) {
+        return new Response(JSON.stringify([]), { status: 200 });
+      }
       if (url.includes("/api/profiles") && init?.method === "POST") {
         const body = JSON.parse(String(init.body));
         return new Response(
@@ -129,7 +158,17 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
 
     render(<OnboardingFlow />);
 
-    expect(screen.getByText(/Padharo! Let's shape your Jaipur journey/i)).toBeInTheDocument();
+    expect(screen.getByText(/Padharo! Your Rajasthan trip, sorted\./i)).toBeInTheDocument();
+    expect(screen.getByText(/Sign in to start planning/i)).toBeInTheDocument();
+
+    // Step 1: Traveler sign-in gate
+    fireEvent.change(screen.getByLabelText(/Your name/i), { target: { value: "Sanjay" } });
+    fireEvent.click(screen.getByRole("button", { name: /Continue to City & Preferences/i }));
+
+    // Step 2: City selection + NL preferences
+    expect(screen.getByText(/1\. Choose your Rajasthan destination/i)).toBeInTheDocument();
+    const cityGroup = screen.getByRole("group", { name: /Rajasthan destination cities/i });
+    expect(within(cityGroup).getByRole("button", { name: /Udaipur/i })).toBeInTheDocument();
 
     const textarea = screen.getByLabelText(/Describe your Jaipur trip preferences/i);
     fireEvent.change(textarea, { target: { value: "4 days with parents, forts and food" } });
@@ -152,7 +191,7 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
   it("displays unverified badges on PlaceCard and opens/closes PlaceDetailDialog", () => {
     const onClose = vi.fn();
     const { rerender } = render(
-      <PlaceCard place={SAMPLE_PLACE} onSelect={() => {}} />
+      <PlaceCard place={SAMPLE_PLACE} onSelect={() => { }} />
     );
 
     expect(screen.getByText("Hawa Mahal")).toBeInTheDocument();

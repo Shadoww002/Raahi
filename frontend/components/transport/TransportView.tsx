@@ -36,6 +36,7 @@ import {
   getProfile,
   rankTransportOptions,
 } from "@/lib/api";
+import { getCityLabel, useActiveCityId, useCityCatalog } from "@/lib/city";
 import { QUICK_PERSONAS } from "@/lib/personas";
 import type {
   PreferredTransportMode,
@@ -54,12 +55,12 @@ const MODE_OPTIONS: {
   label: string;
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
-  { value: "any", label: "Any Mode", icon: Sparkles },
-  { value: "train", label: "Train", icon: TrainFront },
-  { value: "flight", label: "Flight", icon: Plane },
-  { value: "car", label: "Cab / Drive", icon: Car },
-  { value: "bus", label: "Bus", icon: Bus },
-];
+    { value: "any", label: "Any Mode", icon: Sparkles },
+    { value: "train", label: "Train", icon: TrainFront },
+    { value: "flight", label: "Flight", icon: Plane },
+    { value: "car", label: "Cab / Drive", icon: Car },
+    { value: "bus", label: "Bus", icon: Bus },
+  ];
 
 const MODE_ICON: Record<TransportMode, React.ComponentType<{ className?: string }>> = {
   train: TrainFront,
@@ -69,6 +70,9 @@ const MODE_ICON: Record<TransportMode, React.ComponentType<{ className?: string 
 };
 
 export function TransportView({ initialProfileId }: { initialProfileId?: string }) {
+  const cities = useCityCatalog();
+  const [activeCityId] = useActiveCityId();
+
   const [savedProfile, setSavedProfile] = React.useState<SavedTripProfile | null>(null);
   const [personaId, setPersonaId] = React.useState<string>("family_senior");
   const [origins, setOrigins] = React.useState<TransportOriginSummary[]>([]);
@@ -79,8 +83,12 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
   const [isLoading, setIsLoading] = React.useState(true);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
 
+  const resolvedCityId = activeCityId || savedProfile?.city_id || "jaipur";
+  const cityLabel = getCityLabel(resolvedCityId, cities);
+
   const runRanking = React.useCallback(
     async (
+      cityId: string,
       originId: string,
       selectedPersona: string,
       loadedProfile: SavedTripProfile | null,
@@ -91,11 +99,16 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
       try {
         const useSaved = selectedPersona === "saved" && loadedProfile !== null;
         const preset = QUICK_PERSONAS.find((p) => p.id === selectedPersona);
+        const matchesSavedCity = useSaved && loadedProfile.city_id === cityId;
         const res = await rankTransportOptions({
-          city_id: "jaipur",
-          origin_id: originId,
-          profile_id: useSaved ? loadedProfile.profile_id : null,
-          profile: useSaved ? null : (preset ?? QUICK_PERSONAS[0]).profile,
+          city_id: cityId,
+          origin_id: matchesSavedCity ? originId : originId,
+          profile_id: matchesSavedCity ? loadedProfile.profile_id : null,
+          profile: matchesSavedCity
+            ? null
+            : useSaved
+              ? { ...loadedProfile, city_id: cityId }
+              : { ...(preset ?? QUICK_PERSONAS[0]).profile, city_id: cityId },
           preferred_mode: modePref,
         });
         setRankData(res);
@@ -126,8 +139,13 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
         }
       }
 
+      const targetCity =
+        initialProfileId && resolvedProfile
+          ? resolvedProfile.city_id
+          : activeCityId || resolvedProfile?.city_id || "jaipur";
+
       try {
-        const originsRes = await fetchTransportOrigins("jaipur");
+        const originsRes = await fetchTransportOrigins(targetCity);
         if (!active) return;
         setOrigins(originsRes.origins);
         const defaultOrigin = originsRes.origins[0]?.origin_id || "delhi";
@@ -135,10 +153,10 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
         if (resolvedProfile) {
           setSavedProfile(resolvedProfile);
           setPersonaId("saved");
-          await runRanking(defaultOrigin, "saved", resolvedProfile, "any");
+          await runRanking(targetCity, defaultOrigin, "saved", resolvedProfile, "any");
         } else {
           setPersonaId(QUICK_PERSONAS[0].id);
-          await runRanking(defaultOrigin, QUICK_PERSONAS[0].id, null, "any");
+          await runRanking(targetCity, defaultOrigin, QUICK_PERSONAS[0].id, null, "any");
         }
       } catch (err) {
         if (!active) return;
@@ -152,21 +170,21 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
     return () => {
       active = false;
     };
-  }, [initialProfileId, runRanking]);
+  }, [initialProfileId, activeCityId, runRanking]);
 
   const handleOriginChange = (nextOrigin: string) => {
     setSelectedOriginId(nextOrigin);
-    void runRanking(nextOrigin, personaId, savedProfile, preferredMode);
+    void runRanking(resolvedCityId, nextOrigin, personaId, savedProfile, preferredMode);
   };
 
   const handlePersonaChange = (nextPersona: string) => {
     setPersonaId(nextPersona);
-    void runRanking(selectedOriginId, nextPersona, savedProfile, preferredMode);
+    void runRanking(resolvedCityId, selectedOriginId, nextPersona, savedProfile, preferredMode);
   };
 
   const handleModeChange = (nextMode: PreferredTransportMode) => {
     setPreferredMode(nextMode);
-    void runRanking(selectedOriginId, personaId, savedProfile, nextMode);
+    void runRanking(resolvedCityId, selectedOriginId, personaId, savedProfile, nextMode);
   };
 
   const toggleFactorBreakdown = (optionId: string) => {
@@ -184,13 +202,13 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
           <div>
             <Badge variant="terracotta">
               <TrainFront className="h-3 w-3" aria-hidden="true" />
-              Getting to Jaipur · Estimates
+              Getting to {cityLabel} · Estimates
             </Badge>
             <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-ink">
-              Getting to Jaipur
+              Getting to {cityLabel}
             </h1>
             <p className="mt-1 text-sm sm:text-base text-inkMuted">
-              Best ways to reach Jaipur matched to your budget, schedule, and group — with official booking links.
+              Best ways to reach {cityLabel} matched to your budget, schedule, and group — with official booking links.
             </p>
           </div>
 
@@ -224,7 +242,7 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
             <div>
               <CardTitle className="text-base">Choose Your Starting City & Preferences</CardTitle>
               <CardDescription>
-                Compare budget, comfort, duration, season suitability, and safety across routes to Jaipur.
+                Compare budget, comfort, duration, season suitability, and safety across routes to {cityLabel}.
               </CardDescription>
             </div>
             <Button
@@ -233,7 +251,7 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
               size="sm"
               isLoading={isLoading}
               onClick={() =>
-                void runRanking(selectedOriginId, personaId, savedProfile, preferredMode)
+                void runRanking(resolvedCityId, selectedOriginId, personaId, savedProfile, preferredMode)
               }
             >
               <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
@@ -403,7 +421,7 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-base">
                   <MapPin className="h-4 w-4 text-terracotta" aria-hidden="true" />
-                  Jaipur Arrival Gateways
+                  {cityLabel} Arrival Gateways
                 </CardTitle>
                 <CardDescription>
                   Last-mile orientation from station, airport, and Sindhi Camp bus stand.

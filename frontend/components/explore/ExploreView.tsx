@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/Card";
 import { FadeInUp } from "@/components/ui/MotionPrimitives";
 import { fetchAnchorStops, getProfile, postRecommendations } from "@/lib/api";
+import { getCityLabel, useActiveCityId, useCityCatalog } from "@/lib/city";
 import {
   DIET_OPTIONS,
   STAY_TIER_OPTIONS,
@@ -56,7 +57,7 @@ const CATEGORY_TABS: {
     value: "stay",
     label: "Stays",
     icon: BedDouble,
-    subtitle: "Hostels to heritage havelis with distance to Jaipur landmarks.",
+    subtitle: "Hostels to heritage havelis with distance to top landmarks.",
   },
   {
     value: "food",
@@ -150,6 +151,8 @@ const DEMO_PERSONAS: { id: string; label: string; profile: TripProfileInput }[] 
 const STORAGE_KEY = "raahi_active_profile_id";
 
 export function ExploreView({ initialProfileId }: { initialProfileId?: string }) {
+  const cities = useCityCatalog();
+  const [activeCityId] = useActiveCityId();
   const [category, setCategory] = React.useState<PlaceCategory>("attraction");
   const [savedProfile, setSavedProfile] = React.useState<SavedTripProfile | null>(null);
   const [personaId, setPersonaId] = React.useState<string>("saved");
@@ -165,13 +168,14 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
   const [isLoading, setIsLoading] = React.useState(true);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
 
+  const resolvedCityId =
+    initialProfileId && savedProfile
+      ? savedProfile.city_id
+      : activeCityId || savedProfile?.city_id || "jaipur";
+  const cityLabel = getCityLabel(resolvedCityId, cities);
+
   React.useEffect(() => {
     let active = true;
-    fetchAnchorStops("jaipur", 8)
-      .then((list) => {
-        if (active) setAnchors(list);
-      })
-      .catch(() => {});
 
     const targetId =
       initialProfileId ||
@@ -198,6 +202,21 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
 
   React.useEffect(() => {
     let active = true;
+    setAnchorPlaceId("");
+    fetchAnchorStops(resolvedCityId, 8)
+      .then((list) => {
+        if (active) setAnchors(list);
+      })
+      .catch(() => {
+        if (active) setAnchors([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [resolvedCityId]);
+
+  React.useEffect(() => {
+    let active = true;
     setIsLoading(true);
     setErrorMsg(null);
 
@@ -208,10 +227,16 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
       return;
     }
 
+    const matchesSavedCity = useSaved && savedProfile.city_id === resolvedCityId;
+
     postRecommendations({
-      city_id: "jaipur",
-      profile_id: useSaved ? savedProfile.profile_id : null,
-      profile: useSaved ? null : activeDemo!.profile,
+      city_id: resolvedCityId,
+      profile_id: matchesSavedCity ? savedProfile.profile_id : null,
+      profile: matchesSavedCity
+        ? null
+        : useSaved
+          ? { ...savedProfile, city_id: resolvedCityId }
+          : { ...activeDemo!.profile, city_id: resolvedCityId },
       category,
       anchor_place_id: anchorPlaceId || null,
       diet_filter: category === "food" && dietFilter ? dietFilter : null,
@@ -238,7 +263,16 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
     return () => {
       active = false;
     };
-  }, [category, personaId, savedProfile, anchorPlaceId, dietFilter, stayTierFilter, demoMode]);
+  }, [
+    resolvedCityId,
+    category,
+    personaId,
+    savedProfile,
+    anchorPlaceId,
+    dietFilter,
+    stayTierFilter,
+    demoMode,
+  ]);
 
   const activeTabMeta = CATEGORY_TABS.find((t) => t.value === category)!;
 
@@ -252,7 +286,7 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
               Curated for You
             </Badge>
             <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-ink">
-              Personalized Jaipur Picks
+              Personalized {cityLabel} Picks
             </h1>
             <p className="mt-1 text-sm sm:text-base text-inkMuted">
               Top attractions, stays, dining, and local tips matched to your trip style — with clear reasons why each fits.
@@ -289,7 +323,7 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
         >
           <span>
             <strong className="font-semibold">Viewing sample traveler persona.</strong>{" "}
-            Complete quick onboarding so Raahi tailors Jaipur picks to your group, vibes &amp; budget.
+            Complete quick onboarding so Raahi tailors {cityLabel} picks to your group, vibes &amp; budget.
           </span>
           <Link
             href="/"
@@ -407,7 +441,7 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
                 onChange={(e) => setAnchorPlaceId(e.target.value)}
                 className="w-full sm:w-auto min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-2.5 py-2 text-sm sm:text-xs text-ink"
               >
-                <option value="">Jaipur city center</option>
+                <option value="">{cityLabel} city center</option>
                 {anchors.map((a) => (
                   <option key={a.place_id} value={a.place_id}>
                     {a.name}

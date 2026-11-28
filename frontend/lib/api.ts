@@ -58,8 +58,16 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+export function fetchCities(): Promise<CityInfo[]> {
+  return requestJson<CityInfo[]>("/api/cities");
+}
+
 export function fetchCityInfo(cityId = "jaipur"): Promise<CityInfo> {
   return requestJson<CityInfo>(`/api/cities/${encodeURIComponent(cityId)}`);
+}
+
+export function listSavedProfiles(limit = 12): Promise<SavedTripProfile[]> {
+  return requestJson<SavedTripProfile[]>(`/api/profiles?limit=${limit}`);
 }
 
 export function fetchPreviewPlaces(

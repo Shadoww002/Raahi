@@ -42,6 +42,7 @@ import {
   rankTransportOptions,
   recordExpense,
 } from "@/lib/api";
+import { getCityLabel, useActiveCityId, useCityCatalog } from "@/lib/city";
 import type {
   BudgetCategory,
   BudgetStatus,
@@ -105,9 +106,14 @@ export function BudgetView({
   initialPlanId?: string;
   initialExpenseDraft?: InitialExpenseDraft;
 }) {
+  const cities = useCityCatalog();
+  const [activeCityId] = useActiveCityId();
   const [plan, setPlan] = React.useState<TripPlan | null>(null);
   const [budget, setBudget] = React.useState<BudgetSummaryResponse | null>(null);
   const [bufferPct, setBufferPct] = React.useState<number>(0.1);
+
+  const resolvedCityId = (initialPlanId && plan ? plan.city_id : plan?.city_id || activeCityId || "jaipur");
+  const cityLabel = getCityLabel(resolvedCityId, cities);
 
   const [origins, setOrigins] = React.useState<TransportOriginSummary[]>([]);
   const [selectedOriginId, setSelectedOriginId] = React.useState<string>("");
@@ -157,32 +163,36 @@ export function BudgetView({
       setIsLoading(true);
       setErrorMsg(null);
       try {
-        fetchTransportOrigins("jaipur")
-          .then((res) => {
-            if (active) setOrigins(res.origins);
-          })
-          .catch(() => {
-            // Optional M5 selector stays hidden if origins endpoint unavailable
-          });
-
         let resolvedPlan: TripPlan | null = null;
         if (initialPlanId) {
           resolvedPlan = await fetchPlanById(initialPlanId);
         } else {
           const savedProfileId =
             typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY) : null;
+          let profCity = "";
+          let loadedProfile = null;
           if (savedProfileId) {
             try {
-              await getProfile(savedProfileId);
-              resolvedPlan = await fetchLatestPlanForProfile(savedProfileId);
+              loadedProfile = await getProfile(savedProfileId);
+              profCity = loadedProfile.city_id;
+              if (profCity === activeCityId) {
+                resolvedPlan = await fetchLatestPlanForProfile(savedProfileId);
+              }
             } catch {
               resolvedPlan = null;
             }
           }
           if (!resolvedPlan) {
             resolvedPlan = await generatePlan({
-              city_id: "jaipur",
-              profile_id: savedProfileId,
+              city_id: activeCityId,
+              profile_id:
+                loadedProfile && loadedProfile.city_id === activeCityId
+                  ? savedProfileId
+                  : null,
+              profile:
+                loadedProfile && loadedProfile.city_id !== activeCityId
+                  ? { ...loadedProfile, city_id: activeCityId }
+                  : null,
               use_osrm: false,
             });
           }
@@ -190,6 +200,15 @@ export function BudgetView({
 
         if (!active || !resolvedPlan) return;
         setPlan(resolvedPlan);
+
+        fetchTransportOrigins(resolvedPlan.city_id || activeCityId)
+          .then((res) => {
+            if (active) setOrigins(res.origins);
+          })
+          .catch(() => {
+            // Optional M5 selector stays hidden if origins endpoint unavailable
+          });
+
         setDayNumber((prev) =>
           initialExpenseDraft?.dayNumber
             ? Math.min(resolvedPlan.days.length, Math.max(1, initialExpenseDraft.dayNumber))
@@ -210,7 +229,7 @@ export function BudgetView({
     return () => {
       active = false;
     };
-  }, [initialPlanId, reloadSummary]);
+  }, [initialPlanId, activeCityId, reloadSummary]);
 
   const handleBufferChange = async (nextPct: number) => {
     setBufferPct(nextPct);
@@ -368,10 +387,10 @@ export function BudgetView({
               Trip Budget &amp; Expenses
             </Badge>
             <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-ink">
-              Jaipur Budget &amp; Expense Tracker
+              {cityLabel} Budget &amp; Expense Tracker
             </h1>
             <p className="mt-1 text-sm sm:text-base text-inkMuted">
-              Compare your estimated trip budget against your actual spending in Jaipur.
+              Compare your estimated trip budget against your actual spending in {cityLabel}.
             </p>
           </div>
 
@@ -461,7 +480,7 @@ export function BudgetView({
                         htmlFor="budget-origin-select"
                         className="block text-xs font-semibold uppercase tracking-wide text-inkMuted mb-1"
                       >
-                        Include Travel to Jaipur (Round-Trip)
+                        Include Travel to {cityLabel} (Round-Trip)
                       </label>
                       <select
                         id="budget-origin-select"
@@ -469,7 +488,7 @@ export function BudgetView({
                         onChange={(e) => void handleOriginSelect(e.target.value)}
                         className="w-full sm:w-auto min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm sm:text-xs font-medium text-ink"
                       >
-                        <option value="">Jaipur trip only (exclude travel to Jaipur)</option>
+                        <option value="">{cityLabel} trip only (exclude travel to {cityLabel})</option>
                         {origins.map((o) => (
                           <option key={o.origin_id} value={o.origin_id}>
                             From {o.origin_name} ({o.distance_km} km)
@@ -765,7 +784,7 @@ export function BudgetView({
                     Log In-Trip Expense
                   </CardTitle>
                   <CardDescription>
-                    Track your in-trip expenses against your Jaipur plan.
+                    Track your in-trip expenses against your {cityLabel} plan.
                   </CardDescription>
                 </CardHeader>
 

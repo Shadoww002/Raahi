@@ -42,6 +42,7 @@ import {
   getProfile,
   swapPlanStop,
 } from "@/lib/api";
+import { getCityLabel, useActiveCityId, useCityCatalog } from "@/lib/city";
 import { QUICK_PERSONAS } from "@/lib/personas";
 import type {
   BudgetCategory,
@@ -85,7 +86,7 @@ function getDayCharacterLabel(day: PlanDay): string {
     }
   }
   const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-  return ranked[0]?.[0] ?? "Jaipur Mix";
+  return ranked[0]?.[0] ?? "Day Highlights";
 }
 
 function stopExpenseCategory(role: StopRole): BudgetCategory {
@@ -101,6 +102,9 @@ export function PlanView({
   initialProfileId?: string;
   initialPlanId?: string;
 }) {
+  const cities = useCityCatalog();
+  const [activeCityId] = useActiveCityId();
+
   const [savedProfile, setSavedProfile] = React.useState<SavedTripProfile | null>(null);
   const [personaId, setPersonaId] = React.useState<string>("saved");
   const [plan, setPlan] = React.useState<TripPlan | null>(null);
@@ -115,8 +119,17 @@ export function PlanView({
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
   const [selectedPlace, setSelectedPlace] = React.useState<Place | null>(null);
 
+  const resolvedCityId =
+    initialPlanId && plan
+      ? plan.city_id
+      : initialProfileId && savedProfile
+        ? savedProfile.city_id
+        : activeCityId || plan?.city_id || savedProfile?.city_id || "jaipur";
+  const cityLabel = getCityLabel(resolvedCityId, cities);
+
   const runPlanGeneration = React.useCallback(
     async (
+      cityId: string,
       selectedPersona: string,
       loadedProfile: SavedTripProfile | null,
       demo: boolean,
@@ -127,10 +140,15 @@ export function PlanView({
       try {
         const useSaved = selectedPersona === "saved" && loadedProfile !== null;
         const preset = QUICK_PERSONAS.find((p) => p.id === selectedPersona);
+        const matchesSavedCity = useSaved && loadedProfile.city_id === cityId;
         const generated = await generatePlan({
-          city_id: "jaipur",
-          profile_id: useSaved ? loadedProfile.profile_id : null,
-          profile: useSaved ? null : (preset?.profile ?? QUICK_PERSONAS[0].profile),
+          city_id: cityId,
+          profile_id: matchesSavedCity ? loadedProfile.profile_id : null,
+          profile: matchesSavedCity
+            ? null
+            : useSaved
+              ? { ...loadedProfile, city_id: cityId }
+              : { ...(preset?.profile ?? QUICK_PERSONAS[0].profile), city_id: cityId },
           demo_mode: demo,
           use_osrm: osrm,
         });
@@ -175,6 +193,7 @@ export function PlanView({
       const targetId =
         initialProfileId ||
         (typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY) : null);
+      const targetCity = initialProfileId ? "" : activeCityId;
 
       if (targetId) {
         getProfile(targetId)
@@ -182,28 +201,31 @@ export function PlanView({
             if (!active) return;
             setSavedProfile(prof);
             setPersonaId("saved");
-            try {
-              const existing = await fetchLatestPlanForProfile(prof.profile_id);
-              if (active) {
-                setPlan(existing);
-                setIsLoading(false);
-                return;
+            const effectiveCity = targetCity || prof.city_id || "jaipur";
+            if (effectiveCity === prof.city_id) {
+              try {
+                const existing = await fetchLatestPlanForProfile(prof.profile_id);
+                if (active) {
+                  setPlan(existing);
+                  setIsLoading(false);
+                  return;
+                }
+              } catch {
+                // No saved plan yet -> generate one cleanly
               }
-            } catch {
-              // No saved plan yet -> generate one cleanly
             }
             if (active) {
-              await runPlanGeneration("saved", prof, false, false);
+              await runPlanGeneration(effectiveCity, "saved", prof, false, false);
             }
           })
           .catch(() => {
             if (!active) return;
             setPersonaId("family_senior");
-            void runPlanGeneration("family_senior", null, false, false);
+            void runPlanGeneration(targetCity || "jaipur", "family_senior", null, false, false);
           });
       } else {
         setPersonaId("family_senior");
-        void runPlanGeneration("family_senior", null, false, false);
+        void runPlanGeneration(targetCity || "jaipur", "family_senior", null, false, false);
       }
     };
 
@@ -211,7 +233,7 @@ export function PlanView({
     return () => {
       active = false;
     };
-  }, [initialProfileId, initialPlanId, runPlanGeneration]);
+  }, [initialProfileId, initialPlanId, activeCityId, runPlanGeneration]);
 
   const handleShareLink = async () => {
     if (!plan?.plan_id || typeof window === "undefined") return;
@@ -227,7 +249,7 @@ export function PlanView({
 
   const handlePersonaSelect = (nextId: string) => {
     setPersonaId(nextId);
-    void runPlanGeneration(nextId, savedProfile, demoMode, useOsrm);
+    void runPlanGeneration(resolvedCityId, nextId, savedProfile, demoMode, useOsrm);
   };
 
   const handleSwap = async (dayNumber: number, stop: ScheduledStop) => {
@@ -267,10 +289,10 @@ export function PlanView({
           <div>
             <Badge variant="terracotta">
               <CalendarDays className="h-3 w-3" aria-hidden="true" />
-              Your Jaipur Itinerary
+              Your {cityLabel} Itinerary
             </Badge>
             <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-ink">
-              Your Jaipur Day-by-Day Plan
+              Your {cityLabel} Day-by-Day Plan
             </h1>
             <p className="mt-1 text-sm sm:text-base text-inkMuted">
               Thoughtfully paced around opening hours, meals, comfort, and your daily budget.
@@ -320,7 +342,7 @@ export function PlanView({
               }
               className="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-mutedSurface transition-colors"
             >
-              Getting to Jaipur
+              Getting to {cityLabel}
             </Link>
             <Link
               href="/safety"
@@ -400,7 +422,7 @@ export function PlanView({
                 size="sm"
                 isLoading={isLoading}
                 onClick={() =>
-                  void runPlanGeneration(personaId, savedProfile, demoMode, useOsrm)
+                  void runPlanGeneration(resolvedCityId, personaId, savedProfile, demoMode, useOsrm)
                 }
               >
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />

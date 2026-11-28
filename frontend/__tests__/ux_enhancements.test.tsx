@@ -113,7 +113,8 @@ describe("Raahi Post-M9 UX Enhancements", () => {
 
     expect(screen.queryByText(/Milestone 8/i)).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /Design System/i })).not.toBeInTheDocument();
-    expect(screen.getByText(/Your Jaipur travel companion · Padharo!/i)).toBeInTheDocument();
+    expect(screen.getByText(/Your Rajasthan travel companion · Padharo!/i)).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: /Destination city/i })).toHaveValue("jaipur");
   });
 
   it("renders Wikimedia photo with attribution and mini factor bars on PlaceCard & PlaceDetailDialog", () => {
@@ -144,6 +145,7 @@ describe("Raahi Post-M9 UX Enhancements", () => {
     );
 
     render(<OnboardingFlow />);
+    fireEvent.click(screen.getByRole("button", { name: /Continue as Guest/i }));
     expect(screen.getByRole("navigation", { name: /Onboarding progress/i })).toBeInTheDocument();
     expect(
       screen.getByText(/4 days family trip with kids and grandparents, wheelchair accessible temples, pure veg/i)
