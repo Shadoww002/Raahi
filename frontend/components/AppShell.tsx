@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { useActiveCityId, useCityCatalog } from "@/lib/city";
+import { useActiveCityId, useCityCatalog, useTravelerSession } from "@/lib/city";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -49,6 +49,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const cities = useCityCatalog();
   const [activeCityId, setActiveCityId] = useActiveCityId();
+  const travelerSession = useTravelerSession();
   const activeCityName =
     cities.find((c) => c.city_id === activeCityId)?.display_name ?? "Jaipur";
   const [darkMode, setDarkMode] = React.useState(false);
@@ -227,6 +228,31 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 ))}
               </select>
             </label>
+
+            {travelerSession.signedIn && (
+              <Link
+                href="/"
+                title={travelerSession.contact || travelerSession.name || "Traveler account"}
+                className="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-mutedSurface transition-colors max-w-[140px]"
+              >
+                {travelerSession.avatarUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={travelerSession.avatarUrl}
+                    alt={travelerSession.name || "Traveler"}
+                    className="h-4 w-4 rounded-full object-cover shrink-0"
+                  />
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="flex h-4 w-4 items-center justify-center rounded-full bg-terracotta/15 text-[10px] font-bold text-terracotta shrink-0"
+                  >
+                    {(travelerSession.name || "G").charAt(0).toUpperCase()}
+                  </span>
+                )}
+                <span className="truncate">{travelerSession.name || "Guest"}</span>
+              </Link>
+            )}
 
             <button
               type="button"

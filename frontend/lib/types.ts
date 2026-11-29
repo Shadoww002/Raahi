@@ -66,9 +66,24 @@ export type VibeTag =
   | "art_culture";
 export type ParserMode = "manual" | "rule_based" | "llm";
 
+export interface GoogleAuthConfig {
+  enabled: boolean;
+  client_id: string;
+}
+
+export interface AuthenticatedTraveler {
+  sub: string;
+  email: string;
+  name: string;
+  picture: string;
+  email_verified: boolean;
+  auth_provider: string;
+}
+
 export interface TripProfileInput {
   city_id: string;
   traveler_name: string;
+  traveler_email?: string;
   duration_days: number;
   group_type: TravelGroupType;
   group_size: number;

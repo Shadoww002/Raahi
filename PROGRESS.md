@@ -5,8 +5,8 @@
 ---
 
 ## Current Status
-- **Active Phase:** **Rajasthan Multi-City Expansion (Jaipur + Udaipur + Jodhpur + Jaisalmer + Pushkar) & Traveler Sign-In Gate**
-- **Last Updated:** 2026-11-28
+- **Active Phase:** **Rajasthan Multi-City Expansion, Google Sign-In & Profile City Switching**
+- **Last Updated:** 2026-11-29
 
 ---
 
@@ -15,7 +15,8 @@
   - Added **Udaipur** (`215` OSM places, `5` Wikimedia Commons thumbnails), **Jodhpur** (`200` OSM places, `2` Wikimedia thumbnails), **Jaisalmer** (`111` OSM places), and **Pushkar** (`80` OSM places, `2` Wikimedia thumbnails) alongside **Jaipur** (`510` OSM places, `15` Wikimedia thumbnails) — `1,116` total OSM places plus curated local tips.
   - Added city verification checklists (`data/VERIFY_ME_UDAIPUR.md`, `VERIFY_ME_JODHPUR.md`, `VERIFY_ME_JAISALMER.md`, `VERIFY_ME_PUSHKAR.md`) and curated city packs (`data/curated/<city>_{tips,transport,safety,media}.json`) marked `verified: false`, `source: "curated:raahi"`.
 - **Backend Multi-City Readiness ([city_loader.py](file:///c:/Users/sanju/OneDrive/Desktop/Travel/backend/app/config/city_loader.py), [cities.py](file:///c:/Users/sanju/OneDrive/Desktop/Travel/backend/app/routers/cities.py), [profile_parser.py](file:///c:/Users/sanju/OneDrive/Desktop/Travel/backend/app/llm/profile_parser.py), [demo_service.py](file:///c:/Users/sanju/OneDrive/Desktop/Travel/backend/app/services/demo_service.py)):** Added `tagline` metadata, deterministic city display ordering, rule-based NL city detection (`Udaipur` / `City of Lakes`, `Jodhpur` / `Blue City`, `Jaisalmer` / `Golden City`, `Pushkar`), and dynamic Demo Mode bootstrap across all 5 cities.
-- **Traveler Sign-In + City Selection & Dynamic Views ([city.ts](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/lib/city.ts), [AppShell.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/AppShell.tsx), [OnboardingFlow.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/onboarding/OnboardingFlow.tsx)):** Added a Traveler Sign-In entry flow (`Continue to City & Preferences`, `Continue as Guest`, returning profile resume, `Switch Traveler / Sign Out`), interactive 5-city Rajasthan destination picker, header city switcher `<select>`, and dynamic `city_id` wiring across Explore, Plan, Animated Route Map, Transport, Budget, and Safety views.
+- **Google Identity Services Auth + Email Profile Linking ([auth.py](file:///c:/Users/sanju/OneDrive/Desktop/Travel/backend/app/routers/auth.py), [auth_service.py](file:///c:/Users/sanju/OneDrive/Desktop/Travel/backend/app/services/auth_service.py), [GoogleSignInButton.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/auth/GoogleSignInButton.tsx)):** Added `GET /api/auth/config` and `POST /api/auth/google` ID-token verification via Google `tokeninfo`, optional `RAAHI_GOOGLE_CLIENT_ID` / `NEXT_PUBLIC_GOOGLE_CLIENT_ID` support with Name/Guest fallback, and `traveler_email` filtering on `/api/profiles`.
+- **Post-Sign-In Home Planner, City Search & Profile City Switch ([city.ts](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/lib/city.ts), [AppShell.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/AppShell.tsx), [OnboardingFlow.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/onboarding/OnboardingFlow.tsx), [PlanView.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/plan/PlanView.tsx)):** Moved Pre-Loaded Demo Trip + previews cleanly inside signed-in Home, added live city search (`#city-search-input`), expanded Saved Profile into a 6-card hub (Plan, How to Reach, Animated Map, Explore, Budget, Safety), and added in-profile + `/plan` city switching.
 - **Known Trade-Offs / Limits:**
   - Every seeded OSM place (`0` manually verified) and curated transport/safety/tip entry remains marked `verified: false` / `EST` until reviewed against `data/VERIFY_ME_*.md`.
   - Transport arrival corridors and fares in `data/curated/*_transport.json` are curated estimates (`source: "curated:raahi"`), not live IRCTC/flight APIs.

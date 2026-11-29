@@ -9,6 +9,8 @@ export const ACTIVE_CITY_KEY = "raahi_active_city_id";
 export const TRAVELER_SIGNED_IN_KEY = "raahi_signed_in";
 export const TRAVELER_NAME_KEY = "raahi_traveler_name";
 export const TRAVELER_EMAIL_KEY = "raahi_traveler_email";
+export const TRAVELER_PROVIDER_KEY = "raahi_auth_provider";
+export const TRAVELER_AVATAR_KEY = "raahi_traveler_avatar";
 export const PROFILE_STORAGE_KEY = "raahi_active_profile_id";
 
 export const DEFAULT_CITY_CATALOG: CityInfo[] = [
@@ -107,34 +109,56 @@ export function setStoredCityId(cityId: string): void {
   }
 }
 
+export type TravelerAuthProvider = "google" | "name" | "guest";
+
 export interface TravelerSession {
   signedIn: boolean;
   name: string;
   contact: string;
+  authProvider: TravelerAuthProvider;
+  avatarUrl: string;
 }
 
 export function getStoredTravelerSession(): TravelerSession {
   if (typeof window === "undefined") {
-    return { signedIn: false, name: "", contact: "" };
+    return { signedIn: false, name: "", contact: "", authProvider: "guest", avatarUrl: "" };
   }
   const signedIn =
     window.localStorage.getItem(TRAVELER_SIGNED_IN_KEY) === "true" ||
     Boolean(window.localStorage.getItem(PROFILE_STORAGE_KEY));
+  const rawProvider = window.localStorage.getItem(TRAVELER_PROVIDER_KEY);
+  const authProvider: TravelerAuthProvider =
+    rawProvider === "google" || rawProvider === "name" ? rawProvider : "guest";
   return {
     signedIn,
     name: window.localStorage.getItem(TRAVELER_NAME_KEY) ?? "",
     contact: window.localStorage.getItem(TRAVELER_EMAIL_KEY) ?? "",
+    authProvider,
+    avatarUrl: window.localStorage.getItem(TRAVELER_AVATAR_KEY) ?? "",
   };
 }
 
-export function setStoredTravelerSession(name: string, contact = ""): void {
+export function setStoredTravelerSession(
+  name: string,
+  contact = "",
+  options?: { authProvider?: TravelerAuthProvider; avatarUrl?: string }
+): void {
   if (typeof window === "undefined") return;
+  const trimmedName = name.trim();
+  const provider: TravelerAuthProvider =
+    options?.authProvider ?? (trimmedName && trimmedName !== "Guest" ? "name" : "guest");
   window.localStorage.setItem(TRAVELER_SIGNED_IN_KEY, "true");
-  window.localStorage.setItem(TRAVELER_NAME_KEY, name.trim());
+  window.localStorage.setItem(TRAVELER_NAME_KEY, trimmedName);
+  window.localStorage.setItem(TRAVELER_PROVIDER_KEY, provider);
   if (contact.trim()) {
     window.localStorage.setItem(TRAVELER_EMAIL_KEY, contact.trim());
   } else {
     window.localStorage.removeItem(TRAVELER_EMAIL_KEY);
+  }
+  if (options?.avatarUrl?.trim()) {
+    window.localStorage.setItem(TRAVELER_AVATAR_KEY, options.avatarUrl.trim());
+  } else {
+    window.localStorage.removeItem(TRAVELER_AVATAR_KEY);
   }
   window.dispatchEvent(new Event("raahi-traveler-changed"));
 }
@@ -144,10 +168,35 @@ export function clearTravelerSession(): void {
   window.localStorage.removeItem(TRAVELER_SIGNED_IN_KEY);
   window.localStorage.removeItem(TRAVELER_NAME_KEY);
   window.localStorage.removeItem(TRAVELER_EMAIL_KEY);
+  window.localStorage.removeItem(TRAVELER_PROVIDER_KEY);
+  window.localStorage.removeItem(TRAVELER_AVATAR_KEY);
   window.localStorage.removeItem(PROFILE_STORAGE_KEY);
   window.localStorage.removeItem("raahi_demo_mode");
   window.dispatchEvent(new Event("raahi-demo-changed"));
   window.dispatchEvent(new Event("raahi-traveler-changed"));
+}
+
+export function useTravelerSession(): TravelerSession {
+  const [session, setSession] = React.useState<TravelerSession>({
+    signedIn: false,
+    name: "",
+    contact: "",
+    authProvider: "guest",
+    avatarUrl: "",
+  });
+
+  React.useEffect(() => {
+    const sync = () => setSession(getStoredTravelerSession());
+    sync();
+    window.addEventListener("raahi-traveler-changed", sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener("raahi-traveler-changed", sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+
+  return session;
 }
 
 export async function fetchCitiesSafe(): Promise<CityInfo[]> {

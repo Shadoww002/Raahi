@@ -99,6 +99,8 @@ describe("Raahi Milestone 8 Accessibility, PWA & Demo Mode", () => {
 
     render(<OnboardingFlow />);
 
+    fireEvent.click(screen.getByRole("button", { name: /Continue as Guest/i }));
+
     fireEvent.click(
       screen.getByRole("button", { name: /Launch Pre-Loaded Demo Trip/i })
     );

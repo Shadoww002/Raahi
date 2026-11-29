@@ -41,6 +41,7 @@ import {
   generatePlan,
   getProfile,
   swapPlanStop,
+  updateProfile,
 } from "@/lib/api";
 import { getCityLabel, useActiveCityId, useCityCatalog } from "@/lib/city";
 import { QUICK_PERSONAS } from "@/lib/personas";
@@ -103,7 +104,8 @@ export function PlanView({
   initialPlanId?: string;
 }) {
   const cities = useCityCatalog();
-  const [activeCityId] = useActiveCityId();
+  const [activeCityId, setActiveCityId] = useActiveCityId();
+  const appliedInitialProfileCityRef = React.useRef<string | null>(null);
 
   const [savedProfile, setSavedProfile] = React.useState<SavedTripProfile | null>(null);
   const [personaId, setPersonaId] = React.useState<string>("saved");
@@ -122,9 +124,7 @@ export function PlanView({
   const resolvedCityId =
     initialPlanId && plan
       ? plan.city_id
-      : initialProfileId && savedProfile
-        ? savedProfile.city_id
-        : activeCityId || plan?.city_id || savedProfile?.city_id || "jaipur";
+      : activeCityId || savedProfile?.city_id || plan?.city_id || "jaipur";
   const cityLabel = getCityLabel(resolvedCityId, cities);
 
   const runPlanGeneration = React.useCallback(
@@ -193,7 +193,6 @@ export function PlanView({
       const targetId =
         initialProfileId ||
         (typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY) : null);
-      const targetCity = initialProfileId ? "" : activeCityId;
 
       if (targetId) {
         getProfile(targetId)
@@ -201,7 +200,17 @@ export function PlanView({
             if (!active) return;
             setSavedProfile(prof);
             setPersonaId("saved");
-            const effectiveCity = targetCity || prof.city_id || "jaipur";
+            const shouldAdoptProfileCity =
+              Boolean(initialProfileId) &&
+              appliedInitialProfileCityRef.current !== prof.profile_id;
+            if (shouldAdoptProfileCity) {
+              appliedInitialProfileCityRef.current = prof.profile_id;
+              if (prof.city_id && prof.city_id !== activeCityId) {
+                setActiveCityId(prof.city_id);
+                return;
+              }
+            }
+            const effectiveCity = activeCityId || prof.city_id || "jaipur";
             if (effectiveCity === prof.city_id) {
               try {
                 const existing = await fetchLatestPlanForProfile(prof.profile_id);
@@ -221,11 +230,11 @@ export function PlanView({
           .catch(() => {
             if (!active) return;
             setPersonaId("family_senior");
-            void runPlanGeneration(targetCity || "jaipur", "family_senior", null, false, false);
+            void runPlanGeneration(activeCityId || "jaipur", "family_senior", null, false, false);
           });
       } else {
         setPersonaId("family_senior");
-        void runPlanGeneration(targetCity || "jaipur", "family_senior", null, false, false);
+        void runPlanGeneration(activeCityId || "jaipur", "family_senior", null, false, false);
       }
     };
 
@@ -233,7 +242,23 @@ export function PlanView({
     return () => {
       active = false;
     };
-  }, [initialProfileId, initialPlanId, activeCityId, runPlanGeneration]);
+  }, [initialProfileId, initialPlanId, activeCityId, setActiveCityId, runPlanGeneration]);
+
+  const handleSwitchCity = async (nextCityId: string) => {
+    setActiveCityId(nextCityId);
+    if (savedProfile) {
+      try {
+        const { profile_id: _id, created_at: _c, updated_at: _u, ...rest } = savedProfile;
+        const updated = await updateProfile(savedProfile.profile_id, {
+          ...rest,
+          city_id: nextCityId,
+        });
+        setSavedProfile(updated);
+      } catch {
+        // Non-blocking: local city view still regenerates for nextCityId cleanly
+      }
+    }
+  };
 
   const handleShareLink = async () => {
     if (!plan?.plan_id || typeof window === "undefined") return;
@@ -356,6 +381,21 @@ export function PlanView({
             >
               Browse Ranked Picks
             </Link>
+            <label className="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-surface px-3 py-2 text-xs font-semibold text-ink">
+              <span className="text-inkMuted">City:</span>
+              <select
+                aria-label="Switch trip city"
+                value={resolvedCityId}
+                onChange={(e) => void handleSwitchCity(e.target.value)}
+                className="bg-transparent font-semibold text-terracotta focus:outline-none cursor-pointer"
+              >
+                {cities.map((c) => (
+                  <option key={c.city_id} value={c.city_id} className="bg-surface text-ink">
+                    {c.display_name}
+                  </option>
+                ))}
+              </select>
+            </label>
             <Link
               href="/"
               className="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-mutedSurface transition-colors"

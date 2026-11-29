@@ -1,5 +1,5 @@
-/* Raahi Offline Service Worker (v7: multi-city Rajasthan + Traveler Sign-In; hashed production bundles; Network-First pages/API GET) */
-const CACHE_VERSION = "raahi-pwa-v7";
+/* Raahi Offline Service Worker (v8: Google Sign-In, searchable cities & profile city switch) */
+const CACHE_VERSION = "raahi-pwa-v8";
 const SHELL_ROUTES = [
   "/",
   "/transport",

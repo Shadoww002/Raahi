@@ -136,10 +136,13 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
           { status: 200 }
         );
       }
+      if (url.includes("/api/auth/config")) {
+        return new Response(JSON.stringify({ enabled: false, client_id: "" }), { status: 200 });
+      }
       if (url.includes("/api/profiles") && (!init?.method || init.method === "GET")) {
         return new Response(JSON.stringify([]), { status: 200 });
       }
-      if (url.includes("/api/profiles") && init?.method === "POST") {
+      if (url.includes("/api/profiles") && (init?.method === "POST" || init?.method === "PUT")) {
         const body = JSON.parse(String(init.body));
         return new Response(
           JSON.stringify({
@@ -148,7 +151,7 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
             created_at: "2026-11-26T00:00:00Z",
             updated_at: "2026-11-26T00:00:00Z",
           }),
-          { status: 201 }
+          { status: init.method === "POST" ? 201 : 200 }
         );
       }
       return new Response("Not found", { status: 404 });
@@ -160,15 +163,23 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
 
     expect(screen.getByText(/Padharo! Your Rajasthan trip, sorted\./i)).toBeInTheDocument();
     expect(screen.getByText(/Sign in to start planning/i)).toBeInTheDocument();
+    expect(screen.getByText(/Google Sign-In/i)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Launch Pre-Loaded Demo Trip/i })).not.toBeInTheDocument();
 
     // Step 1: Traveler sign-in gate
     fireEvent.change(screen.getByLabelText(/Your name/i), { target: { value: "Sanjay" } });
     fireEvent.click(screen.getByRole("button", { name: /Continue to City & Preferences/i }));
 
-    // Step 2: City selection + NL preferences
+    // Step 2: Home appears with Demo CTA, Searchable Rajasthan Cities + NL preferences
+    expect(screen.getByRole("button", { name: /Launch Pre-Loaded Demo Trip/i })).toBeInTheDocument();
     expect(screen.getByText(/1\. Choose your Rajasthan destination/i)).toBeInTheDocument();
+
+    const searchInput = screen.getByLabelText(/Search Rajasthan city/i);
+    fireEvent.change(searchInput, { target: { value: "Udaipur" } });
     const cityGroup = screen.getByRole("group", { name: /Rajasthan destination cities/i });
     expect(within(cityGroup).getByRole("button", { name: /Udaipur/i })).toBeInTheDocument();
+    expect(within(cityGroup).queryByRole("button", { name: /Jaipur/i })).not.toBeInTheDocument();
+    fireEvent.change(searchInput, { target: { value: "" } });
 
     const textarea = screen.getByLabelText(/Describe your Jaipur trip preferences/i);
     fireEvent.change(textarea, { target: { value: "4 days with parents, forts and food" } });
@@ -185,6 +196,16 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
       expect(
         screen.getByRole("link", { name: /View My Itinerary/i })
       ).toHaveAttribute("href", "/plan?profile_id=prof_test123");
+      expect(screen.getByRole("link", { name: /Getting to Jaipur/i })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: /Animated Route Map/i })).toBeInTheDocument();
+    });
+
+    // Change city directly inside Saved Profile card
+    const citySelect = screen.getByLabelText(/Change destination city in profile/i);
+    fireEvent.change(citySelect, { target: { value: "udaipur" } });
+
+    await waitFor(() => {
+      expect(screen.getByRole("link", { name: /Getting to Udaipur/i })).toBeInTheDocument();
     });
   });
 

@@ -1,4 +1,5 @@
 import type {
+  AuthenticatedTraveler,
   BudgetSummaryResponse,
   BudgetTierPref,
   CityInfo,
@@ -6,6 +7,7 @@ import type {
   DietPreference,
   ExpenseCreatePayload,
   ExpenseItem,
+  GoogleAuthConfig,
   NLParseResponse,
   Place,
   PlaceCategory,
@@ -58,6 +60,17 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+export function fetchGoogleAuthConfig(): Promise<GoogleAuthConfig> {
+  return requestJson<GoogleAuthConfig>("/api/auth/config");
+}
+
+export function verifyGoogleCredential(credential: string): Promise<AuthenticatedTraveler> {
+  return requestJson<AuthenticatedTraveler>("/api/auth/google", {
+    method: "POST",
+    body: JSON.stringify({ credential }),
+  });
+}
+
 export function fetchCities(): Promise<CityInfo[]> {
   return requestJson<CityInfo[]>("/api/cities");
 }
@@ -66,8 +79,15 @@ export function fetchCityInfo(cityId = "jaipur"): Promise<CityInfo> {
   return requestJson<CityInfo>(`/api/cities/${encodeURIComponent(cityId)}`);
 }
 
-export function listSavedProfiles(limit = 12): Promise<SavedTripProfile[]> {
-  return requestJson<SavedTripProfile[]>(`/api/profiles?limit=${limit}`);
+export function listSavedProfiles(
+  limit = 12,
+  travelerEmail?: string
+): Promise<SavedTripProfile[]> {
+  const params = new URLSearchParams({ limit: String(limit) });
+  if (travelerEmail?.trim()) {
+    params.set("traveler_email", travelerEmail.trim());
+  }
+  return requestJson<SavedTripProfile[]>(`/api/profiles?${params.toString()}`);
 }
 
 export function fetchPreviewPlaces(
