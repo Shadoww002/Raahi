@@ -78,6 +78,7 @@ class TripProfileInput(BaseModel):
 
     city_id: str = Field(default="jaipur", min_length=1, pattern=r"^[a-z0-9_-]+$")
     traveler_name: str = Field(default="", max_length=80)
+    traveler_email: str = Field(default="", max_length=160)
     duration_days: int = Field(default=3, ge=1, le=14)
     group_type: TravelGroupType = TravelGroupType.COUPLE
     group_size: int = Field(default=2, ge=1, le=20)
@@ -98,7 +99,7 @@ class TripProfileInput(BaseModel):
     source_text: str = Field(default="", max_length=1200)
     parser_mode: ParserMode = ParserMode.MANUAL
 
-    @field_validator("traveler_name", "source_text")
+    @field_validator("traveler_name", "traveler_email", "source_text")
     @classmethod
     def strip_text(cls, value: str) -> str:
         return value.strip()

@@ -146,11 +146,20 @@ def get_profile(db: Session, profile_id: str) -> SavedTripProfile | None:
     return _orm_to_saved_profile(row)
 
 
-def list_profiles(db: Session, limit: int = 20) -> list[SavedTripProfile]:
-    """Return saved trip profiles ordered most-recent first."""
-    stmt = select(TripProfileORM).order_by(TripProfileORM.updated_at.desc()).limit(limit)
+def list_profiles(
+    db: Session,
+    limit: int = 20,
+    traveler_email: str | None = None,
+) -> list[SavedTripProfile]:
+    """Return saved trip profiles ordered most-recent first, optionally filtered by email."""
+    fetch_limit = limit * 5 if traveler_email else limit
+    stmt = select(TripProfileORM).order_by(TripProfileORM.updated_at.desc()).limit(fetch_limit)
     rows = db.scalars(stmt).all()
-    return [_orm_to_saved_profile(r) for r in rows]
+    profiles = [_orm_to_saved_profile(r) for r in rows]
+    if traveler_email:
+        target_email = traveler_email.strip().lower()
+        profiles = [p for p in profiles if p.traveler_email.strip().lower() == target_email]
+    return profiles[:limit]
 
 
 def update_profile(

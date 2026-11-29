@@ -56,10 +56,11 @@ def save_new_profile(
 @router.get("", response_model=list[SavedTripProfile])
 def get_saved_profiles(
     limit: int = Query(default=20, ge=1, le=100),
+    traveler_email: str | None = Query(default=None),
     db: Session = Depends(get_db),
 ) -> list[SavedTripProfile]:
     """List recently saved traveler profiles."""
-    return list_profiles(db, limit=limit)
+    return list_profiles(db, limit=limit, traveler_email=traveler_email)
 
 
 @router.get("/{profile_id}", response_model=SavedTripProfile)

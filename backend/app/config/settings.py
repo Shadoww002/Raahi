@@ -36,6 +36,7 @@ class Settings:
     llm_api_key: str = ""
     llm_base_url: str = "https://api.openai.com/v1"
     llm_model: str = "gpt-4o-mini"
+    google_client_id: str = ""
     cors_origins: list[str] = field(
         default_factory=lambda: ["http://localhost:3000", "http://127.0.0.1:3000"]
     )
@@ -44,6 +45,10 @@ class Settings:
     @property
     def llm_configured(self) -> bool:
         return bool(self.llm_api_key.strip())
+
+    @property
+    def google_auth_configured(self) -> bool:
+        return bool(self.google_client_id.strip())
 
 
 def get_settings(repo_root: Path | None = None) -> Settings:
@@ -71,6 +76,12 @@ def get_settings(repo_root: Path | None = None) -> Settings:
             or "https://api.openai.com/v1"
         ),
         llm_model=os.getenv("RAAHI_LLM_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini",
+        google_client_id=(
+            os.getenv("RAAHI_GOOGLE_CLIENT_ID")
+            or os.getenv("GOOGLE_CLIENT_ID")
+            or os.getenv("NEXT_PUBLIC_GOOGLE_CLIENT_ID")
+            or ""
+        ).strip(),
         cors_origins=cors_origins,
         cors_origin_regex=cors_origin_regex,
     )

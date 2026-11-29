@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from unittest.mock import MagicMock, patch
 
 from fastapi.testclient import TestClient
 
@@ -132,3 +133,92 @@ def test_rajasthan_cities_catalog_transport_and_safety(tmp_path: Path) -> None:
             assert sf_res.status_code == 200
             assert len(sf_res.json()["emergency_numbers"]) >= 3
             assert len(sf_res.json()["scam_warnings"]) >= 2
+
+
+def test_google_auth_config_verification_and_email_profile_filtering(tmp_path: Path) -> None:
+    db_file = tmp_path / "test_google_auth.db"
+    # 1. Default unconfigured auth -> enabled=False
+    with _make_test_client(tmp_path) as client:
+        cfg_res = client.get("/api/auth/config")
+        assert cfg_res.status_code == 200
+        assert cfg_res.json() == {"enabled": False, "client_id": ""}
+
+    # 2. Configured Google Client ID -> enabled=True, tokeninfo verified + filtered profiles
+    settings = Settings(
+        database_url=f"sqlite:///{db_file.as_posix()}",
+        llm_api_key="",
+        google_client_id="test-client-id.apps.googleusercontent.com",
+    )
+    with TestClient(create_app(settings=settings)) as client:
+        cfg_res = client.get("/api/auth/config")
+        assert cfg_res.status_code == 200
+        assert cfg_res.json() == {
+            "enabled": True,
+            "client_id": "test-client-id.apps.googleusercontent.com",
+        }
+
+        mock_ok = MagicMock()
+        mock_ok.status_code = 200
+        mock_ok.json.return_value = {
+            "aud": "test-client-id.apps.googleusercontent.com",
+            "sub": "google-sub-123",
+            "email": "sanjay@example.com",
+            "email_verified": "true",
+            "name": "Sanjay Travel",
+            "picture": "https://example.com/avatar.png",
+        }
+        with patch("app.services.auth_service.httpx.get", return_value=mock_ok):
+            auth_res = client.post(
+                "/api/auth/google",
+                json={"credential": "dummy.jwt.token.value"},
+            )
+            assert auth_res.status_code == 200
+            body = auth_res.json()
+            assert body["email"] == "sanjay@example.com"
+            assert body["name"] == "Sanjay Travel"
+            assert body["auth_provider"] == "google"
+
+        mock_bad_aud = MagicMock()
+        mock_bad_aud.status_code = 200
+        mock_bad_aud.json.return_value = {
+            "aud": "wrong-client-id.apps.googleusercontent.com",
+            "email": "sanjay@example.com",
+            "email_verified": "true",
+        }
+        with patch("app.services.auth_service.httpx.get", return_value=mock_bad_aud):
+            bad_res = client.post(
+                "/api/auth/google",
+                json={"credential": "dummy.jwt.token.value"},
+            )
+            assert bad_res.status_code == 401
+
+        # Create profiles tied to traveler_email & verify filtering + city change
+        p1 = client.post(
+            "/api/profiles",
+            json={
+                "city_id": "jaipur",
+                "traveler_name": "Sanjay Travel",
+                "traveler_email": "sanjay@example.com",
+            },
+        )
+        p2 = client.post(
+            "/api/profiles",
+            json={
+                "city_id": "udaipur",
+                "traveler_name": "Other User",
+                "traveler_email": "other@example.com",
+            },
+        )
+        assert p1.status_code == 201 and p2.status_code == 201
+
+        filtered = client.get("/api/profiles?traveler_email=sanjay@example.com")
+        assert filtered.status_code == 200
+        assert len(filtered.json()) == 1
+        assert filtered.json()[0]["profile_id"] == p1.json()["profile_id"]
+
+        # Change city inside saved profile via PUT
+        updated_payload = p1.json()
+        updated_payload["city_id"] = "jodhpur"
+        put_res = client.put(f"/api/profiles/{p1.json()['profile_id']}", json=updated_payload)
+        assert put_res.status_code == 200
+        assert put_res.json()["city_id"] == "jodhpur"
