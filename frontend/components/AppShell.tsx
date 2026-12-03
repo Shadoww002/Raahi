@@ -28,7 +28,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const DESKTOP_NAV_ITEMS = [
-  { href: "/", label: "Onboarding", icon: Compass },
+  { href: "/", label: "Home", icon: Compass },
   { href: "/transport", label: "Transport", icon: TrainFront },
   { href: "/explore", label: "Explore", icon: Sparkles },
   { href: "/plan", label: "Itinerary", icon: CalendarDays },
@@ -151,7 +151,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-ink truncate block">
                 Raahi
               </span>
-              <span className="hidden sm:block text-xs text-inkMuted truncate">
+              <span className="hidden xl:block text-xs text-inkMuted truncate">
                 Welcome. Your trip, sorted.
               </span>
             </div>
@@ -159,7 +159,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           {/* Desktop / Tablet Primary Nav */}
           <nav aria-label="Primary navigation" className="flex shrink-0 items-center gap-1 sm:gap-1.5">
-            <div className="hidden md:flex items-center gap-1">
+            <div className="hidden md:flex items-center gap-0.5 xl:gap-1">
               {DESKTOP_NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const active = pathname === item.href;
@@ -170,13 +170,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     aria-current={active ? "page" : undefined}
                     aria-label={item.label}
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-sm font-medium transition-colors",
+                      "inline-flex items-center gap-1.5 rounded-xl px-2 py-1.5 text-xs xl:text-sm xl:px-2.5 xl:py-2 font-medium transition-colors",
                       active
                         ? "bg-mutedSurface text-terracotta font-semibold"
                         : "text-inkMuted hover:bg-mutedSurface/60 hover:text-ink"
                     )}
                   >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
+                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span className="hidden lg:inline">{item.label}</span>
                   </Link>
                 );
@@ -189,7 +189,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 href="/explore"
                 aria-current={pathname === "/explore" ? "page" : undefined}
                 className={cn(
-                  "inline-flex items-center gap-1 rounded-xl border border-borderSubtle px-2 py-1.5 text-[11px] font-semibold transition-colors min-h-[36px]",
+                  "inline-flex items-center gap-1 rounded-lg border border-borderSubtle px-2 py-1 text-[11px] font-semibold transition-colors min-h-[34px]",
                   pathname === "/explore"
                     ? "bg-mutedSurface text-terracotta border-terracotta/40"
                     : "bg-canvas text-ink"
@@ -202,7 +202,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 href="/transport"
                 aria-current={pathname === "/transport" ? "page" : undefined}
                 className={cn(
-                  "inline-flex items-center gap-1 rounded-xl border border-borderSubtle px-2 py-1.5 text-[11px] font-semibold transition-colors min-h-[36px]",
+                  "inline-flex items-center gap-1 rounded-lg border border-borderSubtle px-2 py-1 text-[11px] font-semibold transition-colors min-h-[34px]",
                   pathname === "/transport"
                     ? "bg-mutedSurface text-terracotta border-terracotta/40"
                     : "bg-canvas text-ink"
@@ -213,7 +213,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </Link>
             </div>
 
-            <label className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-mutedSurface px-3 py-1 text-xs font-medium text-ink">
+            <label className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-mutedSurface px-2.5 py-1 text-xs font-medium text-ink">
               <MapPin className="h-3.5 w-3.5 text-terracotta shrink-0" aria-hidden="true" />
               <select
                 aria-label="Destination city"
@@ -255,7 +255,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             ) : (
               <Link
                 href="/"
-                className="inline-flex items-center gap-1 rounded-full border border-terracotta/40 bg-terracotta/10 px-2.5 py-1 text-xs font-semibold text-terracotta hover:bg-terracotta/15 transition-colors shrink-0"
+                className={cn(
+                  "items-center gap-1 rounded-full border border-terracotta/40 bg-terracotta/10 px-2.5 py-1 text-xs font-semibold text-terracotta hover:bg-terracotta/15 transition-colors shrink-0",
+                  pathname === "/" ? "hidden md:inline-flex" : "inline-flex"
+                )}
               >
                 Sign in
               </Link>
@@ -265,7 +268,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={toggleTheme}
               aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-borderSubtle bg-surface text-inkMuted hover:bg-mutedSurface hover:text-ink transition-colors shrink-0"
+              className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-borderSubtle bg-surface text-inkMuted hover:bg-mutedSurface hover:text-ink transition-colors shrink-0"
             >
               {darkMode ? (
                 <Sun className="h-4 w-4" aria-hidden="true" />

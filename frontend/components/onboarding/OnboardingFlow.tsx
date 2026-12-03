@@ -55,6 +55,7 @@ import {
   updateProfile,
 } from "@/lib/api";
 import {
+  ACTIVE_CITY_KEY,
   clearTravelerSession,
   getCityExamplePrompt,
   getCityLabel,
@@ -194,7 +195,7 @@ export function OnboardingFlow() {
           setRecentProfiles(list);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
 
     const storedId =
       typeof window !== "undefined" ? window.localStorage.getItem(PROFILE_STORAGE_KEY) : null;
@@ -209,7 +210,9 @@ export function OnboardingFlow() {
           if (existing.traveler_email) {
             setTravelerEmail((prev) => prev || existing.traveler_email || "");
           }
-          setActiveCityId(existing.city_id);
+          if (typeof window !== "undefined" && !window.localStorage.getItem(ACTIVE_CITY_KEY)) {
+            setActiveCityId(existing.city_id);
+          }
           const { profile_id: _id, created_at: _c, updated_at: _u, ...rest } = existing;
           setProfile(rest);
           if (rest.source_text) setNlText(rest.source_text);
@@ -236,13 +239,13 @@ export function OnboardingFlow() {
       .then((info) => {
         if (active) setCityInfo(info);
       })
-      .catch(() => {});
+      .catch(() => { });
 
     fetchPreviewPlaces(cid, "attraction", 3)
       .then((items) => {
         if (active) setPreviewPlaces(items);
       })
-      .catch(() => {});
+      .catch(() => { });
 
     return () => {
       active = false;
@@ -312,7 +315,7 @@ export function OnboardingFlow() {
       .then((list) => {
         if (Array.isArray(list)) setRecentProfiles(list);
       })
-      .catch(() => {});
+      .catch(() => { });
   };
 
   const handleSignInSubmit = (e: React.FormEvent) => {
@@ -695,7 +698,12 @@ export function OnboardingFlow() {
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs font-semibold text-inkMuted hover:text-ink hover:bg-mutedSurface transition-colors"
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors",
+                  travelerProvider === "google"
+                    ? "border-borderSubtle bg-canvas text-inkMuted hover:text-ink hover:bg-mutedSurface"
+                    : "border-terracotta/40 bg-terracotta/10 text-terracotta hover:bg-terracotta/15"
+                )}
               >
                 <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                 {travelerProvider === "google" ? "Sign Out / Switch Account" : "Sign in with Google / Switch"}

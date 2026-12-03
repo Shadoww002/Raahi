@@ -1,13 +1,6 @@
-/* Raahi Offline Service Worker (v9: explicit sign-in gate, Google GIS script resilience) */
-const CACHE_VERSION = "raahi-pwa-v9";
+/* Raahi Offline Service Worker (v10: v2 sign-in session gate & network-first HTML) */
+const CACHE_VERSION = "raahi-pwa-v10";
 const SHELL_ROUTES = [
-  "/",
-  "/transport",
-  "/explore",
-  "/plan",
-  "/map",
-  "/budget",
-  "/safety",
   "/manifest.webmanifest",
   "/logo.png",
   "/icon-192.png",

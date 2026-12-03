@@ -11,6 +11,8 @@ export const TRAVELER_NAME_KEY = "raahi_traveler_name";
 export const TRAVELER_EMAIL_KEY = "raahi_traveler_email";
 export const TRAVELER_PROVIDER_KEY = "raahi_auth_provider";
 export const TRAVELER_AVATAR_KEY = "raahi_traveler_avatar";
+export const TRAVELER_AUTH_VERSION_KEY = "raahi_auth_version";
+export const CURRENT_AUTH_VERSION = "2";
 export const PROFILE_STORAGE_KEY = "raahi_active_profile_id";
 
 export const DEFAULT_CITY_CATALOG: CityInfo[] = [
@@ -123,7 +125,9 @@ export function getStoredTravelerSession(): TravelerSession {
   if (typeof window === "undefined") {
     return { signedIn: false, name: "", contact: "", authProvider: "guest", avatarUrl: "" };
   }
-  const signedIn = window.localStorage.getItem(TRAVELER_SIGNED_IN_KEY) === "true";
+  const signedIn =
+    window.localStorage.getItem(TRAVELER_SIGNED_IN_KEY) === "true" &&
+    window.localStorage.getItem(TRAVELER_AUTH_VERSION_KEY) === CURRENT_AUTH_VERSION;
   const rawProvider = window.localStorage.getItem(TRAVELER_PROVIDER_KEY);
   const authProvider: TravelerAuthProvider =
     rawProvider === "google" || rawProvider === "name" ? rawProvider : "guest";
@@ -146,6 +150,7 @@ export function setStoredTravelerSession(
   const provider: TravelerAuthProvider =
     options?.authProvider ?? (trimmedName && trimmedName !== "Guest" ? "name" : "guest");
   window.localStorage.setItem(TRAVELER_SIGNED_IN_KEY, "true");
+  window.localStorage.setItem(TRAVELER_AUTH_VERSION_KEY, CURRENT_AUTH_VERSION);
   window.localStorage.setItem(TRAVELER_NAME_KEY, trimmedName);
   window.localStorage.setItem(TRAVELER_PROVIDER_KEY, provider);
   if (contact.trim()) {
@@ -164,6 +169,7 @@ export function setStoredTravelerSession(
 export function clearTravelerSession(): void {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(TRAVELER_SIGNED_IN_KEY);
+  window.localStorage.removeItem(TRAVELER_AUTH_VERSION_KEY);
   window.localStorage.removeItem(TRAVELER_NAME_KEY);
   window.localStorage.removeItem(TRAVELER_EMAIL_KEY);
   window.localStorage.removeItem(TRAVELER_PROVIDER_KEY);
