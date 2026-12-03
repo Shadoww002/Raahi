@@ -1,5 +1,5 @@
-/* Raahi Offline Service Worker (v8: Google Sign-In, searchable cities & profile city switch) */
-const CACHE_VERSION = "raahi-pwa-v8";
+/* Raahi Offline Service Worker (v9: explicit sign-in gate, Google GIS script resilience) */
+const CACHE_VERSION = "raahi-pwa-v9";
 const SHELL_ROUTES = [
   "/",
   "/transport",

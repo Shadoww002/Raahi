@@ -123,9 +123,7 @@ export function getStoredTravelerSession(): TravelerSession {
   if (typeof window === "undefined") {
     return { signedIn: false, name: "", contact: "", authProvider: "guest", avatarUrl: "" };
   }
-  const signedIn =
-    window.localStorage.getItem(TRAVELER_SIGNED_IN_KEY) === "true" ||
-    Boolean(window.localStorage.getItem(PROFILE_STORAGE_KEY));
+  const signedIn = window.localStorage.getItem(TRAVELER_SIGNED_IN_KEY) === "true";
   const rawProvider = window.localStorage.getItem(TRAVELER_PROVIDER_KEY);
   const authProvider: TravelerAuthProvider =
     rawProvider === "google" || rawProvider === "name" ? rawProvider : "guest";

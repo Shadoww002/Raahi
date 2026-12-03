@@ -229,11 +229,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </select>
             </label>
 
-            {travelerSession.signedIn && (
+            {travelerSession.signedIn ? (
               <Link
                 href="/"
                 title={travelerSession.contact || travelerSession.name || "Traveler account"}
-                className="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-mutedSurface transition-colors max-w-[140px]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-mutedSurface transition-colors max-w-[140px]"
               >
                 {travelerSession.avatarUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -250,7 +250,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     {(travelerSession.name || "G").charAt(0).toUpperCase()}
                   </span>
                 )}
-                <span className="truncate">{travelerSession.name || "Guest"}</span>
+                <span className="hidden sm:inline truncate">{travelerSession.name || "Guest"}</span>
+              </Link>
+            ) : (
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1 rounded-full border border-terracotta/40 bg-terracotta/10 px-2.5 py-1 text-xs font-semibold text-terracotta hover:bg-terracotta/15 transition-colors shrink-0"
+              >
+                Sign in
               </Link>
             )}
 

@@ -203,12 +203,11 @@ export function OnboardingFlow() {
         .then((existing) => {
           if (!active) return;
           setSavedProfile(existing);
-          setIsSignedIn(true);
           if (existing.traveler_name) {
-            setTravelerLabel(existing.traveler_name);
+            setTravelerLabel((prev) => prev || existing.traveler_name);
           }
           if (existing.traveler_email) {
-            setTravelerEmail(existing.traveler_email);
+            setTravelerEmail((prev) => prev || existing.traveler_email || "");
           }
           setActiveCityId(existing.city_id);
           const { profile_id: _id, created_at: _c, updated_at: _u, ...rest } = existing;
@@ -534,7 +533,7 @@ export function OnboardingFlow() {
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="terracotta">Padharo!</Badge>
                 <Badge variant="indigo">5 Rajasthan Destinations</Badge>
-                {cityInfo && (
+                {cityInfo?.stats && (
                   <Badge variant="gold">
                     {cityInfo.stats.total} {activeCityName} spots curated
                   </Badge>
@@ -542,17 +541,17 @@ export function OnboardingFlow() {
               </div>
 
               <h1 className="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink">
-                {isSignedIn || savedProfile
+                {isSignedIn
                   ? `Padharo! Let's plan your ${activeCityName} trip.`
                   : "Padharo! Your Rajasthan trip, sorted."}
               </h1>
               <p className="mt-3 text-base sm:text-lg text-inkMuted max-w-2xl">
-                {isSignedIn || savedProfile
+                {isSignedIn
                   ? "Search or choose a Rajasthan destination, customize your preferences or launch a 3-day demo, then explore routes, transport, budget & safety."
                   : "Sign in to open your personalized Rajasthan travel planner — search cities, set preferences, and access how-to-reach routes, maps, budgets & safety."}
               </p>
 
-              {(isSignedIn || savedProfile) && (
+              {isSignedIn && (
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <Button
                     type="button"
@@ -597,7 +596,7 @@ export function OnboardingFlow() {
       )}
 
       {/* Stage 1: Clean Dedicated Sign-In Gate */}
-      {!isSignedIn && !savedProfile ? (
+      {!isSignedIn ? (
         <FadeInUp delay={0.05}>
           <Card className="border-terracotta/30">
             <CardHeader>
@@ -699,7 +698,7 @@ export function OnboardingFlow() {
                 className="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs font-semibold text-inkMuted hover:text-ink hover:bg-mutedSurface transition-colors"
               >
                 <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                Switch Traveler / Sign Out
+                {travelerProvider === "google" ? "Sign Out / Switch Account" : "Sign in with Google / Switch"}
               </button>
             </div>
 
@@ -1536,7 +1535,7 @@ export function OnboardingFlow() {
       )}
 
       {/* Live Preview Strip (shown inside signed-in Home planner) */}
-      {(isSignedIn || savedProfile) && previewPlaces.length > 0 && (
+      {isSignedIn && previewPlaces.length > 0 && (
         <FadeInUp delay={0.15}>
           <section className="space-y-4">
             <div className="flex items-end justify-between gap-4">

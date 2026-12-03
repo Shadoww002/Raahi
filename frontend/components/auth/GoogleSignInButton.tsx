@@ -43,6 +43,7 @@ export function GoogleSignInButton({ onSuccess, onError }: GoogleSignInButtonPro
     () => (process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || "").trim()
   );
   const [gisReady, setGisReady] = React.useState(false);
+  const [gisFailed, setGisFailed] = React.useState(false);
   const [isVerifying, setIsVerifying] = React.useState(false);
   const [showSetupHint, setShowSetupHint] = React.useState(false);
   const buttonRef = React.useRef<HTMLDivElement | null>(null);
@@ -123,6 +124,9 @@ export function GoogleSignInButton({ onSuccess, onError }: GoogleSignInButtonPro
 
     let script = document.getElementById(GSI_SCRIPT_ID) as HTMLScriptElement | null;
     const onScriptLoad = () => renderGoogleButton();
+    const onScriptError = () => {
+      if (!cancelled) setGisFailed(true);
+    };
 
     if (!script) {
       script = document.createElement("script");
@@ -131,14 +135,33 @@ export function GoogleSignInButton({ onSuccess, onError }: GoogleSignInButtonPro
       script.async = true;
       script.defer = true;
       script.addEventListener("load", onScriptLoad);
+      script.addEventListener("error", onScriptError);
       document.head.appendChild(script);
     } else {
       script.addEventListener("load", onScriptLoad);
+      script.addEventListener("error", onScriptError);
     }
+
+    // Fallback poll in case existing script finished loading before listener attached
+    const pollId = window.setInterval(() => {
+      if (window.google?.accounts?.id) {
+        window.clearInterval(pollId);
+        renderGoogleButton();
+      }
+    }, 200);
+    const timeoutId = window.setTimeout(() => {
+      window.clearInterval(pollId);
+      if (!window.google?.accounts?.id && !cancelled) {
+        setGisFailed(true);
+      }
+    }, 5000);
 
     return () => {
       cancelled = true;
+      window.clearInterval(pollId);
+      window.clearTimeout(timeoutId);
       script?.removeEventListener("load", onScriptLoad);
+      script?.removeEventListener("error", onScriptError);
     };
   }, [clientId]);
 
@@ -147,10 +170,15 @@ export function GoogleSignInButton({ onSuccess, onError }: GoogleSignInButtonPro
       <div className="space-y-2">
         <div className="flex flex-col items-start gap-2">
           <div ref={buttonRef} className="min-h-[42px]" aria-label="Continue with Google" />
-          {!gisReady && !isVerifying && (
+          {!gisReady && !isVerifying && !gisFailed && (
             <p className="inline-flex items-center gap-2 text-xs text-inkMuted">
               <Loader2 className="h-3.5 w-3.5 animate-spin text-terracotta" aria-hidden="true" />
               Loading Google Sign-In...
+            </p>
+          )}
+          {gisFailed && !gisReady && (
+            <p className="text-xs text-inkMuted">
+              Google Sign-In could not load (check internet, ad-blocker, or localhost origin in Google Console) — you can still sign in below.
             </p>
           )}
         </div>

@@ -227,4 +227,63 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
     fireEvent.keyDown(window, { key: "Escape" });
     expect(onClose).toHaveBeenCalledTimes(1);
   });
+
+  it("shows Sign-In gate even if an older profile ID is saved without explicit sign-in", async () => {
+    window.localStorage.setItem("raahi_active_profile_id", "prof_legacy123");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("/api/cities/jaipur")) {
+          return new Response(
+            JSON.stringify({
+              city_id: "jaipur",
+              display_name: "Jaipur",
+              state: "Rajasthan",
+              country: "India",
+              currency: "INR",
+              stats: { total: 510, attraction: 205, food: 170, stay: 135, tip: 12, verified: 0 },
+            }),
+            { status: 200 }
+          );
+        }
+        if (url.includes("/api/profiles/prof_legacy123")) {
+          return new Response(
+            JSON.stringify({
+              profile_id: "prof_legacy123",
+              city_id: "jaipur",
+              traveler_name: "Legacy User",
+              duration_days: 3,
+              group_type: "couple",
+              group_size: 2,
+              has_seniors: false,
+              has_kids: false,
+              budget_tier: "mid",
+              total_budget_inr: null,
+              daily_budget_inr: 7000,
+              vibes: ["heritage", "food"],
+              pace: "moderate",
+              mobility: "moderate",
+              diet: "any",
+              stay_tier: "mid",
+              season: "any",
+              source_text: "",
+              parser_mode: "manual",
+              created_at: "2026-11-26T00:00:00Z",
+              updated_at: "2026-11-26T00:00:00Z",
+            }),
+            { status: 200 }
+          );
+        }
+        return new Response(JSON.stringify([]), { status: 200 });
+      })
+    );
+
+    render(<OnboardingFlow />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/Sign in to start planning/i)).toBeInTheDocument();
+      expect(screen.getByText(/Google Sign-In/i)).toBeInTheDocument();
+    });
+  });
 });
