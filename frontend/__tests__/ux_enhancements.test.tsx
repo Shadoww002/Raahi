@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AppShell } from "@/components/AppShell";
+import { setStoredTravelerSession } from "@/lib/city";
 import { BudgetView } from "@/components/budget/BudgetView";
 import { OnboardingFlow } from "@/components/onboarding/OnboardingFlow";
 import { PlaceCard } from "@/components/places/PlaceCard";
@@ -95,18 +96,32 @@ describe("Raahi Post-M9 UX Enhancements", () => {
     vi.restoreAllMocks();
   });
 
-  it("renders mobile bottom navigation, clean footer, and hides developer links", () => {
-    render(
+  it("hides trip tabs before sign-in and enables navigation, footer & city picker after sign-in", async () => {
+    const { rerender } = render(
       <AppShell>
         <div>Body Content</div>
       </AppShell>
     );
 
+    expect(screen.queryByRole("navigation", { name: /Primary navigation/i })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("navigation", { name: /Mobile bottom navigation/i })
+    ).not.toBeInTheDocument();
+    expect(screen.getByText(/Sign in required to plan your trip/i)).toBeInTheDocument();
+
+    setStoredTravelerSession("Sanjay", "sanjay@example.com");
+    rerender(
+      <AppShell>
+        <div>Body Content</div>
+      </AppShell>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByRole("navigation", { name: /Mobile bottom navigation/i })).toBeInTheDocument();
+    });
+
     const logoImg = screen.getByRole("img", { name: /Raahi logo/i });
     expect(logoImg).toHaveAttribute("src", "/logo.png");
-
-    const mobileNav = screen.getByRole("navigation", { name: /Mobile bottom navigation/i });
-    expect(mobileNav).toBeInTheDocument();
 
     const primaryNav = screen.getByRole("navigation", { name: /Primary navigation/i });
     expect(primaryNav.textContent).not.toMatch(/System/i);

@@ -180,17 +180,18 @@ export function clearTravelerSession(): void {
   window.dispatchEvent(new Event("raahi-traveler-changed"));
 }
 
-export function useTravelerSession(): TravelerSession {
-  const [session, setSession] = React.useState<TravelerSession>({
+export function useTravelerSession(): TravelerSession & { ready: boolean } {
+  const [session, setSession] = React.useState<TravelerSession & { ready: boolean }>({
     signedIn: false,
     name: "",
     contact: "",
     authProvider: "guest",
     avatarUrl: "",
+    ready: false,
   });
 
   React.useEffect(() => {
-    const sync = () => setSession(getStoredTravelerSession());
+    const sync = () => setSession({ ...getStoredTravelerSession(), ready: true });
     sync();
     window.addEventListener("raahi-traveler-changed", sync);
     window.addEventListener("storage", sync);

@@ -536,7 +536,7 @@ export function OnboardingFlow() {
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="terracotta">Padharo!</Badge>
                 <Badge variant="indigo">5 Rajasthan Destinations</Badge>
-                {cityInfo?.stats && (
+                {isSignedIn && cityInfo?.stats && (
                   <Badge variant="gold">
                     {cityInfo.stats.total} {activeCityName} spots curated
                   </Badge>

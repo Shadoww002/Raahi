@@ -1,5 +1,5 @@
-/* Raahi Offline Service Worker (v10: v2 sign-in session gate & network-first HTML) */
-const CACHE_VERSION = "raahi-pwa-v10";
+/* Raahi Offline Service Worker (v11: tabs & tools locked until traveler sign-in) */
+const CACHE_VERSION = "raahi-pwa-v11";
 const SHELL_ROUTES = [
   "/manifest.webmanifest",
   "/logo.png",
