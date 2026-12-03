@@ -42,9 +42,14 @@ export function GoogleSignInButton({ onSuccess, onError }: GoogleSignInButtonPro
   const [clientId, setClientId] = React.useState<string>(
     () => (process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || "").trim()
   );
+  const [gisReady, setGisReady] = React.useState(false);
   const [isVerifying, setIsVerifying] = React.useState(false);
   const [showSetupHint, setShowSetupHint] = React.useState(false);
   const buttonRef = React.useRef<HTMLDivElement | null>(null);
+  const onSuccessRef = React.useRef(onSuccess);
+  const onErrorRef = React.useRef(onError);
+  onSuccessRef.current = onSuccess;
+  onErrorRef.current = onError;
 
   React.useEffect(() => {
     if (clientId) return;
@@ -67,18 +72,18 @@ export function GoogleSignInButton({ onSuccess, onError }: GoogleSignInButtonPro
 
     const handleCredential = async (resp: { credential?: string }) => {
       if (!resp.credential) {
-        onError?.("Google did not return a sign-in credential.");
+        onErrorRef.current?.("Google did not return a sign-in credential.");
         return;
       }
       setIsVerifying(true);
       try {
         const verified = await verifyGoogleCredential(resp.credential);
         if (!cancelled) {
-          onSuccess(verified);
+          onSuccessRef.current(verified);
         }
       } catch (err) {
         if (!cancelled) {
-          onError?.(
+          onErrorRef.current?.(
             err instanceof Error
               ? err.message
               : "Could not verify Google sign-in. Try Guest mode below."
@@ -106,6 +111,7 @@ export function GoogleSignInButton({ onSuccess, onError }: GoogleSignInButtonPro
         text: "continue_with",
         width: 300,
       });
+      setGisReady(true);
     };
 
     if (window.google?.accounts?.id) {
@@ -134,12 +140,20 @@ export function GoogleSignInButton({ onSuccess, onError }: GoogleSignInButtonPro
       cancelled = true;
       script?.removeEventListener("load", onScriptLoad);
     };
-  }, [clientId, onError, onSuccess]);
+  }, [clientId]);
 
   if (clientId) {
     return (
       <div className="space-y-2">
-        <div ref={buttonRef} className="min-h-[42px]" aria-label="Continue with Google" />
+        <div className="flex flex-col items-start gap-2">
+          <div ref={buttonRef} className="min-h-[42px]" aria-label="Continue with Google" />
+          {!gisReady && !isVerifying && (
+            <p className="inline-flex items-center gap-2 text-xs text-inkMuted">
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-terracotta" aria-hidden="true" />
+              Loading Google Sign-In...
+            </p>
+          )}
+        </div>
         {isVerifying && (
           <p className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo">
             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
