@@ -5,11 +5,18 @@
 ---
 
 ## Current Status
-- **Active Phase:** **End-to-End Product Improvement & Hardening (`feat/product-hardening-v2`, Phases A–D Complete)**
+- **Active Phase:** **End-to-End Product Hardening Complete & Consolidated on `main`**
 - **Last Updated:** 2026-12-10
-- **Branch:** `feat/product-hardening-v2` (branched from `main` `3a0c15b`; untouched `main`, not pushed)
+- **Branch:** `main` *(single local branch synced with `origin/main` PR #1 `c37214f`; follow-up doc/setup/polish updates committed locally)*
 
-### Recent Milestone: Product Hardening & Feature Completion (Phases A–D)
+### Recent Follow-Up Polish & Documentation Sync (`main`)
+- Consolidated local repository to single branch `main` (`feat/product-hardening-v2` merged via GitHub PR #1 and deleted locally).
+- Extended `backend/app/llm/chat_editor.py` (`"lighter"`, `"light"`, `"slow down"`, `"chill"`, `"fewer stops"`) + regression check in `tests/test_quality_eval.py`.
+- Bumped `frontend/public/sw.js` to `raahi-pwa-v13` and excluded private/authenticated `/api/*` endpoints from Service Worker HTTP caching.
+- Updated `Makefile` and `scripts/manage.py` (`validate --city all`, `clean --city all`, `all` running all 5 city validators + `pytest` + `tsc` + `vitest`).
+- Synchronized `README.md`, `docs/DEPLOY.md` (with Render stale-deploy / `RAAHI_DB_URL` guide), `docs/SCHEMA.md`, `docs/ARCHITECTURE.md`, `docs/TEST_REPORT.md`, `docs/DEMO_SCRIPT.md`, `docs/DESIGN_SYSTEM.md`, and `docs/USABILITY_KIT.md` with exact verified counts (`82` backend `pytest` tests across `14` files, `21` frontend `vitest` tests across `10` files, `tsc` + `next build` exit `0`, 5-city CSV counts `452 / 195 / 170 / 105 / 73`).
+
+### Milestone History: Product Hardening & Feature Completion (Phases A–D)
 - **Phase A — Security, Ownership, Migrations, Rate Limits & Logging (`c696eab`):**
   - Added backend session authentication (`POST /api/auth/guest`, cookie/Bearer support), server-side ownership checks on private profiles/plans/expenses, opaque read-only trip sharing (`shr_*` with PII scrubbed), sliding-window `429 Retry-After` rate limiting, `enable_demo_mode` gate, structured logging, and SQLite legacy schema migration (`backend/app/models/migrations.py`).
   - Added isolation and auth regression suite in `tests/test_security.py`.

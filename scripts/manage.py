@@ -72,6 +72,15 @@ def _run_dev(production: bool = False) -> int:
     return 0
 
 
+def _target_cities(city_arg: str) -> list[str]:
+    if city_arg.lower() != "all":
+        return [city_arg]
+    cities_dir = REPO_ROOT / "data" / "cities"
+    order = ["jaipur", "udaipur", "jodhpur", "jaisalmer", "pushkar"]
+    found = {p.stem for p in cities_dir.glob("*.json")} if cities_dir.exists() else {"jaipur"}
+    return [c for c in order if c in found] + sorted(c for c in found if c not in order)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Raahi project task runner")
     parser.add_argument(
@@ -79,11 +88,17 @@ def main() -> int:
         choices=["setup", "seed", "clean", "validate", "test", "dev", "start", "all"],
         help="Task to execute",
     )
-    parser.add_argument("--city", default="jaipur", help="City ID (default: jaipur)")
+    parser.add_argument(
+        "--city",
+        default="all",
+        help="City ID (default: all for validate/clean/all, or jaipur/udaipur/jodhpur/jaisalmer/pushkar)",
+    )
     args = parser.parse_args()
 
     py = sys.executable
     npm = _npm_exe()
+    npx = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
+    cities = _target_cities(args.city)
 
     if args.command == "setup":
         rc = _run([py, "-m", "pip", "install", "-r", "backend/requirements.txt"])
@@ -91,16 +106,34 @@ def main() -> int:
             return rc
         return _run([npm, "install"], cwd=REPO_ROOT / "frontend")
     if args.command == "seed":
-        return _run([py, "scripts/seed_overpass.py", "--city", args.city])
+        seed_cities = ["jaipur"] if args.city.lower() == "all" else cities
+        for city in seed_cities:
+            rc = _run([py, "scripts/seed_overpass.py", "--city", city])
+            if rc != 0:
+                return rc
+        return 0
     if args.command == "clean":
-        return _run([py, "scripts/clean_places.py", "--city", args.city])
+        for city in cities:
+            rc = _run([py, "scripts/clean_places.py", "--city", city])
+            if rc != 0:
+                return rc
+        return 0
     if args.command == "validate":
-        return _run([py, "scripts/validate_places.py", "--city", args.city])
+        for city in cities:
+            rc = _run([py, "scripts/validate_places.py", "--city", city])
+            if rc != 0:
+                return rc
+        return 0
     if args.command == "test":
-        rc = _run([py, "-m", "pytest"])
-        if rc != 0:
-            return rc
-        return _run([npm, "test"], cwd=REPO_ROOT / "frontend")
+        for cmd, cwd in (
+            ([py, "-m", "pytest"], REPO_ROOT),
+            ([npx, "tsc", "--noEmit"], REPO_ROOT / "frontend"),
+            ([npm, "test"], REPO_ROOT / "frontend"),
+        ):
+            rc = _run(cmd, cwd=cwd)
+            if rc != 0:
+                return rc
+        return 0
     if args.command == "dev":
         return _run_dev(production=False)
     if args.command == "start":
@@ -109,12 +142,18 @@ def main() -> int:
             return build_rc
         return _run_dev(production=True)
     if args.command == "all":
-        for cmd, cwd in (
-            ([py, "scripts/clean_places.py", "--city", args.city], REPO_ROOT),
-            ([py, "scripts/validate_places.py", "--city", args.city], REPO_ROOT),
-            ([py, "-m", "pytest"], REPO_ROOT),
-            ([npm, "test"], REPO_ROOT / "frontend"),
-        ):
+        cmds: list[tuple[list[str], Path]] = []
+        for city in cities:
+            cmds.append(([py, "scripts/clean_places.py", "--city", city], REPO_ROOT))
+            cmds.append(([py, "scripts/validate_places.py", "--city", city], REPO_ROOT))
+        cmds.extend(
+            [
+                ([py, "-m", "pytest"], REPO_ROOT),
+                ([npx, "tsc", "--noEmit"], REPO_ROOT / "frontend"),
+                ([npm, "test"], REPO_ROOT / "frontend"),
+            ]
+        )
+        for cmd, cwd in cmds:
             rc = _run(cmd, cwd=cwd)
             if rc != 0:
                 return rc

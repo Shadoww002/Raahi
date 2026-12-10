@@ -1,4 +1,4 @@
-.PHONY: setup seed clean validate test dev
+.PHONY: setup seed clean validate validate-all test dev start
 
 PYTHON ?= python
 CITY ?= jaipur
@@ -16,9 +16,15 @@ clean:
 validate:
 	$(PYTHON) scripts/validate_places.py --city $(CITY)
 
+validate-all:
+	$(PYTHON) scripts/manage.py validate --city all
+
 test:
 	$(PYTHON) -m pytest
-	cd frontend && npm test
+	cd frontend && npx tsc --noEmit && npm test
 
 dev:
 	$(PYTHON) scripts/manage.py dev
+
+start:
+	$(PYTHON) scripts/manage.py start

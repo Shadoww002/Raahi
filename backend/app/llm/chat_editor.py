@@ -156,7 +156,23 @@ def apply_chat_edit(
     )
     wants_less_tiring = (
         op == "pace"
-        or any(w in msg_l for w in ("less tiring", "slower", "relax", "relaxed", "too packed", "heavy", "easier"))
+        or any(
+            w in msg_l
+            for w in (
+                "less tiring",
+                "lighter",
+                "light",
+                "slower",
+                "slow down",
+                "relax",
+                "relaxed",
+                "too packed",
+                "heavy",
+                "easier",
+                "chill",
+                "fewer stops",
+            )
+        )
     )
 
     if wants_less_tiring:

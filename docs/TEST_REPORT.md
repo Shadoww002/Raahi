@@ -2,65 +2,64 @@
 
 ---
 
-## 1. Automated Test Suite Inventory (`68` Backend + `17` Frontend Tests)
+## 1. Automated Test Suite Inventory (`82` Backend + `21` Frontend Tests)
 
-All suites executed via a single command (`python scripts/manage.py all`) plus TypeScript (`npx tsc --noEmit`) and Next.js production build (`npm run build`), with **zero skipped or relaxed assertions**.
+All suites executed via `python scripts/manage.py validate --city all`, `python -m pytest tests -v --tb=short`, `npx tsc --noEmit`, `npm test`, and `npm run build` on **2026-12-10**, with zero skipped or relaxed assertions.
 
-### 1.1 Data Pipeline & Schema Integrity (`data/`)
-- **Pipeline Command:** `python scripts/clean_places.py --city jaipur && python scripts/validate_places.py --city jaipur`
-- **Observed Result (`VALIDATION PASSED.`):**
-  - Raw OpenStreetMap Overpass snapshot elements ingested: **`1,026`**
-  - Clean, deduplicated unified places in [places.csv](file:///c:/Users/sanju/OneDrive/Desktop/Travel/data/places.csv): **`510`** (`205` attractions, `170` food venues, `135` stays; well above the `>= 150` gate)
-  - Confidence distribution: `27` high, `113` medium, `370` low; `70` mapped OSM opening hours; `16` Wikidata links
-  - Manual review prioritization list: **`60` top places** generated in [VERIFY_ME.md](file:///c:/Users/sanju/OneDrive/Desktop/Travel/data/VERIFY_ME.md) (`0` manually verified yet)
+### 1.1 Data Pipeline & 5-City Schema Integrity (`data/`)
+- **Command:** `python scripts/manage.py validate --city all`
+- **Observed Results (`VALIDATION PASSED.` on all 5 cities; `995` cleaned CSV rows + curated landmarks merged on startup DB sync):**
 
-### 1.2 Backend Suite (`pytest` — **68 passed** across 11 files)
+| City | CSV Places | Attraction / Stay / Food | Confidence (`high / med / low`) | OSM Hours | Wikidata IDs | Verified Count |
+|---|---|---|---|---|---|---|
+| **Jaipur** | `452` *(464 in DB)* | `171 / 135 / 146` | `26 / 123 / 303` | `66` | `16` | `0` |
+| **Udaipur** | `195` *(202 in DB)* | `63 / 85 / 47` | `21 / 78 / 96` | `35` | `9` | `0` |
+| **Jodhpur** | `170` *(175 in DB)* | `48 / 64 / 58` | `14 / 43 / 113` | `20` | `2` | `0` |
+| **Jaisalmer** | `105` *(109 in DB)* | `25 / 57 / 23` | `18 / 43 / 44` | `10` | `0` | `0` |
+| **Pushkar** | `73` *(77 in DB)* | `17 / 33 / 23` | `14 / 20 / 39` | `5` | `1` | `0` |
+
+### 1.2 Backend Suite (`pytest` — **82 passed** across 14 files)
 
 | Test File | Scope Verified | Cases |
 |---|---|---|
-| `tests/test_places_schema.py` | Unified `Place` invariants, bbox validation, hours/price flags & Commons media provenance | 4 passed |
-| `tests/test_overpass_pipeline.py` | Offline Overpass fixture cleaning, deduplication, `VERIFY_ME.md` generation | 5 passed |
-| `tests/test_profile_parser.py` | NL parser extraction accuracy on 10+ diverse trip descriptions (rule fallback + mocked LLM) | 12 passed |
-| `tests/test_api_profiles.py` | SQLite profile CRUD & OpenAPI city stats endpoints | 3 passed |
-| `tests/test_recommender.py` | Config weights sum-to-1.0, stay/food/attraction/tip scoring separation, factor explanations | 6 passed |
-| `tests/test_planner.py` | Deterministic planner + 10-rule validator across **20 contrasting profiles** & stop swapper | 24 passed |
-| `tests/test_route_corridor.py` | Local equirectangular corridor food-stop matching & `/api/plans/{id}/map-data` | 3 passed |
-| `tests/test_transport.py` | 6-factor transport ranker, solo vs senior differentiation, weights override, REST API | 5 passed |
-| `tests/test_budget.py` | Budget defaults, 5-cat baseline, M5 attachment, SQLite expense CRUD & variance alerts | 2 passed |
-| `tests/test_replan_and_safety.py` | Closed/Rain/Late replanning invariants & curated safety endpoint provenance | 3 passed |
-| `tests/test_demo.py` | One-click Demo bootstrap creating sample profile, 3-day plan & 3 seeded expenses | 1 passed |
+| `tests/test_api_profiles.py` | Owner-scoped SQLite/DB profile CRUD & city stats endpoints | 5 passed |
+| `tests/test_budget.py` | 5-category budget estimate, SQLite expense CRUD & variance alerts | 2 passed |
+| `tests/test_demo.py` | Demo bootstrap flow & `enable_demo_mode=False` security gate | 2 passed |
+| `tests/test_multi_city.py` | Coordinated multi-city Rajasthan circuits & intercity transit totals | 1 passed |
+| `tests/test_overpass_pipeline.py` | Overpass cleaning, retail/chain noise removal, weekday hour parsing & `VERIFY_ME` | 6 passed |
+| `tests/test_places_schema.py` | Unified `Place` invariants, bbox checks, provenance flags & Commons attribution | 4 passed |
+| `tests/test_planner.py` | Deterministic greedy+2-opt planner + 10-rule validator across 20 profiles & swapper | 24 passed |
+| `tests/test_profile_parser.py` | NL parser extraction accuracy, rule fallback & LLM-mocked validation | 13 passed |
+| `tests/test_quality_eval.py` | Family/student/negation parsing, 5-city flagship quality, weekday closures & chat-edit | 4 passed |
+| `tests/test_recommender.py` | Config weights, diet hard exclusion, must-see elevation & factor explanations | 6 passed |
+| `tests/test_replan_and_safety.py` | Closed/Rain/Late replanning invariants & curated safety provenance | 3 passed |
+| `tests/test_route_corridor.py` | Equirectangular corridor food matching & `/api/plans/{id}/map-data` | 3 passed |
+| `tests/test_security.py` | Unauth `401`, cross-user `403`, read-only PII-scrubbed sharing, rate limits `429` & migrations | 4 passed |
+| `tests/test_transport.py` | 6-factor transport ranker, profile differentiation & REST API | 5 passed |
 
-### 1.3 Frontend Suite (`vitest` — **9 files / 17 tests passed**) + TypeScript + Next.js Build
-- `__tests__/onboarding.test.tsx` (`2` tests): `Padharo!` hero render, NL parse + SQLite profile save
-- `__tests__/explore.test.tsx` (`1` test): Category tabs + factor math drawer
+### 1.3 Frontend Suite (`vitest` — **10 files / 21 tests passed**) + TypeScript + Next.js Build
+- `__tests__/onboarding.test.tsx` (`3` tests): `"Padharo!"` value-first hero, NL parse + save, saved trip resume & Multi-City tab toggle
+- `__tests__/explore.test.tsx` (`1` test): Category tabs + factor math breakdown
 - `__tests__/plan.test.tsx` (`1` test): Multi-day timeline, constraint badge, travel legs, day switching
-- `__tests__/map.test.tsx` (`2` tests): Playback controls, Day Scrubber, corridor food stops, SVG non-WebGL fallback
+- `__tests__/map.test.tsx` (`2` tests): Route playback controls, Day Scrubber, leg metrics, corridor food stops, SVG fallback
 - `__tests__/transport.test.tsx` (`1` test): Origin switching, match scores, official booking links
-- `__tests__/budget.test.tsx` (`1` test): Pre-trip category bars, adding & deleting expenses live
+- `__tests__/budget.test.tsx` (`1` test): Pre-trip category bars, adding & deleting expenses
 - `__tests__/replan_safety.test.tsx` (`2` tests): Rain replanning & safety dial/scam cards
-- `__tests__/demo_pwa.test.tsx` (`2` tests): Skip link, Service Worker registration, 1-click Demo Trip bootstrap
-- `__tests__/ux_enhancements.test.tsx` (`5` tests): Mobile bottom nav, clean footer, Wikimedia image + attribution, mini factor bars, 3-step stepper, Budget Donut Chart + query pre-fill, Safety Copy button, Plan Day Theme + Quick Log link, Map Fullscreen + Route Sequence
+- `__tests__/demo_pwa.test.tsx` (`2` tests): Accessibility skip link, Service Worker registration, Demo Trip launch
+- `__tests__/ux_enhancements.test.tsx` (`5` tests): Open value-first nav, stepper, Donut Chart, Safety Copy, Day Theme + Quick Log, Fullscreen Map
+- `__tests__/trip_editing_offline.test.tsx` (`3` tests): 3-way trust badges & Must-See pills, lock/arrived/chat-edit flows, offline expense queue banner
 - **TypeScript (`npx tsc --noEmit`):** Exit code `0`
-- **Production Build (`npm run build`):** `11/11` static/dynamic Next.js App Router pages compiled cleanly (`next build` zero warnings/errors)
-
-### 1.4 Headless Chrome Mobile Lighthouse Audit (`/`, Production Build M8)
-- **Performance:** **`96 / 100`** (target `>= 85`)
-- **Accessibility:** **`100 / 100`** (`color-contrast` = `1.0`)
-- **Best Practices:** **`100 / 100`**
-- **SEO:** **`100 / 100`**
+- **Production Build (`npm run build`):** `11/11` App Router pages compiled cleanly (exit code `0`)
 
 ---
 
 ## 2. Known Limitations & Future Work
 
-1. **Unverified OSM & Curated Price/Hours Estimates (`0 / 510` verified):**
-   - All seeded places, entry fees, hotel price bands, transport ranges, and safety helplines currently carry `verified: false` and explicit `EST` flags until confirmed using [VERIFY_ME.md](file:///c:/Users/sanju/OneDrive/Desktop/Travel/data/VERIFY_ME.md) and owner edits in `data/curated/`.
-   - **Future work:** Build a lightweight reviewer web UI or admin CLI workflow (`scripts/verify_place.py`) that stamps `verified: true` and `last_verified_date` directly into `places.csv` cleanly.
-2. **Rajasthan Multi-City Expansion (Udaipur, Jodhpur, Jaisalmer):**
-   - Because Raahi separates all domain logic from `data/cities/<city_id>.json`, adding Udaipur or Jodhpur requires zero Python or UI code changes — only adding city manifests, Overpass scrapes, and curated tips/transport/safety JSONs, plus an inter-city multi-stop Rajasthan circuit router connecting cities.
-3. **Live Travel, Traffic & Weather APIs:**
-   - Curated intercity transport options (`5` corridors) use static ranges and external links (`IRCTC`, `Google Flights`, `RSRTC`), while city routing falls back cleanly from public OSRM to Haversine when offline or rate-limited.
-   - **Future work:** Integrate open government transit feeds, Open-Meteo real-time forecast polling to suggest proactive M7 **Rain Swaps**, and live monument holiday calendars.
-4. **Real Bookings & Multi-Traveler Expense Sync:**
-   - Currently users click outbound deep links to complete bookings on official portals (`IRCTC`, `RSRTC`), and expense tracking is single-device SQLite backed.
-   - **Future work:** Add user accounts, shared Splitwise-style group expense reconciliation, and booking confirmation PDF/SMS parsing to auto-populate `/budget`.
+1. **Owner Place Fact Verification (`0` confirmed in CSVs):**
+   - Seeded OSM places, curated landmarks, entry fee tiers, transport fares, and safety helplines remain honestly marked `verified: false` (`Unverified · Est.` / `Unverified · Unknown`) until owner confirmation via `data/VERIFY_ME*.md`.
+2. **Live Weather, Traffic & Transit Feeds:**
+   - Intercity transport uses curated estimates + official deep links (`IRCTC`, `Google Flights`, `RSRTC`); routing falls back cleanly from cached OSRM to Haversine estimates when offline. Future work includes live forecast polling (proactive Rain swaps) and government transit availability APIs.
+3. **Group Expense Splitting & Bookings:**
+   - Multi-city circuits and owner-scoped trips are live on SQLite/PostgreSQL; Splitwise-style multi-user group splitting and booking confirmation parsing remain future work.
+4. **Live Field Usability Study Execution:**
+   - The 8–10 participant protocol and SUS survey in [USABILITY_KIT.md](file:///c:/Users/sanju/OneDrive/Desktop/Travel/docs/USABILITY_KIT.md) are ready for live volunteer testing.

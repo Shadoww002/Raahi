@@ -1,6 +1,6 @@
 # Raahi Design System (`docs/DESIGN_SYSTEM.md`)
 
-> Defined in Milestone 1 and applied consistently across all views in Milestones 1–9.
+> Defined in Milestone 1 and applied consistently across all views through Phases A–D.
 
 ---
 
@@ -60,9 +60,9 @@
 
 ## 5. Single Place Card & Place Detail Pattern
 Every view (`stay`, `food`, `attraction`, `tip`) renders the **same** `PlaceCard` and opens the **same** `PlaceDetailDialog`:
-- **Card header:** Category badge (`attraction` / `stay` / `food` / `tip`) + verification status pill (`Verified` vs `Unverified · OSM`).
-- **Card body:** Name, neighborhood (`area`), one-line description / *"Why this"* slot, key pills (hours `OSM` or `EST`, price/fee `EST` or `Free`), and vibe tags.
-- **Detail dialog:** Full opening hours provenance (`opening_hours_osm` verbatim + planning estimate notice), cost breakdown (`price_is_estimate`), coordinates & OSM link, accessibility/indoor flags, and list of `estimated_fields`.
+- **Card header:** Category badge (`attraction` / `stay` / `food` / `tip`), optional **`Must-See`** badge, and 3-way trust status pill (**`Verified`**, **`Unverified · Est.`**, or **`Unverified · Unknown`**).
+- **Card body:** Name, neighborhood (`area`), one-line description / *"Why this"* slot, key pills (hours `OSM` or `EST`, visitor-tier fee/price `EST` or `Free`, optional `safety_note`), and vibe tags.
+- **Detail dialog:** Full weekday schedule (`opening_hours_by_day` / closed-day badges) + verbatim `opening_hours_osm`, cost breakdown (`entry_fee_indian_inr` / `student` / `foreign`, `price_is_estimate`), coordinates & OSM link, accessibility/indoor flags, and list of `estimated_fields`.
 
 ---
 

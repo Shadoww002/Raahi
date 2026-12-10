@@ -238,6 +238,13 @@ def test_user_edit_actions_and_conversational_chat_edit_api(tmp_path: Path) -> N
         assert chat_body["plan"]["validation"]["passed"] is True
         assert chat_body["plan"]["profile_used"]["pace"] == "relaxed"
 
+        lighter_res = client.post(
+            f"/api/plans/{plan_id}/chat-edit",
+            json={"message": "Make Day 2 lighter"},
+        )
+        assert lighter_res.status_code == 200
+        assert lighter_res.json()["plan"]["profile_used"]["pace"] == "relaxed"
+
         # 4. Undo works cleanly
         undo_res = client.post(f"/api/plans/{plan_id}/undo")
         assert undo_res.status_code == 200

@@ -1,5 +1,5 @@
-/* Raahi Offline Service Worker (v12: name/city/origin guest entry gate) */
-const CACHE_VERSION = "raahi-pwa-v12";
+/* Raahi Offline Service Worker (v13: open value-first UX + safe private API isolation) */
+const CACHE_VERSION = "raahi-pwa-v13";
 const SHELL_ROUTES = [
   "/manifest.webmanifest",
   "/logo.png",
@@ -76,7 +76,18 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // App pages & GET API responses: Network-First + Cache Fallback (prevents stale dev UI)
+  // Skip caching authenticated or private user API requests (offline trip bundles use localStorage)
+  if (
+    request.headers.get("authorization") ||
+    url.pathname.startsWith("/api/auth") ||
+    url.pathname.startsWith("/api/profiles") ||
+    url.pathname.startsWith("/api/plans") ||
+    url.pathname.startsWith("/api/budget")
+  ) {
+    return;
+  }
+
+  // App pages & public GET API responses: Network-First + Cache Fallback (prevents stale dev UI)
   event.respondWith(
     fetch(request)
       .then((resp) => {

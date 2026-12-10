@@ -7,8 +7,8 @@
 
 ## 1. Study Setup & Facilitator Guidelines
 
-- **Sample size:** **8–10 participants** (mix of Android mobile users and laptop users, ideally at least 2 who have never visited Jaipur).
-- **Environment:** Pre-start Raahi (`python scripts/manage.py dev`), clear browser `localStorage`, and reset to `http://localhost:3000`.
+- **Sample size:** **8–10 participants** (mix of Android mobile users and laptop users, ideally spanning both solo/student and family scenarios across Jaipur/Udaipur/Jodhpur).
+- **Environment:** Pre-start Raahi (`python scripts/manage.py start`), clear browser `localStorage`, and reset to `http://localhost:3000`.
 - **Golden rules for the facilitator:**
   1. Ask the participant to **"think aloud"** (*"Tell me what you expect when looking at this button"*).
   2. Never point at the right button or explain why a ranking happened unless the participant is completely blocked after 90 seconds.
