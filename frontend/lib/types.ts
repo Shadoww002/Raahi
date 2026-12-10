@@ -295,7 +295,10 @@ export interface ShareLinkResponse {
 export type PlanEditAction =
   | "add_stop"
   | "remove_stop"
+  | "replace_stop"
+  | "move_stop"
   | "reorder_stops"
+  | "update_duration"
   | "lock_stop"
   | "unlock_stop"
   | "regenerate_unlocked"
@@ -305,11 +308,27 @@ export type PlanEditAction =
 export interface PlanEditRequestPayload {
   action: PlanEditAction;
   day_number?: number;
+  target_day_number?: number | null;
   place_id?: string | null;
+  replacement_place_id?: string | null;
   ordered_place_ids?: string[] | null;
+  duration_min?: number | null;
   pace?: TripPace | null;
   daily_budget_inr?: number | null;
   status?: "pending" | "arrived" | "skipped" | null;
+  preview?: boolean;
+}
+
+export interface PlanChangeDiff {
+  candidate_plan: TripPlan;
+  changes_summary: string[];
+  added_place_names: string[];
+  removed_place_names: string[];
+  preserved_locked_names: string[];
+  travel_time_delta_min: number;
+  cost_delta_inr: number;
+  applied: boolean;
+  edit_request?: PlanEditRequestPayload | null;
 }
 
 export interface ChatEditResponse {
@@ -317,6 +336,8 @@ export interface ChatEditResponse {
   assistant_summary: string;
   operations_applied: string[];
   used_llm: boolean;
+  pending_confirmation?: boolean;
+  preview_diff?: PlanChangeDiff | null;
 }
 
 export interface IntercityTransitLeg {
@@ -711,4 +732,66 @@ export interface DemoBootstrapResponse {
   expenses_seeded: number;
   demo_mode: boolean;
   message: string;
+}
+
+export interface AssistantActionSuggestion {
+  action_type:
+    | "add_stop"
+    | "replace_stop"
+    | "replan"
+    | "edit_pace"
+    | "view_map"
+    | "open_budget"
+    | "save_place"
+    | "none";
+  label: string;
+  day_number: number;
+  place_id?: string | null;
+  requires_confirmation: boolean;
+  edit_payload?: PlanEditRequestPayload | null;
+  replan_payload?: ReplanRequestPayload | null;
+}
+
+export interface AssistantSuggestedPlace {
+  place: Place;
+  distance_km: number;
+  travel_min: number;
+  reason: string;
+  already_in_itinerary: boolean;
+}
+
+export interface AssistantHistoryTurn {
+  role: "user" | "assistant";
+  text: string;
+}
+
+export interface AssistantQueryRequestPayload {
+  plan_id?: string | null;
+  city_id: string;
+  day_number?: number;
+  message: string;
+  user_lat?: number | null;
+  user_lon?: number | null;
+  free_minutes?: number | null;
+  history?: AssistantHistoryTurn[];
+}
+
+export interface AssistantQueryResponse {
+  answer: string;
+  intent: string;
+  used_llm: boolean;
+  context_used: string[];
+  missing_context: string[];
+  suggested_places: AssistantSuggestedPlace[];
+  proposed_actions: AssistantActionSuggestion[];
+  follow_up_prompts: string[];
+}
+
+export interface SavedPlaceItem {
+  id: string;
+  city_id: string;
+  place_id: string;
+  note: string;
+  created_at: string;
+  place: Place;
 }

@@ -345,6 +345,7 @@ def _simulate_day_schedule(
     profile: TripProfileInput,
     cfg: PlannerConfig,
     day_start_override_min: int | None = None,
+    duration_overrides: dict[str, int] | None = None,
 ) -> PlanDay | None:
     """Deterministically simulate full day schedule & check every hard constraint."""
     pace_cfg = cfg.pace_limits[profile.pace.value]
@@ -422,7 +423,7 @@ def _simulate_day_schedule(
             closed_days = getattr(p, "closed_weekdays", []) or []
             if day_weekday is not None and day_weekday in closed_days:
                 return None
-            dur = p.estimated_duration_min or 60
+            dur = (duration_overrides or {}).get(p.place_id) or p.estimated_duration_min or 60
             arr = max(raw_arr, open_m)
             if (arr - raw_arr) > cfg.optimization.max_early_wait_min:
                 return None

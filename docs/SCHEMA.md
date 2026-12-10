@@ -91,7 +91,7 @@ In CSV files, list-valued fields (`vibes`, `suitable_groups`, `diet_tags`, `esti
 
 ## 3. Relational Persistence Tables ([db_models.py](file:///c:/Users/sanju/OneDrive/Desktop/Travel/backend/app/models/db_models.py) & [migrations.py](file:///c:/Users/sanju/OneDrive/Desktop/Travel/backend/app/models/migrations.py))
 
-Idempotent migrations (`0001_base_tables`, `0002_ownership_and_revisions`, `0003_plan_stops_and_accounts`) manage schema creation and upgrades across both SQLite (`data/raahi.db`) and PostgreSQL (`RAAHI_DB_URL`):
+Idempotent migrations (`0001_base_tables`, `0002_ownership_and_revisions`, `0003_plan_stops_and_accounts`, `0004_saved_places`) manage schema creation and upgrades across both SQLite (`data/raahi.db`) and PostgreSQL (`RAAHI_DB_URL`):
 
 - `schema_migrations`: tracks applied migration version IDs.
 - `user_accounts`: scoped guest and optional Google-authenticated traveler identities.
@@ -100,6 +100,7 @@ Idempotent migrations (`0001_base_tables`, `0002_ownership_and_revisions`, `0003
 - `trip_plans`: owner-scoped saved plans with optimistic revision `version`, undo snapshot `history_json`, `is_demo`, and optional opaque read-only `share_token` (`shr_*`).
 - `plan_stops`: normalized indexed stop rows (`plan_id`, `day_number`, `order_index`, `place_id`, `locked`, `status`).
 - `trip_expenses`: owner-scoped expense entries linked to `plan_id`.
+- `saved_places`: owner-scoped bookmarked places (`id`, `owner_id`, `city_id`, `place_id`, `note`, `created_at`) exposed via `GET/POST/DELETE /api/saved-places`.
 
 ---
 

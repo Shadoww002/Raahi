@@ -26,8 +26,9 @@ import {
   CardTitle,
 } from "@/components/ui/Card";
 import { FadeInUp } from "@/components/ui/MotionPrimitives";
-import { fetchAnchorStops, getProfile, postRecommendations } from "@/lib/api";
+import { editPlan, fetchAnchorStops, getProfile, postRecommendations } from "@/lib/api";
 import { getCityLabel, useActiveCityId, useCityCatalog } from "@/lib/city";
+import { useActiveTrip } from "@/lib/tripContext";
 import {
   DIET_OPTIONS,
   STAY_TIER_OPTIONS,
@@ -154,6 +155,7 @@ const STORAGE_KEY = "raahi_active_profile_id";
 export function ExploreView({ initialProfileId }: { initialProfileId?: string }) {
   const cities = useCityCatalog();
   const [activeCityId] = useActiveCityId();
+  const tripCtx = useActiveTrip();
   const [category, setCategory] = React.useState<PlaceCategory>("attraction");
   const [savedProfile, setSavedProfile] = React.useState<SavedTripProfile | null>(null);
   const [personaId, setPersonaId] = React.useState<string>("saved");
@@ -544,6 +546,28 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
         score={selectedScored?.score}
         factors={selectedScored?.factors}
         demoPenaltyApplied={selectedScored?.demo_penalty_applied}
+        nearbyPlaces={
+          response?.results
+            .map((r) => r.place)
+            .filter((p) => p.place_id !== selectedScored?.place.place_id)
+            .slice(0, 3) ?? []
+        }
+        canAddToItinerary={Boolean(tripCtx?.activePlanId)}
+        onAddToItinerary={
+          tripCtx?.activePlanId
+            ? async (p) => {
+                await editPlan(tripCtx.activePlanId!, {
+                  action: "add_stop",
+                  day_number: 1,
+                  place_id: p.place_id,
+                });
+              }
+            : undefined
+        }
+        onSelectNearbyPlace={(p) => {
+          const found = response?.results.find((r) => r.place.place_id === p.place_id);
+          if (found) setSelectedScored(found);
+        }}
         onClose={() => setSelectedScored(null)}
       />
     </div>

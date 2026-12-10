@@ -22,6 +22,7 @@ from app.models.plan import (
     GeneratePlanRequest,
     MultiCityCircuitRequest,
     MultiCityCircuitResponse,
+    PlanChangeDiff,
     PlanEditRequest,
     PlanMapData,
     ReplanRequest,
@@ -31,7 +32,7 @@ from app.models.plan import (
     TripPlan,
 )
 from app.models.profile import TripProfileInput
-from app.planner.editor import apply_plan_edit
+from app.planner.editor import apply_plan_edit, build_plan_change_diff
 from app.planner.engine import generate_itinerary, swap_attraction_in_plan
 from app.planner.multi_city import generate_multi_city_circuit
 from app.planner.replanner import replan_day_in_plan
@@ -322,6 +323,34 @@ def replan_trip_day(
 
 
 @router.post(
+    "/{plan_id}/edit-preview",
+    response_model=PlanChangeDiff,
+    dependencies=[Depends(_write_rate_limit)],
+)
+def preview_plan_edit(
+    plan_id: str,
+    req: PlanEditRequest,
+    caller: CallerIdentity = Depends(require_caller),
+    db: Session = Depends(get_db),
+) -> PlanChangeDiff:
+    """Validate an edit request and return a non-persisted diff preview before applying."""
+    existing = _load_owned_plan(db, plan_id, caller)
+    city_cfg = load_city_config(existing.city_id)
+    all_places = load_places_from_db(db, existing.city_id)
+    try:
+        updated = apply_plan_edit(
+            plan=existing,
+            req=req,
+            all_places=all_places,
+            city_cfg=city_cfg,
+        )
+    except ValueError as exc:
+        logger.warning("Plan edit preview rejected on plan=%s: %s", plan_id, exc)
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return build_plan_change_diff(existing, updated, edit_request=req, applied=False)
+
+
+@router.post(
     "/{plan_id}/edit",
     response_model=TripPlan,
     dependencies=[Depends(_write_rate_limit)],
@@ -332,7 +361,7 @@ def edit_saved_plan(
     caller: CallerIdentity = Depends(require_caller),
     db: Session = Depends(get_db),
 ) -> TripPlan:
-    """Incrementally add, remove, reorder, lock, unlock, or adjust an owned plan."""
+    """Incrementally add, remove, replace, move, duration-edit, reorder, lock, or adjust an owned plan."""
     existing = _load_owned_plan(db, plan_id, caller)
     city_cfg = load_city_config(existing.city_id)
     all_places = load_places_from_db(db, existing.city_id)
@@ -347,6 +376,8 @@ def edit_saved_plan(
         logger.warning("Plan edit rejected on plan=%s: %s", plan_id, exc)
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
+    if req.preview:
+        return updated
     return update_saved_plan(db, updated)
 
 
@@ -361,7 +392,7 @@ def chat_edit_saved_plan(
     caller: CallerIdentity = Depends(require_caller),
     db: Session = Depends(get_db),
 ) -> ChatEditResponse:
-    """Apply natural-language edit commands through validated deterministic planner tools."""
+    """Apply (or preview) natural-language edit commands through validated deterministic planner tools."""
     existing = _load_owned_plan(db, plan_id, caller)
     city_cfg = load_city_config(existing.city_id)
     all_places = load_places_from_db(db, existing.city_id)
@@ -371,10 +402,14 @@ def chat_edit_saved_plan(
             message=req.message,
             all_places=all_places,
             city_cfg=city_cfg,
+            active_day_number=req.active_day_number,
+            preview_only=req.preview_only,
         )
     except ValueError as exc:
         logger.warning("Chat edit rejected on plan=%s: %s", plan_id, exc)
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
+    if req.preview_only:
+        return outcome
     saved_plan = update_saved_plan(db, outcome.plan)
     return outcome.model_copy(update={"plan": saved_plan})

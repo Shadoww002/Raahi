@@ -10,8 +10,11 @@ import {
   BedDouble,
   CalendarDays,
   Check,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Compass,
+  GripVertical,
   Landmark,
   Lock,
   Map as MapIcon,
@@ -25,9 +28,12 @@ import {
   Utensils,
 } from "lucide-react";
 
+import { TripAssistantPanel } from "@/components/assistant/TripAssistantPanel";
 import { ChatEditorPanel } from "@/components/plan/ChatEditorPanel";
 import { DayReplanPanel } from "@/components/plan/DayReplanPanel";
 import { InTripAssistant } from "@/components/plan/InTripAssistant";
+import { SavedPlacesPanel } from "@/components/trip/SavedPlacesPanel";
+import { TripDashboardHeader } from "@/components/trip/TripDashboardHeader";
 import { TripWorkspaceBar } from "@/components/trip/TripWorkspaceBar";
 import { PlaceCard } from "@/components/places/PlaceCard";
 import { PlaceDetailDialog } from "@/components/places/PlaceDetailDialog";
@@ -44,6 +50,7 @@ import { FadeInUp } from "@/components/ui/MotionPrimitives";
 import { SkeletonGrid } from "@/components/ui/SkeletonCard";
 import {
   editPlan,
+  fetchBudgetSummary,
   fetchLatestPlanForProfile,
   fetchPlanById,
   fetchSharedPlan,
@@ -58,6 +65,7 @@ import { QUICK_PERSONAS } from "@/lib/personas";
 import { getOfflineTripBundle } from "@/lib/tripContext";
 import type {
   BudgetCategory,
+  BudgetSummaryResponse,
   Place,
   PlanDay,
   SavedTripProfile,
@@ -107,6 +115,21 @@ function stopExpenseCategory(role: StopRole): BudgetCategory {
   return "entry";
 }
 
+function getPeriodBucket(arrivalTime: string): "Morning" | "Afternoon" | "Evening" {
+  const hour = Number.parseInt(arrivalTime.split(":")[0] || "9", 10);
+  if (Number.isNaN(hour) || hour < 12) return "Morning";
+  if (hour < 17) return "Afternoon";
+  return "Evening";
+}
+
+interface PlaceDetailContext {
+  place: Place;
+  previousLeg?: { fromName: string; distanceKm: number; travelMin: number } | null;
+  dayNumber?: number;
+  replaceTargetId?: string;
+  replaceTargetName?: string;
+}
+
 export function PlanView({
   initialProfileId,
   initialPlanId,
@@ -135,7 +158,31 @@ export function PlanView({
   const [addStopId, setAddStopId] = React.useState<string>("");
   const [swapTargetByStop, setSwapTargetByStop] = React.useState<Record<string, string>>({});
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
-  const [selectedPlace, setSelectedPlace] = React.useState<Place | null>(null);
+  const [detailState, setDetailState] = React.useState<PlaceDetailContext | null>(null);
+  const [budgetSummary, setBudgetSummary] = React.useState<BudgetSummaryResponse | null>(null);
+  const [showAllDays, setShowAllDays] = React.useState<boolean>(false);
+  const [collapsedDays, setCollapsedDays] = React.useState<Record<number, boolean>>({});
+  const [draggedStop, setDraggedStop] = React.useState<{ dayNumber: number; placeId: string } | null>(null);
+
+  React.useEffect(() => {
+    let active = true;
+    if (!plan?.plan_id) {
+      setBudgetSummary(null);
+      return;
+    }
+    fetchBudgetSummary(plan.plan_id)
+      .then((res) => {
+        if (active && res && typeof res.total_planned_inr === "number") {
+          setBudgetSummary(res);
+        }
+      })
+      .catch(() => {
+        if (active) setBudgetSummary(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [plan?.plan_id, plan?.total_estimated_cost_inr]);
 
   const resolvedCityId =
     (initialPlanId || initialShareToken) && plan
@@ -407,7 +454,531 @@ export function PlanView({
     }
   };
 
+  const handleMoveToDay = async (
+    sourceDayNumber: number,
+    placeId: string,
+    targetDayNumber: number
+  ) => {
+    if (!plan?.plan_id || plan.is_read_only || sourceDayNumber === targetDayNumber) return;
+    setIsEditingId(`move-${placeId}`);
+    setErrorMsg(null);
+    try {
+      const next = await editPlan(plan.plan_id, {
+        action: "move_stop",
+        day_number: sourceDayNumber,
+        target_day_number: targetDayNumber,
+        place_id: placeId,
+      });
+      setPlan(next);
+      setActiveDay(targetDayNumber);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Could not move stop to that day.");
+    } finally {
+      setIsEditingId(null);
+    }
+  };
+
+  const handleUpdateDuration = async (
+    dayNumber: number,
+    placeId: string,
+    durationMin: number
+  ) => {
+    if (!plan?.plan_id || plan.is_read_only) return;
+    setIsEditingId(`duration-${placeId}`);
+    setErrorMsg(null);
+    try {
+      const next = await editPlan(plan.plan_id, {
+        action: "update_duration",
+        day_number: dayNumber,
+        place_id: placeId,
+        duration_min: durationMin,
+      });
+      setPlan(next);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Could not adjust visit duration.");
+    } finally {
+      setIsEditingId(null);
+    }
+  };
+
+  const handleDropReorder = async (dayObj: PlanDay, targetPlaceId: string) => {
+    if (!draggedStop || draggedStop.dayNumber !== dayObj.day_number || draggedStop.placeId === targetPlaceId) {
+      setDraggedStop(null);
+      return;
+    }
+    if (!plan?.plan_id || plan.is_read_only) {
+      setDraggedStop(null);
+      return;
+    }
+    const attrIds = dayObj.stops.filter((s) => s.role === "attraction").map((s) => s.place.place_id);
+    const fromIdx = attrIds.indexOf(draggedStop.placeId);
+    const toIdx = attrIds.indexOf(targetPlaceId);
+    setDraggedStop(null);
+    if (fromIdx < 0 || toIdx < 0) return;
+    const nextOrder = [...attrIds];
+    const [moved] = nextOrder.splice(fromIdx, 1);
+    nextOrder.splice(toIdx, 0, moved);
+    setIsEditingId(`reorder-${draggedStop.placeId}`);
+    setErrorMsg(null);
+    try {
+      const next = await editPlan(plan.plan_id, {
+        action: "reorder_stops",
+        day_number: dayObj.day_number,
+        ordered_place_ids: nextOrder,
+      });
+      setPlan(next);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Reordering this stop conflicts with timings.");
+    } finally {
+      setIsEditingId(null);
+    }
+  };
+
+  const openPlaceDetail = (
+    place: Place,
+    ctx?: Omit<PlaceDetailContext, "place">
+  ) => {
+    setDetailState({
+      place,
+      previousLeg: ctx?.previousLeg ?? null,
+      dayNumber: ctx?.dayNumber,
+      replaceTargetId: ctx?.replaceTargetId,
+      replaceTargetName: ctx?.replaceTargetName,
+    });
+  };
+
   const currentDay = plan?.days.find((d) => d.day_number === activeDay) ?? plan?.days[0];
+  const nearbyCandidates = React.useMemo(() => {
+    if (!detailState?.place || !currentDay) return [];
+    const seen = new Set<string>([detailState.place.place_id]);
+    const list: Place[] = [];
+    for (const alt of currentDay.alternatives) {
+      if (!seen.has(alt.place_id)) {
+        seen.add(alt.place_id);
+        list.push(alt);
+      }
+    }
+    for (const s of currentDay.stops) {
+      if (s.role !== "stay_start" && s.role !== "stay_end" && !seen.has(s.place.place_id)) {
+        seen.add(s.place.place_id);
+        list.push(s.place);
+      }
+    }
+    return list.slice(0, 6);
+  }, [detailState?.place, currentDay]);
+
+  const renderDayTimelineContent = (dayObj: PlanDay) => {
+    let lastPeriod: string | null = null;
+    const canMutateDay = Boolean(plan?.plan_id && !plan?.is_read_only);
+    const activeAttractions = dayObj.stops.filter((s) => s.role === "attraction");
+
+    return (
+      <div className="space-y-4">
+        {/* Active Day Summary Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-borderSubtle bg-surface px-5 py-3.5 text-xs">
+          <div>
+            <h2 className="font-display text-xl font-bold text-ink">{dayObj.title}</h2>
+            <p className="text-inkMuted mt-0.5">
+              Active time:{" "}
+              <strong className="text-ink">
+                {Math.floor(dayObj.active_minutes / 60)}h {dayObj.active_minutes % 60}m
+              </strong>{" "}
+              · Transit:{" "}
+              <strong className="text-ink">
+                {dayObj.total_distance_km.toFixed(1)} km ({dayObj.total_travel_min} min)
+              </strong>
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <Badge variant="default">Stay {formatInr(dayObj.stay_cost_inr)}</Badge>
+            <Badge variant="default">Food {formatInr(dayObj.food_cost_inr)}</Badge>
+            <Badge variant="default">Entry {formatInr(dayObj.entry_cost_inr)}</Badge>
+            <Badge variant="default">Transit {formatInr(dayObj.transport_cost_inr)}</Badge>
+            <Badge variant="gold">Day Est. {formatInr(dayObj.estimated_total_inr)}</Badge>
+          </div>
+        </div>
+
+        {/* Dynamic Re-plan Controls (M7) */}
+        {plan?.plan_id && (
+          <DayReplanPanel
+            planId={plan.plan_id}
+            day={dayObj}
+            onPlanUpdated={setPlan}
+          />
+        )}
+
+        {/* Chronological Stops Timeline */}
+        <div className="space-y-3">
+          {dayObj.stops.map((stop, idx) => {
+            const meta = ROLE_META[stop.role];
+            const Icon = meta.icon;
+            const leg = dayObj.legs[idx];
+            const prevStop = idx > 0 ? dayObj.stops[idx - 1] : null;
+            const prevLeg = idx > 0 ? dayObj.legs[idx - 1] : null;
+            const isSwappable = stop.role === "attraction" && dayObj.alternatives.length > 0;
+            const period = getPeriodBucket(stop.arrival_time);
+            const showPeriodHeader = period !== lastPeriod;
+            lastPeriod = period;
+            const isDraggable = canMutateDay && stop.role === "attraction" && activeAttractions.length > 1;
+
+            return (
+              <React.Fragment key={`${dayObj.day_number}-${stop.role}-${stop.place.place_id}-${idx}`}>
+                {showPeriodHeader && (
+                  <div className="flex items-center gap-2 pt-1.5">
+                    <span className="rounded-full bg-indigoDeep/10 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-indigoDeep dark:bg-gold/15 dark:text-gold">
+                      {period}
+                    </span>
+                    <div className="h-px flex-1 bg-borderSubtle/80" aria-hidden="true" />
+                  </div>
+                )}
+
+                <div
+                  draggable={isDraggable}
+                  onDragStart={() => {
+                    if (isDraggable) {
+                      setDraggedStop({ dayNumber: dayObj.day_number, placeId: stop.place.place_id });
+                    }
+                  }}
+                  onDragOver={(e) => {
+                    if (isDraggable && draggedStop?.dayNumber === dayObj.day_number) {
+                      e.preventDefault();
+                    }
+                  }}
+                  onDrop={() => {
+                    if (isDraggable) {
+                      void handleDropReorder(dayObj, stop.place.place_id);
+                    }
+                  }}
+                  onDragEnd={() => setDraggedStop(null)}
+                  className={cn(
+                    "transition-opacity",
+                    draggedStop?.placeId === stop.place.place_id &&
+                      draggedStop?.dayNumber === dayObj.day_number &&
+                      "opacity-60"
+                  )}
+                >
+                  <Card className="overflow-hidden">
+                    <CardContent className="p-4 sm:p-5">
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between min-w-0">
+                        <div className="space-y-1.5 flex-1 min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            {isDraggable && (
+                              <span
+                                className="inline-flex items-center text-inkMuted cursor-grab"
+                                title="Drag to reorder"
+                                aria-hidden="true"
+                              >
+                                <GripVertical className="h-4 w-4" />
+                              </span>
+                            )}
+                            <span className="inline-flex items-center gap-1 rounded-lg bg-mutedSurface px-2.5 py-1 text-xs font-mono font-semibold text-ink">
+                              <Clock className="h-3 w-3 text-terracotta" aria-hidden="true" />
+                              {stop.arrival_time}
+                              {stop.duration_min > 0 ? ` – ${stop.departure_time}` : ""}
+                            </span>
+
+                            <Badge variant={meta.badge}>
+                              <Icon className="h-3 w-3" aria-hidden="true" />
+                              {meta.label}
+                            </Badge>
+                            {stop.locked && (
+                              <Badge variant="terracotta">Locked</Badge>
+                            )}
+                          </div>
+
+                          <h3 className="font-display text-lg font-semibold text-ink">
+                            {stop.place.name}
+                          </h3>
+                          <p className="text-xs text-inkMuted">
+                            {stop.place.area} ·{" "}
+                            {stop.duration_min > 0 ? `${stop.duration_min} min planned` : "Base anchor"}
+                            {stop.estimated_cost_inr > 0 && (
+                              <> · EST {formatInr(stop.estimated_cost_inr)}</>
+                            )}
+                          </p>
+                          {stop.why_this && (
+                            <p className="text-sm text-inkMuted pt-1">
+                              <strong className="text-ink font-medium">Why this: </strong>
+                              {stop.why_this}
+                            </p>
+                          )}
+                          {(stop.safety_alert || stop.place.safety_note) && (
+                            <p className="inline-flex items-center gap-1.5 rounded-lg bg-estimate/10 border border-estimate/30 px-2.5 py-1 text-xs text-ink mt-1">
+                              <AlertTriangle className="h-3.5 w-3.5 text-estimate shrink-0" aria-hidden="true" />
+                              <span>{stop.safety_alert || stop.place.safety_note}</span>
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0 min-w-0">
+                          {canMutateDay && stop.role === "attraction" && (
+                            <div className="flex flex-wrap items-center gap-1">
+                              <button
+                                type="button"
+                                aria-label={stop.locked ? `Unlock ${stop.place.name}` : `Lock ${stop.place.name}`}
+                                disabled={isEditingId !== null}
+                                onClick={() =>
+                                  void handleStopEdit(
+                                    dayObj.day_number,
+                                    stop.locked ? "unlock_stop" : "lock_stop",
+                                    stop.place.place_id
+                                  )
+                                }
+                                className={cn(
+                                  "rounded-lg border px-2 py-1.5 text-xs transition-colors",
+                                  stop.locked
+                                    ? "border-terracotta bg-terracotta/15 text-terracotta"
+                                    : "border-borderSubtle bg-canvas text-inkMuted hover:text-ink"
+                                )}
+                                title={stop.locked ? "Locked in schedule" : "Lock this stop during regeneration"}
+                              >
+                                {stop.locked ? (
+                                  <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                                ) : (
+                                  <Unlock className="h-3.5 w-3.5" aria-hidden="true" />
+                                )}
+                              </button>
+                              <button
+                                type="button"
+                                aria-label={`Move ${stop.place.name} earlier`}
+                                disabled={isEditingId !== null}
+                                onClick={() =>
+                                  void handleReorderAttraction(dayObj, stop.place.place_id, -1)
+                                }
+                                className="rounded-lg border border-borderSubtle bg-canvas p-1.5 text-inkMuted hover:text-ink"
+                                title="Move earlier"
+                              >
+                                <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+                              </button>
+                              <button
+                                type="button"
+                                aria-label={`Move ${stop.place.name} later`}
+                                disabled={isEditingId !== null}
+                                onClick={() =>
+                                  void handleReorderAttraction(dayObj, stop.place.place_id, 1)
+                                }
+                                className="rounded-lg border border-borderSubtle bg-canvas p-1.5 text-inkMuted hover:text-ink"
+                                title="Move later"
+                              >
+                                <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                              </button>
+                              <button
+                                type="button"
+                                aria-label={`Remove ${stop.place.name}`}
+                                disabled={isEditingId !== null || stop.locked}
+                                onClick={() =>
+                                  void handleStopEdit(
+                                    dayObj.day_number,
+                                    "remove_stop",
+                                    stop.place.place_id
+                                  )
+                                }
+                                className="rounded-lg border border-borderSubtle bg-canvas p-1.5 text-inkMuted hover:text-danger hover:border-danger/50 disabled:opacity-40"
+                                title={stop.locked ? "Unlock before removing" : "Remove from day"}
+                              >
+                                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                              </button>
+
+                              {!stop.locked && (
+                                <select
+                                  aria-label={`Duration for ${stop.place.name}`}
+                                  disabled={isEditingId !== null}
+                                  value={[30, 45, 60, 90, 120, 150, 180].includes(stop.duration_min) ? stop.duration_min : 90}
+                                  onChange={(e) =>
+                                    void handleUpdateDuration(
+                                      dayObj.day_number,
+                                      stop.place.place_id,
+                                      Number(e.target.value)
+                                    )
+                                  }
+                                  className="rounded-xl border border-borderSubtle bg-canvas px-2 py-1.5 text-xs text-ink"
+                                  title="Adjust planned visit duration"
+                                >
+                                  {[30, 45, 60, 90, 120, 150, 180].map((mins) => (
+                                    <option key={mins} value={mins}>
+                                      {mins} min
+                                    </option>
+                                  ))}
+                                </select>
+                              )}
+
+                              {!stop.locked && plan && plan.days.length > 1 && (
+                                <select
+                                  aria-label={`Move ${stop.place.name} to day`}
+                                  disabled={isEditingId !== null}
+                                  value={dayObj.day_number}
+                                  onChange={(e) =>
+                                    void handleMoveToDay(
+                                      dayObj.day_number,
+                                      stop.place.place_id,
+                                      Number(e.target.value)
+                                    )
+                                  }
+                                  className="rounded-xl border border-borderSubtle bg-canvas px-2 py-1.5 text-xs text-ink"
+                                  title="Move stop to another day"
+                                >
+                                  {plan.days.map((d) => (
+                                    <option key={d.day_number} value={d.day_number}>
+                                      Day {d.day_number}
+                                    </option>
+                                  ))}
+                                </select>
+                              )}
+                            </div>
+                          )}
+
+                          {isSwappable && (
+                            <div className="flex items-center gap-1.5 w-full sm:w-auto min-w-0">
+                              <select
+                                aria-label={`Swap ${stop.place.name}`}
+                                value={
+                                  swapTargetByStop[stop.place.place_id] ||
+                                  dayObj.alternatives[0].place_id
+                                }
+                                onChange={(e) =>
+                                  setSwapTargetByStop((prev) => ({
+                                    ...prev,
+                                    [stop.place.place_id]: e.target.value,
+                                  }))
+                                }
+                                className="min-w-0 flex-1 sm:flex-none sm:max-w-[11rem] max-w-full rounded-xl border border-borderSubtle bg-canvas px-2.5 py-2 text-sm sm:text-xs text-ink"
+                              >
+                                {dayObj.alternatives.map((alt) => (
+                                  <option key={alt.place_id} value={alt.place_id}>
+                                    {alt.name}
+                                  </option>
+                                ))}
+                              </select>
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                isLoading={isSwappingId === stop.place.place_id}
+                                onClick={() => void handleSwap(dayObj.day_number, stop)}
+                              >
+                                <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                Swap
+                              </Button>
+                            </div>
+                          )}
+
+                          {plan?.plan_id &&
+                            stop.estimated_cost_inr > 0 &&
+                            stop.role !== "stay_end" && (
+                              <Link
+                                href={`/budget?plan_id=${encodeURIComponent(plan.plan_id)}&day=${dayObj.day_number}&category=${stopExpenseCategory(stop.role)}&title=${encodeURIComponent(stop.place.name)}&amount=${stop.estimated_cost_inr}`}
+                                className="inline-flex items-center gap-1 rounded-xl border border-borderSubtle bg-canvas px-2.5 py-1.5 text-xs font-semibold text-ink hover:border-terracotta/50 hover:text-terracotta transition-colors"
+                              >
+                                <Plus className="h-3 w-3" aria-hidden="true" />
+                                Log ₹
+                              </Link>
+                            )}
+
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            onClick={() =>
+                              openPlaceDetail(stop.place, {
+                                previousLeg:
+                                  prevStop && prevLeg
+                                    ? {
+                                        fromName: prevStop.place.name,
+                                        distanceKm: prevLeg.distance_km,
+                                        travelMin: prevLeg.travel_min,
+                                      }
+                                    : null,
+                                dayNumber: dayObj.day_number,
+                                replaceTargetId:
+                                  stop.role === "attraction" ? stop.place.place_id : undefined,
+                                replaceTargetName:
+                                  stop.role === "attraction" ? stop.place.name : undefined,
+                              })
+                            }
+                          >
+                            Details →
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {leg && (
+                  <div className="flex items-center gap-2 px-4 py-0.5 text-xs text-inkMuted">
+                    <div className="h-5 w-0.5 bg-borderSubtle ml-3" aria-hidden="true" />
+                    <Navigation className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
+                    <span>
+                      {leg.travel_min} min · {leg.distance_km.toFixed(1)} km (
+                      {leg.travel_is_estimate ? "est. drive" : "road route"})
+                    </span>
+                  </div>
+                )}
+              </React.Fragment>
+            );
+          })}
+        </div>
+
+        {/* Add Attraction to Day Control */}
+        {canMutateDay && dayObj.alternatives.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-terracotta/40 bg-surface px-4 py-3 text-xs">
+            <span className="font-semibold text-ink">
+              Want to add another sight to Day {dayObj.day_number}?
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                aria-label={`Add attraction to Day ${dayObj.day_number}`}
+                value={addStopId || dayObj.alternatives[0].place_id}
+                onChange={(e) => setAddStopId(e.target.value)}
+                className="rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs text-ink"
+              >
+                {dayObj.alternatives.map((alt) => (
+                  <option key={alt.place_id} value={alt.place_id}>
+                    {alt.name} ({alt.area})
+                  </option>
+                ))}
+              </select>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                isLoading={isEditingId?.startsWith("add_stop")}
+                onClick={() =>
+                  void handleStopEdit(
+                    dayObj.day_number,
+                    "add_stop",
+                    addStopId || dayObj.alternatives[0].place_id
+                  )
+                }
+              >
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                Add Stop
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {/* Day Tips Strip */}
+        {dayObj.tips.length > 0 && (
+          <section className="space-y-3 pt-2">
+            <h3 className="font-display text-lg font-bold text-ink">
+              Day {dayObj.day_number} Don&apos;t-Miss Advisories
+            </h3>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {dayObj.tips.map((tip) => (
+                <PlaceCard
+                  key={tip.place_id}
+                  place={tip}
+                  onSelect={(p) => openPlaceDetail(p, { dayNumber: dayObj.day_number })}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    );
+  };
 
   return (
     <div className="space-y-6">
@@ -630,6 +1201,21 @@ export function PlanView({
         <SkeletonGrid count={3} colsClass="grid-cols-1 gap-4" hasMedia={false} />
       ) : plan && currentDay ? (
         <>
+          {/* Centralized Trip Workspace Overview */}
+          <TripDashboardHeader
+            plan={plan}
+            cityLabel={cityLabel}
+            budget={budgetSummary}
+            onOpenStayDetails={() => openPlaceDetail(plan.base_stay)}
+            onJumpToDay={(dayNumber) => {
+              setActiveDay(dayNumber);
+              setShowAllDays(false);
+            }}
+            onOpenAssistant={() => {
+              document.getElementById("assistant")?.scrollIntoView({ behavior: "smooth" });
+            }}
+          />
+
           {/* Summary + Validator Status + Base Stay */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <Card className="lg:col-span-2">
@@ -661,7 +1247,7 @@ export function PlanView({
                 </span>
                 <button
                   type="button"
-                  onClick={() => setSelectedPlace(plan.base_stay)}
+                  onClick={() => openPlaceDetail(plan.base_stay)}
                   className="font-semibold text-terracotta hover:underline"
                 >
                   Inspect Stay Details →
@@ -671,7 +1257,7 @@ export function PlanView({
 
             <Card>
               <CardHeader className="pb-2">
-                <CardTitle className="text-base">Trip Overview</CardTitle>
+                <CardTitle className="text-base">Schedule Health</CardTitle>
                 <CardDescription>
                   Includes stay, meal slots, entry estimates &amp; travel time
                 </CardDescription>
@@ -702,6 +1288,16 @@ export function PlanView({
             </Card>
           </div>
 
+          {/* Context-Aware In-Trip AI Travel Helper */}
+          <div id="assistant" className="scroll-mt-20">
+            <TripAssistantPanel
+              plan={plan}
+              activeDayNumber={currentDay.day_number}
+              onPlanUpdated={setPlan}
+              onSelectPlace={(p) => openPlaceDetail(p, { dayNumber: currentDay.day_number })}
+            />
+          </div>
+
           {/* What Should I Do Next? Live In-Trip Assistant */}
           <InTripAssistant
             plan={plan}
@@ -716,338 +1312,180 @@ export function PlanView({
             onPlanUpdated={setPlan}
           />
 
-          {/* Day Selector Tabs */}
-          <div
-            role="tablist"
-            aria-label="Itinerary days"
-            className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap min-w-0"
-          >
-            {plan.days.map((day) => {
-              const selected = day.day_number === currentDay.day_number;
-              const themeLabel = getDayCharacterLabel(day);
-              return (
-                <button
-                  key={day.day_number}
-                  role="tab"
-                  aria-selected={selected}
-                  type="button"
-                  onClick={() => setActiveDay(day.day_number)}
-                  className={cn(
-                    "shrink-0 rounded-2xl border px-4 py-2.5 text-left transition-colors",
-                    selected
-                      ? "border-terracotta bg-terracotta text-white shadow-sm"
-                      : "border-borderSubtle bg-surface text-ink hover:bg-mutedSurface"
-                  )}
-                >
-                  <div className="flex items-center gap-2 text-xs font-bold">
-                    <span>
-                      Day {day.day_number}
-                      {day.weekday_label ? ` (${day.weekday_label})` : ""}
-                    </span>
-                    <span
-                      className={cn(
-                        "rounded-full px-2 py-0.5 text-[10px] font-semibold",
-                        selected
-                          ? "bg-white/20 text-white"
-                          : "bg-mutedSurface text-inkMuted"
-                      )}
-                    >
-                      {themeLabel}
-                    </span>
-                  </div>
-                  <div className={cn("mt-0.5 text-[11px]", selected ? "text-white/90" : "text-inkMuted")}>
-                    {day.zone_focus} · {day.attractions_count} stops
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active Day Summary Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-borderSubtle bg-surface px-5 py-3.5 text-xs">
-            <div>
-              <h2 className="font-display text-xl font-bold text-ink">{currentDay.title}</h2>
-              <p className="text-inkMuted mt-0.5">
-                Active time: <strong className="text-ink">{Math.floor(currentDay.active_minutes / 60)}h {currentDay.active_minutes % 60}m</strong> ·{" "}
-                Transit: <strong className="text-ink">{currentDay.total_distance_km.toFixed(1)} km ({currentDay.total_travel_min} min)</strong>
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              <Badge variant="default">Stay {formatInr(currentDay.stay_cost_inr)}</Badge>
-              <Badge variant="default">Food {formatInr(currentDay.food_cost_inr)}</Badge>
-              <Badge variant="default">Entry {formatInr(currentDay.entry_cost_inr)}</Badge>
-              <Badge variant="default">Transit {formatInr(currentDay.transport_cost_inr)}</Badge>
-              <Badge variant="gold">Day Est. {formatInr(currentDay.estimated_total_inr)}</Badge>
-            </div>
-          </div>
-
-          {/* Dynamic Re-plan Controls (M7) */}
-          {plan.plan_id && (
-            <DayReplanPanel
-              planId={plan.plan_id}
-              day={currentDay}
-              onPlanUpdated={setPlan}
-            />
-          )}
-
-          {/* Chronological Stops Timeline */}
-          <div className="space-y-3">
-            {currentDay.stops.map((stop, idx) => {
-              const meta = ROLE_META[stop.role];
-              const Icon = meta.icon;
-              const leg = currentDay.legs[idx];
-              const isSwappable =
-                stop.role === "attraction" && currentDay.alternatives.length > 0;
-
-              return (
-                <React.Fragment key={`${stop.role}-${stop.place.place_id}-${idx}`}>
-                  <Card className="overflow-hidden">
-                    <CardContent className="p-4 sm:p-5">
-                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between min-w-0">
-                        <div className="space-y-1.5 flex-1 min-w-0">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="inline-flex items-center gap-1 rounded-lg bg-mutedSurface px-2.5 py-1 text-xs font-mono font-semibold text-ink">
-                              <Clock className="h-3 w-3 text-terracotta" aria-hidden="true" />
-                              {stop.arrival_time}
-                              {stop.duration_min > 0 ? ` – ${stop.departure_time}` : ""}
-                            </span>
-
-                            <Badge variant={meta.badge}>
-                              <Icon className="h-3 w-3" aria-hidden="true" />
-                              {meta.label}
-                            </Badge>
-                          </div>
-
-                          <h3 className="font-display text-lg font-semibold text-ink">
-                            {stop.place.name}
-                          </h3>
-                          <p className="text-xs text-inkMuted">
-                            {stop.place.area} ·{" "}
-                            {stop.duration_min > 0 ? `${stop.duration_min} min planned` : "Base anchor"}
-                            {stop.estimated_cost_inr > 0 && (
-                              <> · EST {formatInr(stop.estimated_cost_inr)}</>
-                            )}
-                          </p>
-                          {stop.why_this && (
-                            <p className="text-sm text-inkMuted pt-1">
-                              <strong className="text-ink font-medium">Why this: </strong>
-                              {stop.why_this}
-                            </p>
-                          )}
-                          {(stop.safety_alert || stop.place.safety_note) && (
-                            <p className="inline-flex items-center gap-1.5 rounded-lg bg-estimate/10 border border-estimate/30 px-2.5 py-1 text-xs text-ink mt-1">
-                              <AlertTriangle className="h-3.5 w-3.5 text-estimate shrink-0" aria-hidden="true" />
-                              <span>{stop.safety_alert || stop.place.safety_note}</span>
-                            </p>
-                          )}
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0 min-w-0">
-                          {plan.plan_id && !plan.is_read_only && stop.role === "attraction" && (
-                            <div className="flex items-center gap-1">
-                              <button
-                                type="button"
-                                aria-label={stop.locked ? `Unlock ${stop.place.name}` : `Lock ${stop.place.name}`}
-                                disabled={isEditingId !== null}
-                                onClick={() =>
-                                  void handleStopEdit(
-                                    currentDay.day_number,
-                                    stop.locked ? "unlock_stop" : "lock_stop",
-                                    stop.place.place_id
-                                  )
-                                }
-                                className={cn(
-                                  "rounded-lg border px-2 py-1.5 text-xs transition-colors",
-                                  stop.locked
-                                    ? "border-terracotta bg-terracotta/15 text-terracotta"
-                                    : "border-borderSubtle bg-canvas text-inkMuted hover:text-ink"
-                                )}
-                                title={stop.locked ? "Locked in schedule" : "Lock this stop during regeneration"}
-                              >
-                                {stop.locked ? (
-                                  <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                                ) : (
-                                  <Unlock className="h-3.5 w-3.5" aria-hidden="true" />
-                                )}
-                              </button>
-                              <button
-                                type="button"
-                                aria-label={`Move ${stop.place.name} earlier`}
-                                disabled={isEditingId !== null}
-                                onClick={() =>
-                                  void handleReorderAttraction(currentDay, stop.place.place_id, -1)
-                                }
-                                className="rounded-lg border border-borderSubtle bg-canvas p-1.5 text-inkMuted hover:text-ink"
-                                title="Move earlier"
-                              >
-                                <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-                              </button>
-                              <button
-                                type="button"
-                                aria-label={`Move ${stop.place.name} later`}
-                                disabled={isEditingId !== null}
-                                onClick={() =>
-                                  void handleReorderAttraction(currentDay, stop.place.place_id, 1)
-                                }
-                                className="rounded-lg border border-borderSubtle bg-canvas p-1.5 text-inkMuted hover:text-ink"
-                                title="Move later"
-                              >
-                                <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-                              </button>
-                              <button
-                                type="button"
-                                aria-label={`Remove ${stop.place.name}`}
-                                disabled={isEditingId !== null}
-                                onClick={() =>
-                                  void handleStopEdit(
-                                    currentDay.day_number,
-                                    "remove_stop",
-                                    stop.place.place_id
-                                  )
-                                }
-                                className="rounded-lg border border-borderSubtle bg-canvas p-1.5 text-inkMuted hover:text-danger hover:border-danger/50"
-                                title="Remove from day"
-                              >
-                                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                              </button>
-                            </div>
-                          )}
-                          {isSwappable && (
-                            <div className="flex items-center gap-1.5 w-full sm:w-auto min-w-0">
-                              <select
-                                aria-label={`Swap ${stop.place.name}`}
-                                value={
-                                  swapTargetByStop[stop.place.place_id] ||
-                                  currentDay.alternatives[0].place_id
-                                }
-                                onChange={(e) =>
-                                  setSwapTargetByStop((prev) => ({
-                                    ...prev,
-                                    [stop.place.place_id]: e.target.value,
-                                  }))
-                                }
-                                className="min-w-0 flex-1 sm:flex-none sm:max-w-[11rem] max-w-full rounded-xl border border-borderSubtle bg-canvas px-2.5 py-2 text-sm sm:text-xs text-ink"
-                              >
-                                {currentDay.alternatives.map((alt) => (
-                                  <option key={alt.place_id} value={alt.place_id}>
-                                    {alt.name}
-                                  </option>
-                                ))}
-                              </select>
-                              <Button
-                                type="button"
-                                variant="outline"
-                                size="sm"
-                                isLoading={isSwappingId === stop.place.place_id}
-                                onClick={() => void handleSwap(currentDay.day_number, stop)}
-                              >
-                                <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
-                                Swap
-                              </Button>
-                            </div>
-                          )}
-
-                          {plan.plan_id &&
-                            stop.estimated_cost_inr > 0 &&
-                            stop.role !== "stay_end" && (
-                              <Link
-                                href={`/budget?plan_id=${encodeURIComponent(plan.plan_id)}&day=${currentDay.day_number}&category=${stopExpenseCategory(stop.role)}&title=${encodeURIComponent(stop.place.name)}&amount=${stop.estimated_cost_inr}`}
-                                className="inline-flex items-center gap-1 rounded-xl border border-borderSubtle bg-canvas px-2.5 py-1.5 text-xs font-semibold text-ink hover:border-terracotta/50 hover:text-terracotta transition-colors"
-                              >
-                                <Plus className="h-3 w-3" aria-hidden="true" />
-                                Log ₹
-                              </Link>
-                            )}
-
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => setSelectedPlace(stop.place)}
-                          >
-                            Details →
-                          </Button>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-
-                  {leg && (
-                    <div className="flex items-center gap-2 px-4 py-0.5 text-xs text-inkMuted">
-                      <div className="h-5 w-0.5 bg-borderSubtle ml-3" aria-hidden="true" />
-                      <Navigation className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
+          {/* Day Selector Tabs + All-Days Accordion Toggle */}
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div
+              role="tablist"
+              aria-label="Itinerary days"
+              className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap min-w-0 flex-1"
+            >
+              {plan.days.map((day) => {
+                const selected = !showAllDays && day.day_number === currentDay.day_number;
+                const themeLabel = getDayCharacterLabel(day);
+                return (
+                  <button
+                    key={day.day_number}
+                    role="tab"
+                    aria-selected={selected}
+                    type="button"
+                    onClick={() => {
+                      setShowAllDays(false);
+                      setActiveDay(day.day_number);
+                    }}
+                    className={cn(
+                      "shrink-0 rounded-2xl border px-4 py-2.5 text-left transition-colors",
+                      selected
+                        ? "border-terracotta bg-terracotta text-white shadow-sm"
+                        : "border-borderSubtle bg-surface text-ink hover:bg-mutedSurface"
+                    )}
+                  >
+                    <div className="flex items-center gap-2 text-xs font-bold">
                       <span>
-                        {leg.travel_min} min · {leg.distance_km.toFixed(1)} km (
-                        {leg.travel_is_estimate ? "est. drive" : "road route"})
+                        Day {day.day_number}
+                        {day.weekday_label ? ` (${day.weekday_label})` : ""}
+                      </span>
+                      <span
+                        className={cn(
+                          "rounded-full px-2 py-0.5 text-[10px] font-semibold",
+                          selected
+                            ? "bg-white/20 text-white"
+                            : "bg-mutedSurface text-inkMuted"
+                        )}
+                      >
+                        {themeLabel}
                       </span>
                     </div>
-                  )}
-                </React.Fragment>
-              );
-            })}
+                    <div className={cn("mt-0.5 text-[11px]", selected ? "text-white/90" : "text-inkMuted")}>
+                      {day.zone_focus} · {day.attractions_count} stops
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {plan.days.length > 1 && (
+              <Button
+                type="button"
+                variant={showAllDays ? "primary" : "outline"}
+                size="sm"
+                onClick={() => setShowAllDays((v) => !v)}
+                className="shrink-0 self-start sm:self-center"
+              >
+                {showAllDays ? "Focused Day View" : "Expand All Days"}
+              </Button>
+            )}
           </div>
 
-          {/* Add Attraction to Day Control */}
-          {plan.plan_id && !plan.is_read_only && currentDay.alternatives.length > 0 && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-terracotta/40 bg-surface px-4 py-3 text-xs">
-              <span className="font-semibold text-ink">
-                Want to add another sight to Day {currentDay.day_number}?
-              </span>
-              <div className="flex flex-wrap items-center gap-2">
-                <select
-                  aria-label={`Add attraction to Day ${currentDay.day_number}`}
-                  value={addStopId || currentDay.alternatives[0].place_id}
-                  onChange={(e) => setAddStopId(e.target.value)}
-                  className="rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs text-ink"
-                >
-                  {currentDay.alternatives.map((alt) => (
-                    <option key={alt.place_id} value={alt.place_id}>
-                      {alt.name} ({alt.area})
-                    </option>
-                  ))}
-                </select>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  isLoading={isEditingId?.startsWith("add_stop")}
-                  onClick={() =>
-                    void handleStopEdit(
-                      currentDay.day_number,
-                      "add_stop",
-                      addStopId || currentDay.alternatives[0].place_id
-                    )
-                  }
-                >
-                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                  Add Stop
-                </Button>
-              </div>
+          {!showAllDays ? (
+            renderDayTimelineContent(currentDay)
+          ) : (
+            <div className="space-y-4">
+              {plan.days.map((dayObj) => {
+                const isCollapsed = Boolean(collapsedDays[dayObj.day_number]);
+                return (
+                  <div
+                    key={dayObj.day_number}
+                    className="rounded-2xl border border-borderSubtle bg-surface/60 p-3 sm:p-4"
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={!isCollapsed}
+                      onClick={() =>
+                        setCollapsedDays((prev) => ({
+                          ...prev,
+                          [dayObj.day_number]: !prev[dayObj.day_number],
+                        }))
+                      }
+                      className="flex w-full items-center justify-between gap-3 text-left"
+                    >
+                      <div>
+                        <span className="text-xs font-bold uppercase tracking-wider text-terracotta">
+                          Day {dayObj.day_number}
+                          {dayObj.weekday_label ? ` · ${dayObj.weekday_label}` : ""}
+                        </span>
+                        <h3 className="font-display text-lg font-bold text-ink">
+                          {dayObj.title} ({dayObj.attractions_count} sights)
+                        </h3>
+                      </div>
+                      <span className="inline-flex items-center gap-1 rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs font-semibold text-inkMuted">
+                        {isCollapsed ? (
+                          <>
+                            Expand <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                          </>
+                        ) : (
+                          <>
+                            Collapse <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                          </>
+                        )}
+                      </span>
+                    </button>
+                    {!isCollapsed && (
+                      <div className="mt-4">{renderDayTimelineContent(dayObj)}</div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           )}
 
-          {/* Day Tips Strip */}
-          {currentDay.tips.length > 0 && (
-            <section className="space-y-3 pt-2">
-              <h3 className="font-display text-lg font-bold text-ink">
-                Day {currentDay.day_number} Don&apos;t-Miss Advisories
-              </h3>
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                {currentDay.tips.map((tip) => (
-                  <PlaceCard
-                    key={tip.place_id}
-                    place={tip}
-                    onSelect={setSelectedPlace}
-                  />
-                ))}
-              </div>
-            </section>
-          )}
+          {/* Saved Places Workspace Section */}
+          <div id="saved-places" className="scroll-mt-20">
+            <SavedPlacesPanel
+              cityId={plan.city_id}
+              activeDayNumber={currentDay.day_number}
+              canAddToPlan={Boolean(plan.plan_id && !plan.is_read_only)}
+              onSelectPlace={(p) => openPlaceDetail(p, { dayNumber: currentDay.day_number })}
+              onAddToDay={(p) =>
+                void handleStopEdit(currentDay.day_number, "add_stop", p.place_id)
+              }
+            />
+          </div>
         </>
       ) : null}
 
-      <PlaceDetailDialog place={selectedPlace} onClose={() => setSelectedPlace(null)} />
+      <PlaceDetailDialog
+        place={detailState?.place ?? null}
+        previousLeg={detailState?.previousLeg ?? null}
+        nearbyPlaces={nearbyCandidates}
+        activeDayNumber={detailState?.dayNumber ?? currentDay?.day_number}
+        canAddToItinerary={Boolean(plan?.plan_id && !plan?.is_read_only)}
+        replaceTargetName={detailState?.replaceTargetName}
+        onAddToItinerary={
+          plan?.plan_id && !plan?.is_read_only
+            ? async (p) => {
+                await handleStopEdit(
+                  detailState?.dayNumber ?? currentDay?.day_number ?? 1,
+                  "add_stop",
+                  p.place_id
+                );
+                setDetailState(null);
+              }
+            : undefined
+        }
+        onReplaceCurrentStop={
+          plan?.plan_id && !plan?.is_read_only && detailState?.replaceTargetId
+            ? async (replacement) => {
+                const targetDay = detailState?.dayNumber ?? currentDay?.day_number ?? 1;
+                const next = await editPlan(plan.plan_id!, {
+                  action: "replace_stop",
+                  day_number: targetDay,
+                  place_id: detailState.replaceTargetId!,
+                  replacement_place_id: replacement.place_id,
+                });
+                setPlan(next);
+                setDetailState(null);
+              }
+            : undefined
+        }
+        onSelectNearbyPlace={(p) =>
+          openPlaceDetail(p, {
+            dayNumber: detailState?.dayNumber ?? currentDay?.day_number,
+            replaceTargetId: detailState?.replaceTargetId,
+            replaceTargetName: detailState?.replaceTargetName,
+          })
+        }
+        onClose={() => setDetailState(null)}
+      />
     </div>
   );
 }

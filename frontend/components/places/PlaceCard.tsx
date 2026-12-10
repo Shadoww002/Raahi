@@ -3,6 +3,7 @@
 import * as React from "react";
 import {
   BedDouble,
+  Bookmark,
   Clock,
   Info,
   Landmark,
@@ -13,6 +14,7 @@ import {
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/Badge";
+import { useActiveTrip } from "@/lib/tripContext";
 import type { Place, PlaceCategory, ScoreFactorContribution } from "@/lib/types";
 import { cn, formatInr } from "@/lib/utils";
 
@@ -110,6 +112,8 @@ export function PlaceCard({
   const cat = CATEGORY_META[place.category];
   const Icon = cat.icon;
   const [imgFailed, setImgFailed] = React.useState(false);
+  const tripCtx = useActiveTrip();
+  const isSaved = tripCtx?.isPlaceSaved(place.place_id) ?? false;
 
   const hasPhotoUrl =
     /^https?:\/\//i.test(place.wikimedia_commons) && !imgFailed;
@@ -192,11 +196,36 @@ export function PlaceCard({
               )}
             </div>
 
-            {place.is_must_see && (
-              <Badge variant="terracotta" className="text-[10px]">
-                Must-See
-              </Badge>
-            )}
+            <div className="flex items-center gap-1.5">
+              {place.is_must_see && (
+                <Badge variant="terracotta" className="text-[10px]">
+                  Must-See
+                </Badge>
+              )}
+              {tripCtx && (
+                <button
+                  type="button"
+                  aria-label={isSaved ? `Remove ${place.name} from saved places` : `Save ${place.name}`}
+                  aria-pressed={isSaved}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    void tripCtx.toggleSavePlace(place);
+                  }}
+                  className={cn(
+                    "rounded-lg border p-1 transition-colors",
+                    isSaved
+                      ? "border-terracotta bg-terracotta/15 text-terracotta"
+                      : "border-borderSubtle bg-canvas text-inkMuted hover:text-ink"
+                  )}
+                  title={isSaved ? "Saved in Trip Workspace" : "Save to Trip Workspace"}
+                >
+                  <Bookmark
+                    className={cn("h-3.5 w-3.5", isSaved && "fill-current")}
+                    aria-hidden="true"
+                  />
+                </button>
+              )}
+            </div>
           </div>
 
           <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-ink break-words">

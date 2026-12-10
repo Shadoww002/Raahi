@@ -11,12 +11,12 @@ flowchart LR
     FE -->|"REST JSON /api/* (Cookie + Bearer Session)"| API["FastAPI Backend (Auth, Rate Limiter, Structured Logging)"]
 
     subgraph CoreEngine ["Domain Engines (Deterministic & Config-Driven)"]
-        LLM["NL Parser, Chat-Edit Intent & Explainer (LLM Optional + Rule Fallback)"]
+        LLM["NL Parser, Context In-Trip Helper, Chat-Edit Preview & Explainer (LLM Optional + Deterministic Fallback)"]
         REC["Unified Weighted Place Recommender (Diet/Chain/Must-See Aware)"]
         TRN["6-Factor Intercity Transport Ranker"]
-        PLN["Greedy + 2-Opt Planner, Editor, Multi-City Circuit & Quality Evaluator"]
+        PLN["Greedy + 2-Opt Planner, Diff Editor (Move/Duration/Replace), Multi-City Circuit & Quality Evaluator"]
         REP["Live Re-Planner (Closed / Rain / Late) + In-Trip Status"]
-        COR["Corridor Food Matcher & 5-Cat Budget Variance"]
+        COR["Corridor Food Matcher, Saved Places & 5-Cat Budget Variance"]
     end
 
     API --> CoreEngine
@@ -47,10 +47,12 @@ sequenceDiagram
     API->>Engine: "Greedy + 2-opt + Weekday/Heat Checks + Quality Eval + Validate"
     Engine-->>API: "Deterministic TripPlan (saved with version + undo history)"
     API-->>User: "200 OK (TripPlan + Trust badges + Safety alerts)"
-    User->>API: "POST /api/plans/{id}/edit or /chat-edit (lock, reorder, lighter pace)"
-    API->>Engine: "Incremental edit preserving locked stops + validate_plan()"
-    Engine->>DB: "Save updated version + history snapshot"
-    API-->>User: "200 OK (Updated TripPlan + summary)"
+    User->>API: "POST /api/plans/{id}/edit-preview, /edit or /chat-edit (move, duration, replace, reorder, lock)"
+    API->>Engine: "Incremental edit preserving locked stops + diff preview + validate_plan()"
+    Engine->>DB: "Save updated version + history snapshot (or return diff before apply)"
+    API-->>User: "200 OK (Updated TripPlan or PlanChangeDiff preview)"
+    User->>API: "POST /api/assistant/query (context-scoped Q&A + saved_places)"
+    API-->>User: "200 OK (Grounded Answer + Nearby Suggestions + Confirmable Actions)"
     User->>API: "POST /api/plans/{id}/share -> GET /api/plans/shared/{shr_*}"
     API-->>User: "200 OK (Read-only PII-scrubbed TripPlan)"
 ```
@@ -66,7 +68,7 @@ Capture these 10 crisp screenshots (Desktop `1440×900` or Mobile `390×844` Dev
 | **S1** | `/` (Home Light Mode) | **"Padharo!"** open value-first homepage, **Single-City vs Multi-City Circuit** toggle, 5 Rajasthan city pills (`Jaipur`, `Udaipur`, `Jodhpur`, `Jaisalmer`, `Pushkar`), NL box, and **Launch Pre-Loaded Demo Trip**. | *Figure 1: Raahi Value-First Multi-City Landing & Hybrid Trip Setup View.* |
 | **S2** | `/transport` | **Delhi NCR** -> selected Rajasthan city, ranked **Express Train / Highway Cab / Flight** cards with **`EST`** badges, deep links, and 6-factor score bars. | *Figure 2: Transparent 6-Factor Intercity Transport Ranking & Official Deep Links.* |
 | **S3** | `/explore` | Unified tabs (`Attractions`, `Stays`, `Food`, `Tips`), **`Must-See`** badges, factor score breakdown, and `PlaceDetailDialog` showing weekday hours & safety note. | *Figure 3: Unified Place Recommender Across Views with Factor Explanations.* |
-| **S4** | `/plan` | Multi-day timeline with **`Constraints Verified`** badge, Lock/Up/Down/Remove controls, **Conversational Chat Editor**, and Live **"What Should I Do Next?"** In-Trip Companion. | *Figure 4: Editable Constraint-Validated Itinerary & Live In-Trip Companion.* |
+| **S4** | `/plan` | **Trip Workspace Overview Dashboard** (`Upcoming`/`Ongoing` badge, budget remaining, next activity), Morning/Afternoon/Evening timeline, **Expand All Days**, Drag/Duration/Move controls, Preview-First **Chat Editor**, and **In-Trip AI Travel Helper** (`#assistant`). | *Figure 4: Centralized Trip Workspace Dashboard, Context AI Helper & Interactive Itinerary Editor.* |
 | **S5** | `/plan` (`?share=` or Re-planned) | **Adapt Day 1 for Surprises** (`Rain` / `+2h Late`) or **Share Read-Only** banner + **Download Offline** active indicator. | *Figure 5: Live Deterministic Re-Planning, Read-Only Sharing & Offline Bundle Support.* |
 | **S6** | `/map` (HERO Desktop) | Route polyline over OSM tiles, 60fps traveler marker playback, **Food Along This Route** drawer, and Day Scrubber. | *Figure 6: Hero 60fps Animated Route Map with On-Route Curated Food Stops.* |
 | **S7** | `/map` (Mobile `390×844`) | Mobile MapLibre canvas + Day Scrubber + active leg travel metrics (`min · km`). | *Figure 7: Mobile Viewport Route Playback & Day Scrubber Experience.* |

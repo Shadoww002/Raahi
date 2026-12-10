@@ -42,7 +42,7 @@ python scripts/manage.py start
 
 ### Key Screens & Capabilities
 - **Open Homepage & Trip Setup (`/`):** Greets with *"Padharo!"* — choose **Single-City** (`Jaipur`, `Udaipur`, `Jodhpur`, `Jaisalmer`, `Pushkar`) or **Multi-City Circuit**, describe your trip in plain English or structured controls (`Adults / Children / Seniors`, `Indian / Student / Foreign` fee tier, `Start/End Dates`, `Safety Priority`), **Launch Pre-Loaded Demo Trip**, or continue a saved trip. Guest backend sessions initialize automatically cleanly in the background (with optional Google Sign-In when configured).
-- **Itinerary & In-Trip Companion (`/plan` & `?share=`):** Constraint-verified schedule respecting weekday closures and summer heat, plus **Lock/Unlock**, **Add/Remove/Reorder** stops, **Refresh Unlocked**, **Undo**, conversational **Chat Edit** (*"Make Day 2 lighter"*), **Closed/Rain/Late Re-planning**, **Share Read-Only**, **Download Offline**, and Live **"What Should I Do Next?"** (`Arrived` / `Skip` / `Directions` / `+1h Late`).
+- **Itinerary, Workspace Dashboard & In-Trip AI Helper (`/plan` & `?share=`):** Centralized **Trip Overview Dashboard** (`Upcoming`/`Ongoing`/`Completed` status, real budget remaining, next stop, progress strip), Morning / Afternoon / Evening schedule sections, **Expand All Days** accordion toggle, **Lock/Unlock**, **Drag/Reorder**, **Duration Edit**, **Move Between Days**, **Replace/Add**, **Preview-First Chat Editor** (`Accept & Save` / `Reject`), **Undo**, **In-Trip AI Travel Helper** (`#assistant`), **Saved Places** (`#saved-places`), **Share Read-Only**, and **Download Offline**.
 - **HERO Animated Route Map (`/map`):** 60fps MapLibre GL JS playback, smooth camera transitions, Day Scrubber, per-leg travel times (OSRM cached + Haversine estimate fallback), and on-route vegetarian/curated food stops.
 - **Getting There (`/transport`):** Ranked trains, flights, buses, and highway cabs with explicit `EST` badges and booking deep links.
 - **Explore Personalized Picks (`/explore`):** Unified `Place` view (`Attractions`, `Stays`, `Food`, `Tips`) with transparent score factor breakdown, weekday hours schedule, `Must-See` highlights, and contextual safety notes.
@@ -85,13 +85,13 @@ Travel/
 │   ├── core/                       # Structured request-ID logging & sliding-window rate limiter
 │   ├── models/                     # Pydantic schemas, SQLAlchemy ORM tables & schema migrations
 │   ├── services/                   # Auth sessions, Overpass pipeline, profile/plan/budget/routing/safety
-│   ├── llm/                        # NL profile parser, conversational chat editor & factor explainer
-│   ├── planner/                    # Greedy+2-opt engine, 10+ rule validator, quality evaluator, editor, multi-city, replanner
+│   ├── llm/                        # NL profile parser, context In-Trip AI Helper, chat editor & factor explainer
+│   ├── planner/                    # Greedy+2-opt engine, 10+ rule validator, quality evaluator, diff editor, multi-city, replanner
 │   ├── recommender/                # Config-driven weighted scoring engine
-│   └── routers/                    # FastAPI routers (/auth, /cities, /profiles, /plans, /recommendations, /transport, /budget, /safety, /demo)
+│   └── routers/                    # FastAPI routers (/auth, /assistant, /saved-places, /cities, /profiles, /plans, /recommendations, /transport, /budget, /safety, /demo)
 ├── frontend/
 │   ├── app/                        # Next.js 15 App Router pages
-│   ├── components/                 # AppShell, TripWorkspaceBar, onboarding + multi-city, plan/chat/in-trip, map, budget, safety, transport
+│   ├── components/                 # AppShell, TripWorkspaceBar, TripDashboardHeader, TripAssistantPanel, SavedPlacesPanel, onboarding, plan, map, budget, safety, transport
 │   ├── lib/                        # Typed API client with auto guest auth, ActiveTripProvider, city helpers, offline bundles
 │   ├── public/                     # PWA manifest, icons, Service Worker (sw.js)
 │   └── __tests__/                  # Vitest + React Testing Library suites

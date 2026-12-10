@@ -7,6 +7,8 @@ import {
   setStoredTravelerSession,
 } from "./city";
 import type {
+  AssistantQueryRequestPayload,
+  AssistantQueryResponse,
   AuthSessionResponse,
   AuthenticatedTraveler,
   BudgetSummaryResponse,
@@ -24,12 +26,14 @@ import type {
   NLParseResponse,
   Place,
   PlaceCategory,
+  PlanChangeDiff,
   PlanEditRequestPayload,
   PlanMapData,
   PreferredTransportMode,
   RecommendationResponse,
   ReplanRequestPayload,
   ReplanResponse,
+  SavedPlaceItem,
   SavedTripProfile,
   ShareLinkResponse,
   StayTierPref,
@@ -378,6 +382,20 @@ export function swapPlanStop(
   });
 }
 
+export function previewPlanEdit(
+  planId: string,
+  payload: PlanEditRequestPayload
+): Promise<PlanChangeDiff> {
+  return requestJson<PlanChangeDiff>(
+    `/api/plans/${encodeURIComponent(planId)}/edit-preview`,
+    {
+      method: "POST",
+      requiresAuth: true,
+      body: JSON.stringify(payload),
+    }
+  );
+}
+
 export function editPlan(
   planId: string,
   payload: PlanEditRequestPayload
@@ -391,13 +409,59 @@ export function editPlan(
 
 export function chatEditPlan(
   planId: string,
-  message: string
+  message: string,
+  options?: { activeDayNumber?: number; previewOnly?: boolean }
 ): Promise<ChatEditResponse> {
   return requestJson<ChatEditResponse>(`/api/plans/${encodeURIComponent(planId)}/chat-edit`, {
     method: "POST",
     requiresAuth: true,
-    body: JSON.stringify({ message }),
+    body: JSON.stringify({
+      message,
+      active_day_number: options?.activeDayNumber ?? 1,
+      preview_only: options?.previewOnly ?? false,
+    }),
   });
+}
+
+export function queryTravelAssistant(
+  payload: AssistantQueryRequestPayload
+): Promise<AssistantQueryResponse> {
+  return requestJson<AssistantQueryResponse>("/api/assistant/query", {
+    method: "POST",
+    requiresAuth: true,
+    body: JSON.stringify(payload),
+  });
+}
+
+export function listSavedPlaces(cityId?: string): Promise<SavedPlaceItem[]> {
+  const qs = cityId ? `?city_id=${encodeURIComponent(cityId)}` : "";
+  return requestJson<SavedPlaceItem[]>(`/api/saved-places${qs}`, {
+    requiresAuth: true,
+  });
+}
+
+export function savePlaceBookmark(
+  placeId: string,
+  cityId: string,
+  note = ""
+): Promise<SavedPlaceItem> {
+  return requestJson<SavedPlaceItem>("/api/saved-places", {
+    method: "POST",
+    requiresAuth: true,
+    body: JSON.stringify({ place_id: placeId, city_id: cityId, note }),
+  });
+}
+
+export function removeSavedPlace(
+  placeId: string
+): Promise<{ deleted: boolean; place_id: string }> {
+  return requestJson<{ deleted: boolean; place_id: string }>(
+    `/api/saved-places/${encodeURIComponent(placeId)}`,
+    {
+      method: "DELETE",
+      requiresAuth: true,
+    }
+  );
 }
 
 export function undoPlan(planId: string): Promise<TripPlan> {

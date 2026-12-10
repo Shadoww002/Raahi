@@ -187,7 +187,10 @@ class ReplanResponse(BaseModel):
 class PlanEditAction(str, Enum):
     ADD_STOP = "add_stop"
     REMOVE_STOP = "remove_stop"
+    REPLACE_STOP = "replace_stop"
+    MOVE_STOP = "move_stop"
     REORDER_STOPS = "reorder_stops"
+    UPDATE_DURATION = "update_duration"
     LOCK_STOP = "lock_stop"
     UNLOCK_STOP = "unlock_stop"
     REGENERATE_UNLOCKED = "regenerate_unlocked"
@@ -200,17 +203,37 @@ class PlanEditRequest(BaseModel):
 
     action: PlanEditAction
     day_number: int = Field(default=1, ge=1, le=14)
+    target_day_number: int | None = Field(default=None, ge=1, le=14)
     place_id: str | None = None
+    replacement_place_id: str | None = None
     ordered_place_ids: list[str] | None = None
+    duration_min: int | None = Field(default=None, ge=15, le=360)
     pace: TripPace | None = None
     daily_budget_inr: int | None = Field(default=None, ge=500, le=1_000_000)
     status: str | None = Field(default=None, pattern=r"^(pending|arrived|skipped)$")
+    preview: bool = False
+
+
+class PlanChangeDiff(BaseModel):
+    """Preview summary showing exact itinerary diffs before committing modifications."""
+
+    candidate_plan: TripPlan
+    changes_summary: list[str] = Field(default_factory=list)
+    added_place_names: list[str] = Field(default_factory=list)
+    removed_place_names: list[str] = Field(default_factory=list)
+    preserved_locked_names: list[str] = Field(default_factory=list)
+    travel_time_delta_min: int = 0
+    cost_delta_inr: int = 0
+    applied: bool = False
+    edit_request: PlanEditRequest | None = None
 
 
 class ChatEditRequest(BaseModel):
     """Natural-language request to apply validated edits to a saved TripPlan."""
 
     message: str = Field(..., min_length=3, max_length=600)
+    active_day_number: int = Field(default=1, ge=1, le=14)
+    preview_only: bool = False
 
 
 class ChatEditResponse(BaseModel):
@@ -220,6 +243,8 @@ class ChatEditResponse(BaseModel):
     assistant_summary: str
     operations_applied: list[str] = Field(default_factory=list)
     used_llm: bool = False
+    pending_confirmation: bool = False
+    preview_diff: PlanChangeDiff | None = None
 
 
 class IntercityTransitLeg(BaseModel):

@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Bookmark,
   CalendarDays,
   CheckCircle2,
   Copy,
@@ -23,7 +24,7 @@ import type { TripPlan } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const TRIP_SECTIONS = [
-  { href: "/plan", label: "Itinerary & In-Trip", icon: CalendarDays },
+  { href: "/plan", label: "Trip Workspace", icon: CalendarDays },
   { href: "/map", label: "Route Map", icon: MapIcon },
   { href: "/explore", label: "Explore Places", icon: Sparkles },
   { href: "/transport", label: "Transport", icon: TrainFront },
@@ -93,6 +94,15 @@ export function TripWorkspaceBar({ plan }: { plan?: TripPlan | null }) {
 
         {plan && (
           <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {tripCtx && tripCtx.savedPlaces.length > 0 && (
+              <Link
+                href="/plan#saved-places"
+                className="inline-flex items-center gap-1 rounded-xl border border-borderSubtle bg-canvas px-2.5 py-1.5 text-xs font-semibold text-ink hover:border-terracotta/50 transition-colors"
+              >
+                <Bookmark className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
+                Saved ({tripCtx.savedPlaces.length})
+              </Link>
+            )}
             {plan.is_read_only && (
               <Badge variant="indigo">Read-Only Shared View</Badge>
             )}

@@ -147,3 +147,16 @@ class ExpenseORM(Base):
     amount_inr: Mapped[int] = mapped_column(Integer, nullable=False)
     note: Mapped[str] = mapped_column(Text, default="", nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
+
+
+class SavedPlaceORM(Base):
+    """Owner-scoped bookmarked/saved Place entry for trip planning and quick reference."""
+
+    __tablename__ = "saved_places"
+
+    id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    owner_id: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    city_id: Mapped[str] = mapped_column(String(40), index=True, nullable=False)
+    place_id: Mapped[str] = mapped_column(String(128), index=True, nullable=False)
+    note: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)

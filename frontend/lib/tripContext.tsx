@@ -7,11 +7,15 @@ import {
   fetchCitySafety,
   fetchPlanById,
   fetchPlanMapData,
+  listSavedPlaces,
   recordExpense,
+  removeSavedPlace,
+  savePlaceBookmark,
 } from "./api";
 import {
   PLAN_STORAGE_KEY,
   PROFILE_STORAGE_KEY,
+  SESSION_TOKEN_KEY,
   useActiveCityId,
 } from "./city";
 import type {
@@ -19,13 +23,16 @@ import type {
   CitySafetyResponse,
   ExpenseCreatePayload,
   MultiCityCircuitResponse,
+  Place,
   PlanMapData,
+  SavedPlaceItem,
   TripPlan,
 } from "./types";
 
 export const OFFLINE_TRIP_PREFIX = "raahi_offline_bundle_";
 export const OFFLINE_EXPENSE_QUEUE_KEY = "raahi_offline_expense_queue";
 export const CIRCUIT_STORAGE_KEY = "raahi_active_circuit";
+export const SAVED_PLACES_STORAGE_KEY = "raahi_saved_places";
 
 export interface OfflineTripBundle {
   plan_id: string;
@@ -126,6 +133,10 @@ interface ActiveTripContextValue {
   setActiveCircuit: (circuit: MultiCityCircuitResponse | null) => void;
   offlineBundle: OfflineTripBundle | null;
   queuedExpensesCount: number;
+  savedPlaces: SavedPlaceItem[];
+  isPlaceSaved: (placeId: string) => boolean;
+  toggleSavePlace: (place: Place, note?: string) => Promise<boolean>;
+  refreshSavedPlaces: (cityId?: string) => Promise<void>;
   downloadTripOffline: (plan: TripPlan) => Promise<OfflineTripBundle>;
   syncOfflineQueue: () => Promise<number>;
 }
@@ -141,6 +152,7 @@ export function ActiveTripProvider({ children }: { children: React.ReactNode }) 
   );
   const [offlineBundle, setOfflineBundle] = React.useState<OfflineTripBundle | null>(null);
   const [queuedExpensesCount, setQueuedExpensesCount] = React.useState(0);
+  const [savedPlaces, setSavedPlaces] = React.useState<SavedPlaceItem[]>([]);
 
   const syncFromStorage = React.useCallback(() => {
     if (typeof window === "undefined") return;
@@ -151,12 +163,84 @@ export function ActiveTripProvider({ children }: { children: React.ReactNode }) 
     setOfflineBundle(plan ? getOfflineTripBundle(plan) : null);
     setQueuedExpensesCount(getQueuedOfflineExpenses().length);
     try {
+      const rawSaved = window.localStorage.getItem(SAVED_PLACES_STORAGE_KEY);
+      if (rawSaved) {
+        const parsed = JSON.parse(rawSaved) as SavedPlaceItem[];
+        if (Array.isArray(parsed)) setSavedPlaces(parsed);
+      }
+    } catch {
+      // Ignore corrupt local saved places cache
+    }
+    try {
       const rawCircuit = window.localStorage.getItem(CIRCUIT_STORAGE_KEY);
       setActiveCircuitState(rawCircuit ? (JSON.parse(rawCircuit) as MultiCityCircuitResponse) : null);
     } catch {
       setActiveCircuitState(null);
     }
   }, []);
+
+  const refreshSavedPlaces = React.useCallback(async (cityId?: string) => {
+    if (typeof window === "undefined") return;
+    if (!window.localStorage.getItem(SESSION_TOKEN_KEY)) return;
+    try {
+      const items = await listSavedPlaces(cityId);
+      setSavedPlaces(items);
+      if (!cityId) {
+        window.localStorage.setItem(SAVED_PLACES_STORAGE_KEY, JSON.stringify(items));
+      }
+    } catch {
+      // Keep local bookmarks when offline
+    }
+  }, []);
+
+  const isPlaceSaved = React.useCallback(
+    (placeId: string) => savedPlaces.some((s) => s.place_id === placeId),
+    [savedPlaces]
+  );
+
+  const toggleSavePlace = React.useCallback(
+    async (place: Place, note = ""): Promise<boolean> => {
+      const currentlySaved = savedPlaces.some((s) => s.place_id === place.place_id);
+      if (currentlySaved) {
+        const next = savedPlaces.filter((s) => s.place_id !== place.place_id);
+        setSavedPlaces(next);
+        if (typeof window !== "undefined") {
+          window.localStorage.setItem(SAVED_PLACES_STORAGE_KEY, JSON.stringify(next));
+        }
+        try {
+          await removeSavedPlace(place.place_id);
+        } catch {
+          // Local bookmark removal already reflected cleanly
+        }
+        return false;
+      }
+
+      const optimistic: SavedPlaceItem = {
+        id: `local_${place.place_id}`,
+        city_id: place.city,
+        place_id: place.place_id,
+        note,
+        created_at: new Date().toISOString(),
+        place,
+      };
+      const next = [optimistic, ...savedPlaces];
+      setSavedPlaces(next);
+      if (typeof window !== "undefined") {
+        window.localStorage.setItem(SAVED_PLACES_STORAGE_KEY, JSON.stringify(next));
+      }
+      try {
+        const persisted = await savePlaceBookmark(place.place_id, place.city, note);
+        setSavedPlaces((prev) => [
+          persisted,
+          ...prev.filter((item) => item.place_id !== persisted.place_id),
+        ]);
+      } catch {
+        // Offline/mock fallback retains local bookmark
+      }
+      return true;
+    },
+    [savedPlaces]
+  );
 
   React.useEffect(() => {
     syncFromStorage();
@@ -250,6 +334,10 @@ export function ActiveTripProvider({ children }: { children: React.ReactNode }) 
         setActiveCircuit,
         offlineBundle,
         queuedExpensesCount,
+        savedPlaces,
+        isPlaceSaved,
+        toggleSavePlace,
+        refreshSavedPlaces,
         downloadTripOffline,
         syncOfflineQueue,
       }}

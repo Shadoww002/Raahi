@@ -1,12 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { RefreshCw, Send, Sparkles, Undo2 } from "lucide-react";
+import { Check, Eye, RefreshCw, Send, Sparkles, Undo2, X } from "lucide-react";
 
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
 import { chatEditPlan, editPlan, undoPlan } from "@/lib/api";
-import type { TripPlan } from "@/lib/types";
+import type { PlanChangeDiff, TripPlan } from "@/lib/types";
 
 interface ChatEditorPanelProps {
   plan: TripPlan;
@@ -15,8 +16,10 @@ interface ChatEditorPanelProps {
 }
 
 const EXAMPLE_EDITS = [
-  "Make Day 2 less tiring and replace museum with an outdoor viewpoint",
-  "Relax my trip pace and adjust daily budget to ₹5000",
+  "Keep the first two stops unchanged",
+  "Make tomorrow less tiring",
+  "Add a sunset viewpoint",
+  "Reduce travel time",
   "Adapt Day 1 for rain",
 ];
 
@@ -26,6 +29,9 @@ export function ChatEditorPanel({
   onPlanUpdated,
 }: ChatEditorPanelProps) {
   const [message, setMessage] = React.useState("");
+  const [previewFirst, setPreviewFirst] = React.useState(true);
+  const [pendingMessage, setPendingMessage] = React.useState<string>("");
+  const [previewDiff, setPreviewDiff] = React.useState<PlanChangeDiff | null>(null);
   const [busy, setBusy] = React.useState(false);
   const [statusMsg, setStatusMsg] = React.useState<string>("");
   const [errorMsg, setErrorMsg] = React.useState<string>("");
@@ -39,11 +45,21 @@ export function ChatEditorPanel({
     setBusy(true);
     setErrorMsg("");
     setStatusMsg("");
+    setPreviewDiff(null);
     try {
-      const res = await chatEditPlan(plan.plan_id, text);
-      onPlanUpdated(res.plan);
-      setStatusMsg(res.assistant_summary);
-      setMessage("");
+      const res = await chatEditPlan(plan.plan_id, text, {
+        activeDayNumber,
+        previewOnly: previewFirst,
+      });
+      if (res.pending_confirmation && res.preview_diff) {
+        setPreviewDiff(res.preview_diff);
+        setPendingMessage(text);
+        setStatusMsg(res.assistant_summary);
+      } else {
+        onPlanUpdated(res.plan);
+        setStatusMsg(res.assistant_summary);
+        setMessage("");
+      }
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Could not apply edit request.");
     } finally {
@@ -51,10 +67,38 @@ export function ChatEditorPanel({
     }
   };
 
+  const handleAcceptPreview = async () => {
+    if (!pendingMessage) return;
+    setBusy(true);
+    setErrorMsg("");
+    try {
+      const res = await chatEditPlan(plan.plan_id, pendingMessage, {
+        activeDayNumber,
+        previewOnly: false,
+      });
+      onPlanUpdated(res.plan);
+      setStatusMsg(res.assistant_summary);
+      setPreviewDiff(null);
+      setPendingMessage("");
+      setMessage("");
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Could not apply confirmed change.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleRejectPreview = () => {
+    setPreviewDiff(null);
+    setPendingMessage("");
+    setStatusMsg("Preview discarded — your itinerary remains unchanged.");
+  };
+
   const handleRegenUnlocked = async () => {
     setBusy(true);
     setErrorMsg("");
     setStatusMsg("");
+    setPreviewDiff(null);
     try {
       const next = await editPlan(plan.plan_id, {
         action: "regenerate_unlocked",
@@ -72,6 +116,7 @@ export function ChatEditorPanel({
   const handleUndo = async () => {
     setBusy(true);
     setErrorMsg("");
+    setPreviewDiff(null);
     try {
       const prev = await undoPlan(plan.plan_id);
       onPlanUpdated(prev);
@@ -90,10 +135,20 @@ export function ChatEditorPanel({
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-terracotta" aria-hidden="true" />
             <span className="text-xs font-bold uppercase tracking-wider text-ink">
-              Refine Your Itinerary Without Starting Over
+              Edit Itinerary With Plain English (Keeps Locked Stops)
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-canvas px-2.5 py-1 text-xs text-ink cursor-pointer">
+              <input
+                type="checkbox"
+                checked={previewFirst}
+                onChange={(e) => setPreviewFirst(e.target.checked)}
+                className="h-3.5 w-3.5 accent-terracotta rounded"
+              />
+              <Eye className="h-3 w-3 text-indigo" aria-hidden="true" />
+              Preview first
+            </label>
             <Button
               type="button"
               size="sm"
@@ -125,7 +180,7 @@ export function ChatEditorPanel({
             aria-label="Ask Raahi to modify your itinerary"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="e.g. Make Day 2 less tiring and replace museum with an outdoor viewpoint..."
+            placeholder="e.g. Make tomorrow less tiring, keep first two stops, add a sunset viewpoint..."
             className="flex-1 min-w-0 rounded-xl border border-borderSubtle bg-canvas px-3.5 py-2 text-sm text-ink placeholder:text-inkMuted/70 focus:border-terracotta focus:outline-none"
           />
           <Button type="submit" size="sm" isLoading={busy} className="shrink-0">
@@ -147,7 +202,43 @@ export function ChatEditorPanel({
           ))}
         </div>
 
-        {statusMsg && (
+        {/* Change Preview Confirmation Box (§4D) */}
+        {previewDiff && (
+          <div className="rounded-2xl border border-indigo/35 bg-indigo/5 p-3.5 space-y-2.5 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-bold text-ink">Proposed Changes Preview</span>
+              <div className="flex flex-wrap gap-1.5">
+                {previewDiff.travel_time_delta_min !== 0 && (
+                  <Badge variant={previewDiff.travel_time_delta_min < 0 ? "verified" : "estimate"}>
+                    Travel {previewDiff.travel_time_delta_min > 0 ? `+${previewDiff.travel_time_delta_min}` : previewDiff.travel_time_delta_min} min
+                  </Badge>
+                )}
+                {previewDiff.cost_delta_inr !== 0 && (
+                  <Badge variant="default">
+                    Est. Cost {previewDiff.cost_delta_inr > 0 ? `+₹${previewDiff.cost_delta_inr}` : `-₹${Math.abs(previewDiff.cost_delta_inr)}`}
+                  </Badge>
+                )}
+              </div>
+            </div>
+            <ul className="list-disc pl-4 space-y-1 text-inkMuted">
+              {previewDiff.changes_summary.map((line, idx) => (
+                <li key={idx} className="text-ink">{line}</li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <Button type="button" size="sm" isLoading={busy} onClick={() => void handleAcceptPreview()}>
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                Accept &amp; Save
+              </Button>
+              <Button type="button" size="sm" variant="outline" disabled={busy} onClick={handleRejectPreview}>
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+                Reject
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {statusMsg && !previewDiff && (
           <div role="status" className="rounded-xl bg-verified/10 border border-verified/30 px-3 py-2 text-xs text-ink">
             {statusMsg}
           </div>

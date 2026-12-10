@@ -15,7 +15,20 @@ from app.config.settings import Settings, get_settings
 from app.core.logging import configure_logging, get_logger, request_id_ctx
 from app.core.rate_limit import SlidingWindowRateLimiter
 from app.models.db import create_db_engine, create_session_factory, init_db
-from app.routers import auth, budget, cities, demo, health, plans, profiles, recommendations, safety, transport
+from app.routers import (
+    assistant,
+    auth,
+    budget,
+    cities,
+    demo,
+    health,
+    plans,
+    profiles,
+    recommendations,
+    safety,
+    saved_places,
+    transport,
+)
 from app.services.profile_service import sync_places_to_db
 
 logger = get_logger("main")
@@ -100,6 +113,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(budget.router)
     app.include_router(safety.router)
     app.include_router(demo.router)
+    app.include_router(assistant.router)
+    app.include_router(saved_places.router)
     return app
 
 

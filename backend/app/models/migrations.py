@@ -81,10 +81,18 @@ def _migration_0003_places_and_plan_stops(engine: Engine) -> None:
     Base.metadata.create_all(bind=engine)
 
 
+def _migration_0004_saved_places(engine: Engine) -> None:
+    from app.models.db import Base
+    from app.models import db_models  # noqa: F401
+
+    Base.metadata.create_all(bind=engine)
+
+
 MIGRATIONS: list[tuple[str, str, callable]] = [
     ("0001_base_tables", "Create base SQLAlchemy schema tables", _migration_0001_base),
     ("0002_ownership_and_revisions", "Add owner_id, share_token, history_json & demo flags", _migration_0002_ownership_and_revisions),
     ("0003_plan_stops_and_accounts", "Ensure user_accounts, plan_stops & indexes exist", _migration_0003_places_and_plan_stops),
+    ("0004_saved_places", "Add saved_places bookmark table", _migration_0004_saved_places),
 ]
 
 
