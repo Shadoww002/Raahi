@@ -59,6 +59,7 @@ class AssistantQueryRequest(BaseModel):
     user_lon: float | None = Field(default=None, ge=-180.0, le=180.0)
     free_minutes: int | None = Field(default=None, ge=15, le=720)
     history: list[AssistantHistoryTurn] = Field(default_factory=list, max_length=12)
+    excluded_place_ids: list[str] = Field(default_factory=list, max_length=60)
 
 
 class AssistantQueryResponse(BaseModel):

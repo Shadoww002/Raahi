@@ -828,6 +828,21 @@ describe("Raahi Trip Workspace, Assistant, Details & Editing Suite", () => {
       expect(screen.getByText(/Albert Hall Museum at 13:30/i)).toBeInTheDocument();
     });
 
+    // Type an unsent draft message, then touch/click outside to minimize
+    fireEvent.change(screen.getByLabelText(/Ask Raahi trip assistant/i), {
+      target: { value: "Draft dining question" },
+    });
+    fireEvent.pointerDown(document.body);
+    expect(screen.queryByRole("dialog", { name: /Raahi AI Travel Assistant/i })).not.toBeInTheDocument();
+
+    // Reopen and confirm chat history AND unsent draft are preserved cleanly
+    fireEvent.click(screen.getByRole("button", { name: /Open Raahi AI Travel Assistant/i }));
+    await waitFor(() => {
+      expect(screen.getByRole("dialog", { name: /Raahi AI Travel Assistant/i })).toBeInTheDocument();
+      expect(screen.getByText(/Albert Hall Museum at 13:30/i)).toBeInTheDocument();
+      expect(screen.getByLabelText(/Ask Raahi trip assistant/i)).toHaveValue("Draft dining question");
+    });
+
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog", { name: /Raahi AI Travel Assistant/i })).not.toBeInTheDocument();
 

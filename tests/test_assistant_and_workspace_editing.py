@@ -246,3 +246,78 @@ def test_assistant_grounded_live_weather_when_available() -> None:
     assert "weather:open-meteo" in res.context_used
     assert "live_weather_feed" not in res.missing_context
     assert "32°C" in res.answer
+
+
+def test_assistant_varied_intents_and_non_repetitive_suggestions() -> None:
+    from app.models.assistant import AssistantHistoryTurn
+
+    places = load_places("jaipur")
+    cfg = load_city_config("jaipur")
+    safety = load_city_safety(cfg)
+
+    hi = answer_travel_query(
+        req=AssistantQueryRequest(city_id="jaipur", message="Hi"),
+        plan=None,
+        budget=None,
+        safety=safety,
+        all_places=places,
+        city_cfg=cfg,
+    )
+    assert hi.intent == "greeting"
+    assert hi.suggested_places == []
+
+    safe = answer_travel_query(
+        req=AssistantQueryRequest(city_id="jaipur", message="Any scam warnings or safety helplines?"),
+        plan=None,
+        budget=None,
+        safety=safety,
+        all_places=places,
+        city_cfg=cfg,
+    )
+    assert safe.intent == "safety_info"
+    assert "112" in safe.answer or "100" in safe.answer
+
+    markets = answer_travel_query(
+        req=AssistantQueryRequest(city_id="jaipur", message="Where should I go shopping in local bazaars?"),
+        plan=None,
+        budget=None,
+        safety=safety,
+        all_places=places,
+        city_cfg=cfg,
+    )
+    assert markets.intent == "nearby_free_time"
+    first_ids = {sp.place.place_id for sp in markets.suggested_places}
+    assert first_ids
+
+    more = answer_travel_query(
+        req=AssistantQueryRequest(
+            city_id="jaipur",
+            message="Suggest something else",
+            history=[
+                AssistantHistoryTurn(role="user", text="Where should I go shopping in local bazaars?"),
+                AssistantHistoryTurn(role="assistant", text=markets.answer),
+            ],
+            excluded_place_ids=list(first_ids),
+        ),
+        plan=None,
+        budget=None,
+        safety=safety,
+        all_places=places,
+        city_cfg=cfg,
+    )
+    second_ids = {sp.place.place_id for sp in more.suggested_places}
+    assert second_ids
+    assert first_ids.isdisjoint(second_ids)
+
+    amber = next((p for p in places if "amber fort" in p.name.lower()), None)
+    if amber:
+        named = answer_travel_query(
+            req=AssistantQueryRequest(city_id="jaipur", message=f"Tell me about {amber.name}"),
+            plan=None,
+            budget=None,
+            safety=safety,
+            all_places=places,
+            city_cfg=cfg,
+        )
+        assert named.intent == "place_lookup"
+        assert named.suggested_places and named.suggested_places[0].place.place_id == amber.place_id

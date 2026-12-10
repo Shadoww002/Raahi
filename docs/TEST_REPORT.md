@@ -2,7 +2,7 @@
 
 ---
 
-## 1. Automated Test Suite Inventory (`87` Backend + `27` Frontend Tests)
+## 1. Automated Test Suite Inventory (`88` Backend + `27` Frontend Tests)
 
 All suites executed via `python scripts/manage.py validate --city all`, `python -m pytest tests -v --tb=short`, `npx tsc --noEmit`, `npm test -- --run`, and `npm run build` on **2026-12-10**, with zero skipped or relaxed assertions.
 
@@ -18,12 +18,12 @@ All suites executed via `python scripts/manage.py validate --city all`, `python 
 | **Jaisalmer** | `105` *(109 in DB)* | `25 / 57 / 23` | `18 / 43 / 44` | `10` | `0` | `105` *(+4 tips, `2026-12-10`)* |
 | **Pushkar** | `73` *(77 in DB)* | `17 / 33 / 23` | `14 / 20 / 39` | `5` | `1` | `73` *(+4 tips, `2026-12-10`)* |
 
-### 1.2 Backend Suite (`pytest` — **87 passed** across 15 files)
+### 1.2 Backend Suite (`pytest` — **88 passed** across 15 files)
 
 | Test File | Scope Verified | Cases |
 |---|---|---|
 | `tests/test_api_profiles.py` | Owner-scoped SQLite/DB profile CRUD & city stats endpoints | 5 passed |
-| `tests/test_assistant_and_workspace_editing.py` | Owner-scoped `/api/saved-places`, context-grounded `/api/assistant/query` (401/403/LLM fallback/live weather hook), `/edit-preview`, move/duration/replace & lock preservation | 5 passed |
+| `tests/test_assistant_and_workspace_editing.py` | Owner-scoped `/api/saved-places`, context-grounded `/api/assistant/query` (401/403/LLM fallback/live weather hook/non-repetitive multi-turn intents), `/edit-preview`, move/duration/replace & lock preservation | 6 passed |
 | `tests/test_budget.py` | 5-category budget estimate, SQLite expense CRUD & variance alerts | 2 passed |
 | `tests/test_demo.py` | Demo bootstrap flow & `enable_demo_mode=False` security gate | 2 passed |
 | `tests/test_multi_city.py` | Coordinated multi-city Rajasthan circuits & intercity transit totals | 1 passed |

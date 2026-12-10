@@ -39,11 +39,13 @@ interface ChatTurn {
 
 interface TripAssistantPanelProps {
   plan?: TripPlan | null;
+  activePlanIdHint?: string | null;
   cityFallbackId?: string;
   activeDayNumber: number;
   variant?: "card" | "widget";
   onPlanUpdated?: (nextPlan: TripPlan) => void;
   onSelectPlace?: (place: Place) => void;
+  onTurnsCountChange?: (count: number) => void;
 }
 
 const DEFAULT_SUGGESTIONS = [
@@ -57,15 +59,17 @@ const DEFAULT_SUGGESTIONS = [
 
 export function TripAssistantPanel({
   plan = null,
+  activePlanIdHint = null,
   cityFallbackId = "jaipur",
   activeDayNumber,
   variant = "card",
   onPlanUpdated,
   onSelectPlace,
+  onTurnsCountChange,
 }: TripAssistantPanelProps) {
   const tripCtx = useActiveTrip();
   const effectiveCityId = plan?.city_id || cityFallbackId;
-  const storageKey = `raahi_assistant_history_${plan?.plan_id || effectiveCityId}`;
+  const storageKey = `raahi_assistant_history_${plan?.plan_id || activePlanIdHint || effectiveCityId}`;
   const messagesEndRef = React.useRef<HTMLDivElement>(null);
 
   const [turns, setTurns] = React.useState<ChatTurn[]>([]);
@@ -76,6 +80,10 @@ export function TripAssistantPanel({
   const [actionNotice, setActionNotice] = React.useState("");
   const [userCoords, setUserCoords] = React.useState<{ lat: number; lon: number } | null>(null);
   const [locStatus, setLocStatus] = React.useState<string>("");
+
+  React.useEffect(() => {
+    onTurnsCountChange?.(turns.length);
+  }, [turns.length, onTurnsCountChange]);
 
   React.useEffect(() => {
     if (variant === "widget") {
@@ -90,11 +98,9 @@ export function TripAssistantPanel({
       if (raw) {
         const parsed = JSON.parse(raw) as ChatTurn[];
         if (Array.isArray(parsed)) setTurns(parsed);
-      } else {
-        setTurns([]);
       }
     } catch {
-      setTurns([]);
+      // Preserve in-memory conversation if storage fails
     }
   }, [storageKey]);
 
@@ -143,6 +149,13 @@ export function TripAssistantPanel({
     setBusy(true);
 
     try {
+      const previouslyShownIds = Array.from(
+        new Set(
+          turns.flatMap(
+            (t) => t.response?.suggested_places?.map((sp) => sp.place.place_id) ?? []
+          )
+        )
+      ).slice(0, 60);
       const res = await queryTravelAssistant({
         plan_id: plan?.plan_id || null,
         city_id: effectiveCityId,
@@ -151,6 +164,7 @@ export function TripAssistantPanel({
         user_lat: userCoords?.lat ?? null,
         user_lon: userCoords?.lon ?? null,
         history: updatedTurns.slice(-6).map((t) => ({ role: t.role, text: t.text })),
+        excluded_place_ids: previouslyShownIds,
       });
       const asstTurn: ChatTurn = {
         id: `a_${Date.now()}`,
@@ -293,7 +307,7 @@ export function TripAssistantPanel({
         {/* Conversation History */}
         {turns.length > 0 && (
           <div className={cn("space-y-2.5", !isWidget && "max-h-[28rem] overflow-y-auto pr-1")}>
-            {turns.map((turn) => (
+            {turns.map((turn, turnIdx) => (
               <div
                 key={turn.id}
                 className={cn(
@@ -425,6 +439,26 @@ export function TripAssistantPanel({
                     })}
                   </div>
                 )}
+
+                {/* Clickable Contextual Follow-Up Chips on Latest Assistant Reply */}
+                {turn.role === "assistant" &&
+                  turnIdx === turns.length - 1 &&
+                  turn.response?.follow_up_prompts &&
+                  turn.response.follow_up_prompts.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {turn.response.follow_up_prompts.slice(0, 3).map((fp) => (
+                        <button
+                          key={fp}
+                          type="button"
+                          disabled={busy}
+                          onClick={() => void askAssistant(fp)}
+                          className="rounded-full border border-borderSubtle bg-surface px-2.5 py-0.5 text-[11px] text-inkMuted hover:border-terracotta/50 hover:text-ink transition-colors"
+                        >
+                          {fp}
+                        </button>
+                      ))}
+                    </div>
+                  )}
               </div>
             ))}
           </div>

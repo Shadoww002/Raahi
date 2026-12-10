@@ -774,6 +774,7 @@ export interface AssistantQueryRequestPayload {
   user_lon?: number | null;
   free_minutes?: number | null;
   history?: AssistantHistoryTurn[];
+  excluded_place_ids?: string[];
 }
 
 export interface AssistantQueryResponse {

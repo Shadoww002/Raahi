@@ -127,15 +127,21 @@ def _polish_with_llm(
     grounded_answer: str,
     context_lines: list[str],
     settings: Settings,
+    history: list[Any] | None = None,
 ) -> tuple[str, bool]:
-    """Optionally tighten tone with LLM without adding external unverified claims."""
+    """Optionally tighten tone with LLM using conversation history without fabricating facts."""
     if not settings.llm_configured:
         return grounded_answer, False
     system_prompt = (
-        "You are Raahi's concise Rajasthan trip helper. Rewrite the grounded response naturally "
+        "You are Raahi's concise Rajasthan travel companion chatbot. Respond warmly and naturally "
         "in 2-4 crisp sentences. STRICT RULE: Use ONLY facts, prices, times, and place names in "
-        "the Grounded Answer and Context below. Do NOT invent any prices, hours, or weather."
+        "the Grounded Answer and Context below. Never repeat previous phrasing verbatim or invent hours/prices."
     )
+    history_msgs = [
+        {"role": t.role, "content": t.text}
+        for t in (history or [])[-4:]
+        if getattr(t, "text", "").strip()
+    ]
     user_prompt = (
         f"User question: {message}\n"
         f"Context:\n" + "\n".join(context_lines[:6]) + "\n"
@@ -152,9 +158,10 @@ def _polish_with_llm(
                 },
                 json={
                     "model": settings.llm_model,
-                    "temperature": 0.2,
+                    "temperature": 0.35,
                     "messages": [
                         {"role": "system", "content": system_prompt},
+                        *history_msgs,
                         {"role": "user", "content": user_prompt},
                     ],
                 },
@@ -241,6 +248,37 @@ def _rank_nearby_places(
     return [item[1] for item in results[:limit]]
 
 
+def _collect_shown_ids(req: AssistantQueryRequest, all_places: list[Place]) -> set[str]:
+    shown = set(req.excluded_place_ids or [])
+    prior_assistant_text = " ".join(
+        t.text.lower() for t in (req.history or []) if t.role == "assistant"
+    )
+    if prior_assistant_text:
+        for p in all_places:
+            if len(p.name) >= 4 and p.name.lower() in prior_assistant_text:
+                shown.add(p.place_id)
+    return shown
+
+
+def _find_named_place(msg_l: str, all_places: list[Place]) -> Place | None:
+    best: Place | None = None
+    best_len = 0
+    for p in all_places:
+        nm = p.name.lower().strip()
+        if len(nm) >= 5 and re.search(rf"\b{re.escape(nm)}\b", msg_l):
+            if len(nm) > best_len:
+                best = p
+                best_len = len(nm)
+    return best
+
+
+def _previous_user_topic(history: list[Any]) -> str:
+    user_msgs = [t.text.lower() for t in history if getattr(t, "role", "") == "user" and getattr(t, "text", "").strip()]
+    if len(user_msgs) >= 2:
+        return user_msgs[-2]
+    return user_msgs[0] if user_msgs else ""
+
+
 def answer_travel_query(
     *,
     req: AssistantQueryRequest,
@@ -298,7 +336,141 @@ def answer_travel_query(
     if budget:
         context_used.append("budget:live_ledger")
 
-    # 1. Budget questions
+    shown_ids = _collect_shown_ids(req, all_places)
+    asks_for_more = bool(
+        re.search(
+            r"\b(more|else|other|another|different|next|alternatives?|new options?)\b",
+            msg_l,
+        )
+    )
+    active_exclusions = (scheduled_ids | shown_ids) if (asks_for_more or shown_ids) else scheduled_ids
+
+    # 0. Greetings, gratitude & assistant help
+    is_short_greeting = bool(
+        re.match(
+            r"^(?:hi+|hello+|hey+|namaste|padharo|hii+|good\s+(?:morning|afternoon|evening))\b[!.,\s]*$",
+            msg_l,
+        )
+    )
+    if is_short_greeting or any(ph in msg_l for ph in ("what can you do", "how can you help", "who are you")):
+        if plan and upcoming_stop:
+            answer = (
+                f"Padharo! I am your Raahi Travel Assistant for {city_cfg.display_name}. "
+                f"You are on Day {day_num} ({len(pending_stops)} pending stop(s); next up is {upcoming_stop.place.name} at {upcoming_stop.arrival_time}). "
+                "Ask me about remaining budget, rain/heat swaps, nearby vegetarian food, specific monuments, safety helplines, or fresh ideas."
+            )
+        else:
+            answer = (
+                f"Padharo! I am your Raahi Travel Assistant for {city_cfg.display_name}. "
+                "Ask me about top forts, markets, vegetarian restaurants, live weather, emergency helplines, or create a trip plan so I can guide every stop."
+            )
+        return AssistantQueryResponse(
+            answer=answer,
+            intent="greeting",
+            context_used=context_used,
+            follow_up_prompts=[
+                "What is on my schedule today?",
+                "I have two hours free. What can I visit?",
+                "How much of my budget is remaining?",
+            ],
+        )
+
+    if re.search(r"^(?:thanks?|thank\s+you|great|awesome|ok+|cool|nice)\b[!.,\s]*$", msg_l):
+        return AssistantQueryResponse(
+            answer="You are welcome! Ping me anytime during your trip if plans shift or you want nearby spots.",
+            intent="acknowledgement",
+            context_used=context_used,
+            follow_up_prompts=["What should I visit tomorrow?", "Safety tips for this area"],
+        )
+
+    # 1. Safety, scams & emergency helplines
+    if any(w in msg_l for w in ("safety", "scam", "scams", "safe", "emergency", "police", "ambulance", "hospital", "helpline", "tout")):
+        if safety:
+            contacts_str = "; ".join(f"{c.label}: {c.number}" for c in safety.emergency_numbers[:3])
+            scam_tip = (
+                f" Common caution: {safety.scam_warnings[0].title} — {safety.scam_warnings[0].how_to_avoid}"
+                if safety.scam_warnings
+                else ""
+            )
+            area_tip = (
+                f" Area advisory ({safety.area_cautions[0].area}): {safety.area_cautions[0].advice}"
+                if safety.area_cautions
+                else ""
+            )
+            answer = f"{city_cfg.display_name} Safety Quick-Check — Emergency contacts: {contacts_str}.{area_tip}{scam_tip}"
+        else:
+            answer = "India national emergency helpline: 112 (Police 100 · Ambulance 108). Stick to metered or app-booked rides and confirm attraction rates at official ticket booths."
+        polished, used_llm = _polish_with_llm(msg, answer, context_used, cfg_settings, req.history)
+        return AssistantQueryResponse(
+            answer=polished,
+            intent="safety_info",
+            used_llm=used_llm,
+            context_used=context_used,
+            follow_up_prompts=["How do I reach the next attraction?", "Find good vegetarian restaurants nearby"],
+        )
+
+    # 2. Schedule / Stay / Base Hotel overview
+    if any(w in msg_l for w in ("hotel", "stay", "haveli", "staying", "where am i staying")):
+        if plan:
+            answer = (
+                f"Your base stay is {plan.base_stay.name} in {plan.base_stay.area} "
+                f"(estimated ₹{plan.stay_nightly_inr:,}/night). {plan.stay_why_this}"
+            )
+        else:
+            stays = [p for p in all_places if p.category == PlaceCategory.STAY]
+            picks = _rank_nearby_places(
+                candidates=stays,
+                anchor_lat=anchor_lat,
+                anchor_lon=anchor_lon,
+                excluded_ids=active_exclusions,
+                free_min=None,
+                diet_filter=None,
+                affordable_only=False,
+                cfg=cfg,
+                limit=3,
+            )
+            names = ", ".join(sp.place.name for sp in picks)
+            return AssistantQueryResponse(
+                answer=f"No trip plan is active yet; popular {city_cfg.display_name} stay picks near center include {names or 'verified central havelis'}.",
+                intent="stay_suggestions",
+                context_used=context_used,
+                suggested_places=picks,
+            )
+        return AssistantQueryResponse(
+            answer=answer,
+            intent="stay_info",
+            context_used=context_used,
+            follow_up_prompts=["What is on my schedule today?", "How much budget is remaining?"],
+        )
+
+    if any(ph in msg_l for ph in ("my schedule", "today's plan", "today plan", "my itinerary", "my plan", "what am i doing", "what is planned", "whats planned")):
+        if not plan:
+            return AssistantQueryResponse(
+                answer=f"You haven't selected a saved {city_cfg.display_name} plan yet. Open /plan or generate your itinerary from Home to see today's schedule.",
+                intent="schedule_overview",
+                context_used=context_used,
+                missing_context=["active_plan"],
+            )
+        d_obj = plan.days[day_num - 1]
+        stops_desc = [
+            f"{s.arrival_time} {s.place.name}" + (" (done)" if s.status == "arrived" else "")
+            for s in d_obj.stops
+            if s.role not in {StopRole.STAY_START, StopRole.STAY_END}
+        ]
+        answer = (
+            f"Day {d_obj.day_number} ({d_obj.title}): "
+            + (" → ".join(stops_desc) if stops_desc else "No stops scheduled yet.")
+            + f" Total active transit: {d_obj.total_distance_km:.1f} km (~{d_obj.total_travel_min} min)."
+        )
+        return AssistantQueryResponse(
+            answer=answer,
+            intent="schedule_overview",
+            context_used=context_used,
+            proposed_actions=[AssistantActionSuggestion(action_type="view_map", label="Open Route Map")],
+            follow_up_prompts=["What should I visit tomorrow?", "I am running late"],
+        )
+
+    # 3. Budget questions
     if any(w in msg_l for w in ("budget", "spent", "remaining", "money", "cost", "affordable", "cheap")):
         want_cheap_food = any(w in msg_l for w in ("eat", "food", "restaurant", "lunch", "dinner", "cafe"))
         if want_cheap_food:
@@ -323,7 +495,7 @@ def answer_travel_query(
                 if picks
                 else f"No extra budget spots found close to {anchor_label}; check /explore under Food for wider city options."
             )
-            polished, used_llm = _polish_with_llm(msg, answer, context_used, cfg_settings)
+            polished, used_llm = _polish_with_llm(msg, answer, context_used, cfg_settings, req.history)
             return AssistantQueryResponse(
                 answer=polished,
                 intent="budget_food",
@@ -357,7 +529,7 @@ def answer_travel_query(
                 f"Your planned total budget is ₹{budget.total_planned_inr:,} (including buffer). "
                 f"You have spent ₹{budget.total_actual_inr:,} so far, leaving ₹{budget.remaining_inr:,} remaining ({budget.overall_status.value.replace('_', ' ')})."
             )
-        polished, used_llm = _polish_with_llm(msg, answer, context_used, cfg_settings)
+        polished, used_llm = _polish_with_llm(msg, answer, context_used, cfg_settings, req.history)
         return AssistantQueryResponse(
             answer=polished,
             intent="budget_status",
@@ -424,7 +596,7 @@ def answer_travel_query(
                 replan_payload=ReplanRequest(day_number=day_num, reason=ReplanReason.RAIN),
             )
         ] if plan else []
-        polished, used_llm = _polish_with_llm(msg, answer, context_used, cfg_settings)
+        polished, used_llm = _polish_with_llm(msg, answer, context_used, cfg_settings, req.history)
         return AssistantQueryResponse(
             answer=polished,
             intent="weather_indoor",
@@ -434,6 +606,69 @@ def answer_travel_query(
             suggested_places=indoor_picks,
             proposed_actions=actions,
             follow_up_prompts=["What should I visit tomorrow?", "Find indoor coffee stops nearby"],
+        )
+
+    # 3b. Specific Place lookup if traveler names a catalog spot directly
+    named_place = _find_named_place(msg_l, all_places)
+    if named_place is not None and not any(w in msg_l for w in ("skip", "remove", "replace", "late", "delay")):
+        leg = estimate_travel_leg(anchor_lat, anchor_lon, named_place.lat, named_place.lon, cfg.routing)
+        on_plan = named_place.place_id in scheduled_ids
+        hours_str = (
+            f"{named_place.typical_open_time}–{named_place.typical_close_time}"
+            if named_place.typical_open_time and named_place.typical_close_time
+            else "timings unconfirmed"
+        )
+        fee_parts: list[str] = []
+        if named_place.entry_fee_indian_inr is not None:
+            fee_parts.append(f"Indian ₹{named_place.entry_fee_indian_inr}")
+        if named_place.entry_fee_student_inr is not None:
+            fee_parts.append(f"Student ₹{named_place.entry_fee_student_inr}")
+        if named_place.entry_fee_foreign_inr is not None:
+            fee_parts.append(f"Foreign ₹{named_place.entry_fee_foreign_inr}")
+        fee_label = f" Tickets ({'est.' if named_place.price_is_estimate else 'guide'}): {', '.join(fee_parts)}." if fee_parts else ""
+        safety_label = f" Note: {named_place.safety_note}" if named_place.safety_note else ""
+        answer = (
+            f"{named_place.name} ({named_place.area}, {named_place.subcategory.replace('_', ' ')}): "
+            f"{named_place.short_description} ~{leg.distance_km:.1f} km ({leg.travel_min} min) from {anchor_label}; "
+            f"hours {hours_str} ({'OSM' if named_place.opening_hours_osm and not named_place.hours_is_estimate else 'est.'})."
+            f"{fee_label}{safety_label} "
+            + ("It is already in your itinerary." if on_plan else f"Want me to add it to Day {day_num}?")
+        )
+        actions = (
+            [
+                AssistantActionSuggestion(
+                    action_type="add_stop",
+                    label=f"Add {named_place.name} to Day {day_num}",
+                    day_number=day_num,
+                    place_id=named_place.place_id,
+                    requires_confirmation=True,
+                    edit_payload=PlanEditRequest(
+                        action=PlanEditAction.ADD_STOP,
+                        day_number=day_num,
+                        place_id=named_place.place_id,
+                    ),
+                )
+            ]
+            if (plan and not on_plan and named_place.category == PlaceCategory.ATTRACTION)
+            else []
+        )
+        polished, used_llm = _polish_with_llm(msg, answer, context_used, cfg_settings, req.history)
+        return AssistantQueryResponse(
+            answer=polished,
+            intent="place_lookup",
+            used_llm=used_llm,
+            context_used=context_used,
+            suggested_places=[
+                AssistantSuggestedPlace(
+                    place=named_place,
+                    distance_km=round(leg.distance_km, 2),
+                    travel_min=leg.travel_min,
+                    reason=f"{leg.distance_km:.1f} km (~{leg.travel_min} min) from {anchor_label} · {named_place.area}",
+                    already_in_itinerary=on_plan,
+                )
+            ],
+            proposed_actions=actions,
+            follow_up_prompts=["Suggest something else nearby", "How much budget is remaining?"],
         )
 
     # 3. Travel info, pending stops & pre-visit briefing
@@ -495,15 +730,15 @@ def answer_travel_query(
             fee_bits.append(f"Student est. ₹{p.entry_fee_student_inr}")
         fee_text = f" Entry guide: {', '.join(fee_bits)}." if fee_bits else ""
         safety_text = f" Tip: {p.safety_note or upcoming_stop.safety_alert}" if (p.safety_note or upcoming_stop.safety_alert) else ""
-        if not safety_text and safety and safety.scams:
-            safety_text = f" Caution: watch out for '{safety.scams[0].title}' near popular gates."
+        if not safety_text and safety and safety.scam_warnings:
+            safety_text = f" Caution: watch out for '{safety.scam_warnings[0].title}' near popular gates."
         answer = (
             f"Before visiting {p.name} ({p.area}): plan ~{upcoming_stop.duration_min or p.estimated_duration_min or 60} min, "
             f"timings {p.typical_open_time or 'N/A'}–{p.typical_close_time or 'N/A'} "
             f"({'OSM hours' if p.opening_hours_osm and not p.hours_is_estimate else 'estimate'})."
             f"{fee_text}{safety_text}"
         )
-        polished, used_llm = _polish_with_llm(msg, answer, context_used, cfg_settings)
+        polished, used_llm = _polish_with_llm(msg, answer, context_used, cfg_settings, req.history)
         return AssistantQueryResponse(
             answer=polished,
             intent="pre_visit_brief",
@@ -642,36 +877,100 @@ def answer_travel_query(
                 proposed_actions=actions,
             )
 
-    # 5. Nearby / free time / vegetarian restaurants default recommendation handler
-    want_food = any(w in msg_l for w in ("restaurant", "food", "eat", "cafe", "lunch", "dinner", "veg", "vegetarian"))
-    want_veg = "veg" in msg_l or "vegetarian" in msg_l or (plan is not None and plan.profile_used.diet == DietPreference.VEG)
-    pool = [
-        p
-        for p in all_places
-        if (p.category == PlaceCategory.FOOD if want_food else p.category == PlaceCategory.ATTRACTION)
+    # 5. Vibe-aware / Food / Free-time / Conversational "More" handler
+    effective_query = f"{_previous_user_topic(req.history)} {msg_l}" if (asks_for_more and req.history) else msg_l
+    want_food = any(w in effective_query for w in ("restaurant", "food", "eat", "cafe", "lunch", "dinner", "chai", "breakfast", "street food", "sweets", "veg", "vegetarian"))
+    want_veg = "veg" in effective_query or "vegetarian" in effective_query or (plan is not None and plan.profile_used.diet == DietPreference.VEG)
+
+    vibe_filters: list[tuple[tuple[str, ...], str, set[str]]] = [
+        (("market", "bazaar", "shop", "shopping", "souvenir", "textile", "handicraft"), "markets & local bazaars", {"shopping", "bazaar_shopping"}),
+        (("fort", "palace", "heritage", "history", "monument", "stepwell"), "heritage monuments & forts", {"heritage", "fort_palace", "monument", "heritage_site"}),
+        (("temple", "mandir", "spiritual", "calm", "darshan", "ghat"), "temples & calm spaces", {"spiritual", "temple_spiritual"}),
+        (("museum", "art", "gallery", "culture"), "museums & art spaces", {"art_culture", "museum", "art_gallery"}),
+        (("nature", "park", "garden", "lake", "hill", "view", "viewpoint", "walk", "outdoor"), "lakes, gardens & scenic viewpoints", {"nature", "park_garden", "viewpoint"}),
     ]
+    matched_topic = ""
+    matched_tags: set[str] = set()
+    for words, topic_name, tags in vibe_filters:
+        if any(w in effective_query for w in words):
+            matched_topic = topic_name
+            matched_tags = tags
+            break
+
+    if want_food:
+        pool = [p for p in all_places if p.category == PlaceCategory.FOOD]
+    elif matched_tags:
+        pool = [
+            p
+            for p in all_places
+            if p.category == PlaceCategory.ATTRACTION
+            and (p.subcategory in matched_tags or any(v in matched_tags for v in p.vibes))
+        ] or [p for p in all_places if p.category == PlaceCategory.ATTRACTION]
+    else:
+        pool = [p for p in all_places if p.category == PlaceCategory.ATTRACTION]
+
+    # Relaxed / less tiring intent inside Assistant offers confirmable pace action
+    if any(ph in msg_l for ph in ("less tiring", "relaxed", "too packed", "lighter")) and plan:
+        return AssistantQueryResponse(
+            answer=(
+                f"Day {day_num} currently has {len([s for s in plan.days[day_num - 1].stops if s.role == StopRole.ATTRACTION])} stops "
+                f"({plan.days[day_num - 1].total_distance_km:.1f} km). Confirm below to ease Day {day_num} to a relaxed pace while keeping locked spots intact."
+            ),
+            intent="edit_pace_suggest",
+            context_used=context_used,
+            proposed_actions=[
+                AssistantActionSuggestion(
+                    action_type="edit_pace",
+                    label=f"Make Day {day_num} Relaxed",
+                    day_number=day_num,
+                    requires_confirmation=True,
+                    edit_payload=PlanEditRequest(
+                        action=PlanEditAction.UPDATE_PREFERENCES,
+                        day_number=day_num,
+                        pace="relaxed",
+                    ),
+                )
+            ],
+            follow_up_prompts=["What is on my schedule today?", "How much budget is remaining?"],
+        )
+
     picks = _rank_nearby_places(
         candidates=pool,
         anchor_lat=anchor_lat,
         anchor_lon=anchor_lon,
-        excluded_ids=scheduled_ids,
+        excluded_ids=active_exclusions,
         free_min=free_min,
         diet_filter="veg" if want_veg else None,
         affordable_only=False,
         cfg=cfg,
         limit=4,
     )
-    window_note = f" that fit within ~{free_min} min" if free_min else ""
-    loc_note = (
-        ""
-        if req.user_lat is not None
-        else " (using your planned stop as anchor — enable optional GPS if you want live proximity)"
+    if not picks and active_exclusions != scheduled_ids:
+        # Reset shown_ids only if user exhausted every unique unscheduled pick
+        picks = _rank_nearby_places(
+            candidates=pool,
+            anchor_lat=anchor_lat,
+            anchor_lon=anchor_lon,
+            excluded_ids=scheduled_ids,
+            free_min=free_min,
+            diet_filter="veg" if want_veg else None,
+            affordable_only=False,
+            cfg=cfg,
+            limit=4,
+        )
+
+    label_kind = (
+        "vegetarian dining"
+        if (want_veg and want_food)
+        else ("local dining" if want_food else (matched_topic or "unvisited sights"))
     )
+    window_note = f" fitting ~{free_min} min" if free_min else ""
+    fresh_prefix = "Here are more fresh " if asks_for_more else "Top "
+    names_preview = ", ".join(sp.place.name for sp in picks[:3])
     answer = (
-        f"Based on your {city_cfg.display_name} trip near {anchor_label}, here are top unvisited "
-        f"{'vegetarian food' if want_veg and want_food else ('food' if want_food else 'places')}{window_note}{loc_note}:"
+        f"{fresh_prefix}{label_kind} in {city_cfg.display_name} near {anchor_label}{window_note}: {names_preview}."
         if picks
-        else f"No nearby places fit within {free_min or 90} min from {anchor_label} while excluding scheduled stops."
+        else f"No nearby {label_kind} fit within {free_min or 90} min from {anchor_label} excluding planned stops."
     )
     actions = [
         AssistantActionSuggestion(
@@ -683,7 +982,7 @@ def answer_travel_query(
             edit_payload=PlanEditRequest(action=PlanEditAction.ADD_STOP, day_number=day_num, place_id=picks[0].place.place_id),
         )
     ] if (plan and picks and picks[0].place.category == PlaceCategory.ATTRACTION) else []
-    polished, used_llm = _polish_with_llm(msg, answer, context_used, cfg_settings)
+    polished, used_llm = _polish_with_llm(msg, answer, context_used, cfg_settings, req.history)
     return AssistantQueryResponse(
         answer=polished,
         intent="nearby_free_time",
@@ -692,8 +991,8 @@ def answer_travel_query(
         suggested_places=picks,
         proposed_actions=actions,
         follow_up_prompts=[
+            "Suggest something else",
             "How much budget is remaining?",
-            "It is raining — suggest indoor activities",
-            "What should I visit tomorrow?",
+            "Safety & scam tips for this area",
         ],
     )
