@@ -205,6 +205,7 @@ def test_transport_api_endpoints_and_error_handling(tmp_path: Path) -> None:
         assert len(origins_data["origins"]) == 5
         assert len(origins_data["arrival_hubs"]) == 3
 
+        assert client.post("/api/auth/guest", json={}).status_code == 200
         save_res = client.post(
             "/api/profiles",
             json=_solo_budget_profile().model_dump(mode="json"),

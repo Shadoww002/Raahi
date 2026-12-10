@@ -1,4 +1,4 @@
-"""Service layer for SQLite-backed traveler profiles and synced Place queries."""
+"""Database service layer for owner-scoped traveler profiles and batched Place sync."""
 
 from __future__ import annotations
 
@@ -9,36 +9,43 @@ from datetime import datetime, timezone
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.core.logging import get_logger
 from app.models.db_models import PlaceORM, TripProfileORM
 from app.models.place import Place
 from app.models.profile import SavedTripProfile, TripProfileInput
 from app.services.place_loader import load_places
+from app.services.place_query_service import invalidate_places_cache
+
+logger = get_logger("services.profile")
 
 
 def sync_places_to_db(db: Session, city_id: str) -> int:
-    """Idempotently sync validated CSV places for a city into SQLite."""
+    """Idempotently sync validated CSV places for a city into SQLite/Postgres in batch."""
     places = load_places(city_id)
-    existing_ids = set(
-        db.scalars(select(PlaceORM.place_id).where(PlaceORM.city == city_id)).all()
-    )
+    existing_rows = {
+        row.place_id: row
+        for row in db.scalars(select(PlaceORM).where(PlaceORM.city == city_id)).all()
+    }
 
-    count_inserted = 0
+    inserted = 0
+    updated = 0
     for place in places:
         payload = place.model_dump_json()
-        if place.place_id in existing_ids:
-            row = db.get(PlaceORM, place.place_id)
-            if row is not None and row.payload_json != payload:
-                row.name = place.name
-                row.category = place.category.value
-                row.subcategory = place.subcategory
-                row.lat = place.lat
-                row.lon = place.lon
-                row.area = place.area
-                row.budget_tier = place.budget_tier.value
-                row.popularity_rank_score = place.popularity_rank_score
-                row.verified = place.verified
-                row.confidence = place.confidence.value
-                row.payload_json = payload
+        existing = existing_rows.get(place.place_id)
+        if existing is not None:
+            if existing.payload_json != payload:
+                existing.name = place.name
+                existing.category = place.category.value
+                existing.subcategory = place.subcategory
+                existing.lat = place.lat
+                existing.lon = place.lon
+                existing.area = place.area
+                existing.budget_tier = place.budget_tier.value
+                existing.popularity_rank_score = place.popularity_rank_score
+                existing.verified = place.verified
+                existing.confidence = place.confidence.value
+                existing.payload_json = payload
+                updated += 1
         else:
             db.add(
                 PlaceORM(
@@ -57,25 +64,46 @@ def sync_places_to_db(db: Session, city_id: str) -> int:
                     payload_json=payload,
                 )
             )
-            count_inserted += 1
+            inserted += 1
 
-    db.commit()
+    # Remove stale rows deleted from cleaned CSVs
+    valid_ids = {p.place_id for p in places}
+    removed = 0
+    for stale_id, stale_row in existing_rows.items():
+        if stale_id not in valid_ids:
+            db.delete(stale_row)
+            removed += 1
+
+    if inserted or updated or removed:
+        db.commit()
+        invalidate_places_cache(city_id)
+        logger.info(
+            "Synced places for city=%s total=%d inserted=%d updated=%d removed=%d",
+            city_id,
+            len(places),
+            inserted,
+            updated,
+            removed,
+        )
     return len(places)
 
 
 def get_city_place_stats(db: Session, city_id: str) -> dict[str, int]:
-    """Return total and per-category counts for a city stored in SQLite."""
+    """Return total and per-category counts for a city stored in DB."""
     rows = db.execute(
         select(PlaceORM.category, func.count(PlaceORM.place_id))
         .where(PlaceORM.city == city_id)
         .group_by(PlaceORM.category)
     ).all()
     by_category = {str(cat): int(cnt) for cat, cnt in rows}
-    verified = db.scalar(
-        select(func.count(PlaceORM.place_id)).where(
-            PlaceORM.city == city_id, PlaceORM.verified.is_(True)
+    verified = (
+        db.scalar(
+            select(func.count(PlaceORM.place_id)).where(
+                PlaceORM.city == city_id, PlaceORM.verified.is_(True)
+            )
         )
-    ) or 0
+        or 0
+    )
     return {
         "total": sum(by_category.values()),
         "attraction": by_category.get("attraction", 0),
@@ -92,7 +120,7 @@ def list_preview_places(
     category: str | None = None,
     limit: int = 12,
 ) -> list[Place]:
-    """Return top-ranked Place records from SQLite for M1 design-system previews."""
+    """Return top-ranked Place records from DB for city highlight previews."""
     stmt = select(PlaceORM).where(PlaceORM.city == city_id)
     if category:
         stmt = stmt.where(PlaceORM.category == category)
@@ -115,12 +143,20 @@ def _orm_to_saved_profile(row: TripProfileORM) -> SavedTripProfile:
     )
 
 
-def create_profile(db: Session, profile: TripProfileInput) -> SavedTripProfile:
-    """Persist a new validated TripProfileInput into SQLite."""
+def create_profile(
+    db: Session,
+    profile: TripProfileInput,
+    *,
+    owner_id: str = "",
+    is_demo: bool = False,
+) -> SavedTripProfile:
+    """Persist a validated TripProfileInput scoped to owner_id."""
     now = datetime.now(timezone.utc)
     profile_id = f"prof_{uuid.uuid4().hex[:12]}"
     row = TripProfileORM(
         profile_id=profile_id,
+        owner_id=owner_id,
+        traveler_email=profile.traveler_email.strip().lower(),
         city_id=profile.city_id,
         traveler_name=profile.traveler_name,
         duration_days=profile.duration_days,
@@ -128,6 +164,7 @@ def create_profile(db: Session, profile: TripProfileInput) -> SavedTripProfile:
         budget_tier=profile.budget_tier.value,
         parser_mode=profile.parser_mode.value,
         source_text=profile.source_text,
+        is_demo=is_demo,
         profile_json=profile.model_dump_json(),
         created_at=now,
         updated_at=now,
@@ -138,39 +175,47 @@ def create_profile(db: Session, profile: TripProfileInput) -> SavedTripProfile:
     return _orm_to_saved_profile(row)
 
 
-def get_profile(db: Session, profile_id: str) -> SavedTripProfile | None:
-    """Fetch a saved trip profile by ID."""
+def get_profile_with_owner(db: Session, profile_id: str) -> tuple[SavedTripProfile, str] | None:
+    """Fetch a saved trip profile paired with its owner_id."""
     row = db.get(TripProfileORM, profile_id)
     if row is None:
         return None
-    return _orm_to_saved_profile(row)
+    return _orm_to_saved_profile(row), row.owner_id
+
+
+def get_profile(db: Session, profile_id: str) -> SavedTripProfile | None:
+    """Fetch a saved trip profile by ID."""
+    found = get_profile_with_owner(db, profile_id)
+    return found[0] if found else None
 
 
 def list_profiles(
     db: Session,
+    *,
+    owner_id: str,
     limit: int = 20,
-    traveler_email: str | None = None,
 ) -> list[SavedTripProfile]:
-    """Return saved trip profiles ordered most-recent first, optionally filtered by email."""
-    fetch_limit = limit * 5 if traveler_email else limit
-    stmt = select(TripProfileORM).order_by(TripProfileORM.updated_at.desc()).limit(fetch_limit)
+    """Return saved trip profiles belonging exclusively to `owner_id`, newest first."""
+    stmt = (
+        select(TripProfileORM)
+        .where(TripProfileORM.owner_id == owner_id)
+        .order_by(TripProfileORM.updated_at.desc())
+        .limit(limit)
+    )
     rows = db.scalars(stmt).all()
-    profiles = [_orm_to_saved_profile(r) for r in rows]
-    if traveler_email:
-        target_email = traveler_email.strip().lower()
-        profiles = [p for p in profiles if p.traveler_email.strip().lower() == target_email]
-    return profiles[:limit]
+    return [_orm_to_saved_profile(r) for r in rows]
 
 
 def update_profile(
     db: Session, profile_id: str, profile: TripProfileInput
 ) -> SavedTripProfile | None:
-    """Update an existing saved trip profile in SQLite."""
+    """Update an existing saved trip profile."""
     row = db.get(TripProfileORM, profile_id)
     if row is None:
         return None
     row.city_id = profile.city_id
     row.traveler_name = profile.traveler_name
+    row.traveler_email = profile.traveler_email.strip().lower()
     row.duration_days = profile.duration_days
     row.group_type = profile.group_type.value
     row.budget_tier = profile.budget_tier.value
@@ -181,3 +226,13 @@ def update_profile(
     db.commit()
     db.refresh(row)
     return _orm_to_saved_profile(row)
+
+
+def delete_profile(db: Session, profile_id: str) -> bool:
+    """Delete a saved profile by ID."""
+    row = db.get(TripProfileORM, profile_id)
+    if row is None:
+        return False
+    db.delete(row)
+    db.commit()
+    return True

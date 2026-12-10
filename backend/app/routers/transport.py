@@ -7,7 +7,8 @@ from sqlalchemy.orm import Session
 
 from app.config.city_loader import list_city_ids, load_city_config
 from app.config.transport_config import TransportWeights
-from app.dependencies import get_db
+from app.dependencies import assert_owner, get_db, get_optional_caller
+from app.models.auth import CallerIdentity
 from app.models.profile import TripProfileInput
 from app.models.transport import (
     PreferredTransportMode,
@@ -15,7 +16,7 @@ from app.models.transport import (
     TransportRankRequest,
     TransportRankResponse,
 )
-from app.services.profile_service import get_profile
+from app.services.profile_service import get_profile_with_owner
 from app.services.transport_service import (
     find_origin,
     load_transport_catalog,
@@ -38,6 +39,7 @@ def _resolve_city_catalog(city_id: str):
 
 def _execute_transport_rank(
     db: Session,
+    caller: CallerIdentity | None,
     *,
     city_id: str,
     origin_id: str,
@@ -58,9 +60,13 @@ def _execute_transport_rank(
     if inline_profile is not None:
         resolved_profile = inline_profile.model_copy(update={"city_id": city_id})
     elif profile_id:
-        saved = get_profile(db, profile_id)
-        if saved is None:
-            raise HTTPException(status_code=404, detail=f"Profile {profile_id!r} not found.")
+        if caller is None:
+            raise HTTPException(status_code=401, detail="Authentication required.")
+        found = get_profile_with_owner(db, profile_id)
+        if found is None:
+            raise HTTPException(status_code=404, detail="Profile not found.")
+        saved, owner_id = found
+        assert_owner(owner_id, caller)
         resolved_profile = TripProfileInput.model_validate(saved.model_dump())
     else:
         resolved_profile = TripProfileInput(city_id=city_id)
@@ -107,11 +113,13 @@ def get_ranked_transport(
     origin_id: str = Query(default="delhi"),
     profile_id: str | None = Query(default=None),
     preferred_mode: PreferredTransportMode = Query(default=PreferredTransportMode.ANY),
+    caller: CallerIdentity | None = Depends(get_optional_caller),
     db: Session = Depends(get_db),
 ) -> TransportRankResponse:
-    """Rank transport options using query params (and optional saved profile_id)."""
+    """Rank transport options using query params (and optional owned profile_id)."""
     return _execute_transport_rank(
         db,
+        caller,
         city_id=city_id,
         origin_id=origin_id,
         profile_id=profile_id,
@@ -123,11 +131,13 @@ def get_ranked_transport(
 @router.post("/rank", response_model=TransportRankResponse)
 def post_ranked_transport(
     req: TransportRankRequest,
+    caller: CallerIdentity | None = Depends(get_optional_caller),
     db: Session = Depends(get_db),
 ) -> TransportRankResponse:
-    """Rank transport options against an inline or saved traveler profile."""
+    """Rank transport options against an inline or owned traveler profile."""
     return _execute_transport_rank(
         db,
+        caller,
         city_id=req.city_id,
         origin_id=req.origin_id,
         profile_id=req.profile_id,

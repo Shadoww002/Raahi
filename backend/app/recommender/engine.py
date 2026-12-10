@@ -376,6 +376,7 @@ def recommend_places(
     limit: int = 12,
     config: RecommenderConfig | None = None,
     settings: Settings | None = None,
+    allow_llm_phrasing: bool = False,
 ) -> tuple[list[ScoredPlace], int, str, float, float, RecommenderConfig]:
     """Rank unified Place records across any view using ONE scoring pipeline."""
     cfg = config or load_recommender_config()
@@ -430,6 +431,7 @@ def recommend_places(
             anchor_name=anchor_name,
             demo_mode=demo_mode,
             settings=settings,
+            allow_llm_phrasing=allow_llm_phrasing,
         )
         for p in candidates
     ]

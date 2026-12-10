@@ -35,6 +35,9 @@ class ScheduledStop(BaseModel):
     cost_is_estimate: bool = True
     score: float = Field(default=0.0, ge=0.0, le=100.0)
     why_this: str = ""
+    locked: bool = False
+    status: str = "pending"
+    safety_alert: str = ""
 
 
 class RouteLeg(BaseModel):
@@ -98,7 +101,20 @@ class TripPlan(BaseModel):
     routing_mode: str = "haversine_estimate"
     local_search_swaps_applied: int = 0
     validation: PlanValidationResult
+    version: int = 1
+    can_undo: bool = False
+    share_token: str | None = None
+    is_read_only: bool = False
+    quality_notes: list[str] = Field(default_factory=list)
     created_at: datetime | None = None
+
+
+class ShareLinkResponse(BaseModel):
+    """Read-only share token response."""
+
+    plan_id: str
+    share_token: str
+    read_only: bool = True
 
 
 class GeneratePlanRequest(BaseModel):

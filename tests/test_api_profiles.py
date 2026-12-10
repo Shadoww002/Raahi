@@ -56,6 +56,7 @@ def test_health_cities_and_places_preview(tmp_path: Path) -> None:
 
 def test_parse_save_fetch_and_update_profile_roundtrip(tmp_path: Path) -> None:
     with _make_test_client(tmp_path) as client:
+        assert client.post("/api/auth/guest", json={"name": "Sanjay"}).status_code == 200
         # 1. Parse natural language
         parse_res = client.post(
             "/api/profiles/parse",
@@ -101,6 +102,7 @@ def test_parse_save_fetch_and_update_profile_roundtrip(tmp_path: Path) -> None:
 
 def test_invalid_city_or_profile_returns_404_or_422(tmp_path: Path) -> None:
     with _make_test_client(tmp_path) as client:
+        assert client.post("/api/auth/guest", json={}).status_code == 200
         assert client.get("/api/profiles/prof_missing").status_code == 404
         assert (
             client.post("/api/profiles/parse", json={"city_id": "atlantis", "text": "3 days"}).status_code
@@ -174,9 +176,10 @@ def test_google_auth_config_verification_and_email_profile_filtering(tmp_path: P
             )
             assert auth_res.status_code == 200
             body = auth_res.json()
-            assert body["email"] == "sanjay@example.com"
-            assert body["name"] == "Sanjay Travel"
-            assert body["auth_provider"] == "google"
+            assert body["token"]
+            assert body["user"]["email"] == "sanjay@example.com"
+            assert body["user"]["name"] == "Sanjay Travel"
+            assert body["user"]["auth_provider"] == "google"
 
         mock_bad_aud = MagicMock()
         mock_bad_aud.status_code = 200
@@ -192,7 +195,7 @@ def test_google_auth_config_verification_and_email_profile_filtering(tmp_path: P
             )
             assert bad_res.status_code == 401
 
-        # Create profiles tied to traveler_email & verify filtering + city change
+        # Create profiles bound to authenticated Google caller + separate guest caller
         p1 = client.post(
             "/api/profiles",
             json={
@@ -201,20 +204,11 @@ def test_google_auth_config_verification_and_email_profile_filtering(tmp_path: P
                 "traveler_email": "sanjay@example.com",
             },
         )
-        p2 = client.post(
-            "/api/profiles",
-            json={
-                "city_id": "udaipur",
-                "traveler_name": "Other User",
-                "traveler_email": "other@example.com",
-            },
-        )
-        assert p1.status_code == 201 and p2.status_code == 201
-
-        filtered = client.get("/api/profiles?traveler_email=sanjay@example.com")
-        assert filtered.status_code == 200
-        assert len(filtered.json()) == 1
-        assert filtered.json()[0]["profile_id"] == p1.json()["profile_id"]
+        assert p1.status_code == 201
+        listed_a = client.get("/api/profiles")
+        assert listed_a.status_code == 200
+        assert len(listed_a.json()) == 1
+        assert listed_a.json()[0]["profile_id"] == p1.json()["profile_id"]
 
         # Change city inside saved profile via PUT
         updated_payload = p1.json()
@@ -222,3 +216,19 @@ def test_google_auth_config_verification_and_email_profile_filtering(tmp_path: P
         put_res = client.put(f"/api/profiles/{p1.json()['profile_id']}", json=updated_payload)
         assert put_res.status_code == 200
         assert put_res.json()["city_id"] == "jodhpur"
+
+        # Separate guest client cannot see Sanjay's profile
+        with TestClient(client.app) as client_b:
+            assert client_b.post("/api/auth/guest", json={"name": "Other User"}).status_code == 200
+            p2 = client_b.post(
+                "/api/profiles",
+                json={
+                    "city_id": "udaipur",
+                    "traveler_name": "Other User",
+                },
+            )
+            assert p2.status_code == 201
+            listed_b = client_b.get("/api/profiles")
+            assert listed_b.status_code == 200
+            assert len(listed_b.json()) == 1
+            assert listed_b.json()[0]["profile_id"] == p2.json()["profile_id"]

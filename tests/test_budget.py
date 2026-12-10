@@ -36,6 +36,7 @@ def test_budget_estimate_expenses_variance_and_intercity_api(tmp_path: Path) -> 
     db_file = tmp_path / "m6_budget.db"
     settings = Settings(database_url=f"sqlite:///{db_file.as_posix()}", llm_api_key="")
     with TestClient(create_app(settings=settings)) as client:
+        assert client.post("/api/auth/guest", json={}).status_code == 200
         plan_res = client.post(
             "/api/plans/generate",
             json={
