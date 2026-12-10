@@ -4,7 +4,7 @@
 
 Raahi is an end-to-end Rajasthan travel companion covering **Jaipur, Udaipur, Jodhpur, Jaisalmer, and Pushkar** (both single-city itineraries and multi-city Rajasthan circuits), built for a B.E. AI & Data Science minor project.
 
-**Project Status:** **Complete (Milestones M0–M9 + End-to-End Product Hardening Phases A–D)** — Session Auth & Owner Isolation (`SQLite` + `PostgreSQL` migrations), 5-City Cleaned & Curated Datasets (`Verified` / `Unverified · Est.` / `Unverified · Unknown`), Unified Weighted Recommender, Deterministic Constraint Planner & Multi-City Circuit Orchestrator, Incremental Stop Editor + Conversational Chat Editor, In-Trip Live Companion, HERO 60fps Animated Route Map, Planned-vs-Actual Offline Expense Queue, Read-Only Sharing, and Safety Advisories.
+**Project Status:** **Complete (Milestones M0–M9 + End-to-End Product Hardening Phases A–D)** — Session Auth & Owner Isolation (`SQLite` + `PostgreSQL` migrations), Verified 5-City Datasets (`Jaipur, Udaipur, Jodhpur, Jaisalmer, Pushkar`), Unified Weighted Recommender, Deterministic Constraint Planner & Multi-City Circuit Orchestrator, Incremental Stop Editor + Conversational Chat Editor, In-Trip Live Companion, HERO 60fps Animated Route Map, Planned-vs-Actual Offline Expense Queue, Read-Only Sharing, and Safety Advisories.
 
 ---
 
@@ -45,7 +45,7 @@ python scripts/manage.py start
 - **Itinerary & In-Trip Companion (`/plan` & `?share=`):** Constraint-verified schedule respecting weekday closures and summer heat, plus **Lock/Unlock**, **Add/Remove/Reorder** stops, **Refresh Unlocked**, **Undo**, conversational **Chat Edit** (*"Make Day 2 lighter"*), **Closed/Rain/Late Re-planning**, **Share Read-Only**, **Download Offline**, and Live **"What Should I Do Next?"** (`Arrived` / `Skip` / `Directions` / `+1h Late`).
 - **HERO Animated Route Map (`/map`):** 60fps MapLibre GL JS playback, smooth camera transitions, Day Scrubber, per-leg travel times (OSRM cached + Haversine estimate fallback), and on-route vegetarian/curated food stops.
 - **Getting There (`/transport`):** Ranked trains, flights, buses, and highway cabs with explicit `EST` badges and booking deep links.
-- **Explore Personalized Picks (`/explore`):** Unified `Place` view (`Attractions`, `Stays`, `Food`, `Tips`) with transparent score factor breakdown, weekday hours schedule, safety notes, and clear `Verified` vs `Unverified · Est.` / `Unverified · Unknown` trust pills.
+- **Explore Personalized Picks (`/explore`):** Unified `Place` view (`Attractions`, `Stays`, `Food`, `Tips`) with transparent score factor breakdown, weekday hours schedule, `Must-See` highlights, and contextual safety notes.
 - **Budget & Offline Expense Tracker (`/budget`):** Pre-trip 5-category baseline + interactive Donut Chart + SQLite/Postgres ledger with automatic **offline expense queue & sync**.
 - **Rajasthan Safety Panel (`/safety`):** City-specific emergency numbers with `tel:` dial links, area cautions, and scam warnings.
 - **Design System & API Docs:** `http://localhost:3000/design-system` · `http://127.0.0.1:8000/docs`
@@ -58,10 +58,11 @@ python scripts/manage.py all
 # Validate all 5 city CSV datasets only:
 python scripts/manage.py validate --city all
 
-# Refresh OpenStreetMap raw data for a city (optional):
+# Refresh OpenStreetMap raw data or re-apply owner verification (optional):
 python scripts/manage.py seed --city jaipur
 python scripts/manage.py clean --city jaipur
-python scripts/manage.py validate --city jaipur
+python scripts/manage.py verify --city jaipur
+python scripts/manage.py validate --city all
 ```
 
 ---

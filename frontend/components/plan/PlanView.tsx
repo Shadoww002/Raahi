@@ -10,7 +10,6 @@ import {
   BedDouble,
   CalendarDays,
   Check,
-  CheckCircle2,
   Clock,
   Compass,
   Landmark,
@@ -818,15 +817,6 @@ export function PlanView({
                               <Icon className="h-3 w-3" aria-hidden="true" />
                               {meta.label}
                             </Badge>
-
-                            {stop.place.verified ? (
-                              <Badge variant="verified">
-                                <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                                Verified
-                              </Badge>
-                            ) : (
-                              <Badge variant="estimate">Est. timings/price</Badge>
-                            )}
                           </div>
 
                           <h3 className="font-display text-lg font-semibold text-ink">

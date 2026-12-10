@@ -2,7 +2,8 @@
   "city_id": "udaipur",
   "meta": {
     "description": "Curated traveler tips, etiquette, crowd timing, and hidden gems for Udaipur. Owner-editable; every item tracks source, verified, and confidence.",
-    "last_curated": "2026-11-28"
+    "last_curated": "2026-11-28",
+    "last_verified_date": "2026-12-10"
   },
   "tips": [
     {
@@ -12,8 +13,18 @@
       "lat": 24.5764,
       "lon": 73.6835,
       "area": "Old City & Lake Pichola",
-      "vibes": ["heritage", "photography", "art_culture"],
-      "suitable_groups": ["solo", "couple", "family", "group", "seniors"],
+      "vibes": [
+        "heritage",
+        "photography",
+        "art_culture"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group",
+        "seniors"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "morning",
       "mobility_access": "moderate_stairs",
@@ -22,8 +33,8 @@
       "short_description": "Narrow marble corridors inside the museum fill quickly after 10:30 AM. Morning entry gives clearer courtyard light and shorter ticket lines at Badi Pol.",
       "popularity_rank_score": 85,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     },
     {
@@ -33,8 +44,17 @@
       "lat": 24.5782,
       "lon": 73.6795,
       "area": "Old City & Lake Pichola",
-      "vibes": ["photography", "nature", "heritage"],
-      "suitable_groups": ["solo", "couple", "family", "group"],
+      "vibes": [
+        "photography",
+        "nature",
+        "heritage"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "evening",
       "mobility_access": "easy",
@@ -43,8 +63,8 @@
       "short_description": "Amrai Ghat faces City Palace directly across Lake Pichola for warm golden-hour reflections; arrive 30 minutes before sunset and check the small nominal ghat upkeep ticket at the gate.",
       "popularity_rank_score": 84,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     },
     {
@@ -54,8 +74,17 @@
       "lat": 24.579,
       "lon": 73.683,
       "area": "Old City & Lake Pichola",
-      "vibes": ["shopping", "food", "heritage"],
-      "suitable_groups": ["solo", "couple", "family", "group"],
+      "vibes": [
+        "shopping",
+        "food",
+        "heritage"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "any",
       "mobility_access": "easy",
@@ -64,8 +93,8 @@
       "short_description": "Streets around Jagdish Temple, Lal Ghat, and Chandpole are extremely narrow and restrict four-wheelers during busy hours. Use autos or walk the short distances cleanly.",
       "popularity_rank_score": 82,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     },
     {
@@ -75,8 +104,15 @@
       "lat": 24.614,
       "lon": 73.627,
       "area": "Sajjangarh & Monsoon Hills",
-      "vibes": ["nature", "photography"],
-      "suitable_groups": ["solo", "couple", "group"],
+      "vibes": [
+        "nature",
+        "photography"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "group"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "morning",
       "mobility_access": "moderate_stairs",
@@ -85,8 +121,8 @@
       "short_description": "Peaceful freshwater reservoir north-west of Fateh Sagar surrounded by Aravalli ridges. Best visited around sunrise before afternoon winds pickup; arrange round-trip transport.",
       "popularity_rank_score": 80,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "medium"
     },
     {
@@ -96,8 +132,18 @@
       "lat": 24.5795,
       "lon": 73.6815,
       "area": "Old City & Lake Pichola",
-      "vibes": ["art_culture", "heritage"],
-      "suitable_groups": ["solo", "couple", "family", "group", "kids", "seniors"],
+      "vibes": [
+        "art_culture",
+        "heritage"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group",
+        "kids",
+        "seniors"
+      ],
       "budget_tier": "budget",
       "best_time_of_day": "evening",
       "mobility_access": "easy",
@@ -106,8 +152,8 @@
       "short_description": "The evening Rajasthani folk dance and puppet show has limited courtyard seating — check ticket counter opening ~45–60 minutes ahead in peak winter months.",
       "popularity_rank_score": 83,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "medium"
     },
     {
@@ -117,8 +163,16 @@
       "lat": 24.5936,
       "lon": 73.6392,
       "area": "Sajjangarh & Monsoon Hills",
-      "vibes": ["nature", "photography"],
-      "suitable_groups": ["solo", "couple", "family", "group"],
+      "vibes": [
+        "nature",
+        "photography"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "evening",
       "mobility_access": "easy",
@@ -127,8 +181,8 @@
       "short_description": "Book your cab or auto on a round-trip waiting basis before driving up Sajjangarh hill; standalone pickups after sunset at the bottom gate can be sparse.",
       "popularity_rank_score": 78,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     },
     {
@@ -138,8 +192,17 @@
       "lat": 24.5797,
       "lon": 73.6838,
       "area": "Old City & Lake Pichola",
-      "vibes": ["spiritual", "heritage"],
-      "suitable_groups": ["solo", "couple", "family", "group", "seniors"],
+      "vibes": [
+        "spiritual",
+        "heritage"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group",
+        "seniors"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "morning",
       "mobility_access": "moderate_stairs",
@@ -148,8 +211,8 @@
       "short_description": "Remove shoes outside temple gateways (Jagdish Mandir has steep marble steps) and dress modestly on lakeside bathing ghats.",
       "popularity_rank_score": 76,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     }
   ]

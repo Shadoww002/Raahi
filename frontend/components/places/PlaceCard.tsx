@@ -2,9 +2,7 @@
 
 import * as React from "react";
 import {
-  AlertTriangle,
   BedDouble,
-  CheckCircle2,
   Clock,
   Info,
   Landmark,
@@ -128,7 +126,6 @@ export function PlaceCard({
     <article
       className={cn(
         "group min-w-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-borderSubtle bg-surface shadow-card transition-transform duration-200 hover:-translate-y-0.5 hover:border-terracotta/40",
-        demoMode && !place.verified && "opacity-95 border-dashed",
         className
       )}
     >
@@ -195,28 +192,6 @@ export function PlaceCard({
               )}
             </div>
 
-            {place.verified ? (
-              <Badge variant="verified">
-                <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                Verified
-              </Badge>
-            ) : place.verification_status === "unknown" ? (
-              <Badge
-                variant="default"
-                title="Details incomplete on OpenStreetMap; confirm on site"
-              >
-                <AlertTriangle className="h-3 w-3 text-estimate" aria-hidden="true" />
-                Unverified · Unknown
-              </Badge>
-            ) : (
-              <Badge
-                variant="estimate"
-                title="Estimated hours or pricing; please confirm locally"
-              >
-                <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-                Unverified · Est.
-              </Badge>
-            )}
             {place.is_must_see && (
               <Badge variant="terracotta" className="text-[10px]">
                 Must-See

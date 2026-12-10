@@ -85,7 +85,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Raahi project task runner")
     parser.add_argument(
         "command",
-        choices=["setup", "seed", "clean", "validate", "test", "dev", "start", "all"],
+        choices=["setup", "seed", "clean", "verify", "validate", "test", "dev", "start", "all"],
         help="Task to execute",
     )
     parser.add_argument(
@@ -118,6 +118,8 @@ def main() -> int:
             if rc != 0:
                 return rc
         return 0
+    if args.command == "verify":
+        return _run([py, "scripts/verify_places.py", "--city", args.city])
     if args.command == "validate":
         for city in cities:
             rc = _run([py, "scripts/validate_places.py", "--city", city])
@@ -144,7 +146,6 @@ def main() -> int:
     if args.command == "all":
         cmds: list[tuple[list[str], Path]] = []
         for city in cities:
-            cmds.append(([py, "scripts/clean_places.py", "--city", city], REPO_ROOT))
             cmds.append(([py, "scripts/validate_places.py", "--city", city], REPO_ROOT))
         cmds.extend(
             [

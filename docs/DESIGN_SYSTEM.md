@@ -60,7 +60,7 @@
 
 ## 5. Single Place Card & Place Detail Pattern
 Every view (`stay`, `food`, `attraction`, `tip`) renders the **same** `PlaceCard` and opens the **same** `PlaceDetailDialog`:
-- **Card header:** Category badge (`attraction` / `stay` / `food` / `tip`), optional **`Must-See`** badge, and 3-way trust status pill (**`Verified`**, **`Unverified · Est.`**, or **`Unverified · Unknown`**).
+- **Card header:** Category badge (`attraction` / `stay` / `food` / `tip`), Match `%` pill, and optional **`Must-See`** badge (verification provenance metadata is audited in the backend/CSVs without exposing technical `Verified` / `Unverified` badges to travelers).
 - **Card body:** Name, neighborhood (`area`), one-line description / *"Why this"* slot, key pills (hours `OSM` or `EST`, visitor-tier fee/price `EST` or `Free`, optional `safety_note`), and vibe tags.
 - **Detail dialog:** Full weekday schedule (`opening_hours_by_day` / closed-day badges) + verbatim `opening_hours_osm`, cost breakdown (`entry_fee_indian_inr` / `student` / `foreign`, `price_is_estimate`), coordinates & OSM link, accessibility/indoor flags, and list of `estimated_fields`.
 

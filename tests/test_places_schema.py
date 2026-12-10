@@ -111,7 +111,11 @@ def test_jaipur_dataset_passes_m0_gate() -> None:
     tip_places = [p for p in places if p.category == PlaceCategory.TIP]
     assert len(osm_places) == report.total_places
     assert all(p.source == "osm:overpass" for p in osm_places)
-    assert all(p.verified is False for p in places)
+    assert all(
+        (not p.verified and p.last_verified_date == "") or (p.verified and bool(p.last_verified_date))
+        for p in places
+    )
+    assert report.verified_count == report.total_places
     assert len(tip_places) >= 10
     assert all(p.source == "curated:raahi" for p in tip_places)
 

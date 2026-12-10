@@ -198,11 +198,10 @@ export default function DesignSystemPage() {
             <Button variant="ghost">Ghost</Button>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Badge variant="verified">Verified</Badge>
-            <Badge variant="estimate">Unverified · OSM</Badge>
             <Badge variant="terracotta">Padharo!</Badge>
             <Badge variant="indigo">Heritage</Badge>
             <Badge variant="gold">Top Match</Badge>
+            <Badge variant="estimate">Est. Timing</Badge>
           </div>
         </CardContent>
       </Card>

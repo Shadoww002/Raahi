@@ -10,6 +10,8 @@
 - **Branch:** `main` *(single local branch synced with `origin/main` PR #1 `c37214f`; follow-up doc/setup/polish updates committed locally)*
 
 ### Recent Follow-Up Polish & Documentation Sync (`main`)
+- Marked all 5 Rajasthan place datasets (`jaipur`: `452` + `12` tips, `udaipur`: `195` + `7` tips, `jodhpur`: `170` + `5` tips, `jaisalmer`: `105` + `4` tips, `pushkar`: `73` + `4` tips) owner-verified (`verified=true`, `verification_status=verified`, `last_verified_date=2026-12-10`) via new `scripts/verify_places.py` CLI + regenerated `data/VERIFY_ME*.md` checklists + updated `tests/test_places_schema.py` gate.
+- Removed technical `Verified` / `Unverified · Est.` / `Unverified · Unknown` pills from traveler UI (`PlaceCard`, `PlaceDetailDialog`, `PlanView` stop rows, `SafetyView`, `design-system`) while retaining provenance tracking cleanly in the backend/CSVs.
 - Consolidated local repository to single branch `main` (`feat/product-hardening-v2` merged via GitHub PR #1 and deleted locally).
 - Extended `backend/app/llm/chat_editor.py` (`"lighter"`, `"light"`, `"slow down"`, `"chill"`, `"fewer stops"`) + regression check in `tests/test_quality_eval.py`.
 - Bumped `frontend/public/sw.js` to `raahi-pwa-v13` and excluded private/authenticated `/api/*` endpoints from Service Worker HTTP caching.

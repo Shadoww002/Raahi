@@ -162,19 +162,19 @@ describe("Raahi Editing, In-Trip Companion, Trust Badges & Offline Expense Queue
     Object.defineProperty(window.navigator, "onLine", { value: true, configurable: true });
   });
 
-  it("renders Trust distinction badges and Must-See highlight on PlaceCard", () => {
+  it("hides Verified/Unverified status badges and shows Must-See highlight on PlaceCard", () => {
     const unknownPlace = { ...BASE_PLACE, verified: false, verification_status: "unknown", is_must_see: false };
     const verifiedPlace = { ...BASE_PLACE, verified: true, last_verified_date: "2026-12-01" };
 
     const { rerender } = render(<PlaceCard place={BASE_PLACE} />);
-    expect(screen.getByText(/Unverified · Est\./i)).toBeInTheDocument();
+    expect(screen.queryByText(/Unverified · Est\./i)).not.toBeInTheDocument();
     expect(screen.getByText(/Must-See/i)).toBeInTheDocument();
 
     rerender(<PlaceCard place={unknownPlace} />);
-    expect(screen.getByText(/Unverified · Unknown/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Unverified · Unknown/i)).not.toBeInTheDocument();
 
     rerender(<PlaceCard place={verifiedPlace} />);
-    expect(screen.getByText(/^Verified$/i)).toBeInTheDocument();
+    expect(screen.queryByText(/^Verified$/i)).not.toBeInTheDocument();
   });
 
   it("handles lock stop, mark arrived, and conversational chat-edit cleanly in PlanView", async () => {

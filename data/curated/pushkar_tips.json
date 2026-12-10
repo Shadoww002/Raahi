@@ -2,7 +2,8 @@
   "city_id": "pushkar",
   "meta": {
     "description": "Curated traveler tips, ghat etiquette, scam warnings, and timing notes for Pushkar. Owner-editable; every item tracks source, verified, and confidence.",
-    "last_curated": "2026-11-28"
+    "last_curated": "2026-11-28",
+    "last_verified_date": "2026-12-10"
   },
   "tips": [
     {
@@ -12,8 +13,17 @@
       "lat": 26.4875,
       "lon": 74.554,
       "area": "Pushkar Lake & Ghats",
-      "vibes": ["spiritual", "art_culture"],
-      "suitable_groups": ["solo", "couple", "family", "group", "seniors"],
+      "vibes": [
+        "spiritual",
+        "art_culture"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group",
+        "seniors"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "any",
       "mobility_access": "easy",
@@ -22,8 +32,8 @@
       "short_description": "Pushkar Sarovar ghats are deeply sacred: remove footwear well before stepping onto ghat stone steps, dress modestly, and avoid taking close-up photos of bathers.",
       "popularity_rank_score": 88,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     },
     {
@@ -33,8 +43,17 @@
       "lat": 26.481,
       "lon": 74.539,
       "area": "Savitri Hill & South",
-      "vibes": ["nature", "spiritual", "photography"],
-      "suitable_groups": ["solo", "couple", "family", "group"],
+      "vibes": [
+        "nature",
+        "spiritual",
+        "photography"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "morning",
       "mobility_access": "moderate_stairs",
@@ -43,8 +62,8 @@
       "short_description": "Climb the hill steps around dawn for panoramic Pushkar Lake sunrise views, or take the passenger ropeway during daytime operating hours (check counter timings).",
       "popularity_rank_score": 84,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     },
     {
@@ -54,8 +73,18 @@
       "lat": 26.4876,
       "lon": 74.547,
       "area": "Brahma Temple & West",
-      "vibes": ["food", "spiritual"],
-      "suitable_groups": ["solo", "couple", "family", "group", "kids", "seniors"],
+      "vibes": [
+        "food",
+        "spiritual"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group",
+        "kids",
+        "seniors"
+      ],
       "budget_tier": "budget",
       "best_time_of_day": "any",
       "mobility_access": "easy",
@@ -64,8 +93,8 @@
       "short_description": "Municipal holy-town regulations prohibit meat, eggs, and alcohol inside Pushkar town limits; enjoy fresh malpua, kachori, thalis, and bakery cafes instead.",
       "popularity_rank_score": 82,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     },
     {
@@ -75,8 +104,15 @@
       "lat": 26.4874,
       "lon": 74.5535,
       "area": "Pushkar Lake & Ghats",
-      "vibes": ["spiritual"],
-      "suitable_groups": ["solo", "couple", "family", "group"],
+      "vibes": [
+        "spiritual"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "any",
       "mobility_access": "easy",
@@ -85,8 +121,8 @@
       "short_description": "Politely decline unsolicited marigold petals or 'passport to Pushkar' red wrist-tie rituals at the lake edge unless you consciously wish to donate a set nominal rupee amount.",
       "popularity_rank_score": 86,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     }
   ]

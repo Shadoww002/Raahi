@@ -211,14 +211,15 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
     });
   });
 
-  it("displays unverified badges on PlaceCard and opens/closes PlaceDetailDialog", () => {
+  it("renders PlaceCard without clutter badges and opens/closes PlaceDetailDialog", () => {
     const onClose = vi.fn();
     const { rerender } = render(
       <PlaceCard place={SAMPLE_PLACE} onSelect={() => { }} />
     );
 
     expect(screen.getByText("Hawa Mahal")).toBeInTheDocument();
-    expect(screen.getByText(/Unverified/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Unverified/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Verified$/i)).not.toBeInTheDocument();
 
     rerender(<PlaceDetailDialog place={SAMPLE_PLACE} onClose={onClose} />);
     expect(screen.getByRole("dialog")).toBeInTheDocument();

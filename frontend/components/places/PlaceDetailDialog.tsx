@@ -3,7 +3,6 @@
 import * as React from "react";
 import {
   AlertTriangle,
-  CheckCircle2,
   ExternalLink,
   MapPin,
   Phone,
@@ -75,22 +74,6 @@ export function PlaceDetailDialog({
               <Badge variant="indigo" className="capitalize">
                 {place.category} · {place.subcategory.replaceAll("_", " ")}
               </Badge>
-              {place.verified ? (
-                <Badge variant="verified">
-                  <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                  Verified
-                </Badge>
-              ) : place.verification_status === "unknown" ? (
-                <Badge variant="default">
-                  <AlertTriangle className="h-3 w-3 text-estimate" aria-hidden="true" />
-                  Unverified · Unknown
-                </Badge>
-              ) : (
-                <Badge variant="estimate">
-                  <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-                  Unverified · Est.
-                </Badge>
-              )}
               {typeof score === "number" && (
                 <Badge variant="gold">{score.toFixed(0)}% Match</Badge>
               )}

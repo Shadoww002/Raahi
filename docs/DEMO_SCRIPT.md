@@ -13,7 +13,7 @@
 ### 0:00 – 0:25 | Value-First Multi-City Onboarding & Honest Data Promise (`/`)
 - **Action:** Point to the **"Padharo!"** open homepage, 5 Rajasthan city pills (**Jaipur, Udaipur, Jodhpur, Jaisalmer, Pushkar**), and the **Single-City / Multi-City Circuit** switcher.
 - **Click:** **Launch Pre-Loaded Demo Trip** *(or type: `"I am a student planning a 3-day Jaipur trip with a budget of ₹6,000, forts and street food"` → **Understand My Trip** → **Save Profile**)*.
-- **Say:** *"Raahi opens directly with value — no forced login wall, while automatically provisioning an isolated backend guest session behind the scenes. Plain-English preferences parse cleanly into structured constraints (like exact adult/child/senior counts and student budget tiers) without needing any paid LLM key, and every unverified attraction displays explicit `Unverified · Est.` or `Unverified · Unknown` provenance pills."*
+- **Say:** *"Raahi opens directly with value — no forced login wall, while automatically provisioning an isolated backend guest session behind the scenes. Plain-English preferences parse cleanly into structured constraints (like exact adult/child/senior counts and student budget tiers) without needing any paid LLM key, while card layouts stay clean and focused on what matters to travelers."*
 
 ### 0:25 – 0:55 | Transport Ranking & Explainability (`/transport`)
 - **Action:** Click **Transport** in the workspace bar (show **Delhi NCR** -> selected city, toggle **Bengaluru**, click **Inspect 6-factor score breakdown**).
@@ -37,8 +37,8 @@
 
 1. **Q: Where is AI / Data Science actually used vs deterministic rules?**
    - **A:** Natural-language parsing (`backend/app/llm/profile_parser.py`) and conversational edit intent extraction (`chat_editor.py`) use an optional LLM with full regex/rule fallbacks. Recommendation ranking uses weighted linear factor scoring, planning uses **greedy construction + 2-opt swap optimization** plus an explicit **quality evaluation layer**, and map food matching uses geometric **polyline corridor projection**.
-2. **Q: How do you prevent data hallucination and fake certainty?**
-   - **A:** All seeded Overpass records carry `verified: false` until owner review via `data/VERIFY_ME*.md`. Every card surfaces a 3-way provenance state (`Verified`, `Unverified · Est.`, `Unverified · Unknown`), and missing LLM/OSRM keys gracefully fall back with explicit `EST` flags.
+2. **Q: How do you prevent data hallucination and track dataset verification?**
+   - **A:** All seeded Overpass records start as `verified: false` until owner verification via `data/VERIFY_ME*.md` and [verify_places.py](file:///c:/Users/sanju/OneDrive/Desktop/Travel/scripts/verify_places.py) stamps `verified: true`, `verification_status: verified`, and `last_verified_date` cleanly across the 5 cities (`995` CSV records + `32` curated tips). Field-level estimate flags and missing LLM/OSRM fallbacks remain tracked deterministically in schemas without cluttering traveler cards with technical verification pills.
 3. **Q: How is user data isolated if guest mode has no login screen?**
    - **A:** The first interactive request auto-provisions an isolated guest user via `POST /api/auth/guest` with an `HttpOnly` signed cookie and Bearer token. All profiles, plans, and expenses verify server-side `owner_id`, blocking cross-user access (`401`/`403`) while `?share=` links strip PII and enforce read-only access.
 4. **Q: Does Raahi support PostgreSQL or offline usage?**

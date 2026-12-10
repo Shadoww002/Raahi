@@ -2,7 +2,8 @@
   "city_id": "jaipur",
   "meta": {
     "description": "Curated traveler tips, etiquette, common scams, festival closures, and hidden gems for Jaipur. Owner-editable; every item tracks source, verified, and confidence.",
-    "last_curated": "2026-11-26"
+    "last_curated": "2026-11-26",
+    "last_verified_date": "2026-12-10"
   },
   "tips": [
     {
@@ -12,8 +13,17 @@
       "lat": 26.9861,
       "lon": 75.8504,
       "area": "Amer & Jal Mahal",
-      "vibes": ["heritage", "photography"],
-      "suitable_groups": ["solo", "couple", "family", "group", "seniors"],
+      "vibes": [
+        "heritage",
+        "photography"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group",
+        "seniors"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "morning",
       "mobility_access": "easy",
@@ -22,8 +32,8 @@
       "short_description": "Tour buses arrive heavily after 10:00 AM. Visiting right at opening gives cooler courtyard temperatures, lighter stairs, and cleaner photography around Suraj Pol and Sheesh Mahal.",
       "popularity_rank_score": 85,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     },
     {
@@ -33,8 +43,17 @@
       "lat": 26.9912,
       "lon": 75.8512,
       "area": "Amer & Jal Mahal",
-      "vibes": ["heritage", "photography", "spiritual"],
-      "suitable_groups": ["solo", "couple", "family", "group"],
+      "vibes": [
+        "heritage",
+        "photography",
+        "spiritual"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "morning",
       "mobility_access": "moderate_stairs",
@@ -43,8 +62,8 @@
       "short_description": "A 16th-century symmetrical stepwell 5 minutes behind Amber Fort. Quietest before 08:30 AM; note that stepping down onto the inner steps is typically restricted by on-site guards.",
       "popularity_rank_score": 82,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     },
     {
@@ -54,8 +73,18 @@
       "lat": 26.9239,
       "lon": 75.8267,
       "area": "Walled City / Pink City",
-      "vibes": ["shopping", "heritage"],
-      "suitable_groups": ["solo", "couple", "family", "group", "kids", "seniors"],
+      "vibes": [
+        "shopping",
+        "heritage"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group",
+        "kids",
+        "seniors"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "any",
       "mobility_access": "easy",
@@ -64,8 +93,8 @@
       "short_description": "Politely decline drivers or touts who claim a fort is 'closed for a festival/cleaning' and offer an 'authentic wholesale gem or textile factory' instead — always verify gates directly.",
       "popularity_rank_score": 90,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     },
     {
@@ -75,8 +104,17 @@
       "lat": 26.9242,
       "lon": 75.7924,
       "area": "Bani Park & Station",
-      "vibes": ["heritage", "shopping", "food"],
-      "suitable_groups": ["solo", "couple", "family", "group"],
+      "vibes": [
+        "heritage",
+        "shopping",
+        "food"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "any",
       "mobility_access": "easy",
@@ -85,8 +123,8 @@
       "short_description": "Most auto-rickshaws around Sindhi Camp, Railway Station, and Walled City do not run meters. Check benchmark fares on ride-hailing apps or agree the total rupee fare before boarding.",
       "popularity_rank_score": 84,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     },
     {
@@ -96,8 +134,17 @@
       "lat": 26.9239,
       "lon": 75.8269,
       "area": "Walled City / Pink City",
-      "vibes": ["photography", "heritage"],
-      "suitable_groups": ["solo", "couple", "family", "group", "seniors"],
+      "vibes": [
+        "photography",
+        "heritage"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group",
+        "seniors"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "morning",
       "mobility_access": "easy",
@@ -106,8 +153,8 @@
       "short_description": "The honeycomb eastern facade faces east, glowing warmest in early morning light (07:30–09:30 AM) before traffic builds along Sireh Deori Bazaar.",
       "popularity_rank_score": 80,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     },
     {
@@ -117,8 +164,18 @@
       "lat": 26.8922,
       "lon": 75.8155,
       "area": "Raja Park & JLN Marg",
-      "vibes": ["spiritual", "art_culture"],
-      "suitable_groups": ["solo", "couple", "family", "group", "kids", "seniors"],
+      "vibes": [
+        "spiritual",
+        "art_culture"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group",
+        "kids",
+        "seniors"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "any",
       "mobility_access": "easy",
@@ -127,8 +184,8 @@
       "short_description": "At Birla Mandir, Govind Dev Ji, and Moti Dungri, carry socks in summer for hot marble courtyards, cover shoulders/knees, and check whether phones or cameras are allowed inside sanctums.",
       "popularity_rank_score": 78,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     },
     {
@@ -138,8 +195,18 @@
       "lat": 26.9429,
       "lon": 75.8247,
       "area": "Nahargarh & Hills",
-      "vibes": ["heritage", "photography", "art_culture"],
-      "suitable_groups": ["solo", "couple", "family", "group", "seniors"],
+      "vibes": [
+        "heritage",
+        "photography",
+        "art_culture"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group",
+        "seniors"
+      ],
       "budget_tier": "budget",
       "best_time_of_day": "morning",
       "mobility_access": "easy",
@@ -148,8 +215,8 @@
       "short_description": "Intricately carved marble royal chhatris tucked beneath Nahargarh ridge. Far calmer than major forts and relatively flat for easy walking.",
       "popularity_rank_score": 76,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "medium"
     },
     {
@@ -159,8 +226,16 @@
       "lat": 26.9375,
       "lon": 75.8157,
       "area": "Nahargarh & Hills",
-      "vibes": ["nature", "photography", "nightlife"],
-      "suitable_groups": ["solo", "couple", "group"],
+      "vibes": [
+        "nature",
+        "photography",
+        "nightlife"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "group"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "evening",
       "mobility_access": "moderate_stairs",
@@ -169,8 +244,8 @@
       "short_description": "The winding hill road gets congested around sunset and ride-app pickups from the hilltop can be scarce after dark; arrange return transport before heading up.",
       "popularity_rank_score": 75,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "medium"
     },
     {
@@ -180,8 +255,20 @@
       "lat": 26.9117,
       "lon": 75.8195,
       "area": "MI Road & C-Scheme",
-      "vibes": ["nature", "heritage", "art_culture", "food"],
-      "suitable_groups": ["solo", "couple", "family", "group", "kids", "seniors"],
+      "vibes": [
+        "nature",
+        "heritage",
+        "art_culture",
+        "food"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group",
+        "kids",
+        "seniors"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "afternoon",
       "mobility_access": "easy",
@@ -190,8 +277,8 @@
       "short_description": "Afternoon temperatures in April–June routinely cross 40°C. Schedule outdoor forts early morning and reserve 12:30–16:00 for indoor museums (Albert Hall) or shaded cafe breaks.",
       "popularity_rank_score": 74,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     },
     {
@@ -201,8 +288,18 @@
       "lat": 26.9258,
       "lon": 75.8237,
       "area": "Walled City / Pink City",
-      "vibes": ["heritage", "art_culture", "spiritual"],
-      "suitable_groups": ["solo", "couple", "family", "group", "seniors"],
+      "vibes": [
+        "heritage",
+        "art_culture",
+        "spiritual"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group",
+        "seniors"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "any",
       "mobility_access": "easy",
@@ -211,19 +308,26 @@
       "short_description": "On Dhulandi (Holi morning) many monuments and bazaar shops close or shorten hours; during Teej and Gangaur processions, Walled City lanes near Tripolia restrict vehicle access.",
       "popularity_rank_score": 72,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "medium"
     },
     {
       "place_id": "jaipur-tip-street-food-hygiene",
       "name": "Food Tip: High-Turnover Morning Kachori & Lassi Stalls",
       "subcategory": "etiquette",
-      "lat": 26.9150,
-      "lon": 75.8190,
+      "lat": 26.915,
+      "lon": 75.819,
       "area": "Walled City / Pink City",
-      "vibes": ["food"],
-      "suitable_groups": ["solo", "couple", "family", "group"],
+      "vibes": [
+        "food"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group"
+      ],
       "budget_tier": "budget",
       "best_time_of_day": "morning",
       "mobility_access": "easy",
@@ -232,8 +336,8 @@
       "short_description": "Visit popular kachori and kulhad lassi stalls in the morning when batches are freshly fried and turnover is highest; carry sealed bottled water.",
       "popularity_rank_score": 73,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "medium"
     },
     {
@@ -243,8 +347,17 @@
       "lat": 26.9178,
       "lon": 75.8878,
       "area": "Galtaji & East Ridge",
-      "vibes": ["spiritual", "nature", "photography"],
-      "suitable_groups": ["solo", "couple", "family", "group"],
+      "vibes": [
+        "spiritual",
+        "nature",
+        "photography"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "morning",
       "mobility_access": "moderate_stairs",
@@ -253,8 +366,8 @@
       "short_description": "Galtaji (Monkey Temple) has active troop macaques along the stepped hillside. Avoid carrying open plastic snack bags, shiny loose items, or dangling sunglasses.",
       "popularity_rank_score": 74,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     }
   ]

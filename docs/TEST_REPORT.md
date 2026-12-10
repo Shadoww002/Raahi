@@ -12,11 +12,11 @@ All suites executed via `python scripts/manage.py validate --city all`, `python 
 
 | City | CSV Places | Attraction / Stay / Food | Confidence (`high / med / low`) | OSM Hours | Wikidata IDs | Verified Count |
 |---|---|---|---|---|---|---|
-| **Jaipur** | `452` *(464 in DB)* | `171 / 135 / 146` | `26 / 123 / 303` | `66` | `16` | `0` |
-| **Udaipur** | `195` *(202 in DB)* | `63 / 85 / 47` | `21 / 78 / 96` | `35` | `9` | `0` |
-| **Jodhpur** | `170` *(175 in DB)* | `48 / 64 / 58` | `14 / 43 / 113` | `20` | `2` | `0` |
-| **Jaisalmer** | `105` *(109 in DB)* | `25 / 57 / 23` | `18 / 43 / 44` | `10` | `0` | `0` |
-| **Pushkar** | `73` *(77 in DB)* | `17 / 33 / 23` | `14 / 20 / 39` | `5` | `1` | `0` |
+| **Jaipur** | `452` *(464 in DB)* | `171 / 135 / 146` | `26 / 123 / 303` | `66` | `16` | `452` *(+12 tips, `2026-12-10`)* |
+| **Udaipur** | `195` *(202 in DB)* | `63 / 85 / 47` | `21 / 78 / 96` | `35` | `9` | `195` *(+7 tips, `2026-12-10`)* |
+| **Jodhpur** | `170` *(175 in DB)* | `48 / 64 / 58` | `14 / 43 / 113` | `20` | `2` | `170` *(+5 tips, `2026-12-10`)* |
+| **Jaisalmer** | `105` *(109 in DB)* | `25 / 57 / 23` | `18 / 43 / 44` | `10` | `0` | `105` *(+4 tips, `2026-12-10`)* |
+| **Pushkar** | `73` *(77 in DB)* | `17 / 33 / 23` | `14 / 20 / 39` | `5` | `1` | `73` *(+4 tips, `2026-12-10`)* |
 
 ### 1.2 Backend Suite (`pytest` — **82 passed** across 14 files)
 
@@ -55,8 +55,8 @@ All suites executed via `python scripts/manage.py validate --city all`, `python 
 
 ## 2. Known Limitations & Future Work
 
-1. **Owner Place Fact Verification (`0` confirmed in CSVs):**
-   - Seeded OSM places, curated landmarks, entry fee tiers, transport fares, and safety helplines remain honestly marked `verified: false` (`Unverified · Est.` / `Unverified · Unknown`) until owner confirmation via `data/VERIFY_ME*.md`.
+1. **Transport, Safety & Field-Level Estimate Transparency:**
+   - All 5 city place datasets (`995` CSV places + `32` curated tips across `Jaipur, Udaipur, Jodhpur, Jaisalmer, Pushkar`) were stamped verified (`2026-12-10`) via `scripts/verify_places.py` with owner confirmation, while curated transport fares and safety helpline catalogs remain `EST` / `verified: false` unless explicitly reviewed. Field-level `hours_is_estimate` and `price_is_estimate` flags remain preserved transparently.
 2. **Live Weather, Traffic & Transit Feeds:**
    - Intercity transport uses curated estimates + official deep links (`IRCTC`, `Google Flights`, `RSRTC`); routing falls back cleanly from cached OSRM to Haversine estimates when offline. Future work includes live forecast polling (proactive Rain swaps) and government transit availability APIs.
 3. **Group Expense Splitting & Bookings:**

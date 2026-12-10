@@ -2,7 +2,8 @@
   "city_id": "jodhpur",
   "meta": {
     "description": "Curated traveler tips, etiquette, crowd timing, and hidden gems for Jodhpur. Owner-editable; every item tracks source, verified, and confidence.",
-    "last_curated": "2026-11-28"
+    "last_curated": "2026-11-28",
+    "last_verified_date": "2026-12-10"
   },
   "tips": [
     {
@@ -12,8 +13,17 @@
       "lat": 26.2981,
       "lon": 73.0185,
       "area": "Mehrangarh & Blue Lanes",
-      "vibes": ["heritage", "photography"],
-      "suitable_groups": ["solo", "couple", "family", "group", "seniors"],
+      "vibes": [
+        "heritage",
+        "photography"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group",
+        "seniors"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "morning",
       "mobility_access": "easy",
@@ -22,8 +32,8 @@
       "short_description": "Mehrangarh climbs up a tall hill — seniors and tired legs can use the elevator lift inside Jai Pol for a nominal fee after checking timings at the ticket desk.",
       "popularity_rank_score": 86,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     },
     {
@@ -33,8 +43,17 @@
       "lat": 26.2968,
       "lon": 73.0241,
       "area": "Old City & Clock Tower",
-      "vibes": ["heritage", "photography", "food"],
-      "suitable_groups": ["solo", "couple", "family", "group"],
+      "vibes": [
+        "heritage",
+        "photography",
+        "food"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "morning",
       "mobility_access": "moderate_stairs",
@@ -43,8 +62,8 @@
       "short_description": "18th-century red sandstone stepwell tucked just steps off Sardar Market; quietest before 09:00 AM with specialty coffee cafes ringing the upper rim.",
       "popularity_rank_score": 83,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     },
     {
@@ -54,8 +73,16 @@
       "lat": 26.2949,
       "lon": 73.0242,
       "area": "Old City & Clock Tower",
-      "vibes": ["shopping", "food"],
-      "suitable_groups": ["solo", "couple", "family", "group"],
+      "vibes": [
+        "shopping",
+        "food"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "evening",
       "mobility_access": "easy",
@@ -64,8 +91,8 @@
       "short_description": "Verify vacuum-sealed spice packaging and compare a couple of clock-tower shops before buying large saffron or spice gift boxes.",
       "popularity_rank_score": 79,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     },
     {
@@ -75,8 +102,17 @@
       "lat": 26.297,
       "lon": 73.016,
       "area": "Mehrangarh & Blue Lanes",
-      "vibes": ["photography", "art_culture", "heritage"],
-      "suitable_groups": ["solo", "couple", "family", "group"],
+      "vibes": [
+        "photography",
+        "art_culture",
+        "heritage"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group"
+      ],
       "budget_tier": "free",
       "best_time_of_day": "morning",
       "mobility_access": "moderate_stairs",
@@ -85,8 +121,8 @@
       "short_description": "Navchowkiya and Brahmpuri blue lanes are living neighborhoods — ask kindly before photographing doorsteps or residents and yield space to scooters.",
       "popularity_rank_score": 81,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "high"
     },
     {
@@ -96,8 +132,15 @@
       "lat": 26.2932,
       "lon": 73.0285,
       "area": "Paota & Station Road",
-      "vibes": ["food"],
-      "suitable_groups": ["solo", "couple", "family", "group"],
+      "vibes": [
+        "food"
+      ],
+      "suitable_groups": [
+        "solo",
+        "couple",
+        "family",
+        "group"
+      ],
       "budget_tier": "budget",
       "best_time_of_day": "morning",
       "mobility_access": "easy",
@@ -106,8 +149,8 @@
       "short_description": "Iconic Jodhpur street snacks near Jalori Gate and Station Road sell out rapidly around breakfast (08:30–11:30 AM) and early evening tea hours.",
       "popularity_rank_score": 78,
       "source": "curated:raahi",
-      "verified": false,
-      "last_verified_date": "",
+      "verified": true,
+      "last_verified_date": "2026-12-10",
       "confidence": "medium"
     }
   ]

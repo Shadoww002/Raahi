@@ -195,7 +195,7 @@ export function SafetyView() {
                     Emergency Helplines (Rajasthan &amp; India)
                   </CardTitle>
                   <CardDescription>
-                    Tap Dial on mobile or Copy on desktop. When calling India city numbers from overseas SIMs, prefix +91. Unverified entries are badged for local confirmation.
+                    Tap Dial on mobile or Copy on desktop. When calling India city numbers from overseas SIMs, prefix +91.
                   </CardDescription>
                 </div>
                 <Badge variant="estimate">Curated · Verify locally</Badge>
@@ -214,7 +214,6 @@ export function SafetyView() {
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between gap-2">
                           <Badge variant="default">{emg.availability}</Badge>
-                          {emg.verified && <Badge variant="verified">Verified</Badge>}
                         </div>
                         <h2 className="font-display text-base font-bold text-ink">
                           {emg.label}
