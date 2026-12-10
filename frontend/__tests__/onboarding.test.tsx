@@ -162,13 +162,16 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
     render(<OnboardingFlow />);
 
     expect(screen.getByText(/Padharo! Your Rajasthan trip, sorted\./i)).toBeInTheDocument();
-    expect(screen.getByText(/Sign in to start planning/i)).toBeInTheDocument();
-    expect(screen.getByText(/Google Sign-In/i)).toBeInTheDocument();
+    expect(screen.getByText(/Start your Rajasthan trip/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Google Sign-In/i)).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Launch Pre-Loaded Demo Trip/i })).not.toBeInTheDocument();
 
-    // Step 1: Traveler sign-in gate
+    // Step 1: Entry gate (Name + Which City + Travelling From + Continue)
     fireEvent.change(screen.getByLabelText(/Your name/i), { target: { value: "Sanjay" } });
+    fireEvent.change(screen.getByLabelText(/Which city in Rajasthan\?/i), { target: { value: "jaipur" } });
+    fireEvent.change(screen.getByLabelText(/Travelling from where\?/i), { target: { value: "Mumbai" } });
     fireEvent.click(screen.getByRole("button", { name: /Continue to City & Preferences/i }));
+    expect(window.localStorage.getItem("raahi_origin_city")).toBe("Mumbai");
 
     // Step 2: Home appears with Demo CTA, Searchable Rajasthan Cities + NL preferences
     expect(screen.getByRole("button", { name: /Launch Pre-Loaded Demo Trip/i })).toBeInTheDocument();
@@ -282,8 +285,10 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
     render(<OnboardingFlow />);
 
     await waitFor(() => {
-      expect(screen.getByText(/Sign in to start planning/i)).toBeInTheDocument();
-      expect(screen.getByText(/Google Sign-In/i)).toBeInTheDocument();
+      expect(screen.getByText(/Start your Rajasthan trip/i)).toBeInTheDocument();
+      expect(screen.getByLabelText(/Which city in Rajasthan\?/i)).toBeInTheDocument();
+      expect(screen.getByLabelText(/Travelling from where\?/i)).toBeInTheDocument();
+      expect(screen.queryByText(/Google Sign-In/i)).not.toBeInTheDocument();
     });
   });
 });

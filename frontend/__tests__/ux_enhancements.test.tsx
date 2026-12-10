@@ -107,7 +107,7 @@ describe("Raahi Post-M9 UX Enhancements", () => {
     expect(
       screen.queryByRole("navigation", { name: /Mobile bottom navigation/i })
     ).not.toBeInTheDocument();
-    expect(screen.getByText(/Sign in required to plan your trip/i)).toBeInTheDocument();
+    expect(screen.getByText(/Start on Home first to plan your trip/i)).toBeInTheDocument();
 
     setStoredTravelerSession("Sanjay", "sanjay@example.com");
     rerender(

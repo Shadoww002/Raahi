@@ -36,7 +36,12 @@ import {
   getProfile,
   rankTransportOptions,
 } from "@/lib/api";
-import { getCityLabel, useActiveCityId, useCityCatalog } from "@/lib/city";
+import {
+  getCityLabel,
+  getStoredTravelerSession,
+  useActiveCityId,
+  useCityCatalog,
+} from "@/lib/city";
 import { QUICK_PERSONAS } from "@/lib/personas";
 import type {
   PreferredTransportMode,
@@ -148,7 +153,16 @@ export function TransportView({ initialProfileId }: { initialProfileId?: string 
         const originsRes = await fetchTransportOrigins(targetCity);
         if (!active) return;
         setOrigins(originsRes.origins);
-        const defaultOrigin = originsRes.origins[0]?.origin_id || "delhi";
+        const storedOrigin = getStoredTravelerSession().originCity.trim().toLowerCase();
+        const matchedOrigin = storedOrigin
+          ? originsRes.origins.find(
+              (o) =>
+                o.origin_id.toLowerCase() === storedOrigin ||
+                o.origin_name.toLowerCase().includes(storedOrigin) ||
+                storedOrigin.includes(o.origin_name.toLowerCase())
+            )
+          : undefined;
+        const defaultOrigin = matchedOrigin?.origin_id || originsRes.origins[0]?.origin_id || "delhi";
         setSelectedOriginId(defaultOrigin);
         if (resolvedProfile) {
           setSavedProfile(resolvedProfile);

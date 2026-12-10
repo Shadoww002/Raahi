@@ -9,10 +9,11 @@ export const ACTIVE_CITY_KEY = "raahi_active_city_id";
 export const TRAVELER_SIGNED_IN_KEY = "raahi_signed_in";
 export const TRAVELER_NAME_KEY = "raahi_traveler_name";
 export const TRAVELER_EMAIL_KEY = "raahi_traveler_email";
+export const TRAVELER_ORIGIN_KEY = "raahi_origin_city";
 export const TRAVELER_PROVIDER_KEY = "raahi_auth_provider";
 export const TRAVELER_AVATAR_KEY = "raahi_traveler_avatar";
 export const TRAVELER_AUTH_VERSION_KEY = "raahi_auth_version";
-export const CURRENT_AUTH_VERSION = "2";
+export const CURRENT_AUTH_VERSION = "3";
 export const PROFILE_STORAGE_KEY = "raahi_active_profile_id";
 
 export const DEFAULT_CITY_CATALOG: CityInfo[] = [
@@ -117,13 +118,21 @@ export interface TravelerSession {
   signedIn: boolean;
   name: string;
   contact: string;
+  originCity: string;
   authProvider: TravelerAuthProvider;
   avatarUrl: string;
 }
 
 export function getStoredTravelerSession(): TravelerSession {
   if (typeof window === "undefined") {
-    return { signedIn: false, name: "", contact: "", authProvider: "guest", avatarUrl: "" };
+    return {
+      signedIn: false,
+      name: "",
+      contact: "",
+      originCity: "",
+      authProvider: "guest",
+      avatarUrl: "",
+    };
   }
   const signedIn =
     window.localStorage.getItem(TRAVELER_SIGNED_IN_KEY) === "true" &&
@@ -135,6 +144,7 @@ export function getStoredTravelerSession(): TravelerSession {
     signedIn,
     name: window.localStorage.getItem(TRAVELER_NAME_KEY) ?? "",
     contact: window.localStorage.getItem(TRAVELER_EMAIL_KEY) ?? "",
+    originCity: window.localStorage.getItem(TRAVELER_ORIGIN_KEY) ?? "",
     authProvider,
     avatarUrl: window.localStorage.getItem(TRAVELER_AVATAR_KEY) ?? "",
   };
@@ -143,7 +153,7 @@ export function getStoredTravelerSession(): TravelerSession {
 export function setStoredTravelerSession(
   name: string,
   contact = "",
-  options?: { authProvider?: TravelerAuthProvider; avatarUrl?: string }
+  options?: { authProvider?: TravelerAuthProvider; avatarUrl?: string; originCity?: string }
 ): void {
   if (typeof window === "undefined") return;
   const trimmedName = name.trim();
@@ -157,6 +167,13 @@ export function setStoredTravelerSession(
     window.localStorage.setItem(TRAVELER_EMAIL_KEY, contact.trim());
   } else {
     window.localStorage.removeItem(TRAVELER_EMAIL_KEY);
+  }
+  if (options?.originCity !== undefined) {
+    if (options.originCity.trim()) {
+      window.localStorage.setItem(TRAVELER_ORIGIN_KEY, options.originCity.trim());
+    } else {
+      window.localStorage.removeItem(TRAVELER_ORIGIN_KEY);
+    }
   }
   if (options?.avatarUrl?.trim()) {
     window.localStorage.setItem(TRAVELER_AVATAR_KEY, options.avatarUrl.trim());
@@ -172,6 +189,7 @@ export function clearTravelerSession(): void {
   window.localStorage.removeItem(TRAVELER_AUTH_VERSION_KEY);
   window.localStorage.removeItem(TRAVELER_NAME_KEY);
   window.localStorage.removeItem(TRAVELER_EMAIL_KEY);
+  window.localStorage.removeItem(TRAVELER_ORIGIN_KEY);
   window.localStorage.removeItem(TRAVELER_PROVIDER_KEY);
   window.localStorage.removeItem(TRAVELER_AVATAR_KEY);
   window.localStorage.removeItem(PROFILE_STORAGE_KEY);
@@ -185,6 +203,7 @@ export function useTravelerSession(): TravelerSession & { ready: boolean } {
     signedIn: false,
     name: "",
     contact: "",
+    originCity: "",
     authProvider: "guest",
     avatarUrl: "",
     ready: false,

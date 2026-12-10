@@ -30,8 +30,6 @@ import {
   X,
 } from "lucide-react";
 
-import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
-
 import { PlaceCard } from "@/components/places/PlaceCard";
 import { PlaceDetailDialog } from "@/components/places/PlaceDetailDialog";
 import { Badge } from "@/components/ui/Badge";
@@ -48,6 +46,7 @@ import {
   bootstrapDemoTrip,
   fetchCityInfo,
   fetchPreviewPlaces,
+  fetchTransportOrigins,
   getProfile,
   listSavedProfiles,
   parseProfileText,
@@ -76,12 +75,12 @@ import {
   SEASON_OPTIONS,
   STAY_TIER_OPTIONS,
   VIBE_OPTIONS,
-  type AuthenticatedTraveler,
   type BudgetTierPref,
   type CityInfo,
   type NLParseResponse,
   type Place,
   type SavedTripProfile,
+  type TransportOriginSummary,
   type TripProfileInput,
   type VibeTag,
 } from "@/lib/types";
@@ -133,11 +132,10 @@ export function OnboardingFlow() {
 
   const [isSignedIn, setIsSignedIn] = React.useState(false);
   const [signInName, setSignInName] = React.useState("");
-  const [signInContact, setSignInContact] = React.useState("");
+  const [originCity, setOriginCity] = React.useState("");
+  const [originSuggestions, setOriginSuggestions] = React.useState<TransportOriginSummary[]>([]);
   const [travelerLabel, setTravelerLabel] = React.useState("");
   const [travelerProvider, setTravelerProvider] = React.useState<TravelerAuthProvider>("guest");
-  const [travelerAvatar, setTravelerAvatar] = React.useState("");
-  const [travelerEmail, setTravelerEmail] = React.useState("");
   const [recentProfiles, setRecentProfiles] = React.useState<SavedTripProfile[]>([]);
   const [citySearch, setCitySearch] = React.useState("");
   const [isChangingProfileCity, setIsChangingProfileCity] = React.useState(false);
@@ -178,20 +176,17 @@ export function OnboardingFlow() {
       setIsSignedIn(true);
       setTravelerLabel(session.name || "Guest");
       setTravelerProvider(session.authProvider);
-      setTravelerAvatar(session.avatarUrl);
-      setTravelerEmail(session.contact);
+      setOriginCity(session.originCity);
       setSignInName(session.name);
-      setSignInContact(session.contact);
-      if (session.name || session.contact) {
+      if (session.name) {
         setProfile((prev) => ({
           ...prev,
           traveler_name: prev.traveler_name || session.name,
-          traveler_email: prev.traveler_email || (session.authProvider === "google" ? session.contact : ""),
         }));
       }
     }
 
-    listSavedProfiles(6, session.authProvider === "google" ? session.contact : undefined)
+    listSavedProfiles(6)
       .then((list) => {
         if (active && Array.isArray(list)) {
           setRecentProfiles(list);
@@ -208,9 +203,6 @@ export function OnboardingFlow() {
           setSavedProfile(existing);
           if (existing.traveler_name) {
             setTravelerLabel((prev) => prev || existing.traveler_name);
-          }
-          if (existing.traveler_email) {
-            setTravelerEmail((prev) => prev || existing.traveler_email || "");
           }
           if (typeof window !== "undefined" && !window.localStorage.getItem(ACTIVE_CITY_KEY)) {
             setActiveCityId(existing.city_id);
@@ -246,6 +238,14 @@ export function OnboardingFlow() {
     fetchPreviewPlaces(cid, "attraction", 3)
       .then((items) => {
         if (active) setPreviewPlaces(items);
+      })
+      .catch(() => { });
+
+    fetchTransportOrigins(cid)
+      .then((res) => {
+        if (active && Array.isArray(res?.origins)) {
+          setOriginSuggestions(res.origins);
+        }
       })
       .catch(() => { });
 
@@ -294,70 +294,49 @@ export function OnboardingFlow() {
     }
   };
 
-  const handleGoogleSignIn = (traveler: AuthenticatedTraveler) => {
-    setStoredTravelerSession(traveler.name, traveler.email, {
-      authProvider: "google",
-      avatarUrl: traveler.picture,
-    });
-    setTravelerLabel(traveler.name);
-    setTravelerProvider("google");
-    setTravelerAvatar(traveler.picture);
-    setTravelerEmail(traveler.email);
-    setSignInName(traveler.name);
-    setSignInContact(traveler.email);
-    setIsSignedIn(true);
-    setErrorMessage(null);
-    setProfile((prev) => ({
-      ...prev,
-      city_id: activeCityId || prev.city_id,
-      traveler_name: traveler.name,
-      traveler_email: traveler.email,
-    }));
-    listSavedProfiles(8, traveler.email)
-      .then((list) => {
-        if (Array.isArray(list)) setRecentProfiles(list);
-      })
-      .catch(() => { });
-  };
-
   const handleSignInSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const chosenCity = profile.city_id || activeCityId || "jaipur";
     const display = signInName.trim() || "Guest";
     const provider: TravelerAuthProvider = signInName.trim() ? "name" : "guest";
-    setStoredTravelerSession(display, signInContact, { authProvider: provider });
+    setActiveCityId(chosenCity);
+    setStoredTravelerSession(display, "", {
+      authProvider: provider,
+      originCity: originCity.trim(),
+    });
     setTravelerLabel(display);
     setTravelerProvider(provider);
-    setTravelerAvatar("");
-    setTravelerEmail(signInContact.trim());
     setIsSignedIn(true);
     setErrorMessage(null);
     setProfile((prev) => ({
       ...prev,
-      city_id: activeCityId || prev.city_id,
+      city_id: chosenCity,
       traveler_name: signInName.trim() || prev.traveler_name,
-      traveler_email: signInContact.trim() || prev.traveler_email || "",
     }));
   };
 
   const handleGuestContinue = () => {
-    setStoredTravelerSession("Guest", "", { authProvider: "guest" });
+    const chosenCity = profile.city_id || activeCityId || "jaipur";
+    setActiveCityId(chosenCity);
+    setStoredTravelerSession("Guest", "", {
+      authProvider: "guest",
+      originCity: originCity.trim(),
+    });
     setTravelerLabel("Guest");
     setTravelerProvider("guest");
-    setTravelerAvatar("");
-    setTravelerEmail("");
     setIsSignedIn(true);
     setErrorMessage(null);
     setProfile((prev) => ({
       ...prev,
-      city_id: activeCityId || prev.city_id,
+      city_id: chosenCity,
     }));
   };
 
   const handleResumeSavedProfile = (existing: SavedTripProfile) => {
     const display = existing.traveler_name || "Traveler";
-    setStoredTravelerSession(display, existing.traveler_email || "", {
+    setStoredTravelerSession(display, "", {
       authProvider: travelerProvider,
-      avatarUrl: travelerAvatar,
+      originCity: originCity.trim(),
     });
     window.localStorage.setItem(PROFILE_STORAGE_KEY, existing.profile_id);
     setActiveCityId(existing.city_id);
@@ -375,8 +354,7 @@ export function OnboardingFlow() {
     setIsSignedIn(false);
     setTravelerLabel("");
     setTravelerProvider("guest");
-    setTravelerAvatar("");
-    setTravelerEmail("");
+    setOriginCity("");
     setSavedProfile(null);
     setParseResult(null);
     setDemoNotice(null);
@@ -422,7 +400,6 @@ export function OnboardingFlow() {
       const payload: TripProfileInput = {
         ...profile,
         city_id: targetCity,
-        traveler_email: profile.traveler_email || travelerEmail || "",
       };
       const saved = savedProfile
         ? await updateProfile(savedProfile.profile_id, payload)
@@ -430,9 +407,9 @@ export function OnboardingFlow() {
       setSavedProfile(saved);
       setActiveCityId(saved.city_id);
       if (saved.traveler_name) {
-        setStoredTravelerSession(saved.traveler_name, saved.traveler_email || signInContact, {
+        setStoredTravelerSession(saved.traveler_name, "", {
           authProvider: travelerProvider,
-          avatarUrl: travelerAvatar,
+          originCity: originCity.trim(),
         });
         setTravelerLabel(saved.traveler_name);
       }
@@ -553,7 +530,7 @@ export function OnboardingFlow() {
               <p className="mt-3 text-base sm:text-lg text-inkMuted max-w-2xl">
                 {isSignedIn
                   ? "Search or choose a Rajasthan destination, customize your preferences or launch a 3-day demo, then explore routes, transport, budget & safety."
-                  : "Sign in to open your personalized Rajasthan travel planner — search cities, set preferences, and access how-to-reach routes, maps, budgets & safety."}
+                  : "Enter your name, which Rajasthan city you are visiting, and where you are travelling from to continue."}
               </p>
 
               {isSignedIn && (
@@ -600,33 +577,23 @@ export function OnboardingFlow() {
         </div>
       )}
 
-      {/* Stage 1: Clean Dedicated Sign-In Gate */}
+      {/* Stage 1: Focused Traveler Entry Gate (Name, Destination City, Origin City) */}
       {!isSignedIn ? (
         <FadeInUp delay={0.05}>
           <Card className="border-terracotta/30">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <UserCheck className="h-5 w-5 text-terracotta" aria-hidden="true" />
-                Sign in to start planning
+                Start your Rajasthan trip
               </CardTitle>
               <CardDescription>
-                Sign in with Google or continue with your name / as a guest to open the Rajasthan trip planner.
+                Enter your name, which Rajasthan city you want to explore, and where you are travelling from.
               </CardDescription>
             </CardHeader>
 
-            <CardContent className="space-y-6">
-              <GoogleSignInButton onSuccess={handleGoogleSignIn} onError={setErrorMessage} />
-
-              <div className="relative flex items-center py-1">
-                <div className="flex-grow border-t border-borderSubtle" />
-                <span className="mx-3 shrink-0 text-xs font-medium uppercase tracking-wide text-inkMuted">
-                  or continue locally
-                </span>
-                <div className="flex-grow border-t border-borderSubtle" />
-              </div>
-
-              <form onSubmit={handleSignInSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <CardContent>
+              <form onSubmit={handleSignInSubmit} className="space-y-5">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <div className="min-w-0">
                     <label htmlFor="signin-name" className="block text-sm font-medium text-ink">
                       Your name
@@ -636,22 +603,50 @@ export function OnboardingFlow() {
                       type="text"
                       value={signInName}
                       onChange={(e) => setSignInName(e.target.value)}
-                      placeholder="e.g., Sanjay"
+                      placeholder="e.g., Sanjay (optional)"
                       className="mt-1.5 w-full min-w-0 rounded-xl border border-borderSubtle bg-canvas px-3.5 py-2.5 text-base sm:text-sm text-ink focus:border-terracotta focus:outline-none"
                     />
                   </div>
+
                   <div className="min-w-0">
-                    <label htmlFor="signin-contact" className="block text-sm font-medium text-ink">
-                      Email or phone (optional)
+                    <label htmlFor="signin-city" className="block text-sm font-medium text-ink">
+                      Which city in Rajasthan?
+                    </label>
+                    <select
+                      id="signin-city"
+                      value={profile.city_id || activeCityId || "jaipur"}
+                      onChange={(e) => handleSelectCity(e.target.value)}
+                      className="mt-1.5 w-full min-w-0 rounded-xl border border-borderSubtle bg-canvas px-3.5 py-2.5 text-base sm:text-sm text-ink focus:border-terracotta focus:outline-none"
+                    >
+                      {cities.map((c) => (
+                        <option key={c.city_id} value={c.city_id}>
+                          {c.display_name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="min-w-0">
+                    <label htmlFor="signin-origin" className="block text-sm font-medium text-ink">
+                      Travelling from where?
                     </label>
                     <input
-                      id="signin-contact"
+                      id="signin-origin"
                       type="text"
-                      value={signInContact}
-                      onChange={(e) => setSignInContact(e.target.value)}
-                      placeholder="optional"
+                      list="raahi-origin-suggestions"
+                      value={originCity}
+                      onChange={(e) => setOriginCity(e.target.value)}
+                      placeholder="e.g., Delhi, Mumbai, Ahmedabad"
                       className="mt-1.5 w-full min-w-0 rounded-xl border border-borderSubtle bg-canvas px-3.5 py-2.5 text-base sm:text-sm text-ink focus:border-terracotta focus:outline-none"
                     />
+                    <datalist id="raahi-origin-suggestions">
+                      {(originSuggestions.length > 0
+                        ? originSuggestions.map((o) => o.origin_name)
+                        : ["Delhi", "Mumbai", "Ahmedabad", "Jaipur", "Bengaluru", "Kolkata"]
+                      ).map((cityName) => (
+                        <option key={cityName} value={cityName} />
+                      ))}
+                    </datalist>
                   </div>
                 </div>
 
@@ -674,21 +669,17 @@ export function OnboardingFlow() {
           <div className="space-y-3 rounded-2xl border border-borderSubtle bg-surface px-4 py-3 text-xs sm:text-sm shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
-                {travelerAvatar ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={travelerAvatar}
-                    alt={travelerLabel || "Traveler"}
-                    className="h-6 w-6 rounded-full object-cover border border-borderSubtle shrink-0"
-                  />
-                ) : (
-                  <UserCheck className="h-4 w-4 text-verified shrink-0" aria-hidden="true" />
-                )}
+                <UserCheck className="h-4 w-4 text-verified shrink-0" aria-hidden="true" />
                 <span className="text-ink">
-                  Signed in as <strong className="font-semibold">{travelerLabel || "Guest"}</strong>
+                  Traveller: <strong className="font-semibold">{travelerLabel || "Guest"}</strong>
                 </span>
-                {travelerProvider === "google" && (
-                  <Badge variant="verified">Google</Badge>
+                {originCity.trim() && (
+                  <>
+                    <span aria-hidden="true" className="text-inkMuted">·</span>
+                    <span className="text-inkMuted">
+                      From <strong className="font-medium text-ink">{originCity.trim()}</strong>
+                    </span>
+                  </>
                 )}
                 <span aria-hidden="true" className="text-inkMuted">·</span>
                 <span className="inline-flex items-center gap-1 font-medium text-terracotta">
@@ -700,15 +691,10 @@ export function OnboardingFlow() {
               <button
                 type="button"
                 onClick={handleSignOut}
-                className={cn(
-                  "inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors",
-                  travelerProvider === "google"
-                    ? "border-borderSubtle bg-canvas text-inkMuted hover:text-ink hover:bg-mutedSurface"
-                    : "border-terracotta/40 bg-terracotta/10 text-terracotta hover:bg-terracotta/15"
-                )}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs font-semibold text-inkMuted hover:text-ink hover:bg-mutedSurface transition-colors"
               >
                 <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                {travelerProvider === "google" ? "Sign Out / Switch Account" : "Sign in with Google / Switch"}
+                Switch Traveler
               </button>
             </div>
 

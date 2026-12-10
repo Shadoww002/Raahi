@@ -353,17 +353,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 Padharo!
               </span>
               <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink">
-                Sign in required to plan your trip
+                Start on Home first to plan your trip
               </h1>
               <p className="text-sm text-inkMuted">
-                Sign in on the home screen first — all Rajasthan destinations, itineraries, maps, transport &amp; budget tools unlock right after sign-in.
+                Enter your name, Rajasthan city, and starting city on Home (or continue as guest) — all itineraries, maps, transport &amp; budget tools unlock right after.
               </p>
               <div className="pt-2">
                 <Link
                   href="/"
                   className="inline-flex items-center justify-center rounded-xl bg-terracotta px-5 py-2.5 text-sm font-semibold text-white hover:bg-terracotta-hover transition-colors shadow-sm"
                 >
-                  Go to Sign In
+                  Continue on Home
                 </Link>
               </div>
             </div>
