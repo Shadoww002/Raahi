@@ -124,13 +124,16 @@ def test_jaipur_dataset_passes_m0_gate() -> None:
     assert all(bool(p.image_attribution) for p in with_media)
 
 
-def test_all_cities_have_wikimedia_photo_and_attribution() -> None:
+def test_all_cities_have_unique_famous_wikimedia_photos() -> None:
+    seen_urls: set[str] = set()
     for city_id in list_city_ids():
         places = load_places(city_id)
         assert places, f"Expected places for {city_id}"
-        for place in places:
+        with_media = [p for p in places if p.wikimedia_commons]
+        assert len(with_media) >= 5, f"Expected famous places with photos in {city_id}"
+        for place in with_media:
             assert place.wikimedia_commons.startswith("https://"), (
-                f"{city_id}/{place.place_id} missing HTTPS Wikimedia URL"
+                f"{city_id}/{place.place_id} invalid Wikimedia URL scheme"
             )
             assert "wikimedia.org" in place.wikimedia_commons, (
                 f"{city_id}/{place.place_id} expected Wikimedia-hosted URL"
@@ -138,3 +141,7 @@ def test_all_cities_have_wikimedia_photo_and_attribution() -> None:
             assert bool(place.image_attribution.strip()), (
                 f"{city_id}/{place.place_id} missing photo attribution"
             )
+            assert place.wikimedia_commons not in seen_urls, (
+                f"Duplicate image URL found on {city_id}/{place.place_id}: {place.wikimedia_commons}"
+            )
+            seen_urls.add(place.wikimedia_commons)

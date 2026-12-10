@@ -1098,7 +1098,6 @@ def clean_overpass_payload(
     media_by_qid = _load_media_map(city_cfg, repo_root=repo_root)
     media_bundle = _load_media_bundle(city_cfg, repo_root=repo_root)
     by_place = media_bundle.get("by_place_id", {})
-    by_subcat = media_bundle.get("by_subcategory", {})
     landmarks_overlay = _load_landmarks_overlay(city_cfg, repo_root=repo_root)
     candidates: list[tuple[Place, int, set[str]]] = []
     for element in payload.get("elements", []):
@@ -1116,11 +1115,6 @@ def clean_overpass_payload(
                 media = by_place.get(place.place_id)
             if not media and place.wikidata_id:
                 media = media_by_qid.get(place.wikidata_id)
-            if not media and isinstance(by_subcat, dict):
-                pool = by_subcat.get(place.subcategory) or by_subcat.get(place.category.value)
-                if isinstance(pool, list) and pool:
-                    idx = sum((i + 1) * ord(ch) for i, ch in enumerate(place.place_id)) % len(pool)
-                    media = pool[idx]
             if isinstance(media, dict) and media.get("thumb_url"):
                 place = place.model_copy(
                     update={

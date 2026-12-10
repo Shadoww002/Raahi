@@ -96,22 +96,12 @@ def _resolve_place_media(place: Place, media_bundle: dict[str, dict]) -> Place:
 
     by_place = media_bundle.get("by_place_id", {})
     by_qid = media_bundle.get("by_wikidata_id", {})
-    by_subcat = media_bundle.get("by_subcategory", {})
 
     record = None
     if isinstance(by_place, dict):
         record = by_place.get(place.place_id)
     if not record and place.wikidata_id and isinstance(by_qid, dict):
         record = by_qid.get(place.wikidata_id)
-    if not record and isinstance(by_subcat, dict):
-        pool = (
-            by_subcat.get(place.subcategory)
-            or by_subcat.get(place.category.value)
-            or by_subcat.get("tip")
-        )
-        if isinstance(pool, list) and pool:
-            idx = sum((i + 1) * ord(ch) for i, ch in enumerate(place.place_id)) % len(pool)
-            record = pool[idx]
 
     if isinstance(record, dict) and str(record.get("thumb_url", "")).startswith("https://"):
         return place.model_copy(
