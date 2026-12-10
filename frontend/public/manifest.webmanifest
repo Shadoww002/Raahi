@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Raahi — Welcome. Your trip, sorted.",
   "short_name": "Raahi",
-  "description": "AI-powered Jaipur travel companion with personalized itineraries, animated route maps, and expense tracking.",
+  "description": "AI-powered Rajasthan travel companion (Jaipur, Udaipur, Jodhpur, Jaisalmer & Pushkar) with personalized itineraries, animated route maps, and expense tracking.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

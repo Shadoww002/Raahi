@@ -32,9 +32,10 @@ Raahi runs as two connected services:
        - `PYTHON_VERSION` = `3.12.8`
        - `RAAHI_DEFAULT_CITY` = `jaipur`
        - `RAAHI_CORS_ORIGIN_REGEX` = `https://.*\.vercel\.app`
+       - *(Optional for Google Sign-In)* `RAAHI_GOOGLE_CLIENT_ID` = `<your Google OAuth Web Client ID>` (leaves Name/Guest fallback enabled if blank).
        - *(Optional)* `RAAHI_LLM_API_KEY` if you want LLM parsing/phrasing (works completely without it).
 3. Wait for deploy to finish and copy your backend URL (e.g., `https://raahi-api.onrender.com`).
-4. Verify `https://<your-render-url>/api/health` returns `"status": "ok"` and `"places_loaded" >= 150`.
+4. Verify `https://<your-render-url>/api/health` returns `"status": "ok"` and `"places_loaded" >= 150`. (`/api/cities` returns Jaipur, Udaipur, Jodhpur, Jaisalmer & Pushkar.)
 
 ### Alternative Backend: Hugging Face Spaces (Free Docker Space)
 
@@ -52,6 +53,7 @@ If you want less aggressive idle sleep than Render's 15-minute spin-down:
 3. Under **Environment Variables**, add:
    - `NEXT_PUBLIC_API_URL` = `https://<your-render-url>` *(recommended with Render Free so browser requests don't hit Vercel's serverless proxy timeout during Render's cold-start wake-up)*
    - `RAAHI_BACKEND_URL` = `https://<your-render-url>` *(also keeps Next.js `/api/*` rewrite pointed to your backend)*
+   - *(Optional for Google Sign-In)* `NEXT_PUBLIC_GOOGLE_CLIENT_ID` = `<your Google OAuth Web Client ID>` *(make sure your live Vercel URL e.g. `https://<your-app>.vercel.app` is added to Authorized JavaScript origins in Google Cloud Console)*
 4. Click **Deploy**.
    - After deploy, open your Vercel URL (`https://<your-app>.vercel.app`) — if you use a custom domain later, add it to `RAAHI_CORS_ORIGINS` on Render.
 

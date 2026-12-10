@@ -64,6 +64,11 @@ export function fetchGoogleAuthConfig(): Promise<GoogleAuthConfig> {
   return requestJson<GoogleAuthConfig>("/api/auth/config");
 }
 
+export function warmBackend(): void {
+  if (!API_BASE) return;
+  void fetch(`${API_BASE}/api/health`).catch(() => {});
+}
+
 export function verifyGoogleCredential(credential: string): Promise<AuthenticatedTraveler> {
   return requestJson<AuthenticatedTraveler>("/api/auth/google", {
     method: "POST",

@@ -185,7 +185,7 @@ export function GoogleSignInButton({ onSuccess, onError }: GoogleSignInButtonPro
         {isVerifying && (
           <p className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo">
             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-            Verifying your Google account...
+            Verifying your Google account (first server wake-up may take ~30s on free hosting)...
           </p>
         )}
       </div>

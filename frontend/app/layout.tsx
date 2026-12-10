@@ -19,7 +19,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Raahi — Welcome. Your trip, sorted.",
   description:
-    "Padharo! Your AI-powered Jaipur travel companion with personalized itineraries, animated route maps, and budget tracking.",
+    "Padharo! Your AI-powered Rajasthan travel companion (Jaipur, Udaipur, Jodhpur, Jaisalmer & Pushkar) with personalized itineraries, animated route maps, and budget tracking.",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: "/icon-192.png",

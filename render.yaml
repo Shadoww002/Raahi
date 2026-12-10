@@ -13,3 +13,5 @@ services:
         value: jaipur
       - key: RAAHI_CORS_ORIGIN_REGEX
         value: https://.*\.vercel\.app
+      - key: RAAHI_GOOGLE_CLIENT_ID
+        sync: false

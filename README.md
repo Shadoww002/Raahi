@@ -1,10 +1,10 @@
-# Raahi — Jaipur Travel Companion
+# Raahi — Rajasthan Travel Companion
 
 > **"Padharo! Welcome. Your trip, sorted."**
 
-Raahi is an AI-powered, end-to-end Jaipur travel companion built as a complete product experience for a B.E. AI & Data Science minor project.
+Raahi is an AI-powered, end-to-end Rajasthan travel companion covering **Jaipur, Udaipur, Jodhpur, Jaisalmer, and Pushkar**, built as a complete product experience for a B.E. AI & Data Science minor project.
 
-**Project Status:** **Complete (Milestones M0–M9 Verified)** — Onboarding, Intercity Transport, Unified Recommender, Deterministic Constraint Planner, HERO Animated Route Map, Planned-vs-Actual Budget Tracker, Live Re-Planning & Safety Panel, Offline PWA Polish, and Evaluation Kit.
+**Project Status:** **Complete (Milestones M0–M9 + Multi-City Rajasthan & Google Sign-In)** — Google Identity Services Auth (with Guest fallback), Searchable Rajasthan Destination Picker, Intercity Transport, Unified Recommender, Deterministic Constraint Planner, HERO Animated Route Map, Planned-vs-Actual Budget Tracker, Live Re-Planning & Safety Panel, Offline PWA Polish, and Evaluation Kit.
 
 ---
 
@@ -33,13 +33,13 @@ python scripts/manage.py dev
 # Optimized Production mode (recommended for mobile USB testing & live demo):
 python scripts/manage.py start
 ```
-- **Onboarding & 1-Click Demo Mode:** `http://localhost:3000` (`Padharo!` onboarding + **Launch Pre-Loaded Demo Trip**)
-- **Getting to Jaipur (Transport):** `http://localhost:3000/transport` (Ranked trains, flights, buses & highway cabs + `EST` badges + booking links)
+- **Onboarding, Sign-In & 1-Click Demo Mode:** `http://localhost:3000` (Google Sign-In / Guest gate → searchable **Jaipur, Udaipur, Jodhpur, Jaisalmer & Pushkar** picker, preferences & **Launch Pre-Loaded Demo Trip**)
+- **Getting There (Transport):** `http://localhost:3000/transport` (Ranked trains, flights, buses & highway cabs + `EST` badges + booking links)
 - **Explore Personalized Picks:** `http://localhost:3000/explore` (Attractions, Stays, Food, Don't-Miss Tips + Demo Mode)
-- **Day-by-Day Itinerary & Live Re-planner:** `http://localhost:3000/plan` (Deterministic timeline, stop swapper, Closed/Rain/Running-Late re-planner)
+- **Day-by-Day Itinerary & Live Re-planner:** `http://localhost:3000/plan` (Deterministic timeline, stop swapper, in-view city switcher, Closed/Rain/Running-Late re-planner)
 - **HERO Animated Route Map:** `http://localhost:3000/map` (60fps MapLibre GL JS route playback, day scrubber, leg travel times, food stops along route)
 - **Budget & Expense Tracker:** `http://localhost:3000/budget` (Pre-trip 5-category estimate, contingency buffer, SQLite expense ledger, planned-vs-actual bars)
-- **Jaipur Safety Panel:** `http://localhost:3000/safety` (Emergency helplines with `tel:` dial links, area cautions, common scam warnings)
+- **Rajasthan Safety Panel:** `http://localhost:3000/safety` (City-specific emergency helplines with `tel:` dial links, area cautions, common scam warnings)
 - **Design System:** `http://localhost:3000/design-system`
 - **FastAPI Docs:** `http://127.0.0.1:8000/docs`
 

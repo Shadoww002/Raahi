@@ -53,6 +53,7 @@ import {
   parseProfileText,
   saveProfile,
   updateProfile,
+  warmBackend,
 } from "@/lib/api";
 import {
   ACTIVE_CITY_KEY,
@@ -170,6 +171,7 @@ export function OnboardingFlow() {
 
   React.useEffect(() => {
     let active = true;
+    warmBackend();
 
     const session = getStoredTravelerSession();
     if (session.signedIn) {

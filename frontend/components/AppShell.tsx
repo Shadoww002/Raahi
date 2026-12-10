@@ -151,7 +151,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-ink truncate block">
                 Raahi
               </span>
-              <span className="hidden xl:block text-xs text-inkMuted truncate">
+              <span
+                className={cn(
+                  "text-xs text-inkMuted truncate",
+                  travelerSession.signedIn ? "hidden xl:block" : "hidden sm:block"
+                )}
+              >
                 Welcome. Your trip, sorted.
               </span>
             </div>
