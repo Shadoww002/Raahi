@@ -1,7 +1,7 @@
 {
   "city_id": "jaipur",
-  "fetched_at_utc": "2026-11-27T12:10:55.946709+00:00",
-  "source": "wikidata:P18 + commons.wikimedia.org",
+  "fetched_at_utc": "2026-12-10T21:03:49.951456+00:00",
+  "source": "wikidata:P18 + wikipedia + commons.wikimedia.org",
   "by_wikidata_id": {
     "Q108439897": {
       "filename": "Nevta-dam1.webp",
@@ -123,5 +123,1153 @@
       "artist": "pradeep kumar chatte…",
       "attribution": "Wikimedia Commons · Photo: pradeep kumar chatte… · CC BY 3.0"
     }
+  },
+  "by_place_id": {
+    "jaipur-attraction-amagarh-leopard-reserve-safari-w1379386943": {
+      "filename": "Panther copy.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Panther_copy.jpg/960px-Panther_copy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Panther_copy.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Rohit Gangwal",
+      "attribution": "Wikimedia Commons · Photo: Rohit Gangwal · CC BY-SA 4.0"
+    },
+    "jaipur-attraction-amrapali-museum-n10904671039": {
+      "filename": "Display at Amrapali Museum, Jaipur.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Display_at_Amrapali_Museum%2C_Jaipur.jpg/960px-Display_at_Amrapali_Museum%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Display_at_Amrapali_Museum,_Jaipur.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Neek-Theri",
+      "attribution": "Wikimedia Commons · Photo: Neek-Theri · CC BY-SA 4.0"
+    },
+    "jaipur-attraction-balaji-temple-n8916358525": {
+      "filename": "Salasar balaji 01.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Salasar_balaji_01.jpg/960px-Salasar_balaji_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Salasar_balaji_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Dausaanoop",
+      "attribution": "Wikimedia Commons · Photo: Dausaanoop · CC BY-SA 4.0"
+    },
+    "jaipur-attraction-balaji-temple-w962491327": {
+      "filename": "Salasar balaji 01.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Salasar_balaji_01.jpg/960px-Salasar_balaji_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Salasar_balaji_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Dausaanoop",
+      "attribution": "Wikimedia Commons · Photo: Dausaanoop · CC BY-SA 4.0"
+    },
+    "jaipur-attraction-central-park-w442860839": {
+      "filename": "Central Park of Jaipur.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Central_Park_of_Jaipur.jpg/960px-Central_Park_of_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Central_Park_of_Jaipur.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Akku09102004",
+      "attribution": "Wikimedia Commons · Photo: Akku09102004 · CC BY-SA 4.0"
+    },
+    "jaipur-attraction-central-park-w576969531": {
+      "filename": "Central Park of Jaipur.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Central_Park_of_Jaipur.jpg/960px-Central_Park_of_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Central_Park_of_Jaipur.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Akku09102004",
+      "attribution": "Wikimedia Commons · Photo: Akku09102004 · CC BY-SA 4.0"
+    },
+    "jaipur-attraction-charan-mandir-n6866495534": {
+      "filename": "Charan Mandir.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Charan_Mandir.jpg/960px-Charan_Mandir.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Charan_Mandir.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Manojmeena",
+      "attribution": "Wikimedia Commons · Photo: Manojmeena · CC BY-SA 4.0"
+    },
+    "jaipur-attraction-chulgiri-digamber-jain-temple-w554267131": {
+      "filename": "20191219 Fort Amber, Amer, Jaipur 0955 9481.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg/960px-20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:20191219_Fort_Amber,_Amer,_Jaipur_0955_9481.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jakub Hałun",
+      "attribution": "Wikimedia Commons · Photo: Jakub Hałun · CC BY-SA 4.0"
+    },
+    "jaipur-attraction-elephant-village-n5828540786": {
+      "filename": "SW Elephant.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/SW_Elephant.jpg/960px-SW_Elephant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:SW_Elephant.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Gautamswati",
+      "attribution": "Wikimedia Commons · Photo: Gautamswati · CC BY-SA 4.0"
+    },
+    "jaipur-attraction-govind-dev-ji-ka-mandir-n3806140191": {
+      "filename": "Govind Dev Ji Temple, Jaipur, 20191218 1059 9091.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Govind_Dev_Ji_Temple%2C_Jaipur%2C_20191218_1059_9091.jpg/960px-Govind_Dev_Ji_Temple%2C_Jaipur%2C_20191218_1059_9091.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Govind_Dev_Ji_Temple,_Jaipur,_20191218_1059_9091.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jakub Hałun",
+      "attribution": "Wikimedia Commons · Photo: Jakub Hałun · CC BY-SA 4.0"
+    },
+    "jaipur-attraction-govind-dev-ji-mandir-govindpura-n11690661269": {
+      "filename": "Govind Dev Ji Temple, Jaipur, 20191218 1059 9091.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Govind_Dev_Ji_Temple%2C_Jaipur%2C_20191218_1059_9091.jpg/960px-Govind_Dev_Ji_Temple%2C_Jaipur%2C_20191218_1059_9091.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Govind_Dev_Ji_Temple,_Jaipur,_20191218_1059_9091.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jakub Hałun",
+      "attribution": "Wikimedia Commons · Photo: Jakub Hałun · CC BY-SA 4.0"
+    },
+    "jaipur-attraction-govind-devji-jaipur-w331540546": {
+      "filename": "Govind Dev Ji Temple, Jaipur, 20191218 1059 9091.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Govind_Dev_Ji_Temple%2C_Jaipur%2C_20191218_1059_9091.jpg/960px-Govind_Dev_Ji_Temple%2C_Jaipur%2C_20191218_1059_9091.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Govind_Dev_Ji_Temple,_Jaipur,_20191218_1059_9091.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jakub Hałun",
+      "attribution": "Wikimedia Commons · Photo: Jakub Hałun · CC BY-SA 4.0"
+    },
+    "jaipur-attraction-gupt-vrindavan-dham-n12336590743": {
+      "filename": "Gupt Vrindavan Dham.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Gupt_Vrindavan_Dham.jpg/960px-Gupt_Vrindavan_Dham.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Gupt_Vrindavan_Dham.jpg",
+      "license": "CC0",
+      "artist": "Mr.kumar06",
+      "attribution": "Wikimedia Commons · Photo: Mr.kumar06 · CC0"
+    },
+    "jaipur-attraction-india-gate-n3771356458": {
+      "filename": "Jaipur, India, Gate.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Jaipur%2C_India%2C_Gate.jpg/960px-Jaipur%2C_India%2C_Gate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Jaipur,_India,_Gate.jpg",
+      "license": "CC BY 4.0",
+      "artist": "This image was taken by Vyacheslav Argenberg If you have...",
+      "attribution": "Wikimedia Commons · Photo: This image was taken by Vyacheslav Argenberg If you have... · CC BY 4.0"
+    },
+    "jaipur-attraction-jain-temple-n10960889876": {
+      "filename": "Nareli Ajmer.JPG",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Nareli_Ajmer.JPG/960px-Nareli_Ajmer.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Nareli_Ajmer.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Gourav mainali",
+      "attribution": "Wikimedia Commons · Photo: Gourav mainali · CC BY-SA 3.0"
+    },
+    "jaipur-attraction-jain-temple-n13275682430": {
+      "filename": "Nareli Ajmer.JPG",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Nareli_Ajmer.JPG/960px-Nareli_Ajmer.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Nareli_Ajmer.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Gourav mainali",
+      "attribution": "Wikimedia Commons · Photo: Gourav mainali · CC BY-SA 3.0"
+    },
+    "jaipur-attraction-jain-temple-n1338013506": {
+      "filename": "Nareli Ajmer.JPG",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Nareli_Ajmer.JPG/960px-Nareli_Ajmer.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Nareli_Ajmer.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Gourav mainali",
+      "attribution": "Wikimedia Commons · Photo: Gourav mainali · CC BY-SA 3.0"
+    },
+    "jaipur-attraction-jain-temple-w962487874": {
+      "filename": "Nareli Ajmer.JPG",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Nareli_Ajmer.JPG/960px-Nareli_Ajmer.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Nareli_Ajmer.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Gourav mainali",
+      "attribution": "Wikimedia Commons · Photo: Gourav mainali · CC BY-SA 3.0"
+    },
+    "jaipur-attraction-jaipur-wax-museum-n4907276516": {
+      "filename": "Kathputli at the Jaipur Wax Museum 01.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Kathputli_at_the_Jaipur_Wax_Museum_01.jpg/960px-Kathputli_at_the_Jaipur_Wax_Museum_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Kathputli_at_the_Jaipur_Wax_Museum_01.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Noon Plastic",
+      "attribution": "Wikimedia Commons · Photo: Noon Plastic · CC BY 4.0"
+    },
+    "jaipur-attraction-jama-masjid-w272783000": {
+      "filename": "Mezquita Jama Masjid, Jaipur, India, 2009-12-05 DD 0006.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Mezquita_Jama_Masjid%2C_Jaipur%2C_India%2C_2009-12-05_DD_0006.jpg/960px-Mezquita_Jama_Masjid%2C_Jaipur%2C_India%2C_2009-12-05_DD_0006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Mezquita_Jama_Masjid,_Jaipur,_India,_2009-12-05_DD_0006.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Diego Delso",
+      "attribution": "Wikimedia Commons · Photo: Diego Delso · CC BY-SA 3.0"
+    },
+    "jaipur-attraction-kardhani-central-park-w1257420860": {
+      "filename": "Central Park of Jaipur.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Central_Park_of_Jaipur.jpg/960px-Central_Park_of_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Central_Park_of_Jaipur.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Akku09102004",
+      "attribution": "Wikimedia Commons · Photo: Akku09102004 · CC BY-SA 4.0"
+    },
+    "jaipur-attraction-khatu-shyam-temple-n10960889902": {
+      "filename": "Khatu Shyam Ji - panoramio.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Khatu_Shyam_Ji_-_panoramio.jpg/960px-Khatu_Shyam_Ji_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Khatu_Shyam_Ji_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Indrapal Jangid",
+      "attribution": "Wikimedia Commons · Photo: Indrapal Jangid · CC BY-SA 3.0"
+    },
+    "jaipur-attraction-khole-ke-hanuman-ji-temple-n12731681571": {
+      "filename": "Khole k Hanuman Jee Temple 01.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Khole_k_Hanuman_Jee_Temple_01.jpg/960px-Khole_k_Hanuman_Jee_Temple_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Khole_k_Hanuman_Jee_Temple_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Piyush Rishi Singh",
+      "attribution": "Wikimedia Commons · Photo: Piyush Rishi Singh · CC BY-SA 4.0"
+    },
+    "jaipur-attraction-moti-doongri-fort-w230927025": {
+      "filename": "Moti Doongri Fort, Jaipur; January 2024.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Moti_Doongri_Fort%2C_Jaipur%3B_January_2024.jpg/960px-Moti_Doongri_Fort%2C_Jaipur%3B_January_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Moti_Doongri_Fort,_Jaipur;_January_2024.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Noon Plastic",
+      "attribution": "Wikimedia Commons · Photo: Noon Plastic · CC BY 4.0"
+    },
+    "jaipur-attraction-nahargah-fort-r2181610": {
+      "filename": "Nahargarh 13.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Nahargarh_13.jpg/960px-Nahargarh_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Nahargarh_13.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Sanyam Bahga",
+      "attribution": "Wikimedia Commons · Photo: Sanyam Bahga · CC BY-SA 3.0"
+    },
+    "jaipur-attraction-nahargarh-biological-park-n8384426815": {
+      "filename": "Nahargarh 13.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Nahargarh_13.jpg/960px-Nahargarh_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Nahargarh_13.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Sanyam Bahga",
+      "attribution": "Wikimedia Commons · Photo: Sanyam Bahga · CC BY-SA 3.0"
+    },
+    "jaipur-attraction-nahargarh-sunrise-viewpoint-n11099430396": {
+      "filename": "Nahargarh 13.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Nahargarh_13.jpg/960px-Nahargarh_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Nahargarh_13.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Sanyam Bahga",
+      "attribution": "Wikimedia Commons · Photo: Sanyam Bahga · CC BY-SA 3.0"
+    },
+    "jaipur-attraction-nahargarh-zoological-park-w902714498": {
+      "filename": "Nahargarh 13.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Nahargarh_13.jpg/960px-Nahargarh_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Nahargarh_13.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Sanyam Bahga",
+      "attribution": "Wikimedia Commons · Photo: Sanyam Bahga · CC BY-SA 3.0"
+    },
+    "jaipur-attraction-patrika-gate-w864605414": {
+      "filename": "Patrika Gate, Jawahar Circle, Jaipur.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Patrika_Gate%2C_Jawahar_Circle%2C_Jaipur.jpg/960px-Patrika_Gate%2C_Jawahar_Circle%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Patrika_Gate,_Jawahar_Circle,_Jaipur.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Bibhas87",
+      "attribution": "Wikimedia Commons · Photo: Bibhas87 · CC BY-SA 4.0"
+    },
+    "jaipur-attraction-sheesh-mahal-n4907289135": {
+      "filename": "Diwan-i-Khaas and the Sheesh Mahal, Amer Fort, Jaipur.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Diwan-i-Khaas_and_the_Sheesh_Mahal%2C_Amer_Fort%2C_Jaipur.jpg/960px-Diwan-i-Khaas_and_the_Sheesh_Mahal%2C_Amer_Fort%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Diwan-i-Khaas_and_the_Sheesh_Mahal,_Amer_Fort,_Jaipur.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "SpeakingArch",
+      "attribution": "Wikimedia Commons · Photo: SpeakingArch · CC BY-SA 4.0"
+    },
+    "jaipur-attraction-sisodia-rani-garden-w1181148479": {
+      "filename": "Rani Sisodia Garden.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Rani_Sisodia_Garden.jpg/960px-Rani_Sisodia_Garden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Rani_Sisodia_Garden.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Shishir.k 96",
+      "attribution": "Wikimedia Commons · Photo: Shishir.k 96 · CC BY-SA 4.0"
+    },
+    "jaipur-attraction-sun-temple-jaipur-n566816109": {
+      "filename": "Sun Temple Jaipur.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Sun_Temple_Jaipur.jpg/960px-Sun_Temple_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Sun_Temple_Jaipur.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Prateek.harshwal",
+      "attribution": "Wikimedia Commons · Photo: Prateek.harshwal · CC BY-SA 4.0"
+    },
+    "jaipur-food-samode-haveli-jaipur-n4959426923": {
+      "filename": "Jaipur-Samode Haveli-20131017.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Jaipur-Samode_Haveli-20131017.jpg/960px-Jaipur-Samode_Haveli-20131017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Jaipur-Samode_Haveli-20131017.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Daniel VILLAFRUELA",
+      "attribution": "Wikimedia Commons · Photo: Daniel VILLAFRUELA · CC BY-SA 3.0"
+    },
+    "jaipur-stay-jai-mahal-palace-w373788670": {
+      "filename": "Jaipur chess set.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Jaipur_chess_set.jpg/960px-Jaipur_chess_set.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Jaipur_chess_set.jpg",
+      "license": "CC BY 2.0",
+      "artist": "squinting",
+      "attribution": "Wikimedia Commons · Photo: squinting · CC BY 2.0"
+    },
+    "jaipur-stay-nahargarh-palace-hotel-n12365120008": {
+      "filename": "Nahargarh 13.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Nahargarh_13.jpg/960px-Nahargarh_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Nahargarh_13.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Sanyam Bahga",
+      "attribution": "Wikimedia Commons · Photo: Sanyam Bahga · CC BY-SA 3.0"
+    },
+    "jaipur-stay-taj-rambagh-palace-w397085651": {
+      "filename": "Rambagh Palace Jaipur courtyard, July 2016.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Rambagh_Palace_Jaipur_courtyard%2C_July_2016.jpg/960px-Rambagh_Palace_Jaipur_courtyard%2C_July_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Rambagh_Palace_Jaipur_courtyard,_July_2016.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Sunnya343",
+      "attribution": "Wikimedia Commons · Photo: Sunnya343 · CC BY-SA 4.0"
+    },
+    "jaipur-tip-amber-morning-window": {
+      "filename": "20191219 Fort Amber, Amer, Jaipur 0955 9481.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg/960px-20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:20191219_Fort_Amber,_Amer,_Jaipur_0955_9481.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jakub Hałun",
+      "attribution": "Wikimedia Commons · Photo: Jakub Hałun · CC BY-SA 4.0"
+    },
+    "jaipur-tip-galtaji-monkey-etiquette": {
+      "filename": "20191218, Hawa Mahal (The Palace of Winds) in Jaipur, 1128 9119.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/20191218%2C_Hawa_Mahal_%28The_Palace_of_Winds%29_in_Jaipur%2C_1128_9119.jpg/960px-20191218%2C_Hawa_Mahal_%28The_Palace_of_Winds%29_in_Jaipur%2C_1128_9119.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:20191218,_Hawa_Mahal_(The_Palace_of_Winds)_in_Jaipur,_1128_9119.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jakub Hałun",
+      "attribution": "Wikimedia Commons · Photo: Jakub Hałun · CC BY-SA 4.0"
+    },
+    "jaipur-tip-hawa-mahal-photo-light": {
+      "filename": "East facade Hawa Mahal Jaipur from ground level (July 2022) - img 01.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/960px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Chainwit.",
+      "attribution": "Wikimedia Commons · Photo: Chainwit. · CC BY-SA 4.0"
+    },
+    "jaipur-tip-nahargarh-sunset-traffic": {
+      "filename": "Nahargarh 13.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Nahargarh_13.jpg/960px-Nahargarh_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Nahargarh_13.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Sanyam Bahga",
+      "attribution": "Wikimedia Commons · Photo: Sanyam Bahga · CC BY-SA 3.0"
+    }
+  },
+  "by_subcategory": {
+    "fort_palace": [
+      {
+        "filename": "Jaipur 03-2016 02 Amber Fort.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Jaipur_03-2016_02_Amber_Fort.jpg/960px-Jaipur_03-2016_02_Amber_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_02_Amber_Fort.jpg",
+        "license": "FAL",
+        "artist": "A.Savin",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: A.Savin · FAL"
+      },
+      {
+        "filename": "Jaipur 03-2016 05 Amber Fort.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Jaipur_03-2016_05_Amber_Fort.jpg/960px-Jaipur_03-2016_05_Amber_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_05_Amber_Fort.jpg",
+        "license": "FAL",
+        "artist": "A.Savin",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: A.Savin · FAL"
+      },
+      {
+        "filename": "East facade Hawa Mahal Jaipur from ground level (July 2022) - img 01.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/960px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Chainwit.",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Chainwit. · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Nahargarh 13.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Nahargarh_13.jpg/960px-Nahargarh_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Nahargarh_13.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Sanyam Bahga",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Sanyam Bahga · CC BY-SA 3.0"
+      },
+      {
+        "filename": "Jaigarh Fort (4446103864).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Jaigarh_Fort_%284446103864%29.jpg/960px-Jaigarh_Fort_%284446103864%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jaigarh_Fort_(4446103864).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Ashwin Kumar from Bangalore, India",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Ashwin Kumar from Bangalore, India · CC BY-SA 2.0"
+      }
+    ],
+    "heritage_site": [
+      {
+        "filename": "Jantar Mantar at Jaipur.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Jantar_Mantar_at_Jaipur.jpg/960px-Jantar_Mantar_at_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jantar_Mantar_at_Jaipur.jpg",
+        "license": "Public domain",
+        "artist": "Knowledge Seeker",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Knowledge Seeker · Public domain"
+      },
+      {
+        "filename": "Jaipur 03-2016 39 Jal Mahal - Water Palace.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg/960px-Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg",
+        "license": "FAL",
+        "artist": "A.Savin",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: A.Savin · FAL"
+      },
+      {
+        "filename": "Patrika Gate, Jawahar Circle, Jaipur.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Patrika_Gate%2C_Jawahar_Circle%2C_Jaipur.jpg/960px-Patrika_Gate%2C_Jawahar_Circle%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Patrika_Gate,_Jawahar_Circle,_Jaipur.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Bibhas87",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Bibhas87 · CC BY-SA 4.0"
+      }
+    ],
+    "heritage_gate": [
+      {
+        "filename": "Patrika Gate, Jawahar Circle, Jaipur.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Patrika_Gate%2C_Jawahar_Circle%2C_Jaipur.jpg/960px-Patrika_Gate%2C_Jawahar_Circle%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Patrika_Gate,_Jawahar_Circle,_Jaipur.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Bibhas87",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Bibhas87 · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Patrika Gate Jawahar Circle Jaipur 2022-07.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Patrika_Gate_Jawahar_Circle_Jaipur_2022-07.jpg/960px-Patrika_Gate_Jawahar_Circle_Jaipur_2022-07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Patrika_Gate_Jawahar_Circle_Jaipur_2022-07.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Chainwit.",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Chainwit. · CC BY-SA 4.0"
+      },
+      {
+        "filename": "East facade Hawa Mahal Jaipur from ground level (July 2022) - img 01.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/960px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Chainwit.",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Chainwit. · CC BY-SA 4.0"
+      }
+    ],
+    "monument": [
+      {
+        "filename": "Jantar Mantar at Jaipur.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Jantar_Mantar_at_Jaipur.jpg/960px-Jantar_Mantar_at_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jantar_Mantar_at_Jaipur.jpg",
+        "license": "Public domain",
+        "artist": "Knowledge Seeker",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Knowledge Seeker · Public domain"
+      },
+      {
+        "filename": "Jaipur 03-2016 39 Jal Mahal - Water Palace.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg/960px-Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg",
+        "license": "FAL",
+        "artist": "A.Savin",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: A.Savin · FAL"
+      },
+      {
+        "filename": "Albert Hall ( Jaipur ).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Albert_Hall_%28_Jaipur_%29.jpg/960px-Albert_Hall_%28_Jaipur_%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Albert_Hall_(_Jaipur_).jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Ajit Kumar Majhi",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Ajit Kumar Majhi · CC BY-SA 4.0"
+      }
+    ],
+    "temple_spiritual": [
+      {
+        "filename": "Birla Mandir Jaipur (2022-07).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Birla_Mandir_Jaipur_%282022-07%29.jpg/960px-Birla_Mandir_Jaipur_%282022-07%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Birla_Mandir_Jaipur_(2022-07).jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Chainwit.",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Chainwit. · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Birla mandir jaipur.JPG",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Birla_mandir_jaipur.JPG/960px-Birla_mandir_jaipur.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Birla_mandir_jaipur.JPG",
+        "license": "CC BY-SA 3.0",
+        "artist": "Arjuncm3",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Arjuncm3 · CC BY-SA 3.0"
+      },
+      {
+        "filename": "Govind Dev Ji Temple, Jaipur, 20191218 1059 9091.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Govind_Dev_Ji_Temple%2C_Jaipur%2C_20191218_1059_9091.jpg/960px-Govind_Dev_Ji_Temple%2C_Jaipur%2C_20191218_1059_9091.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Govind_Dev_Ji_Temple,_Jaipur,_20191218_1059_9091.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      }
+    ],
+    "museum": [
+      {
+        "filename": "Albert Hall ( Jaipur ).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Albert_Hall_%28_Jaipur_%29.jpg/960px-Albert_Hall_%28_Jaipur_%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Albert_Hall_(_Jaipur_).jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Ajit Kumar Majhi",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Ajit Kumar Majhi · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Jaipur 03-2016 28 Albert Hall Museum.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Jaipur_03-2016_28_Albert_Hall_Museum.jpg/960px-Jaipur_03-2016_28_Albert_Hall_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_28_Albert_Hall_Museum.jpg",
+        "license": "FAL",
+        "artist": "A.Savin",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: A.Savin · FAL"
+      },
+      {
+        "filename": "2022 July - JawaharKalaKendra Jaipur 13.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/2022_July_-_JawaharKalaKendra_Jaipur_13.jpg/960px-2022_July_-_JawaharKalaKendra_Jaipur_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:2022_July_-_JawaharKalaKendra_Jaipur_13.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Chainwit.",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Chainwit. · CC BY-SA 4.0"
+      }
+    ],
+    "art_gallery": [
+      {
+        "filename": "2022 July - JawaharKalaKendra Jaipur 13.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/2022_July_-_JawaharKalaKendra_Jaipur_13.jpg/960px-2022_July_-_JawaharKalaKendra_Jaipur_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:2022_July_-_JawaharKalaKendra_Jaipur_13.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Chainwit.",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Chainwit. · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Albert Hall ( Jaipur ).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Albert_Hall_%28_Jaipur_%29.jpg/960px-Albert_Hall_%28_Jaipur_%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Albert_Hall_(_Jaipur_).jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Ajit Kumar Majhi",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Ajit Kumar Majhi · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Patrika Gate Jawahar Circle Jaipur 2022-07.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Patrika_Gate_Jawahar_Circle_Jaipur_2022-07.jpg/960px-Patrika_Gate_Jawahar_Circle_Jaipur_2022-07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Patrika_Gate_Jawahar_Circle_Jaipur_2022-07.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Chainwit.",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Chainwit. · CC BY-SA 4.0"
+      }
+    ],
+    "park_garden": [
+      {
+        "filename": "Rani Sisodia Garden.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Rani_Sisodia_Garden.jpg/960px-Rani_Sisodia_Garden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rani_Sisodia_Garden.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Shishir.k 96",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Shishir.k 96 · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Sisodia Rani Bagh, Jaipur, Rajasthan (DSCN4758).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Sisodia_Rani_Bagh%2C_Jaipur%2C_Rajasthan_%28DSCN4758%29.jpg/960px-Sisodia_Rani_Bagh%2C_Jaipur%2C_Rajasthan_%28DSCN4758%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Sisodia_Rani_Bagh,_Jaipur,_Rajasthan_(DSCN4758).jpg",
+        "license": "CC BY 4.0",
+        "artist": "কুমুদ ঘোষ",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: কুমুদ ঘোষ · CC BY 4.0"
+      },
+      {
+        "filename": "Central Park of Jaipur.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Central_Park_of_Jaipur.jpg/960px-Central_Park_of_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Central_Park_of_Jaipur.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Akku09102004",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Akku09102004 · CC BY-SA 4.0"
+      }
+    ],
+    "zoo_wildlife": [
+      {
+        "filename": "Rani Sisodia Garden.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Rani_Sisodia_Garden.jpg/960px-Rani_Sisodia_Garden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rani_Sisodia_Garden.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Shishir.k 96",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Shishir.k 96 · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Fuerte Amber, Amber, India, 2009-12-04, DD 0019.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Fuerte_Amber%2C_Amber%2C_India%2C_2009-12-04%2C_DD_0019.jpg/960px-Fuerte_Amber%2C_Amber%2C_India%2C_2009-12-04%2C_DD_0019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Fuerte_Amber,_Amber,_India,_2009-12-04,_DD_0019.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Diego Delso",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Diego Delso · CC BY-SA 3.0"
+      },
+      {
+        "filename": "Central Park of Jaipur.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Central_Park_of_Jaipur.jpg/960px-Central_Park_of_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Central_Park_of_Jaipur.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Akku09102004",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Akku09102004 · CC BY-SA 4.0"
+      }
+    ],
+    "theme_park": [
+      {
+        "filename": "Patrika Gate, Jawahar Circle, Jaipur.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Patrika_Gate%2C_Jawahar_Circle%2C_Jaipur.jpg/960px-Patrika_Gate%2C_Jawahar_Circle%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Patrika_Gate,_Jawahar_Circle,_Jaipur.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Bibhas87",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Bibhas87 · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Rambagh Palace Jaipur courtyard, July 2016.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Rambagh_Palace_Jaipur_courtyard%2C_July_2016.jpg/960px-Rambagh_Palace_Jaipur_courtyard%2C_July_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rambagh_Palace_Jaipur_courtyard,_July_2016.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Sunnya343",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Sunnya343 · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Patrika Gate Jaipur 2025.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Patrika_Gate_Jaipur_2025.jpg/960px-Patrika_Gate_Jaipur_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Patrika_Gate_Jaipur_2025.jpg",
+        "license": "CC0",
+        "artist": "Iloveplantsforever",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Iloveplantsforever · CC0"
+      }
+    ],
+    "bazaar_shopping": [
+      {
+        "filename": "Bapu Bazar, Jaipur, 20191218 1853 9472.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Bapu_Bazar%2C_Jaipur%2C_20191218_1853_9472.jpg/960px-Bapu_Bazar%2C_Jaipur%2C_20191218_1853_9472.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Bapu_Bazar,_Jaipur,_20191218_1853_9472.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Busy Market, Jaipur, Rajastan (10678668583).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Busy_Market%2C_Jaipur%2C_Rajastan_%2810678668583%29.jpg/960px-Busy_Market%2C_Jaipur%2C_Rajastan_%2810678668583%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Busy_Market,_Jaipur,_Rajastan_(10678668583).jpg",
+        "license": "CC BY 2.0",
+        "artist": "Department of Foreign Affairs and Trade",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Department of Foreign Affairs and Trade · CC BY 2.0"
+      },
+      {
+        "filename": "Johari Bazaar, Jaipur.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Johari_Bazaar%2C_Jaipur.jpg/960px-Johari_Bazaar%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Johari_Bazaar,_Jaipur.jpg",
+        "license": "CC BY 4.0",
+        "artist": "TuckDB Postcards",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: TuckDB Postcards · CC BY 4.0"
+      }
+    ],
+    "landmark": [
+      {
+        "filename": "Jaipur 03-2016 39 Jal Mahal - Water Palace.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg/960px-Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg",
+        "license": "FAL",
+        "artist": "A.Savin",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: A.Savin · FAL"
+      },
+      {
+        "filename": "Patrika Gate, Jawahar Circle, Jaipur.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Patrika_Gate%2C_Jawahar_Circle%2C_Jaipur.jpg/960px-Patrika_Gate%2C_Jawahar_Circle%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Patrika_Gate,_Jawahar_Circle,_Jaipur.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Bibhas87",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Bibhas87 · CC BY-SA 4.0"
+      },
+      {
+        "filename": "20191218, Hawa Mahal (The Palace of Winds) in Jaipur, 1128 9119.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/20191218%2C_Hawa_Mahal_%28The_Palace_of_Winds%29_in_Jaipur%2C_1128_9119.jpg/960px-20191218%2C_Hawa_Mahal_%28The_Palace_of_Winds%29_in_Jaipur%2C_1128_9119.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191218,_Hawa_Mahal_(The_Palace_of_Winds)_in_Jaipur,_1128_9119.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      }
+    ],
+    "viewpoint": [
+      {
+        "filename": "Nahargarh 13.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Nahargarh_13.jpg/960px-Nahargarh_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Nahargarh_13.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Sanyam Bahga",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Sanyam Bahga · CC BY-SA 3.0"
+      },
+      {
+        "filename": "Jaipur 03-2016 39 Jal Mahal - Water Palace.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg/960px-Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg",
+        "license": "FAL",
+        "artist": "A.Savin",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: A.Savin · FAL"
+      },
+      {
+        "filename": "Jaigarh Fort (4446103864).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Jaigarh_Fort_%284446103864%29.jpg/960px-Jaigarh_Fort_%284446103864%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jaigarh_Fort_(4446103864).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Ashwin Kumar from Bangalore, India",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Ashwin Kumar from Bangalore, India · CC BY-SA 2.0"
+      }
+    ],
+    "heritage_haveli": [
+      {
+        "filename": "Jaipur-Samode Haveli-20131017.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Jaipur-Samode_Haveli-20131017.jpg/960px-Jaipur-Samode_Haveli-20131017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jaipur-Samode_Haveli-20131017.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Daniel VILLAFRUELA",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Daniel VILLAFRUELA · CC BY-SA 3.0"
+      },
+      {
+        "filename": "Courtyard of Samode Haveli, Jaipur.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Courtyard_of_Samode_Haveli%2C_Jaipur.jpg/960px-Courtyard_of_Samode_Haveli%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Samode_Haveli,_Jaipur.jpg",
+        "license": "CC BY 2.0",
+        "artist": "Richard Moross from London",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Richard Moross from London · CC BY 2.0"
+      },
+      {
+        "filename": "Rambagh Palace Jaipur courtyard, July 2016.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Rambagh_Palace_Jaipur_courtyard%2C_July_2016.jpg/960px-Rambagh_Palace_Jaipur_courtyard%2C_July_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rambagh_Palace_Jaipur_courtyard,_July_2016.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Sunnya343",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Sunnya343 · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Sudarshana garh jaipur rajasthan DSC 3327.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Sudarshana_garh_jaipur_rajasthan_DSC_3327.jpg/960px-Sudarshana_garh_jaipur_rajasthan_DSC_3327.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Sudarshana_garh_jaipur_rajasthan_DSC_3327.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Siddharth 36",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Siddharth 36 · CC BY-SA 4.0"
+      }
+    ],
+    "luxury_hotel": [
+      {
+        "filename": "Rambagh Palace Jaipur courtyard, July 2016.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Rambagh_Palace_Jaipur_courtyard%2C_July_2016.jpg/960px-Rambagh_Palace_Jaipur_courtyard%2C_July_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rambagh_Palace_Jaipur_courtyard,_July_2016.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Sunnya343",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Sunnya343 · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Rambagh Palace hotel Jaipur lobby courtyard.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Rambagh_Palace_hotel_Jaipur_lobby_courtyard.jpg/960px-Rambagh_Palace_hotel_Jaipur_lobby_courtyard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rambagh_Palace_hotel_Jaipur_lobby_courtyard.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Chainwit.",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Chainwit. · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Hotel-raj-palace.jpg",
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Hotel-raj-palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hotel-raj-palace.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Abhinay733",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Abhinay733 · CC BY-SA 4.0"
+      }
+    ],
+    "mid_hotel": [
+      {
+        "filename": "Hotel Grand uniara.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Hotel_Grand_uniara.jpg/960px-Hotel_Grand_uniara.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hotel_Grand_uniara.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "John martine",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: John martine · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Regenta Palace.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Regenta_Palace.jpg/960px-Regenta_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Regenta_Palace.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Imakanksha",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Imakanksha · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Sudarshana garh jaipur rajasthan DSC 3327.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Sudarshana_garh_jaipur_rajasthan_DSC_3327.jpg/960px-Sudarshana_garh_jaipur_rajasthan_DSC_3327.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Sudarshana_garh_jaipur_rajasthan_DSC_3327.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Siddharth 36",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Siddharth 36 · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Courtyard of Samode Haveli, Jaipur.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Courtyard_of_Samode_Haveli%2C_Jaipur.jpg/960px-Courtyard_of_Samode_Haveli%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Samode_Haveli,_Jaipur.jpg",
+        "license": "CC BY 2.0",
+        "artist": "Richard Moross from London",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Richard Moross from London · CC BY 2.0"
+      }
+    ],
+    "budget_hotel": [
+      {
+        "filename": "Hotel Souvenir Terrace view.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Hotel_Souvenir_Terrace_view.jpg/960px-Hotel_Souvenir_Terrace_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hotel_Souvenir_Terrace_view.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Mindcap",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Mindcap · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Hotel Grand uniara.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Hotel_Grand_uniara.jpg/960px-Hotel_Grand_uniara.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hotel_Grand_uniara.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "John martine",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: John martine · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Hotel room at GRT Temple Bay Resorts, Mahabalipuram.jpeg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Hotel_room_at_GRT_Temple_Bay_Resorts%2C_Mahabalipuram.jpeg/960px-Hotel_room_at_GRT_Temple_Bay_Resorts%2C_Mahabalipuram.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hotel_room_at_GRT_Temple_Bay_Resorts,_Mahabalipuram.jpeg",
+        "license": "CC BY-SA 3.0",
+        "artist": "tshrinivasan",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: tshrinivasan · CC BY-SA 3.0"
+      }
+    ],
+    "guesthouse": [
+      {
+        "filename": "Courtyard of Samode Haveli, Jaipur.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Courtyard_of_Samode_Haveli%2C_Jaipur.jpg/960px-Courtyard_of_Samode_Haveli%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Samode_Haveli,_Jaipur.jpg",
+        "license": "CC BY 2.0",
+        "artist": "Richard Moross from London",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Richard Moross from London · CC BY 2.0"
+      },
+      {
+        "filename": "Hotel Souvenir Terrace view.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Hotel_Souvenir_Terrace_view.jpg/960px-Hotel_Souvenir_Terrace_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hotel_Souvenir_Terrace_view.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Mindcap",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Mindcap · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Courtyard of the Ranthambhore Heritage Haveli Hotel (54364280395).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Courtyard_of_the_Ranthambhore_Heritage_Haveli_Hotel_%2854364280395%29.jpg/960px-Courtyard_of_the_Ranthambhore_Heritage_Haveli_Hotel_%2854364280395%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Courtyard_of_the_Ranthambhore_Heritage_Haveli_Hotel_(54364280395).jpg",
+        "license": "CC0",
+        "artist": "Mustang Joe",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Mustang Joe · CC0"
+      }
+    ],
+    "hostel": [
+      {
+        "filename": "Zostel Delhi.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Zostel_Delhi.jpg/960px-Zostel_Delhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Zostel_Delhi.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Vanbasten 23",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Vanbasten 23 · CC BY-SA 3.0"
+      },
+      {
+        "filename": "Hostel Room Inside at UAiU.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Hostel_Room_Inside_at_UAiU.jpg/960px-Hostel_Room_Inside_at_UAiU.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hostel_Room_Inside_at_UAiU.jpg",
+        "license": "CC0",
+        "artist": "ManoBV16",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: ManoBV16 · CC0"
+      },
+      {
+        "filename": "Zostel Plus Wayanad 01.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Zostel_Plus_Wayanad_01.jpg/960px-Zostel_Plus_Wayanad_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Zostel_Plus_Wayanad_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Ravi Dwivedi",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Ravi Dwivedi · CC BY-SA 4.0"
+      }
+    ],
+    "tip": [
+      {
+        "filename": "East facade Hawa Mahal Jaipur from ground level (July 2022) - img 01.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/960px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Chainwit.",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Chainwit. · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Bapu Bazar, Jaipur, 20191218 1853 9472.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Bapu_Bazar%2C_Jaipur%2C_20191218_1853_9472.jpg/960px-Bapu_Bazar%2C_Jaipur%2C_20191218_1853_9472.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Bapu_Bazar,_Jaipur,_20191218_1853_9472.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Jaipur 03-2016 02 Amber Fort.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Jaipur_03-2016_02_Amber_Fort.jpg/960px-Jaipur_03-2016_02_Amber_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_02_Amber_Fort.jpg",
+        "license": "FAL",
+        "artist": "A.Savin",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: A.Savin · FAL"
+      },
+      {
+        "filename": "Jaipur 03-2016 39 Jal Mahal - Water Palace.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg/960px-Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg",
+        "license": "FAL",
+        "artist": "A.Savin",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: A.Savin · FAL"
+      }
+    ],
+    "fine_dining": [
+      {
+        "filename": "\"Delectable Dal Baati Churma\".jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/%22Delectable_Dal_Baati_Churma%22.jpg/960px-%22Delectable_Dal_Baati_Churma%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:%22Delectable_Dal_Baati_Churma%22.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Mahi Tatavarty",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Mahi Tatavarty · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Rajasthani Thali (26444240868).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Rajasthani_Thali_%2826444240868%29.jpg/960px-Rajasthani_Thali_%2826444240868%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_(26444240868).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Ashwin Kumar from Bangalore, India",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Ashwin Kumar from Bangalore, India · CC BY-SA 2.0"
+      },
+      {
+        "filename": "Rajasthani Thali at Rajdhani.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Rajasthani_Thali_at_Rajdhani.jpg/960px-Rajasthani_Thali_at_Rajdhani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_at_Rajdhani.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Manasi nafde",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Manasi nafde · CC BY-SA 4.0"
+      }
+    ],
+    "casual_dining": [
+      {
+        "filename": "Rajasthani Thali at Rajdhani.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Rajasthani_Thali_at_Rajdhani.jpg/960px-Rajasthani_Thali_at_Rajdhani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_at_Rajdhani.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Manasi nafde",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Manasi nafde · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Rajasthani Thali from The Rajdhani Restaurant.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg/960px-Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Dharmadhyaksha",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Dharmadhyaksha · CC BY-SA 4.0"
+      },
+      {
+        "filename": "\"Delectable Dal Baati Churma\".jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/%22Delectable_Dal_Baati_Churma%22.jpg/960px-%22Delectable_Dal_Baati_Churma%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:%22Delectable_Dal_Baati_Churma%22.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Mahi Tatavarty",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Mahi Tatavarty · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Rajasthani Thali (26444240868).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Rajasthani_Thali_%2826444240868%29.jpg/960px-Rajasthani_Thali_%2826444240868%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_(26444240868).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Ashwin Kumar from Bangalore, India",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Ashwin Kumar from Bangalore, India · CC BY-SA 2.0"
+      }
+    ],
+    "street_food": [
+      {
+        "filename": "Jodhpuri Kanda(Pyaaz) Kachori with tamarind chutney.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Jodhpuri_Kanda%28Pyaaz%29_Kachori_with_tamarind_chutney.jpg/960px-Jodhpuri_Kanda%28Pyaaz%29_Kachori_with_tamarind_chutney.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jodhpuri_Kanda(Pyaaz)_Kachori_with_tamarind_chutney.jpg",
+        "license": "CC0",
+        "artist": "PabIoChocobar",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: PabIoChocobar · CC0"
+      },
+      {
+        "filename": "Mirchi Bada Mirchi bajji.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Mirchi_Bada_Mirchi_bajji.jpg/960px-Mirchi_Bada_Mirchi_bajji.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Mirchi_Bada_Mirchi_bajji.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Sirwon Creations",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Sirwon Creations · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Mirchi Bada from Jodhpur 1.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Mirchi_Bada_from_Jodhpur_1.jpg/960px-Mirchi_Bada_from_Jodhpur_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Mirchi_Bada_from_Jodhpur_1.jpg",
+        "license": "CC0",
+        "artist": "Pyaaz Kachori",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Pyaaz Kachori · CC0"
+      },
+      {
+        "filename": "Rajasthani Pyaz ki Kachori.JPG",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Rajasthani_Pyaz_ki_Kachori.JPG/960px-Rajasthani_Pyaz_ki_Kachori.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Pyaz_ki_Kachori.JPG",
+        "license": "CC BY-SA 4.0",
+        "artist": "Mdsmds0",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Mdsmds0 · CC BY-SA 4.0"
+      }
+    ],
+    "sweets_snacks": [
+      {
+        "filename": "Ghevar Rabri.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Ghevar_Rabri.jpg/960px-Ghevar_Rabri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Ghevar_Rabri.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Sumit Surai",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Sumit Surai · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Ghevar with Malai Topping.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Ghevar_with_Malai_Topping.jpg/960px-Ghevar_with_Malai_Topping.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Ghevar_with_Malai_Topping.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Pradeep717",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Pradeep717 · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Lassi(sweet).JPG",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Lassi%28sweet%29.JPG/960px-Lassi%28sweet%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Lassi(sweet).JPG",
+        "license": "CC BY-SA 4.0",
+        "artist": "Hartej.hundal",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Hartej.hundal · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Indian sweets gulab jamun, jalebi, and moong dal halwa on a patterned dessert plate at a banquet in India.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Indian_sweets_gulab_jamun%2C_jalebi%2C_and_moong_dal_halwa_on_a_patterned_dessert_plate_at_a_banquet_in_India.jpg/960px-Indian_sweets_gulab_jamun%2C_jalebi%2C_and_moong_dal_halwa_on_a_patterned_dessert_plate_at_a_banquet_in_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Indian_sweets_gulab_jamun,_jalebi,_and_moong_dal_halwa_on_a_patterned_dessert_plate_at_a_banquet_in_India.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Dev Jadiya",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Dev Jadiya · CC BY-SA 4.0"
+      }
+    ],
+    "cafe": [
+      {
+        "filename": "Masala Chai.JPG",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Masala_Chai.JPG/960px-Masala_Chai.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Masala_Chai.JPG",
+        "license": "Public domain",
+        "artist": "Miansari66",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Miansari66 · Public domain"
+      },
+      {
+        "filename": "Masala Tea and South Indian Filter Coffee.jpg",
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Masala_Tea_and_South_Indian_Filter_Coffee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Masala_Tea_and_South_Indian_Filter_Coffee.jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Alpha from Melbourne, Australia",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Alpha from Melbourne, Australia · CC BY-SA 2.0"
+      },
+      {
+        "filename": "Lassi (Sweet).JPG",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Lassi_%28Sweet%29.JPG/960px-Lassi_%28Sweet%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Lassi_(Sweet).JPG",
+        "license": "CC BY-SA 4.0",
+        "artist": "Nivasdurai",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Nivasdurai · CC BY-SA 4.0"
+      }
+    ],
+    "attraction": [
+      {
+        "filename": "Jaipur 03-2016 02 Amber Fort.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Jaipur_03-2016_02_Amber_Fort.jpg/960px-Jaipur_03-2016_02_Amber_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_02_Amber_Fort.jpg",
+        "license": "FAL",
+        "artist": "A.Savin",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: A.Savin · FAL"
+      },
+      {
+        "filename": "Jaipur 03-2016 05 Amber Fort.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Jaipur_03-2016_05_Amber_Fort.jpg/960px-Jaipur_03-2016_05_Amber_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_05_Amber_Fort.jpg",
+        "license": "FAL",
+        "artist": "A.Savin",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: A.Savin · FAL"
+      },
+      {
+        "filename": "East facade Hawa Mahal Jaipur from ground level (July 2022) - img 01.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/960px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Chainwit.",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Chainwit. · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Nahargarh 13.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Nahargarh_13.jpg/960px-Nahargarh_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Nahargarh_13.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Sanyam Bahga",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Sanyam Bahga · CC BY-SA 3.0"
+      },
+      {
+        "filename": "Jaigarh Fort (4446103864).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Jaigarh_Fort_%284446103864%29.jpg/960px-Jaigarh_Fort_%284446103864%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jaigarh_Fort_(4446103864).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Ashwin Kumar from Bangalore, India",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Ashwin Kumar from Bangalore, India · CC BY-SA 2.0"
+      }
+    ],
+    "stay": [
+      {
+        "filename": "Hotel Grand uniara.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Hotel_Grand_uniara.jpg/960px-Hotel_Grand_uniara.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hotel_Grand_uniara.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "John martine",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: John martine · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Regenta Palace.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Regenta_Palace.jpg/960px-Regenta_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Regenta_Palace.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Imakanksha",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Imakanksha · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Sudarshana garh jaipur rajasthan DSC 3327.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Sudarshana_garh_jaipur_rajasthan_DSC_3327.jpg/960px-Sudarshana_garh_jaipur_rajasthan_DSC_3327.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Sudarshana_garh_jaipur_rajasthan_DSC_3327.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Siddharth 36",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Siddharth 36 · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Courtyard of Samode Haveli, Jaipur.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Courtyard_of_Samode_Haveli%2C_Jaipur.jpg/960px-Courtyard_of_Samode_Haveli%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Samode_Haveli,_Jaipur.jpg",
+        "license": "CC BY 2.0",
+        "artist": "Richard Moross from London",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Richard Moross from London · CC BY 2.0"
+      }
+    ],
+    "food": [
+      {
+        "filename": "Rajasthani Thali at Rajdhani.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Rajasthani_Thali_at_Rajdhani.jpg/960px-Rajasthani_Thali_at_Rajdhani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_at_Rajdhani.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Manasi nafde",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Manasi nafde · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Rajasthani Thali from The Rajdhani Restaurant.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg/960px-Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Dharmadhyaksha",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Dharmadhyaksha · CC BY-SA 4.0"
+      },
+      {
+        "filename": "\"Delectable Dal Baati Churma\".jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/%22Delectable_Dal_Baati_Churma%22.jpg/960px-%22Delectable_Dal_Baati_Churma%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:%22Delectable_Dal_Baati_Churma%22.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Mahi Tatavarty",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Mahi Tatavarty · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Rajasthani Thali (26444240868).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Rajasthani_Thali_%2826444240868%29.jpg/960px-Rajasthani_Thali_%2826444240868%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_(26444240868).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Ashwin Kumar from Bangalore, India",
+        "attribution": "Wikimedia Commons (Jaipur Reference) · Photo: Ashwin Kumar from Bangalore, India · CC BY-SA 2.0"
+      }
+    ]
   }
 }

@@ -122,3 +122,19 @@ def test_jaipur_dataset_passes_m0_gate() -> None:
     with_media = [p for p in osm_places if p.wikimedia_commons.startswith("https://")]
     assert len(with_media) >= 10
     assert all(bool(p.image_attribution) for p in with_media)
+
+
+def test_all_cities_have_wikimedia_photo_and_attribution() -> None:
+    for city_id in list_city_ids():
+        places = load_places(city_id)
+        assert places, f"Expected places for {city_id}"
+        for place in places:
+            assert place.wikimedia_commons.startswith("https://"), (
+                f"{city_id}/{place.place_id} missing HTTPS Wikimedia URL"
+            )
+            assert "wikimedia.org" in place.wikimedia_commons, (
+                f"{city_id}/{place.place_id} expected Wikimedia-hosted URL"
+            )
+            assert bool(place.image_attribution.strip()), (
+                f"{city_id}/{place.place_id} missing photo attribution"
+            )

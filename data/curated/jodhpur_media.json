@@ -1,7 +1,7 @@
 {
   "city_id": "jodhpur",
-  "fetched_at_utc": "2026-11-28T17:50:59.205843+00:00",
-  "source": "wikidata:P18 + commons.wikimedia.org",
+  "fetched_at_utc": "2026-12-10T21:06:26.352561+00:00",
+  "source": "wikidata:P18 + wikipedia + commons.wikimedia.org",
   "by_wikidata_id": {
     "Q1483099": {
       "filename": "Mehrangarh Fort.jpg",
@@ -19,5 +19,837 @@
       "artist": "Prashantkovhal",
       "attribution": "Wikimedia Commons · Photo: Prashantkovhal · CC BY-SA 4.0"
     }
+  },
+  "by_place_id": {
+    "jodhpur-attraction-chamuda-devitemple-n354966725": {
+      "filename": "Jodhpur - old town, view from Maa Jwalamukhi Devi Temple, 20191209 1628 7706.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Jodhpur_-_old_town%2C_view_from_Maa_Jwalamukhi_Devi_Temple%2C_20191209_1628_7706.jpg/960px-Jodhpur_-_old_town%2C_view_from_Maa_Jwalamukhi_Devi_Temple%2C_20191209_1628_7706.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Jodhpur_-_old_town,_view_from_Maa_Jwalamukhi_Devi_Temple,_20191209_1628_7706.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jakub Hałun",
+      "attribution": "Wikimedia Commons · Photo: Jakub Hałun · CC BY-SA 4.0"
+    },
+    "jodhpur-attraction-chamunda-mata-temple-w682132522": {
+      "filename": "Jodhpur - old town, view from Maa Jwalamukhi Devi Temple, 20191209 1628 7706.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Jodhpur_-_old_town%2C_view_from_Maa_Jwalamukhi_Devi_Temple%2C_20191209_1628_7706.jpg/960px-Jodhpur_-_old_town%2C_view_from_Maa_Jwalamukhi_Devi_Temple%2C_20191209_1628_7706.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Jodhpur_-_old_town,_view_from_Maa_Jwalamukhi_Devi_Temple,_20191209_1628_7706.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jakub Hałun",
+      "attribution": "Wikimedia Commons · Photo: Jakub Hałun · CC BY-SA 4.0"
+    },
+    "jodhpur-attraction-jaswant-thada-w373401671": {
+      "filename": "Jaswant Thada Dawn.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Jaswant_Thada_Dawn.jpg/960px-Jaswant_Thada_Dawn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Jaswant_Thada_Dawn.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Flying Pharmacist",
+      "attribution": "Wikimedia Commons · Photo: Flying Pharmacist · CC BY-SA 3.0"
+    },
+    "jodhpur-attraction-sardar-government-museum-n355028996": {
+      "filename": "Sardar Government museum Jodhpur.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Sardar_Government_museum_Jodhpur.jpg/960px-Sardar_Government_museum_Jodhpur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Sardar_Government_museum_Jodhpur.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Atcelsius",
+      "attribution": "Wikimedia Commons · Photo: Atcelsius · CC BY-SA 4.0"
+    },
+    "jodhpur-attraction-sardar-market-n3802084920": {
+      "filename": "Jodhpur, India, Jodhpur Clock Tower (Ghanta Ghar).jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Jodhpur%2C_India%2C_Jodhpur_Clock_Tower_%28Ghanta_Ghar%29.jpg/960px-Jodhpur%2C_India%2C_Jodhpur_Clock_Tower_%28Ghanta_Ghar%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Jodhpur,_India,_Jodhpur_Clock_Tower_(Ghanta_Ghar).jpg",
+      "license": "CC BY 4.0",
+      "artist": "Vyacheslav Argenberg",
+      "attribution": "Wikimedia Commons · Photo: Vyacheslav Argenberg · CC BY 4.0"
+    },
+    "jodhpur-stay-mandore-guest-house-n4506112681": {
+      "filename": "Temples at Mandor (4571805346).jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Temples_at_Mandor_%284571805346%29.jpg/960px-Temples_at_Mandor_%284571805346%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Temples_at_Mandor_(4571805346).jpg",
+      "license": "CC BY 2.0",
+      "artist": "Jon Connell from Cambridge, UK",
+      "attribution": "Wikimedia Commons · Photo: Jon Connell from Cambridge, UK · CC BY 2.0"
+    },
+    "jodhpur-stay-singhvi-s-haveli-n1952801835": {
+      "filename": "Singhvi's Haveli Hotel - Jodhpur (8029714957).jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Singhvi%27s_Haveli_Hotel_-_Jodhpur_%288029714957%29.jpg/960px-Singhvi%27s_Haveli_Hotel_-_Jodhpur_%288029714957%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Singhvi%27s_Haveli_Hotel_-_Jodhpur_(8029714957).jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Fulvio Spada from Torino, Italy",
+      "attribution": "Wikimedia Commons · Photo: Fulvio Spada from Torino, Italy · CC BY-SA 2.0"
+    },
+    "jodhpur-stay-umaid-bhawan-palace-n3685028732": {
+      "filename": "1996 -218-20A Jodhpur Hotel Umaid Bhawan Palace (2233393509).jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_%282233393509%29.jpg/960px-1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_%282233393509%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_(2233393509).jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Dan Lundberg",
+      "attribution": "Wikimedia Commons · Photo: Dan Lundberg · CC BY-SA 2.0"
+    },
+    "jodhpur-tip-blue-city-walk-respect": {
+      "filename": "Blue Houses in Jodhpur, Rajasthan.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Blue_Houses_in_Jodhpur%2C_Rajasthan.jpg/960px-Blue_Houses_in_Jodhpur%2C_Rajasthan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Blue_Houses_in_Jodhpur,_Rajasthan.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Const.crist",
+      "attribution": "Wikimedia Commons · Photo: Const.crist · CC BY-SA 3.0"
+    },
+    "jodhpur-tip-mehrangarh-morning": {
+      "filename": "20191210 Mehrangarh Fort, Jodhpur 1016 7834.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/20191210_Mehrangarh_Fort%2C_Jodhpur_1016_7834.jpg/960px-20191210_Mehrangarh_Fort%2C_Jodhpur_1016_7834.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:20191210_Mehrangarh_Fort,_Jodhpur_1016_7834.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jakub Hałun",
+      "attribution": "Wikimedia Commons · Photo: Jakub Hałun · CC BY-SA 4.0"
+    },
+    "jodhpur-tip-spice-market-shopping": {
+      "filename": "Rajasthan-Jodhpur-Sardar-Market-entrance-Apr-2004-01.JPG",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Rajasthan-Jodhpur-Sardar-Market-entrance-Apr-2004-01.JPG/960px-Rajasthan-Jodhpur-Sardar-Market-entrance-Apr-2004-01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthan-Jodhpur-Sardar-Market-entrance-Apr-2004-01.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Acred99",
+      "attribution": "Wikimedia Commons · Photo: Acred99 · CC BY-SA 3.0"
+    },
+    "jodhpur-tip-toorji-stepwell": {
+      "filename": "Toorji Ka Jhalra.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Toorji_Ka_Jhalra.jpg/960px-Toorji_Ka_Jhalra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Toorji_Ka_Jhalra.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Ramesh Deuba",
+      "attribution": "Wikimedia Commons · Photo: Ramesh Deuba · CC BY-SA 3.0"
+    }
+  },
+  "by_subcategory": {
+    "fort_palace": [
+      {
+        "filename": "20191210 Mehrangarh Fort, Jodhpur 1016 7834.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/20191210_Mehrangarh_Fort%2C_Jodhpur_1016_7834.jpg/960px-20191210_Mehrangarh_Fort%2C_Jodhpur_1016_7834.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191210_Mehrangarh_Fort,_Jodhpur_1016_7834.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Mehrangarh Fort 2, Jodhpur, Rajasthan, India.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Mehrangarh_Fort_2%2C_Jodhpur%2C_Rajasthan%2C_India.jpg/960px-Mehrangarh_Fort_2%2C_Jodhpur%2C_Rajasthan%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Mehrangarh_Fort_2,_Jodhpur,_Rajasthan,_India.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Yann (talk)",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Yann (talk) · CC BY-SA 4.0"
+      },
+      {
+        "filename": "1996 -218-20A Jodhpur Hotel Umaid Bhawan Palace (2233393509).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_%282233393509%29.jpg/960px-1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_%282233393509%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_(2233393509).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Dan Lundberg",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Dan Lundberg · CC BY-SA 2.0"
+      },
+      {
+        "filename": "Umaid Bhawan, Jodhpur.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Umaid_Bhawan%2C_Jodhpur.jpg/960px-Umaid_Bhawan%2C_Jodhpur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Umaid_Bhawan,_Jodhpur.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Yann (talk)",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Yann (talk) · CC BY-SA 4.0"
+      }
+    ],
+    "heritage_site": [
+      {
+        "filename": "Toorji Ka Jhalra.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Toorji_Ka_Jhalra.jpg/960px-Toorji_Ka_Jhalra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Toorji_Ka_Jhalra.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Ramesh Deuba",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Ramesh Deuba · CC BY-SA 3.0"
+      },
+      {
+        "filename": "Jaswant Thada Dawn.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Jaswant_Thada_Dawn.jpg/960px-Jaswant_Thada_Dawn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jaswant_Thada_Dawn.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Flying Pharmacist",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Flying Pharmacist · CC BY-SA 3.0"
+      },
+      {
+        "filename": "Temples at Mandor (4571805346).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Temples_at_Mandor_%284571805346%29.jpg/960px-Temples_at_Mandor_%284571805346%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Temples_at_Mandor_(4571805346).jpg",
+        "license": "CC BY 2.0",
+        "artist": "Jon Connell from Cambridge, UK",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Jon Connell from Cambridge, UK · CC BY 2.0"
+      }
+    ],
+    "monument": [
+      {
+        "filename": "Jaswant Thada Dawn.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Jaswant_Thada_Dawn.jpg/960px-Jaswant_Thada_Dawn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jaswant_Thada_Dawn.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Flying Pharmacist",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Flying Pharmacist · CC BY-SA 3.0"
+      },
+      {
+        "filename": "20191210 Jaswant Thada, Jodhpur 1242 7961.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/20191210_Jaswant_Thada%2C_Jodhpur_1242_7961.jpg/960px-20191210_Jaswant_Thada%2C_Jodhpur_1242_7961.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191210_Jaswant_Thada,_Jodhpur_1242_7961.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Toorji Ka Jhalra.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Toorji_Ka_Jhalra.jpg/960px-Toorji_Ka_Jhalra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Toorji_Ka_Jhalra.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Ramesh Deuba",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Ramesh Deuba · CC BY-SA 3.0"
+      }
+    ],
+    "temple_spiritual": [
+      {
+        "filename": "Jodhpur - old town, view from Maa Jwalamukhi Devi Temple, 20191209 1628 7706.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Jodhpur_-_old_town%2C_view_from_Maa_Jwalamukhi_Devi_Temple%2C_20191209_1628_7706.jpg/960px-Jodhpur_-_old_town%2C_view_from_Maa_Jwalamukhi_Devi_Temple%2C_20191209_1628_7706.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jodhpur_-_old_town,_view_from_Maa_Jwalamukhi_Devi_Temple,_20191209_1628_7706.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Jodhpur - old town, view from Maa Jwalamukhi Devi Temple, 20191209 1630 7709.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Jodhpur_-_old_town%2C_view_from_Maa_Jwalamukhi_Devi_Temple%2C_20191209_1630_7709.jpg/960px-Jodhpur_-_old_town%2C_view_from_Maa_Jwalamukhi_Devi_Temple%2C_20191209_1630_7709.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jodhpur_-_old_town,_view_from_Maa_Jwalamukhi_Devi_Temple,_20191209_1630_7709.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Temples at Mandor (4571805346).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Temples_at_Mandor_%284571805346%29.jpg/960px-Temples_at_Mandor_%284571805346%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Temples_at_Mandor_(4571805346).jpg",
+        "license": "CC BY 2.0",
+        "artist": "Jon Connell from Cambridge, UK",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Jon Connell from Cambridge, UK · CC BY 2.0"
+      },
+      {
+        "filename": "Chamunda mata temple atop Mehrangarh fort in Jodhpur, Rajasthan.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Chamunda_mata_temple_atop_Mehrangarh_fort_in_Jodhpur%2C_Rajasthan.jpg/960px-Chamunda_mata_temple_atop_Mehrangarh_fort_in_Jodhpur%2C_Rajasthan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Chamunda_mata_temple_atop_Mehrangarh_fort_in_Jodhpur,_Rajasthan.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Nikhil Vyas",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Nikhil Vyas · CC BY-SA 4.0"
+      }
+    ],
+    "museum": [
+      {
+        "filename": "Museum room of Umaid Bhawan Palace (30695049287).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Museum_room_of_Umaid_Bhawan_Palace_%2830695049287%29.jpg/960px-Museum_room_of_Umaid_Bhawan_Palace_%2830695049287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Museum_room_of_Umaid_Bhawan_Palace_(30695049287).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Dinesh Valke from Thane, India",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Dinesh Valke from Thane, India · CC BY-SA 2.0"
+      },
+      {
+        "filename": "20191210 Jaswant Thada, Jodhpur 1242 7961.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/20191210_Jaswant_Thada%2C_Jodhpur_1242_7961.jpg/960px-20191210_Jaswant_Thada%2C_Jodhpur_1242_7961.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191210_Jaswant_Thada,_Jodhpur_1242_7961.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "20191210 Mehrangarh Fort, Jodhpur 1016 7834.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/20191210_Mehrangarh_Fort%2C_Jodhpur_1016_7834.jpg/960px-20191210_Mehrangarh_Fort%2C_Jodhpur_1016_7834.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191210_Mehrangarh_Fort,_Jodhpur_1016_7834.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      }
+    ],
+    "art_gallery": [
+      {
+        "filename": "Museum room of Umaid Bhawan Palace (30695049287).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Museum_room_of_Umaid_Bhawan_Palace_%2830695049287%29.jpg/960px-Museum_room_of_Umaid_Bhawan_Palace_%2830695049287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Museum_room_of_Umaid_Bhawan_Palace_(30695049287).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Dinesh Valke from Thane, India",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Dinesh Valke from Thane, India · CC BY-SA 2.0"
+      },
+      {
+        "filename": "Blue Houses in Jodhpur, Rajasthan.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Blue_Houses_in_Jodhpur%2C_Rajasthan.jpg/960px-Blue_Houses_in_Jodhpur%2C_Rajasthan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Blue_Houses_in_Jodhpur,_Rajasthan.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Const.crist",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Const.crist · CC BY-SA 3.0"
+      }
+    ],
+    "park_garden": [
+      {
+        "filename": "Mandore Garden in Mandore, Jodhpur city, Rajasthan 02.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Mandore_Garden_in_Mandore%2C_Jodhpur_city%2C_Rajasthan_02.jpg/960px-Mandore_Garden_in_Mandore%2C_Jodhpur_city%2C_Rajasthan_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Mandore_Garden_in_Mandore,_Jodhpur_city,_Rajasthan_02.jpg",
+        "license": "CC BY 4.0",
+        "artist": "Pinakpani",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Pinakpani · CC BY 4.0"
+      },
+      {
+        "filename": "Mandore Garden in Mandore, Jodhpur city, Rajasthan 04.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Mandore_Garden_in_Mandore%2C_Jodhpur_city%2C_Rajasthan_04.jpg/960px-Mandore_Garden_in_Mandore%2C_Jodhpur_city%2C_Rajasthan_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Mandore_Garden_in_Mandore,_Jodhpur_city,_Rajasthan_04.jpg",
+        "license": "CC BY 4.0",
+        "artist": "Pinakpani",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Pinakpani · CC BY 4.0"
+      },
+      {
+        "filename": "Kaylana Lake, Jodhpur.jpg",
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Kaylana_Lake%2C_Jodhpur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Kaylana_Lake,_Jodhpur.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "TrendSPLEND",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: TrendSPLEND · CC BY-SA 4.0"
+      }
+    ],
+    "zoo_wildlife": [
+      {
+        "filename": "Kaylana Lake, Jodhpur.jpg",
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Kaylana_Lake%2C_Jodhpur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Kaylana_Lake,_Jodhpur.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "TrendSPLEND",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: TrendSPLEND · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Mandore Garden in Mandore, Jodhpur city, Rajasthan 04.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Mandore_Garden_in_Mandore%2C_Jodhpur_city%2C_Rajasthan_04.jpg/960px-Mandore_Garden_in_Mandore%2C_Jodhpur_city%2C_Rajasthan_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Mandore_Garden_in_Mandore,_Jodhpur_city,_Rajasthan_04.jpg",
+        "license": "CC BY 4.0",
+        "artist": "Pinakpani",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Pinakpani · CC BY 4.0"
+      }
+    ],
+    "bazaar_shopping": [
+      {
+        "filename": "Jodhpur, India, Jodhpur Clock Tower (Ghanta Ghar).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Jodhpur%2C_India%2C_Jodhpur_Clock_Tower_%28Ghanta_Ghar%29.jpg/960px-Jodhpur%2C_India%2C_Jodhpur_Clock_Tower_%28Ghanta_Ghar%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jodhpur,_India,_Jodhpur_Clock_Tower_(Ghanta_Ghar).jpg",
+        "license": "CC BY 4.0",
+        "artist": "Vyacheslav Argenberg",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Vyacheslav Argenberg · CC BY 4.0"
+      },
+      {
+        "filename": "20191210 Ghantaghar Market, Jodhpur 1505 8047.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/20191210_Ghantaghar_Market%2C_Jodhpur_1505_8047.jpg/960px-20191210_Ghantaghar_Market%2C_Jodhpur_1505_8047.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191210_Ghantaghar_Market,_Jodhpur_1505_8047.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Rajasthan-Jodhpur-Sardar-Market-entrance-Apr-2004-01.JPG",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Rajasthan-Jodhpur-Sardar-Market-entrance-Apr-2004-01.JPG/960px-Rajasthan-Jodhpur-Sardar-Market-entrance-Apr-2004-01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthan-Jodhpur-Sardar-Market-entrance-Apr-2004-01.JPG",
+        "license": "CC BY-SA 3.0",
+        "artist": "Acred99",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Acred99 · CC BY-SA 3.0"
+      }
+    ],
+    "landmark": [
+      {
+        "filename": "Toorji Ka Jhalra.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Toorji_Ka_Jhalra.jpg/960px-Toorji_Ka_Jhalra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Toorji_Ka_Jhalra.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Ramesh Deuba",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Ramesh Deuba · CC BY-SA 3.0"
+      },
+      {
+        "filename": "Blue Houses in Jodhpur, Rajasthan.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Blue_Houses_in_Jodhpur%2C_Rajasthan.jpg/960px-Blue_Houses_in_Jodhpur%2C_Rajasthan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Blue_Houses_in_Jodhpur,_Rajasthan.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Const.crist",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Const.crist · CC BY-SA 3.0"
+      },
+      {
+        "filename": "Blue houses in Jodhpur seen from Mehrangarh Fort, India set-473 (5581471860).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Blue_houses_in_Jodhpur_seen_from_Mehrangarh_Fort%2C_India_set-473_%285581471860%29.jpg/960px-Blue_houses_in_Jodhpur_seen_from_Mehrangarh_Fort%2C_India_set-473_%285581471860%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Blue_houses_in_Jodhpur_seen_from_Mehrangarh_Fort,_India_set-473_(5581471860).jpg",
+        "license": "CC BY 2.0",
+        "artist": "Nico Crisafulli from USA",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Nico Crisafulli from USA · CC BY 2.0"
+      },
+      {
+        "filename": "Toorji Ka Jhalra Toorji's Step Well Jodhpur DSCN0671 (1) 09.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Toorji_Ka_Jhalra_Toorji%27s_Step_Well_Jodhpur_DSCN0671_%281%29_09.jpg/960px-Toorji_Ka_Jhalra_Toorji%27s_Step_Well_Jodhpur_DSCN0671_%281%29_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Toorji_Ka_Jhalra_Toorji%27s_Step_Well_Jodhpur_DSCN0671_(1)_09.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Dr. Raju Kasambe",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Dr. Raju Kasambe · CC BY-SA 4.0"
+      }
+    ],
+    "viewpoint": [
+      {
+        "filename": "Blue houses in Jodhpur seen from Mehrangarh Fort, India set-473 (5581471860).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Blue_houses_in_Jodhpur_seen_from_Mehrangarh_Fort%2C_India_set-473_%285581471860%29.jpg/960px-Blue_houses_in_Jodhpur_seen_from_Mehrangarh_Fort%2C_India_set-473_%285581471860%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Blue_houses_in_Jodhpur_seen_from_Mehrangarh_Fort,_India_set-473_(5581471860).jpg",
+        "license": "CC BY 2.0",
+        "artist": "Nico Crisafulli from USA",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Nico Crisafulli from USA · CC BY 2.0"
+      },
+      {
+        "filename": "20191210 Widok z dachu w Dźodhpurze 1556 8059.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/20191210_Widok_z_dachu_w_D%C5%BAodhpurze_1556_8059.jpg/960px-20191210_Widok_z_dachu_w_D%C5%BAodhpurze_1556_8059.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191210_Widok_z_dachu_w_D%C5%BAodhpurze_1556_8059.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "20191210 Mehrangarh Fort, Jodhpur 1016 7834.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/20191210_Mehrangarh_Fort%2C_Jodhpur_1016_7834.jpg/960px-20191210_Mehrangarh_Fort%2C_Jodhpur_1016_7834.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191210_Mehrangarh_Fort,_Jodhpur_1016_7834.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      }
+    ],
+    "heritage_haveli": [
+      {
+        "filename": "1996 -218-20A Jodhpur Hotel Umaid Bhawan Palace (2233393509).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_%282233393509%29.jpg/960px-1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_%282233393509%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_(2233393509).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Dan Lundberg",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Dan Lundberg · CC BY-SA 2.0"
+      },
+      {
+        "filename": "1996 -214-30A Jodhpur Hotel Umaid Bhawan Palace (2233385431).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/1996_-214-30A_Jodhpur_Hotel_Umaid_Bhawan_Palace_%282233385431%29.jpg/960px-1996_-214-30A_Jodhpur_Hotel_Umaid_Bhawan_Palace_%282233385431%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:1996_-214-30A_Jodhpur_Hotel_Umaid_Bhawan_Palace_(2233385431).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Dan Lundberg",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Dan Lundberg · CC BY-SA 2.0"
+      },
+      {
+        "filename": "Courtyard of the Ranthambhore Heritage Haveli Hotel (54364280395).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Courtyard_of_the_Ranthambhore_Heritage_Haveli_Hotel_%2854364280395%29.jpg/960px-Courtyard_of_the_Ranthambhore_Heritage_Haveli_Hotel_%2854364280395%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Courtyard_of_the_Ranthambhore_Heritage_Haveli_Hotel_(54364280395).jpg",
+        "license": "CC0",
+        "artist": "Mustang Joe",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Mustang Joe · CC0"
+      }
+    ],
+    "luxury_hotel": [
+      {
+        "filename": "1996 -218-20A Jodhpur Hotel Umaid Bhawan Palace (2233393509).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_%282233393509%29.jpg/960px-1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_%282233393509%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_(2233393509).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Dan Lundberg",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Dan Lundberg · CC BY-SA 2.0"
+      },
+      {
+        "filename": "Umaid Bhawan, Jodhpur.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Umaid_Bhawan%2C_Jodhpur.jpg/960px-Umaid_Bhawan%2C_Jodhpur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Umaid_Bhawan,_Jodhpur.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Yann (talk)",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Yann (talk) · CC BY-SA 4.0"
+      },
+      {
+        "filename": "1996 -214-30A Jodhpur Hotel Umaid Bhawan Palace (2233385431).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/1996_-214-30A_Jodhpur_Hotel_Umaid_Bhawan_Palace_%282233385431%29.jpg/960px-1996_-214-30A_Jodhpur_Hotel_Umaid_Bhawan_Palace_%282233385431%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:1996_-214-30A_Jodhpur_Hotel_Umaid_Bhawan_Palace_(2233385431).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Dan Lundberg",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Dan Lundberg · CC BY-SA 2.0"
+      }
+    ],
+    "mid_hotel": [
+      {
+        "filename": "20191210 Widok z dachu w Dźodhpurze 1556 8059.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/20191210_Widok_z_dachu_w_D%C5%BAodhpurze_1556_8059.jpg/960px-20191210_Widok_z_dachu_w_D%C5%BAodhpurze_1556_8059.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191210_Widok_z_dachu_w_D%C5%BAodhpurze_1556_8059.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Hotel room at GRT Temple Bay Resorts, Mahabalipuram.jpeg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Hotel_room_at_GRT_Temple_Bay_Resorts%2C_Mahabalipuram.jpeg/960px-Hotel_room_at_GRT_Temple_Bay_Resorts%2C_Mahabalipuram.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hotel_room_at_GRT_Temple_Bay_Resorts,_Mahabalipuram.jpeg",
+        "license": "CC BY-SA 3.0",
+        "artist": "tshrinivasan",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: tshrinivasan · CC BY-SA 3.0"
+      },
+      {
+        "filename": "Courtyard of Samode Haveli, Jaipur.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Courtyard_of_Samode_Haveli%2C_Jaipur.jpg/960px-Courtyard_of_Samode_Haveli%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Samode_Haveli,_Jaipur.jpg",
+        "license": "CC BY 2.0",
+        "artist": "Richard Moross from London",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Richard Moross from London · CC BY 2.0"
+      }
+    ],
+    "budget_hotel": [
+      {
+        "filename": "Blue Houses in Jodhpur, Rajasthan.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Blue_Houses_in_Jodhpur%2C_Rajasthan.jpg/960px-Blue_Houses_in_Jodhpur%2C_Rajasthan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Blue_Houses_in_Jodhpur,_Rajasthan.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Const.crist",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Const.crist · CC BY-SA 3.0"
+      },
+      {
+        "filename": "20191210 Widok z dachu w Dźodhpurze 1556 8059.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/20191210_Widok_z_dachu_w_D%C5%BAodhpurze_1556_8059.jpg/960px-20191210_Widok_z_dachu_w_D%C5%BAodhpurze_1556_8059.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191210_Widok_z_dachu_w_D%C5%BAodhpurze_1556_8059.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Hotel room at GRT Temple Bay Resorts, Mahabalipuram.jpeg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Hotel_room_at_GRT_Temple_Bay_Resorts%2C_Mahabalipuram.jpeg/960px-Hotel_room_at_GRT_Temple_Bay_Resorts%2C_Mahabalipuram.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hotel_room_at_GRT_Temple_Bay_Resorts,_Mahabalipuram.jpeg",
+        "license": "CC BY-SA 3.0",
+        "artist": "tshrinivasan",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: tshrinivasan · CC BY-SA 3.0"
+      }
+    ],
+    "guesthouse": [
+      {
+        "filename": "Blue Houses in Jodhpur, Rajasthan.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Blue_Houses_in_Jodhpur%2C_Rajasthan.jpg/960px-Blue_Houses_in_Jodhpur%2C_Rajasthan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Blue_Houses_in_Jodhpur,_Rajasthan.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Const.crist",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Const.crist · CC BY-SA 3.0"
+      },
+      {
+        "filename": "20191210 Widok z dachu w Dźodhpurze 1556 8059.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/20191210_Widok_z_dachu_w_D%C5%BAodhpurze_1556_8059.jpg/960px-20191210_Widok_z_dachu_w_D%C5%BAodhpurze_1556_8059.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191210_Widok_z_dachu_w_D%C5%BAodhpurze_1556_8059.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Brahmins Houses Jodhpur (1580934351).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Brahmins_Houses_Jodhpur_%281580934351%29.jpg/960px-Brahmins_Houses_Jodhpur_%281580934351%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Brahmins_Houses_Jodhpur_(1580934351).jpg",
+        "license": "CC BY 2.0",
+        "artist": "Francisco Anzola",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Francisco Anzola · CC BY 2.0"
+      }
+    ],
+    "hostel": [
+      {
+        "filename": "Zostel Delhi.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Zostel_Delhi.jpg/960px-Zostel_Delhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Zostel_Delhi.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Vanbasten 23",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Vanbasten 23 · CC BY-SA 3.0"
+      },
+      {
+        "filename": "Blue Houses in Jodhpur, Rajasthan.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Blue_Houses_in_Jodhpur%2C_Rajasthan.jpg/960px-Blue_Houses_in_Jodhpur%2C_Rajasthan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Blue_Houses_in_Jodhpur,_Rajasthan.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Const.crist",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Const.crist · CC BY-SA 3.0"
+      },
+      {
+        "filename": "Hostel Room Inside at UAiU.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Hostel_Room_Inside_at_UAiU.jpg/960px-Hostel_Room_Inside_at_UAiU.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hostel_Room_Inside_at_UAiU.jpg",
+        "license": "CC0",
+        "artist": "ManoBV16",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: ManoBV16 · CC0"
+      }
+    ],
+    "tip": [
+      {
+        "filename": "20191210 Mehrangarh Fort, Jodhpur 1016 7834.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/20191210_Mehrangarh_Fort%2C_Jodhpur_1016_7834.jpg/960px-20191210_Mehrangarh_Fort%2C_Jodhpur_1016_7834.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191210_Mehrangarh_Fort,_Jodhpur_1016_7834.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Toorji Ka Jhalra.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Toorji_Ka_Jhalra.jpg/960px-Toorji_Ka_Jhalra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Toorji_Ka_Jhalra.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Ramesh Deuba",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Ramesh Deuba · CC BY-SA 3.0"
+      },
+      {
+        "filename": "20191210 Ghantaghar Market, Jodhpur 1505 8047.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/20191210_Ghantaghar_Market%2C_Jodhpur_1505_8047.jpg/960px-20191210_Ghantaghar_Market%2C_Jodhpur_1505_8047.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191210_Ghantaghar_Market,_Jodhpur_1505_8047.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Blue Houses in Jodhpur, Rajasthan.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Blue_Houses_in_Jodhpur%2C_Rajasthan.jpg/960px-Blue_Houses_in_Jodhpur%2C_Rajasthan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Blue_Houses_in_Jodhpur,_Rajasthan.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Const.crist",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Const.crist · CC BY-SA 3.0"
+      }
+    ],
+    "fine_dining": [
+      {
+        "filename": "\"Delectable Dal Baati Churma\".jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/%22Delectable_Dal_Baati_Churma%22.jpg/960px-%22Delectable_Dal_Baati_Churma%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:%22Delectable_Dal_Baati_Churma%22.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Mahi Tatavarty",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Mahi Tatavarty · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Rajasthani Thali (26444240868).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Rajasthani_Thali_%2826444240868%29.jpg/960px-Rajasthani_Thali_%2826444240868%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_(26444240868).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Ashwin Kumar from Bangalore, India",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Ashwin Kumar from Bangalore, India · CC BY-SA 2.0"
+      },
+      {
+        "filename": "Rajasthani Thali at Rajdhani.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Rajasthani_Thali_at_Rajdhani.jpg/960px-Rajasthani_Thali_at_Rajdhani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_at_Rajdhani.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Manasi nafde",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Manasi nafde · CC BY-SA 4.0"
+      }
+    ],
+    "casual_dining": [
+      {
+        "filename": "Rajasthani Thali at Rajdhani.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Rajasthani_Thali_at_Rajdhani.jpg/960px-Rajasthani_Thali_at_Rajdhani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_at_Rajdhani.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Manasi nafde",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Manasi nafde · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Rajasthani Thali from The Rajdhani Restaurant.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg/960px-Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Dharmadhyaksha",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Dharmadhyaksha · CC BY-SA 4.0"
+      },
+      {
+        "filename": "\"Delectable Dal Baati Churma\".jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/%22Delectable_Dal_Baati_Churma%22.jpg/960px-%22Delectable_Dal_Baati_Churma%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:%22Delectable_Dal_Baati_Churma%22.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Mahi Tatavarty",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Mahi Tatavarty · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Rajasthani Thali (26444240868).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Rajasthani_Thali_%2826444240868%29.jpg/960px-Rajasthani_Thali_%2826444240868%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_(26444240868).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Ashwin Kumar from Bangalore, India",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Ashwin Kumar from Bangalore, India · CC BY-SA 2.0"
+      }
+    ],
+    "street_food": [
+      {
+        "filename": "Jodhpuri Kanda(Pyaaz) Kachori with tamarind chutney.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Jodhpuri_Kanda%28Pyaaz%29_Kachori_with_tamarind_chutney.jpg/960px-Jodhpuri_Kanda%28Pyaaz%29_Kachori_with_tamarind_chutney.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jodhpuri_Kanda(Pyaaz)_Kachori_with_tamarind_chutney.jpg",
+        "license": "CC0",
+        "artist": "PabIoChocobar",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: PabIoChocobar · CC0"
+      },
+      {
+        "filename": "Mirchi Bada Mirchi bajji.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Mirchi_Bada_Mirchi_bajji.jpg/960px-Mirchi_Bada_Mirchi_bajji.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Mirchi_Bada_Mirchi_bajji.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Sirwon Creations",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Sirwon Creations · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Mirchi Bada from Jodhpur 1.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Mirchi_Bada_from_Jodhpur_1.jpg/960px-Mirchi_Bada_from_Jodhpur_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Mirchi_Bada_from_Jodhpur_1.jpg",
+        "license": "CC0",
+        "artist": "Pyaaz Kachori",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Pyaaz Kachori · CC0"
+      },
+      {
+        "filename": "Rajasthani Pyaz ki Kachori.JPG",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Rajasthani_Pyaz_ki_Kachori.JPG/960px-Rajasthani_Pyaz_ki_Kachori.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Pyaz_ki_Kachori.JPG",
+        "license": "CC BY-SA 4.0",
+        "artist": "Mdsmds0",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Mdsmds0 · CC BY-SA 4.0"
+      }
+    ],
+    "sweets_snacks": [
+      {
+        "filename": "Ghevar Rabri.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Ghevar_Rabri.jpg/960px-Ghevar_Rabri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Ghevar_Rabri.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Sumit Surai",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Sumit Surai · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Ghevar with Malai Topping.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Ghevar_with_Malai_Topping.jpg/960px-Ghevar_with_Malai_Topping.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Ghevar_with_Malai_Topping.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Pradeep717",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Pradeep717 · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Lassi(sweet).JPG",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Lassi%28sweet%29.JPG/960px-Lassi%28sweet%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Lassi(sweet).JPG",
+        "license": "CC BY-SA 4.0",
+        "artist": "Hartej.hundal",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Hartej.hundal · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Indian sweets gulab jamun, jalebi, and moong dal halwa on a patterned dessert plate at a banquet in India.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Indian_sweets_gulab_jamun%2C_jalebi%2C_and_moong_dal_halwa_on_a_patterned_dessert_plate_at_a_banquet_in_India.jpg/960px-Indian_sweets_gulab_jamun%2C_jalebi%2C_and_moong_dal_halwa_on_a_patterned_dessert_plate_at_a_banquet_in_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Indian_sweets_gulab_jamun,_jalebi,_and_moong_dal_halwa_on_a_patterned_dessert_plate_at_a_banquet_in_India.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Dev Jadiya",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Dev Jadiya · CC BY-SA 4.0"
+      }
+    ],
+    "cafe": [
+      {
+        "filename": "Masala Chai.JPG",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Masala_Chai.JPG/960px-Masala_Chai.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Masala_Chai.JPG",
+        "license": "Public domain",
+        "artist": "Miansari66",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Miansari66 · Public domain"
+      },
+      {
+        "filename": "Masala Tea and South Indian Filter Coffee.jpg",
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Masala_Tea_and_South_Indian_Filter_Coffee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Masala_Tea_and_South_Indian_Filter_Coffee.jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Alpha from Melbourne, Australia",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Alpha from Melbourne, Australia · CC BY-SA 2.0"
+      },
+      {
+        "filename": "Lassi (Sweet).JPG",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Lassi_%28Sweet%29.JPG/960px-Lassi_%28Sweet%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Lassi_(Sweet).JPG",
+        "license": "CC BY-SA 4.0",
+        "artist": "Nivasdurai",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Nivasdurai · CC BY-SA 4.0"
+      }
+    ],
+    "attraction": [
+      {
+        "filename": "20191210 Mehrangarh Fort, Jodhpur 1016 7834.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/20191210_Mehrangarh_Fort%2C_Jodhpur_1016_7834.jpg/960px-20191210_Mehrangarh_Fort%2C_Jodhpur_1016_7834.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191210_Mehrangarh_Fort,_Jodhpur_1016_7834.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Mehrangarh Fort 2, Jodhpur, Rajasthan, India.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Mehrangarh_Fort_2%2C_Jodhpur%2C_Rajasthan%2C_India.jpg/960px-Mehrangarh_Fort_2%2C_Jodhpur%2C_Rajasthan%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Mehrangarh_Fort_2,_Jodhpur,_Rajasthan,_India.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Yann (talk)",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Yann (talk) · CC BY-SA 4.0"
+      },
+      {
+        "filename": "1996 -218-20A Jodhpur Hotel Umaid Bhawan Palace (2233393509).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_%282233393509%29.jpg/960px-1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_%282233393509%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:1996_-218-20A_Jodhpur_Hotel_Umaid_Bhawan_Palace_(2233393509).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Dan Lundberg",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Dan Lundberg · CC BY-SA 2.0"
+      },
+      {
+        "filename": "Umaid Bhawan, Jodhpur.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Umaid_Bhawan%2C_Jodhpur.jpg/960px-Umaid_Bhawan%2C_Jodhpur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Umaid_Bhawan,_Jodhpur.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Yann (talk)",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Yann (talk) · CC BY-SA 4.0"
+      }
+    ],
+    "stay": [
+      {
+        "filename": "20191210 Widok z dachu w Dźodhpurze 1556 8059.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/20191210_Widok_z_dachu_w_D%C5%BAodhpurze_1556_8059.jpg/960px-20191210_Widok_z_dachu_w_D%C5%BAodhpurze_1556_8059.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191210_Widok_z_dachu_w_D%C5%BAodhpurze_1556_8059.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Hotel room at GRT Temple Bay Resorts, Mahabalipuram.jpeg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Hotel_room_at_GRT_Temple_Bay_Resorts%2C_Mahabalipuram.jpeg/960px-Hotel_room_at_GRT_Temple_Bay_Resorts%2C_Mahabalipuram.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hotel_room_at_GRT_Temple_Bay_Resorts,_Mahabalipuram.jpeg",
+        "license": "CC BY-SA 3.0",
+        "artist": "tshrinivasan",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: tshrinivasan · CC BY-SA 3.0"
+      },
+      {
+        "filename": "Courtyard of Samode Haveli, Jaipur.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Courtyard_of_Samode_Haveli%2C_Jaipur.jpg/960px-Courtyard_of_Samode_Haveli%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Samode_Haveli,_Jaipur.jpg",
+        "license": "CC BY 2.0",
+        "artist": "Richard Moross from London",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Richard Moross from London · CC BY 2.0"
+      }
+    ],
+    "food": [
+      {
+        "filename": "Rajasthani Thali at Rajdhani.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Rajasthani_Thali_at_Rajdhani.jpg/960px-Rajasthani_Thali_at_Rajdhani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_at_Rajdhani.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Manasi nafde",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Manasi nafde · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Rajasthani Thali from The Rajdhani Restaurant.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg/960px-Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Dharmadhyaksha",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Dharmadhyaksha · CC BY-SA 4.0"
+      },
+      {
+        "filename": "\"Delectable Dal Baati Churma\".jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/%22Delectable_Dal_Baati_Churma%22.jpg/960px-%22Delectable_Dal_Baati_Churma%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:%22Delectable_Dal_Baati_Churma%22.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Mahi Tatavarty",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Mahi Tatavarty · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Rajasthani Thali (26444240868).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Rajasthani_Thali_%2826444240868%29.jpg/960px-Rajasthani_Thali_%2826444240868%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_(26444240868).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Ashwin Kumar from Bangalore, India",
+        "attribution": "Wikimedia Commons (Jodhpur Reference) · Photo: Ashwin Kumar from Bangalore, India · CC BY-SA 2.0"
+      }
+    ]
   }
 }

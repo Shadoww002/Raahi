@@ -1,7 +1,7 @@
 {
   "city_id": "pushkar",
-  "fetched_at_utc": "2026-11-28T17:51:04.965767+00:00",
-  "source": "wikidata:P18 + commons.wikimedia.org",
+  "fetched_at_utc": "2026-12-10T21:08:03.773668+00:00",
+  "source": "wikidata:P18 + wikipedia + commons.wikimedia.org",
   "by_wikidata_id": {
     "Q10691071": {
       "filename": "Ajmer view.jpg",
@@ -19,5 +19,603 @@
       "artist": "Bichitr",
       "attribution": "Wikimedia Commons · Photo: Bichitr · Public domain"
     }
+  },
+  "by_place_id": {
+    "pushkar-attraction-brahma-temple-w438293492": {
+      "filename": "Brahma Temple, Pushkar, RJ.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Brahma_Temple%2C_Pushkar%2C_RJ.jpg/960px-Brahma_Temple%2C_Pushkar%2C_RJ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Brahma_Temple,_Pushkar,_RJ.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Adityavijayavargia",
+      "attribution": "Wikimedia Commons · Photo: Adityavijayavargia · CC BY-SA 4.0"
+    },
+    "pushkar-attraction-old-rangji-temple-w436899014": {
+      "filename": "Old Rangji temple, built in 1823 in Pushkar 07.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Old_Rangji_temple%2C_built_in_1823_in_Pushkar_07.jpg/960px-Old_Rangji_temple%2C_built_in_1823_in_Pushkar_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Old_Rangji_temple,_built_in_1823_in_Pushkar_07.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Pinakpani",
+      "attribution": "Wikimedia Commons · Photo: Pinakpani · CC BY 4.0"
+    },
+    "pushkar-attraction-savitri-temple-w437529661": {
+      "filename": "20191215 Świątynia Savitri w Puszkarze 1016 8669 DxO.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/20191215_%C5%9Awi%C4%85tynia_Savitri_w_Puszkarze_1016_8669_DxO.jpg/960px-20191215_%C5%9Awi%C4%85tynia_Savitri_w_Puszkarze_1016_8669_DxO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:20191215_%C5%9Awi%C4%85tynia_Savitri_w_Puszkarze_1016_8669_DxO.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jakub Hałun",
+      "attribution": "Wikimedia Commons · Photo: Jakub Hałun · CC BY-SA 4.0"
+    },
+    "pushkar-attraction-savitri-temple-w462253969": {
+      "filename": "20191215 Świątynia Savitri w Puszkarze 1016 8669 DxO.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/20191215_%C5%9Awi%C4%85tynia_Savitri_w_Puszkarze_1016_8669_DxO.jpg/960px-20191215_%C5%9Awi%C4%85tynia_Savitri_w_Puszkarze_1016_8669_DxO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:20191215_%C5%9Awi%C4%85tynia_Savitri_w_Puszkarze_1016_8669_DxO.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jakub Hałun",
+      "attribution": "Wikimedia Commons · Photo: Jakub Hałun · CC BY-SA 4.0"
+    },
+    "pushkar-attraction-varaha-temple-w540644837": {
+      "filename": "Pushkar, India, Pushkar Lake Ghats 2.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Pushkar%2C_India%2C_Pushkar_Lake_Ghats_2.jpg/960px-Pushkar%2C_India%2C_Pushkar_Lake_Ghats_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Pushkar,_India,_Pushkar_Lake_Ghats_2.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Vyacheslav Argenberg",
+      "attribution": "Wikimedia Commons · Photo: Vyacheslav Argenberg · CC BY 4.0"
+    },
+    "pushkar-stay-brahma-horizon-n6742123517": {
+      "filename": "Brahma Temple, Pushkar, RJ.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Brahma_Temple%2C_Pushkar%2C_RJ.jpg/960px-Brahma_Temple%2C_Pushkar%2C_RJ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Brahma_Temple,_Pushkar,_RJ.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Adityavijayavargia",
+      "attribution": "Wikimedia Commons · Photo: Adityavijayavargia · CC BY-SA 4.0"
+    },
+    "pushkar-stay-pushkar-lake-palace-n4285895090": {
+      "filename": "Evening lights by the Pushkar Lake, Pushkar.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Evening_lights_by_the_Pushkar_Lake%2C_Pushkar.jpg/960px-Evening_lights_by_the_Pushkar_Lake%2C_Pushkar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Evening_lights_by_the_Pushkar_Lake,_Pushkar.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Felipe Skroski from Wellington, New Zealand",
+      "attribution": "Wikimedia Commons · Photo: Felipe Skroski from Wellington, New Zealand · CC BY 2.0"
+    },
+    "pushkar-tip-ghat-etiquette": {
+      "filename": "20191214 Ghats in Pushkar 1713 8593.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/20191214_Ghats_in_Pushkar_1713_8593.jpg/960px-20191214_Ghats_in_Pushkar_1713_8593.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:20191214_Ghats_in_Pushkar_1713_8593.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jakub Hałun",
+      "attribution": "Wikimedia Commons · Photo: Jakub Hałun · CC BY-SA 4.0"
+    },
+    "pushkar-tip-savitri-sunrise": {
+      "filename": "20191215 Świątynia Savitri w Puszkarze 1016 8669 DxO.jpg",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/20191215_%C5%9Awi%C4%85tynia_Savitri_w_Puszkarze_1016_8669_DxO.jpg/960px-20191215_%C5%9Awi%C4%85tynia_Savitri_w_Puszkarze_1016_8669_DxO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "description_url": "https://commons.wikimedia.org/wiki/File:20191215_%C5%9Awi%C4%85tynia_Savitri_w_Puszkarze_1016_8669_DxO.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jakub Hałun",
+      "attribution": "Wikimedia Commons · Photo: Jakub Hałun · CC BY-SA 4.0"
+    }
+  },
+  "by_subcategory": {
+    "temple_spiritual": [
+      {
+        "filename": "Brahma Temple, Pushkar, RJ.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Brahma_Temple%2C_Pushkar%2C_RJ.jpg/960px-Brahma_Temple%2C_Pushkar%2C_RJ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Brahma_Temple,_Pushkar,_RJ.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Adityavijayavargia",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Adityavijayavargia · CC BY-SA 4.0"
+      },
+      {
+        "filename": "20191215 Świątynia Savitri w Puszkarze 1016 8669 DxO.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/20191215_%C5%9Awi%C4%85tynia_Savitri_w_Puszkarze_1016_8669_DxO.jpg/960px-20191215_%C5%9Awi%C4%85tynia_Savitri_w_Puszkarze_1016_8669_DxO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191215_%C5%9Awi%C4%85tynia_Savitri_w_Puszkarze_1016_8669_DxO.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "20191214 Hanuman Shri rama Vaikunth Nath Swami Temple in Pushkar 1606 8527 DxO.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/20191214_Hanuman_Shri_rama_Vaikunth_Nath_Swami_Temple_in_Pushkar_1606_8527_DxO.jpg/960px-20191214_Hanuman_Shri_rama_Vaikunth_Nath_Swami_Temple_in_Pushkar_1606_8527_DxO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191214_Hanuman_Shri_rama_Vaikunth_Nath_Swami_Temple_in_Pushkar_1606_8527_DxO.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      }
+    ],
+    "bazaar_shopping": [
+      {
+        "filename": "Bazaar in the evening, Pushkar Fair 2019 (49147091372).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Bazaar_in_the_evening%2C_Pushkar_Fair_2019_%2849147091372%29.jpg/960px-Bazaar_in_the_evening%2C_Pushkar_Fair_2019_%2849147091372%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Bazaar_in_the_evening,_Pushkar_Fair_2019_(49147091372).jpg",
+        "license": "CC BY 2.0",
+        "artist": "Ninara",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Ninara · CC BY 2.0"
+      },
+      {
+        "filename": "Pushkar Camel Fair (49147147747).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Pushkar_Camel_Fair_%2849147147747%29.jpg/960px-Pushkar_Camel_Fair_%2849147147747%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Pushkar_Camel_Fair_(49147147747).jpg",
+        "license": "CC BY 2.0",
+        "artist": "Ninara",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Ninara · CC BY 2.0"
+      },
+      {
+        "filename": "Pushkar Camel Fair (49153853733).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Pushkar_Camel_Fair_%2849153853733%29.jpg/960px-Pushkar_Camel_Fair_%2849153853733%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Pushkar_Camel_Fair_(49153853733).jpg",
+        "license": "CC BY 2.0",
+        "artist": "Ninara",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Ninara · CC BY 2.0"
+      }
+    ],
+    "landmark": [
+      {
+        "filename": "Evening lights by the Pushkar Lake, Pushkar.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Evening_lights_by_the_Pushkar_Lake%2C_Pushkar.jpg/960px-Evening_lights_by_the_Pushkar_Lake%2C_Pushkar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Evening_lights_by_the_Pushkar_Lake,_Pushkar.jpg",
+        "license": "CC BY 2.0",
+        "artist": "Felipe Skroski from Wellington, New Zealand",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Felipe Skroski from Wellington, New Zealand · CC BY 2.0"
+      },
+      {
+        "filename": "20191214 Ghats in Pushkar 1713 8593.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/20191214_Ghats_in_Pushkar_1713_8593.jpg/960px-20191214_Ghats_in_Pushkar_1713_8593.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191214_Ghats_in_Pushkar_1713_8593.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "20191214 Zachód słońca nad jeziorem Puszkar 1721 8613.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg/960px-20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Pushkar, India, Pushkar Lake Ghats 2.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Pushkar%2C_India%2C_Pushkar_Lake_Ghats_2.jpg/960px-Pushkar%2C_India%2C_Pushkar_Lake_Ghats_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Pushkar,_India,_Pushkar_Lake_Ghats_2.jpg",
+        "license": "CC BY 4.0",
+        "artist": "Vyacheslav Argenberg",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Vyacheslav Argenberg · CC BY 4.0"
+      }
+    ],
+    "heritage_site": [
+      {
+        "filename": "20191214 Ghats in Pushkar 1713 8593.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/20191214_Ghats_in_Pushkar_1713_8593.jpg/960px-20191214_Ghats_in_Pushkar_1713_8593.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191214_Ghats_in_Pushkar_1713_8593.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Pushkar, India, Pushkar Lake Ghats 2.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Pushkar%2C_India%2C_Pushkar_Lake_Ghats_2.jpg/960px-Pushkar%2C_India%2C_Pushkar_Lake_Ghats_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Pushkar,_India,_Pushkar_Lake_Ghats_2.jpg",
+        "license": "CC BY 4.0",
+        "artist": "Vyacheslav Argenberg",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Vyacheslav Argenberg · CC BY 4.0"
+      }
+    ],
+    "park_garden": [
+      {
+        "filename": "20191214 Zachód słońca nad jeziorem Puszkar 1721 8613.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg/960px-20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "20191215 Kanał zasilający jezioro Puszkar 0926 8634.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/20191215_Kana%C5%82_zasilaj%C4%85cy_jezioro_Puszkar_0926_8634.jpg/960px-20191215_Kana%C5%82_zasilaj%C4%85cy_jezioro_Puszkar_0926_8634.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191215_Kana%C5%82_zasilaj%C4%85cy_jezioro_Puszkar_0926_8634.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      }
+    ],
+    "viewpoint": [
+      {
+        "filename": "20191215 Widok na Puszkar ze Świątyni Savitri 1047 8676 DxO.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/20191215_Widok_na_Puszkar_ze_%C5%9Awi%C4%85tyni_Savitri_1047_8676_DxO.jpg/960px-20191215_Widok_na_Puszkar_ze_%C5%9Awi%C4%85tyni_Savitri_1047_8676_DxO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191215_Widok_na_Puszkar_ze_%C5%9Awi%C4%85tyni_Savitri_1047_8676_DxO.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Evening lights by the Pushkar Lake, Pushkar.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Evening_lights_by_the_Pushkar_Lake%2C_Pushkar.jpg/960px-Evening_lights_by_the_Pushkar_Lake%2C_Pushkar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Evening_lights_by_the_Pushkar_Lake,_Pushkar.jpg",
+        "license": "CC BY 2.0",
+        "artist": "Felipe Skroski from Wellington, New Zealand",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Felipe Skroski from Wellington, New Zealand · CC BY 2.0"
+      }
+    ],
+    "heritage_haveli": [
+      {
+        "filename": "Courtyard of the Ranthambhore Heritage Haveli Hotel (54364280395).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Courtyard_of_the_Ranthambhore_Heritage_Haveli_Hotel_%2854364280395%29.jpg/960px-Courtyard_of_the_Ranthambhore_Heritage_Haveli_Hotel_%2854364280395%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Courtyard_of_the_Ranthambhore_Heritage_Haveli_Hotel_(54364280395).jpg",
+        "license": "CC0",
+        "artist": "Mustang Joe",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Mustang Joe · CC0"
+      },
+      {
+        "filename": "Evening lights by the Pushkar Lake, Pushkar.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Evening_lights_by_the_Pushkar_Lake%2C_Pushkar.jpg/960px-Evening_lights_by_the_Pushkar_Lake%2C_Pushkar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Evening_lights_by_the_Pushkar_Lake,_Pushkar.jpg",
+        "license": "CC BY 2.0",
+        "artist": "Felipe Skroski from Wellington, New Zealand",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Felipe Skroski from Wellington, New Zealand · CC BY 2.0"
+      }
+    ],
+    "luxury_hotel": [
+      {
+        "filename": "Courtyard of the Ranthambhore Heritage Haveli Hotel (54364280395).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Courtyard_of_the_Ranthambhore_Heritage_Haveli_Hotel_%2854364280395%29.jpg/960px-Courtyard_of_the_Ranthambhore_Heritage_Haveli_Hotel_%2854364280395%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Courtyard_of_the_Ranthambhore_Heritage_Haveli_Hotel_(54364280395).jpg",
+        "license": "CC0",
+        "artist": "Mustang Joe",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Mustang Joe · CC0"
+      },
+      {
+        "filename": "Hotel room at GRT Temple Bay Resorts, Mahabalipuram.jpeg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Hotel_room_at_GRT_Temple_Bay_Resorts%2C_Mahabalipuram.jpeg/960px-Hotel_room_at_GRT_Temple_Bay_Resorts%2C_Mahabalipuram.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hotel_room_at_GRT_Temple_Bay_Resorts,_Mahabalipuram.jpeg",
+        "license": "CC BY-SA 3.0",
+        "artist": "tshrinivasan",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: tshrinivasan · CC BY-SA 3.0"
+      }
+    ],
+    "mid_hotel": [
+      {
+        "filename": "Hotel room at GRT Temple Bay Resorts, Mahabalipuram.jpeg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Hotel_room_at_GRT_Temple_Bay_Resorts%2C_Mahabalipuram.jpeg/960px-Hotel_room_at_GRT_Temple_Bay_Resorts%2C_Mahabalipuram.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hotel_room_at_GRT_Temple_Bay_Resorts,_Mahabalipuram.jpeg",
+        "license": "CC BY-SA 3.0",
+        "artist": "tshrinivasan",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: tshrinivasan · CC BY-SA 3.0"
+      },
+      {
+        "filename": "20191214 Ghats in Pushkar 1713 8593.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/20191214_Ghats_in_Pushkar_1713_8593.jpg/960px-20191214_Ghats_in_Pushkar_1713_8593.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191214_Ghats_in_Pushkar_1713_8593.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      }
+    ],
+    "budget_hotel": [
+      {
+        "filename": "20191214 Zachód słońca nad jeziorem Puszkar 1721 8613.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg/960px-20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Hotel room at GRT Temple Bay Resorts, Mahabalipuram.jpeg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Hotel_room_at_GRT_Temple_Bay_Resorts%2C_Mahabalipuram.jpeg/960px-Hotel_room_at_GRT_Temple_Bay_Resorts%2C_Mahabalipuram.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hotel_room_at_GRT_Temple_Bay_Resorts,_Mahabalipuram.jpeg",
+        "license": "CC BY-SA 3.0",
+        "artist": "tshrinivasan",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: tshrinivasan · CC BY-SA 3.0"
+      }
+    ],
+    "guesthouse": [
+      {
+        "filename": "Evening lights by the Pushkar Lake, Pushkar.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Evening_lights_by_the_Pushkar_Lake%2C_Pushkar.jpg/960px-Evening_lights_by_the_Pushkar_Lake%2C_Pushkar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Evening_lights_by_the_Pushkar_Lake,_Pushkar.jpg",
+        "license": "CC BY 2.0",
+        "artist": "Felipe Skroski from Wellington, New Zealand",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Felipe Skroski from Wellington, New Zealand · CC BY 2.0"
+      },
+      {
+        "filename": "20191214 Ghats in Pushkar 1713 8593.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/20191214_Ghats_in_Pushkar_1713_8593.jpg/960px-20191214_Ghats_in_Pushkar_1713_8593.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191214_Ghats_in_Pushkar_1713_8593.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      }
+    ],
+    "hostel": [
+      {
+        "filename": "Zostel Delhi.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Zostel_Delhi.jpg/960px-Zostel_Delhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Zostel_Delhi.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "Vanbasten 23",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Vanbasten 23 · CC BY-SA 3.0"
+      },
+      {
+        "filename": "Hostel Room Inside at UAiU.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Hostel_Room_Inside_at_UAiU.jpg/960px-Hostel_Room_Inside_at_UAiU.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hostel_Room_Inside_at_UAiU.jpg",
+        "license": "CC0",
+        "artist": "ManoBV16",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: ManoBV16 · CC0"
+      },
+      {
+        "filename": "20191214 Zachód słońca nad jeziorem Puszkar 1721 8613.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg/960px-20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      }
+    ],
+    "tip": [
+      {
+        "filename": "Evening lights by the Pushkar Lake, Pushkar.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Evening_lights_by_the_Pushkar_Lake%2C_Pushkar.jpg/960px-Evening_lights_by_the_Pushkar_Lake%2C_Pushkar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Evening_lights_by_the_Pushkar_Lake,_Pushkar.jpg",
+        "license": "CC BY 2.0",
+        "artist": "Felipe Skroski from Wellington, New Zealand",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Felipe Skroski from Wellington, New Zealand · CC BY 2.0"
+      },
+      {
+        "filename": "Brahma Temple, Pushkar, RJ.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Brahma_Temple%2C_Pushkar%2C_RJ.jpg/960px-Brahma_Temple%2C_Pushkar%2C_RJ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Brahma_Temple,_Pushkar,_RJ.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Adityavijayavargia",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Adityavijayavargia · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Bazaar in the evening, Pushkar Fair 2019 (49147091372).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Bazaar_in_the_evening%2C_Pushkar_Fair_2019_%2849147091372%29.jpg/960px-Bazaar_in_the_evening%2C_Pushkar_Fair_2019_%2849147091372%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Bazaar_in_the_evening,_Pushkar_Fair_2019_(49147091372).jpg",
+        "license": "CC BY 2.0",
+        "artist": "Ninara",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Ninara · CC BY 2.0"
+      }
+    ],
+    "fine_dining": [
+      {
+        "filename": "\"Delectable Dal Baati Churma\".jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/%22Delectable_Dal_Baati_Churma%22.jpg/960px-%22Delectable_Dal_Baati_Churma%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:%22Delectable_Dal_Baati_Churma%22.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Mahi Tatavarty",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Mahi Tatavarty · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Rajasthani Thali (26444240868).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Rajasthani_Thali_%2826444240868%29.jpg/960px-Rajasthani_Thali_%2826444240868%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_(26444240868).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Ashwin Kumar from Bangalore, India",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Ashwin Kumar from Bangalore, India · CC BY-SA 2.0"
+      },
+      {
+        "filename": "Rajasthani Thali at Rajdhani.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Rajasthani_Thali_at_Rajdhani.jpg/960px-Rajasthani_Thali_at_Rajdhani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_at_Rajdhani.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Manasi nafde",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Manasi nafde · CC BY-SA 4.0"
+      }
+    ],
+    "casual_dining": [
+      {
+        "filename": "Rajasthani Thali at Rajdhani.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Rajasthani_Thali_at_Rajdhani.jpg/960px-Rajasthani_Thali_at_Rajdhani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_at_Rajdhani.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Manasi nafde",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Manasi nafde · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Rajasthani Thali from The Rajdhani Restaurant.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg/960px-Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Dharmadhyaksha",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Dharmadhyaksha · CC BY-SA 4.0"
+      },
+      {
+        "filename": "\"Delectable Dal Baati Churma\".jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/%22Delectable_Dal_Baati_Churma%22.jpg/960px-%22Delectable_Dal_Baati_Churma%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:%22Delectable_Dal_Baati_Churma%22.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Mahi Tatavarty",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Mahi Tatavarty · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Rajasthani Thali (26444240868).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Rajasthani_Thali_%2826444240868%29.jpg/960px-Rajasthani_Thali_%2826444240868%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_(26444240868).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Ashwin Kumar from Bangalore, India",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Ashwin Kumar from Bangalore, India · CC BY-SA 2.0"
+      }
+    ],
+    "street_food": [
+      {
+        "filename": "Jodhpuri Kanda(Pyaaz) Kachori with tamarind chutney.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Jodhpuri_Kanda%28Pyaaz%29_Kachori_with_tamarind_chutney.jpg/960px-Jodhpuri_Kanda%28Pyaaz%29_Kachori_with_tamarind_chutney.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Jodhpuri_Kanda(Pyaaz)_Kachori_with_tamarind_chutney.jpg",
+        "license": "CC0",
+        "artist": "PabIoChocobar",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: PabIoChocobar · CC0"
+      },
+      {
+        "filename": "Mirchi Bada Mirchi bajji.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Mirchi_Bada_Mirchi_bajji.jpg/960px-Mirchi_Bada_Mirchi_bajji.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Mirchi_Bada_Mirchi_bajji.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Sirwon Creations",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Sirwon Creations · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Mirchi Bada from Jodhpur 1.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Mirchi_Bada_from_Jodhpur_1.jpg/960px-Mirchi_Bada_from_Jodhpur_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Mirchi_Bada_from_Jodhpur_1.jpg",
+        "license": "CC0",
+        "artist": "Pyaaz Kachori",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Pyaaz Kachori · CC0"
+      },
+      {
+        "filename": "Rajasthani Pyaz ki Kachori.JPG",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Rajasthani_Pyaz_ki_Kachori.JPG/960px-Rajasthani_Pyaz_ki_Kachori.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Pyaz_ki_Kachori.JPG",
+        "license": "CC BY-SA 4.0",
+        "artist": "Mdsmds0",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Mdsmds0 · CC BY-SA 4.0"
+      }
+    ],
+    "sweets_snacks": [
+      {
+        "filename": "Ghevar Rabri.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Ghevar_Rabri.jpg/960px-Ghevar_Rabri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Ghevar_Rabri.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Sumit Surai",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Sumit Surai · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Ghevar with Malai Topping.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Ghevar_with_Malai_Topping.jpg/960px-Ghevar_with_Malai_Topping.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Ghevar_with_Malai_Topping.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Pradeep717",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Pradeep717 · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Lassi(sweet).JPG",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Lassi%28sweet%29.JPG/960px-Lassi%28sweet%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Lassi(sweet).JPG",
+        "license": "CC BY-SA 4.0",
+        "artist": "Hartej.hundal",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Hartej.hundal · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Indian sweets gulab jamun, jalebi, and moong dal halwa on a patterned dessert plate at a banquet in India.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Indian_sweets_gulab_jamun%2C_jalebi%2C_and_moong_dal_halwa_on_a_patterned_dessert_plate_at_a_banquet_in_India.jpg/960px-Indian_sweets_gulab_jamun%2C_jalebi%2C_and_moong_dal_halwa_on_a_patterned_dessert_plate_at_a_banquet_in_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Indian_sweets_gulab_jamun,_jalebi,_and_moong_dal_halwa_on_a_patterned_dessert_plate_at_a_banquet_in_India.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Dev Jadiya",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Dev Jadiya · CC BY-SA 4.0"
+      }
+    ],
+    "cafe": [
+      {
+        "filename": "Masala Chai.JPG",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Masala_Chai.JPG/960px-Masala_Chai.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Masala_Chai.JPG",
+        "license": "Public domain",
+        "artist": "Miansari66",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Miansari66 · Public domain"
+      },
+      {
+        "filename": "Masala Tea and South Indian Filter Coffee.jpg",
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Masala_Tea_and_South_Indian_Filter_Coffee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Masala_Tea_and_South_Indian_Filter_Coffee.jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Alpha from Melbourne, Australia",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Alpha from Melbourne, Australia · CC BY-SA 2.0"
+      },
+      {
+        "filename": "Lassi (Sweet).JPG",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Lassi_%28Sweet%29.JPG/960px-Lassi_%28Sweet%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Lassi_(Sweet).JPG",
+        "license": "CC BY-SA 4.0",
+        "artist": "Nivasdurai",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Nivasdurai · CC BY-SA 4.0"
+      }
+    ],
+    "attraction": [
+      {
+        "filename": "Evening lights by the Pushkar Lake, Pushkar.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Evening_lights_by_the_Pushkar_Lake%2C_Pushkar.jpg/960px-Evening_lights_by_the_Pushkar_Lake%2C_Pushkar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Evening_lights_by_the_Pushkar_Lake,_Pushkar.jpg",
+        "license": "CC BY 2.0",
+        "artist": "Felipe Skroski from Wellington, New Zealand",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Felipe Skroski from Wellington, New Zealand · CC BY 2.0"
+      },
+      {
+        "filename": "20191214 Ghats in Pushkar 1713 8593.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/20191214_Ghats_in_Pushkar_1713_8593.jpg/960px-20191214_Ghats_in_Pushkar_1713_8593.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191214_Ghats_in_Pushkar_1713_8593.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "20191214 Zachód słońca nad jeziorem Puszkar 1721 8613.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg/960px-20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Pushkar, India, Pushkar Lake Ghats 2.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Pushkar%2C_India%2C_Pushkar_Lake_Ghats_2.jpg/960px-Pushkar%2C_India%2C_Pushkar_Lake_Ghats_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Pushkar,_India,_Pushkar_Lake_Ghats_2.jpg",
+        "license": "CC BY 4.0",
+        "artist": "Vyacheslav Argenberg",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Vyacheslav Argenberg · CC BY 4.0"
+      }
+    ],
+    "stay": [
+      {
+        "filename": "Hotel room at GRT Temple Bay Resorts, Mahabalipuram.jpeg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Hotel_room_at_GRT_Temple_Bay_Resorts%2C_Mahabalipuram.jpeg/960px-Hotel_room_at_GRT_Temple_Bay_Resorts%2C_Mahabalipuram.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hotel_room_at_GRT_Temple_Bay_Resorts,_Mahabalipuram.jpeg",
+        "license": "CC BY-SA 3.0",
+        "artist": "tshrinivasan",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: tshrinivasan · CC BY-SA 3.0"
+      },
+      {
+        "filename": "20191214 Ghats in Pushkar 1713 8593.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/20191214_Ghats_in_Pushkar_1713_8593.jpg/960px-20191214_Ghats_in_Pushkar_1713_8593.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20191214_Ghats_in_Pushkar_1713_8593.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jakub Hałun",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Jakub Hałun · CC BY-SA 4.0"
+      }
+    ],
+    "food": [
+      {
+        "filename": "Rajasthani Thali at Rajdhani.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Rajasthani_Thali_at_Rajdhani.jpg/960px-Rajasthani_Thali_at_Rajdhani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_at_Rajdhani.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Manasi nafde",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Manasi nafde · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Rajasthani Thali from The Rajdhani Restaurant.jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg/960px-Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Dharmadhyaksha",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Dharmadhyaksha · CC BY-SA 4.0"
+      },
+      {
+        "filename": "\"Delectable Dal Baati Churma\".jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/%22Delectable_Dal_Baati_Churma%22.jpg/960px-%22Delectable_Dal_Baati_Churma%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:%22Delectable_Dal_Baati_Churma%22.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Mahi Tatavarty",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Mahi Tatavarty · CC BY-SA 4.0"
+      },
+      {
+        "filename": "Rajasthani Thali (26444240868).jpg",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Rajasthani_Thali_%2826444240868%29.jpg/960px-Rajasthani_Thali_%2826444240868%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_(26444240868).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Ashwin Kumar from Bangalore, India",
+        "attribution": "Wikimedia Commons (Pushkar Reference) · Photo: Ashwin Kumar from Bangalore, India · CC BY-SA 2.0"
+      }
+    ]
   }
 }

@@ -993,7 +993,16 @@ def _merge_duplicate_metadata(winner: Place, donor: Place) -> Place:
 def _load_media_map(
     city_cfg: CityConfig, repo_root: Path | None = None
 ) -> dict[str, dict[str, str]]:
-    """Load optional city Wikimedia Commons attribution snapshot if present."""
+    """Load optional city Wikimedia Commons attribution snapshot keyed by wikidata_id."""
+    bundle = _load_media_bundle(city_cfg, repo_root=repo_root)
+    by_qid = bundle.get("by_wikidata_id", {})
+    return by_qid if isinstance(by_qid, dict) else {}
+
+
+def _load_media_bundle(
+    city_cfg: CityConfig, repo_root: Path | None = None
+) -> dict:
+    """Load full city Wikimedia Commons media manifest (by_wikidata_id, by_place_id, by_subcategory)."""
     if not getattr(city_cfg, "curated_media_json", ""):
         return {}
     path = city_cfg.resolve_path(city_cfg.curated_media_json, repo_root=repo_root)
@@ -1001,8 +1010,7 @@ def _load_media_map(
         return {}
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
-        by_qid = payload.get("by_wikidata_id", {})
-        return by_qid if isinstance(by_qid, dict) else {}
+        return payload if isinstance(payload, dict) else {}
     except Exception:
         return {}
 
@@ -1088,6 +1096,9 @@ def clean_overpass_payload(
 ) -> list[Place]:
     """Transform raw Overpass JSON elements into deduplicated, validated Place records."""
     media_by_qid = _load_media_map(city_cfg, repo_root=repo_root)
+    media_bundle = _load_media_bundle(city_cfg, repo_root=repo_root)
+    by_place = media_bundle.get("by_place_id", {})
+    by_subcat = media_bundle.get("by_subcategory", {})
     landmarks_overlay = _load_landmarks_overlay(city_cfg, repo_root=repo_root)
     candidates: list[tuple[Place, int, set[str]]] = []
     for element in payload.get("elements", []):
@@ -1099,8 +1110,17 @@ def clean_overpass_payload(
         if enriched is None:
             continue
         place = enriched
-        if place.wikidata_id and not place.wikimedia_commons:
-            media = media_by_qid.get(place.wikidata_id)
+        if not place.wikimedia_commons:
+            media = None
+            if isinstance(by_place, dict):
+                media = by_place.get(place.place_id)
+            if not media and place.wikidata_id:
+                media = media_by_qid.get(place.wikidata_id)
+            if not media and isinstance(by_subcat, dict):
+                pool = by_subcat.get(place.subcategory) or by_subcat.get(place.category.value)
+                if isinstance(pool, list) and pool:
+                    idx = sum((i + 1) * ord(ch) for i, ch in enumerate(place.place_id)) % len(pool)
+                    media = pool[idx]
             if isinstance(media, dict) and media.get("thumb_url"):
                 place = place.model_copy(
                     update={

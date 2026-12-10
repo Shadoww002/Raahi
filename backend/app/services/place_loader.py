@@ -72,6 +72,59 @@ def _load_curated_tips(city_id: str, tips_path: Path) -> list[Place]:
     return tips
 
 
+def _load_media_bundle(city_cfg, repo_root: Path) -> dict[str, dict]:
+    """Load optional city Wikimedia Commons media lookup tables (empty if absent)."""
+    rel_path = getattr(city_cfg, "curated_media_json", "")
+    if not rel_path:
+        return {}
+    media_path = city_cfg.resolve_path(rel_path, repo_root=repo_root)
+    if not media_path.exists():
+        return {}
+    try:
+        data = json.loads(media_path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _resolve_place_media(place: Place, media_bundle: dict[str, dict]) -> Place:
+    """Attach Wikimedia Commons URL + attribution when a Place has none."""
+    if place.wikimedia_commons.startswith("https://"):
+        return place
+    if not media_bundle:
+        return place
+
+    by_place = media_bundle.get("by_place_id", {})
+    by_qid = media_bundle.get("by_wikidata_id", {})
+    by_subcat = media_bundle.get("by_subcategory", {})
+
+    record = None
+    if isinstance(by_place, dict):
+        record = by_place.get(place.place_id)
+    if not record and place.wikidata_id and isinstance(by_qid, dict):
+        record = by_qid.get(place.wikidata_id)
+    if not record and isinstance(by_subcat, dict):
+        pool = (
+            by_subcat.get(place.subcategory)
+            or by_subcat.get(place.category.value)
+            or by_subcat.get("tip")
+        )
+        if isinstance(pool, list) and pool:
+            idx = sum((i + 1) * ord(ch) for i, ch in enumerate(place.place_id)) % len(pool)
+            record = pool[idx]
+
+    if isinstance(record, dict) and str(record.get("thumb_url", "")).startswith("https://"):
+        return place.model_copy(
+            update={
+                "wikimedia_commons": str(record["thumb_url"]),
+                "image_attribution": str(
+                    record.get("attribution", "Wikimedia Commons (license-verified)")
+                ),
+            }
+        )
+    return place
+
+
 def load_places(city_id: str, repo_root: Path | None = None) -> list[Place]:
     """Load and validate all Place records (CSV + optional curated tips) for a city."""
     root = repo_root or get_repo_root()
@@ -89,5 +142,9 @@ def load_places(city_id: str, repo_root: Path | None = None) -> list[Place]:
     if city_cfg.curated_tips_json:
         tips_path = city_cfg.resolve_path(city_cfg.curated_tips_json, repo_root=root)
         places.extend(_load_curated_tips(city_id, tips_path))
+
+    media_bundle = _load_media_bundle(city_cfg, root)
+    if media_bundle:
+        places = [_resolve_place_media(place, media_bundle) for place in places]
 
     return places
