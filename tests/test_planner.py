@@ -438,6 +438,7 @@ def test_plans_api_generate_fetch_and_swap(tmp_path: Path) -> None:
     db_file = tmp_path / "m3_plans.db"
     settings = Settings(database_url=f"sqlite:///{db_file.as_posix()}", llm_api_key="")
     with TestClient(create_app(settings=settings)) as client:
+        assert client.post("/api/auth/guest", json={}).status_code == 200
         prof_res = client.post(
             "/api/profiles",
             json=TWENTY_PROFILES[0][1].model_dump(mode="json"),

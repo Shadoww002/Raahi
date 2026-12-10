@@ -96,18 +96,17 @@ describe("Raahi Post-M9 UX Enhancements", () => {
     vi.restoreAllMocks();
   });
 
-  it("hides trip tabs before sign-in and enables navigation, footer & city picker after sign-in", async () => {
+  it("provides open value-first navigation, mobile tabs, footer & city picker without login gate", async () => {
     const { rerender } = render(
       <AppShell>
         <div>Body Content</div>
       </AppShell>
     );
 
-    expect(screen.queryByRole("navigation", { name: /Primary navigation/i })).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole("navigation", { name: /Mobile bottom navigation/i })
-    ).not.toBeInTheDocument();
-    expect(screen.getByText(/Start on Home first to plan your trip/i)).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: /Primary navigation/i })).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: /Mobile bottom navigation/i })).toBeInTheDocument();
+    expect(screen.getByText("Body Content")).toBeInTheDocument();
+    expect(screen.getByText(/Guest Mode/i)).toBeInTheDocument();
 
     setStoredTravelerSession("Sanjay", "sanjay@example.com");
     rerender(
@@ -117,7 +116,7 @@ describe("Raahi Post-M9 UX Enhancements", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByRole("navigation", { name: /Mobile bottom navigation/i })).toBeInTheDocument();
+      expect(screen.getByText("Sanjay")).toBeInTheDocument();
     });
 
     const logoImg = screen.getByRole("img", { name: /Raahi logo/i });
@@ -160,7 +159,6 @@ describe("Raahi Post-M9 UX Enhancements", () => {
     );
 
     render(<OnboardingFlow />);
-    fireEvent.click(screen.getByRole("button", { name: /Continue as Guest/i }));
     expect(screen.getByRole("navigation", { name: /Onboarding progress/i })).toBeInTheDocument();
     expect(
       screen.getByText(/4 days family trip with kids and grandparents, wheelchair accessible temples, pure veg/i)

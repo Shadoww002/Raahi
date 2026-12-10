@@ -262,6 +262,7 @@ def test_recommendations_api_all_four_categories_and_saved_profile(tmp_path: Pat
     db_file = tmp_path / "m2_api.db"
     settings = Settings(database_url=f"sqlite:///{db_file.as_posix()}", llm_api_key="")
     with TestClient(create_app(settings=settings)) as client:
+        assert client.post("/api/auth/guest", json={}).status_code == 200
         # Save a solo hostel profile
         save_res = client.post(
             "/api/profiles",

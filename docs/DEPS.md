@@ -11,7 +11,9 @@
 | `httpx` | `>=0.27,<1.0` | M0 | HTTP client for Overpass seeding, optional LLM API requests, and FastAPI `TestClient`. |
 | `fastapi` | `>=0.115,<1.0` | M1 | Typed REST API framework with automatic OpenAPI docs and Pydantic integration. |
 | `uvicorn` | `>=0.32,<1.0` | M1 | ASGI server for running FastAPI locally in development and tests. |
-| `sqlalchemy` | `>=2.0,<3.0` | M1 | SQLite ORM and session management for persisting traveler profiles and synced place records. |
+| `sqlalchemy` | `>=2.0,<3.0` | M1 | SQLite/PostgreSQL ORM and session management for persisting traveler profiles and synced place records. |
+| `cryptography` | `>=42.0,<47.0` | Phase A | Local RSA-SHA256 verification of Google ID token JWKS certificates without blocking external `tokeninfo` roundtrips. |
+| `psycopg[binary]` | `>=3.2,<4.0` *(Python `<3.14`)* | Phase A | PostgreSQL driver for persistent production databases on Render / Neon / Supabase (`requirements-dev.txt` splits out `pytest` from production). |
 
 ## Frontend (Node.js / Next.js)
 

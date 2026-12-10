@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 
 import { BudgetDonutChart } from "@/components/budget/BudgetDonutChart";
+import { TripWorkspaceBar } from "@/components/trip/TripWorkspaceBar";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import {
@@ -42,7 +43,19 @@ import {
   rankTransportOptions,
   recordExpense,
 } from "@/lib/api";
-import { getCityLabel, useActiveCityId, useCityCatalog } from "@/lib/city";
+import {
+  PLAN_STORAGE_KEY,
+  getCityLabel,
+  useActiveCityId,
+  useCityCatalog,
+} from "@/lib/city";
+import {
+  flushOfflineExpenseQueue,
+  getOfflineTripBundle,
+  getQueuedOfflineExpenses,
+  queueOfflineExpense,
+  type QueuedOfflineExpense,
+} from "@/lib/tripContext";
 import type {
   BudgetCategory,
   BudgetStatus,
@@ -139,6 +152,12 @@ export function BudgetView({
   const [isSubmitting, setIsSubmitting] = React.useState<boolean>(false);
   const [deletingId, setDeletingId] = React.useState<string | null>(null);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
+  const [queuedOffline, setQueuedOffline] = React.useState<QueuedOfflineExpense[]>([]);
+  const [syncNotice, setSyncNotice] = React.useState<string>("");
+
+  const refreshQueued = React.useCallback((pid?: string) => {
+    setQueuedOffline(getQueuedOfflineExpenses(pid));
+  }, []);
 
   const reloadSummary = React.useCallback(
     async (
@@ -214,9 +233,21 @@ export function BudgetView({
             ? Math.min(resolvedPlan.days.length, Math.max(1, initialExpenseDraft.dayNumber))
             : resolvedPlan.days[0]?.day_number ?? prev
         );
+        refreshQueued(resolvedPlan.plan_id);
         await reloadSummary(resolvedPlan.plan_id, 0.1, "", "");
       } catch (err) {
-        if (active) {
+        if (!active) return;
+        const fallbackPlanId =
+          initialPlanId ||
+          (typeof window !== "undefined" ? window.localStorage.getItem(PLAN_STORAGE_KEY) : null);
+        const offline = fallbackPlanId ? getOfflineTripBundle(fallbackPlanId) : null;
+        if (offline?.plan && offline?.budget) {
+          setPlan(offline.plan);
+          setBudget(offline.budget);
+          refreshQueued(offline.plan.plan_id);
+          setSyncNotice("Showing offline saved budget summary. New expenses will queue cleanly until back online.");
+          setErrorMsg(null);
+        } else {
           setErrorMsg(
             err instanceof Error ? err.message : "Could not load budget workspace."
           );
@@ -290,24 +321,69 @@ export function BudgetView({
 
     setIsSubmitting(true);
     setErrorMsg(null);
+    const expensePayload = {
+      plan_id: plan.plan_id,
+      day_number: dayNumber,
+      category,
+      title: title.trim(),
+      amount_inr: parsedAmount,
+      note: note.trim(),
+    };
     try {
-      await recordExpense({
-        plan_id: plan.plan_id,
-        day_number: dayNumber,
-        category,
-        title: title.trim(),
-        amount_inr: parsedAmount,
-        note: note.trim(),
-      });
+      if (typeof window !== "undefined" && !window.navigator.onLine) {
+        queueOfflineExpense(expensePayload);
+        refreshQueued(plan.plan_id);
+        setTitle("");
+        setAmountInput("");
+        setNote("");
+        setPrefilledNotice(false);
+        setSyncNotice("Saved offline! Will auto-sync when connectivity returns.");
+        return;
+      }
+      await recordExpense(expensePayload);
       setTitle("");
       setAmountInput("");
       setNote("");
       setPrefilledNotice(false);
+      setSyncNotice("");
       await reloadSummary(plan.plan_id, bufferPct, selectedOriginId, selectedTransportId);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Failed saving expense.");
+      const msg = err instanceof Error ? err.message : "";
+      const isNetworkIssue =
+        (typeof window !== "undefined" && !window.navigator.onLine) ||
+        msg.toLowerCase().includes("failed to fetch") ||
+        msg.toLowerCase().includes("network") ||
+        msg.includes("(503)");
+      if (isNetworkIssue) {
+        queueOfflineExpense(expensePayload);
+        refreshQueued(plan.plan_id);
+        setTitle("");
+        setAmountInput("");
+        setNote("");
+        setPrefilledNotice(false);
+        setSyncNotice("Connection unavailable — saved to your offline queue to sync later.");
+      } else {
+        setErrorMsg(msg || "Failed saving expense.");
+      }
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleSyncOfflineQueue = async () => {
+    if (!plan) return;
+    setSyncNotice("Syncing queued expenses...");
+    try {
+      const synced = await flushOfflineExpenseQueue();
+      refreshQueued(plan.plan_id);
+      if (synced > 0) {
+        await reloadSummary(plan.plan_id, bufferPct, selectedOriginId, selectedTransportId);
+        setSyncNotice(`Synced ${synced} offline expense(s) to your trip!`);
+      } else {
+        setSyncNotice("No queued expenses could sync yet (check connection).");
+      }
+    } catch {
+      setSyncNotice("Sync deferred until network stabilizes.");
     }
   };
 
@@ -378,6 +454,29 @@ export function BudgetView({
 
   return (
     <div className="space-y-6">
+      <TripWorkspaceBar plan={plan} />
+
+      {(syncNotice || queuedOffline.length > 0) && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3 text-xs text-ink"
+        >
+          <span>
+            {syncNotice || `${queuedOffline.length} offline expense(s) waiting to sync:`}{" "}
+            {queuedOffline.length > 0 && (
+              <strong>
+                {queuedOffline.map((q) => `${q.title} (${formatInr(q.amount_inr)})`).join(" · ")}
+              </strong>
+            )}
+          </span>
+          {queuedOffline.length > 0 && (
+            <Button type="button" size="sm" variant="outline" onClick={() => void handleSyncOfflineQueue()}>
+              Sync Now
+            </Button>
+          )}
+        </div>
+      )}
+
       {/* Header */}
       <FadeInUp>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">

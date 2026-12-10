@@ -69,6 +69,20 @@ _NON_VEG_HINTS = (
     "seafood",
 )
 
+_CHAIN_PENALTY_HINTS = (
+    "mcdonald",
+    "pizza hut",
+    "domino",
+    "kfc",
+    "burger king",
+    "starbucks",
+    "subway",
+    "cafe coffee day",
+    "costa coffee",
+    "baskin robbins",
+    "dunkin",
+)
+
 
 def _score_vibe_match(place: Place, profile: TripProfileInput) -> tuple[float, str]:
     user_vibes = {v.value for v in profile.vibes}
@@ -268,9 +282,16 @@ def _score_location(
 
 
 def _score_prominence(place: Place) -> tuple[float, str]:
-    raw = min(1.0, max(0.0, place.popularity_rank_score / 100.0))
+    base_prom = place.popularity_rank_score / 100.0
+    if getattr(place, "is_chain", False) or any(c in place.name.lower() for c in _CHAIN_PENALTY_HINTS):
+        return max(0.05, base_prom * 0.25), "Generic chain outlet (local spots preferred)"
+    if getattr(place, "is_must_see", False):
+        return min(1.0, max(base_prom, 0.92)), "Must-see signature destination"
+    raw = min(1.0, max(0.0, base_prom))
     if place.wikidata_id:
         return raw, "Iconic landmark"
+    if "local_favourite" in place.diet_tags:
+        return min(1.0, max(raw, 0.72)), "Trusted local dining favourite"
     if place.popularity_rank_score >= 40:
         return raw, "Popular local spot"
     return raw, "Local listing"
@@ -376,6 +397,7 @@ def recommend_places(
     limit: int = 12,
     config: RecommenderConfig | None = None,
     settings: Settings | None = None,
+    allow_llm_phrasing: bool = False,
 ) -> tuple[list[ScoredPlace], int, str, float, float, RecommenderConfig]:
     """Rank unified Place records across any view using ONE scoring pipeline."""
     cfg = config or load_recommender_config()
@@ -399,13 +421,16 @@ def recommend_places(
         p for p in places if (category is None or p.category == category)
     ]
 
-    # Apply explicit hard filters ONLY when user explicitly narrows view filters
-    if diet_filter in {DietPreference.VEG, DietPreference.JAIN, DietPreference.VEGAN}:
-        candidates = [
+    # Always honor dietary exclusion from either explicit diet_filter OR traveler profile diet
+    effective_diet = diet_filter or effective_profile.diet
+    if effective_diet in {DietPreference.VEG, DietPreference.JAIN, DietPreference.VEGAN}:
+        filtered_food = [
             p
             for p in candidates
             if p.category != PlaceCategory.FOOD or not _has_non_veg_signal(p)
         ]
+        if filtered_food:
+            candidates = filtered_food
     if stay_tier_filter is not None and category == PlaceCategory.STAY:
         narrowed = [p for p in candidates if p.stay_tier == stay_tier_filter.value]
         if narrowed:
@@ -420,6 +445,7 @@ def recommend_places(
         if narrowed:
             candidates = narrowed
 
+    # Score fast & deterministically first, then apply optional LLM phrasing strictly on top-N results
     scored = [
         score_place(
             place=p,
@@ -430,6 +456,7 @@ def recommend_places(
             anchor_name=anchor_name,
             demo_mode=demo_mode,
             settings=settings,
+            allow_llm_phrasing=False,
         )
         for p in candidates
     ]
@@ -444,4 +471,20 @@ def recommend_places(
         )
     )
 
-    return scored[:limit], len(candidates), anchor_name, anchor_lat, anchor_lon, cfg
+    top = scored[:limit]
+    if allow_llm_phrasing and settings is not None and settings.llm_configured:
+        phrased_top: list[ScoredPlace] = []
+        for item in top:
+            why_text, mode = phrase_why_this(
+                place=item.place,
+                profile=effective_profile,
+                factors=item.factors,
+                distance_km=item.distance_km,
+                demo_mode=demo_mode,
+                settings=settings,
+                allow_llm=True,
+            )
+            phrased_top.append(item.model_copy(update={"why_this": why_text, "explanation_mode": mode}))
+        return phrased_top, len(candidates), anchor_name, anchor_lat, anchor_lon, cfg
+
+    return top, len(candidates), anchor_name, anchor_lat, anchor_lon, cfg

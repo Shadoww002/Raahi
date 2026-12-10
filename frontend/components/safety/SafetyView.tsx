@@ -15,6 +15,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+import { TripWorkspaceBar } from "@/components/trip/TripWorkspaceBar";
 import { Badge } from "@/components/ui/Badge";
 import {
   Card,
@@ -128,6 +129,7 @@ export function SafetyView() {
 
   return (
     <div className="space-y-6">
+      <TripWorkspaceBar />
       {/* Header */}
       <FadeInUp>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">

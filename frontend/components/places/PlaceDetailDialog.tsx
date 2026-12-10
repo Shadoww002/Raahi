@@ -80,10 +80,15 @@ export function PlaceDetailDialog({
                   <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                   Verified
                 </Badge>
+              ) : place.verification_status === "unknown" ? (
+                <Badge variant="default">
+                  <AlertTriangle className="h-3 w-3 text-estimate" aria-hidden="true" />
+                  Unverified · Unknown
+                </Badge>
               ) : (
                 <Badge variant="estimate">
                   <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-                  Unverified
+                  Unverified · Est.
                 </Badge>
               )}
               {typeof score === "number" && (
@@ -196,6 +201,29 @@ export function PlaceDetailDialog({
             </dd>
           </div>
         </dl>
+
+        {place.opening_hours_by_day && Object.keys(place.opening_hours_by_day).length > 0 && (
+          <div className="mt-4 rounded-xl border border-borderSubtle bg-mutedSurface/40 p-3">
+            <p className="text-xs font-semibold text-ink">Weekday Timings (OSM)</p>
+            <div className="mt-1.5 grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px] text-inkMuted">
+              {Object.entries(place.opening_hours_by_day).map(([dayKey, hrs]) => (
+                <span key={dayKey} className="rounded-lg bg-surface px-2 py-1 border border-borderSubtle/60">
+                  <strong className="text-ink">{dayKey}:</strong> {hrs}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {place.safety_note && (
+          <div className="mt-4 rounded-xl border border-estimate/40 bg-estimate/10 p-3 text-xs text-ink flex items-start gap-2">
+            <AlertTriangle className="h-4 w-4 text-estimate shrink-0 mt-0.5" aria-hidden="true" />
+            <span>
+              <strong className="font-semibold">Safety &amp; Visitor Tip: </strong>
+              {place.safety_note}
+            </span>
+          </div>
+        )}
 
         {(place.phone || place.website || place.address) && (
           <div className="mt-4 space-y-1.5 text-xs text-inkMuted border-t border-borderSubtle pt-3 min-w-0">

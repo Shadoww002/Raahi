@@ -58,6 +58,8 @@ def record_expense(
     db: Session,
     req: ExpenseCreateRequest,
     plan: TripPlan,
+    *,
+    owner_id: str = "",
 ) -> ExpenseItem:
     """Persist a validated expense item against an existing TripPlan."""
     max_day = max(1, len(plan.days))
@@ -70,6 +72,7 @@ def record_expense(
     expense_id = f"exp_{uuid.uuid4().hex[:12]}"
     row = ExpenseORM(
         expense_id=expense_id,
+        owner_id=owner_id,
         plan_id=req.plan_id,
         day_number=req.day_number,
         category=req.category.value,
@@ -93,6 +96,14 @@ def list_expenses(db: Session, plan_id: str) -> list[ExpenseItem]:
     )
     rows = db.scalars(stmt).all()
     return [_to_expense_item(r) for r in rows]
+
+
+def get_expense_owner(db: Session, expense_id: str) -> tuple[str, str] | None:
+    """Return (owner_id, plan_id) for an expense row, or None when absent."""
+    row = db.get(ExpenseORM, expense_id)
+    if row is None:
+        return None
+    return row.owner_id, row.plan_id
 
 
 def delete_expense(db: Session, expense_id: str) -> bool:

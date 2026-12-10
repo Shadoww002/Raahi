@@ -7,6 +7,8 @@ Used both in automated tests across 20+ profiles and on live API responses.
 
 from __future__ import annotations
 
+from datetime import date
+
 from app.config.planner_config import PlannerConfig, load_planner_config
 from app.models.place import MobilityAccess, PlaceCategory
 from app.models.plan import PlanValidationResult, StopRole, TripPlan
@@ -74,6 +76,13 @@ def validate_plan(
     budget_cap = round(prof.daily_budget_inr * cfg.optimization.budget_soft_tolerance)
 
     for day in plan.days:
+        day_weekday: int | None = None
+        if getattr(day, "date_iso", ""):
+            try:
+                day_weekday = date.fromisoformat(day.date_iso).weekday()
+            except ValueError:
+                day_weekday = None
+
         if len(day.stops) < 2:
             violations.append(f"Day {day.day_number}: has fewer than 2 stops.")
             continue
@@ -119,6 +128,12 @@ def validate_plan(
                 if needs_easy and stop.place.mobility_access == MobilityAccess.STEEP_CLIMB:
                     violations.append(
                         f"Day {day.day_number}: {stop.place.name!r} has steep_climb access unsuitable for profile."
+                    )
+
+                closed_days = getattr(stop.place, "closed_weekdays", []) or []
+                if day_weekday is not None and day_weekday in closed_days:
+                    violations.append(
+                        f"Day {day.day_number}: {stop.place.name!r} is closed on {day.weekday_label or day.date_iso}."
                     )
 
             # Diet safety check

@@ -1,4 +1,4 @@
-"""One-click pre-loaded Demo Mode trip bootstrap service."""
+"""One-click pre-loaded Demo Mode trip bootstrap service scoped to caller."""
 
 from __future__ import annotations
 
@@ -65,11 +65,16 @@ def _default_demo_profile(city_id: str, city_display_name: str = "Jaipur") -> Tr
     )
 
 
-def bootstrap_demo_trip(db: Session, city_id: str = "jaipur") -> DemoBootstrapResponse:
-    """Create and persist a deterministic sample trip with initial tracked expenses."""
+def bootstrap_demo_trip(
+    db: Session,
+    city_id: str = "jaipur",
+    *,
+    owner_id: str = "",
+) -> DemoBootstrapResponse:
+    """Create and persist a deterministic sample trip scoped to `owner_id`."""
     city_cfg = load_city_config(city_id)
     profile_input = _default_demo_profile(city_id, city_cfg.display_name)
-    saved_profile = create_profile(db, profile_input)
+    saved_profile = create_profile(db, profile_input, owner_id=owner_id, is_demo=True)
 
     places = load_places_from_db(db, city_id=city_id)
     raw_plan = generate_itinerary(
@@ -79,7 +84,13 @@ def bootstrap_demo_trip(db: Session, city_id: str = "jaipur") -> DemoBootstrapRe
         demo_mode=True,
         use_osrm=False,
     )
-    saved_plan = save_plan(db, raw_plan, profile_id=saved_profile.profile_id)
+    saved_plan = save_plan(
+        db,
+        raw_plan,
+        profile_id=saved_profile.profile_id,
+        owner_id=owner_id,
+        is_demo=True,
+    )
 
     day1 = saved_plan.days[0]
     first_attr = next((s for s in day1.stops if s.role == StopRole.ATTRACTION), None)
@@ -112,7 +123,7 @@ def bootstrap_demo_trip(db: Session, city_id: str = "jaipur") -> DemoBootstrapRe
         ),
     ]
     for exp in sample_expenses:
-        record_expense(db, exp, saved_plan)
+        record_expense(db, exp, saved_plan, owner_id=owner_id)
 
     return DemoBootstrapResponse(
         city_id=city_id,
@@ -120,8 +131,5 @@ def bootstrap_demo_trip(db: Session, city_id: str = "jaipur") -> DemoBootstrapRe
         plan=saved_plan,
         expenses_seeded=len(sample_expenses),
         demo_mode=True,
-        message=(
-            f"Loaded 3-day {city_cfg.display_name} Demo Trip "
-            "with a ready itinerary and sample expenses."
-        ),
+        message=f"Loaded 3-day {city_cfg.display_name} Demo Trip ({saved_plan.plan_id}) with verified schedule.",
     )

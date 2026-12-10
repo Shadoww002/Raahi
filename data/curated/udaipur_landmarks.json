@@ -1,0 +1,153 @@
+{
+  "city_id": "udaipur",
+  "exclude_name_exact": [
+    "Fusion Business Solutions Pvt. Ltd.",
+    "Smart Bazaar",
+    "Varun Bazar",
+    "Fatehpura Vegetable Market",
+    "food market",
+    "Brahmpole Public parking",
+    "RK circle",
+    "ghat",
+    "Artist Art",
+    "hansa palace",
+    "Jagdish Arts and Crafts"
+  ],
+  "rename_map": {
+    "jagmandir palace": "Jagmandir Palace",
+    "Sajjan Garh - Monsoon Palace": "Sajjan Garh (Monsoon Palace)",
+    "Jagdish Mandir": "Jagdish Temple"
+  },
+  "must_see_landmarks": [
+    {
+      "name": "City Palace",
+      "aliases": ["city palace"],
+      "subcategory": "fort_palace",
+      "prominence": 99,
+      "is_must_see": true,
+      "is_evening_experience": false,
+      "best_time_of_day": "morning",
+      "estimated_duration_min": 135,
+      "short_description": "Towering Mewar marble-and-granite palace complex overlooking Lake Pichola with mirrored halls and museum wings.",
+      "safety_note": "Check museum wing vs courtyard entry tickets at official Badi Pol gate; watch steep narrow staircases."
+    },
+    {
+      "name": "Ambrai Ghat",
+      "aliases": ["ambrai ghat"],
+      "subcategory": "viewpoint",
+      "prominence": 96,
+      "is_must_see": true,
+      "is_evening_experience": true,
+      "best_time_of_day": "evening",
+      "estimated_duration_min": 60,
+      "short_description": "Atmospheric Lake Pichola waterfront steps facing City Palace illuminations and Jagmandir Island at sunset.",
+      "safety_note": "Watch unrailed wet marble steps along Lake Pichola after dusk."
+    },
+    {
+      "name": "Bagore-ki-Haveli",
+      "aliases": ["bagore-ki-haveli", "bagore ki haveli"],
+      "subcategory": "museum",
+      "prominence": 95,
+      "is_must_see": true,
+      "is_evening_experience": true,
+      "best_time_of_day": "evening",
+      "estimated_duration_min": 90,
+      "short_description": "18th-century lakeside mansion beside Gangaur Ghat hosting evening Dharohar folk dance performances.",
+      "safety_note": "Arrive early in queue for evening cultural show tickets at Gangaur Ghat."
+    },
+    {
+      "name": "Gangaur Ghat",
+      "aliases": ["gangaur ghat"],
+      "subcategory": "viewpoint",
+      "prominence": 94,
+      "is_must_see": true,
+      "is_evening_experience": true,
+      "best_time_of_day": "evening",
+      "estimated_duration_min": 45,
+      "short_description": "Historic ceremonial ghat at Lake Pichola lined with archways, local musicians, and sunset reflections.",
+      "safety_note": "Old City pedestrian lanes restrict 4-wheelers; expect short walk from Lal Ghat."
+    },
+    {
+      "name": "Jagdish Temple",
+      "aliases": ["jagdish temple", "jagdish mandir"],
+      "subcategory": "temple_spiritual",
+      "prominence": 92,
+      "is_must_see": true,
+      "is_evening_experience": false,
+      "best_time_of_day": "morning",
+      "estimated_duration_min": 45,
+      "short_description": "1651 Indo-Aryan stone temple dedicated to Lord Vishnu in the heart of Old City Udaipur.",
+      "safety_note": "Steep marble flight at entry; remove footwear at designated counter."
+    },
+    {
+      "name": "Sajjan Garh (Monsoon Palace)",
+      "aliases": ["sajjan garh", "monsoon palace"],
+      "subcategory": "fort_palace",
+      "prominence": 91,
+      "is_must_see": true,
+      "is_evening_experience": true,
+      "best_time_of_day": "evening",
+      "estimated_duration_min": 90,
+      "short_description": "Hilltop Aravalli palace overlooking Fateh Sagar and Lake Pichola prized for panoramic sunset views.",
+      "safety_note": "Pre-arrange return taxi/auto or sanctuary shuttle for evening hilltop descent."
+    },
+    {
+      "name": "Saheliyon-Ki-Bari",
+      "aliases": ["saheliyon-ki-bari", "saheliyon ki bari"],
+      "subcategory": "park_garden",
+      "prominence": 90,
+      "is_must_see": true,
+      "is_evening_experience": false,
+      "best_time_of_day": "morning",
+      "estimated_duration_min": 60,
+      "short_description": "Shaded royal marble courtyard garden with lotus pools and gravity-fed fountains north of Fateh Sagar.",
+      "safety_note": "Pleasant morning walk; accessible paved paths."
+    },
+    {
+      "name": "Jagmandir Palace",
+      "aliases": ["jagmandir palace"],
+      "subcategory": "fort_palace",
+      "prominence": 88,
+      "is_must_see": true,
+      "is_evening_experience": true,
+      "best_time_of_day": "evening",
+      "estimated_duration_min": 90,
+      "short_description": "17th-century sandstone island palace on Lake Pichola reached via boat ferries.",
+      "safety_note": "Check official ferry return times before boarding at Bansi or Rameshwar Ghat."
+    },
+    {
+      "name": "Shri Manshapurna Karni Mata Temple",
+      "aliases": ["karni mata temple", "manshapurna karni"],
+      "subcategory": "viewpoint",
+      "prominence": 85,
+      "is_must_see": false,
+      "is_evening_experience": true,
+      "best_time_of_day": "evening",
+      "estimated_duration_min": 60,
+      "short_description": "Hilltop shrine and ropeway lookout framing sunset over Lake Pichola and City Palace.",
+      "safety_note": "Evening ropeway queues grow quickly before sunset."
+    },
+    {
+      "name": "Moti Magri Memorial",
+      "aliases": ["moti magri"],
+      "subcategory": "monument",
+      "prominence": 84,
+      "is_must_see": false,
+      "is_evening_experience": true,
+      "best_time_of_day": "evening",
+      "estimated_duration_min": 60,
+      "short_description": "Pearl Hill garden memorial above Fateh Sagar Lake honoring Maharana Pratap and Chetak.",
+      "safety_note": "Stepped hillside paths; check Fateh Sagar promenade lighting at dusk."
+    }
+  ],
+  "iconic_local_food": [
+    "ambrai",
+    "tapri",
+    "doctor cafe",
+    "marwadi bhojnalaya",
+    "upre",
+    "jheel",
+    "natraj",
+    "rainbow restaurant"
+  ]
+}

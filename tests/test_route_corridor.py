@@ -54,6 +54,7 @@ def test_map_data_api_endpoint_returns_corridor_food_by_day(tmp_path: Path) -> N
     db_file = tmp_path / "m4_map.db"
     settings = Settings(database_url=f"sqlite:///{db_file.as_posix()}", llm_api_key="")
     with TestClient(create_app(settings=settings)) as client:
+        assert client.post("/api/auth/guest", json={}).status_code == 200
         gen_res = client.post(
             "/api/plans/generate",
             json={"city_id": "jaipur", "use_osrm": False},

@@ -9,9 +9,15 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
+      - key: RAAHI_ENV
+        value: production
       - key: RAAHI_DEFAULT_CITY
         value: jaipur
       - key: RAAHI_CORS_ORIGIN_REGEX
-        value: https://.*\.vercel\.app
+        value: ^https://raahi(-[a-z0-9-]+)?\.vercel\.app$
+      - key: RAAHI_SESSION_SECRET
+        generateValue: true
+      - key: RAAHI_DB_URL
+        sync: false
       - key: RAAHI_GOOGLE_CLIENT_ID
         sync: false

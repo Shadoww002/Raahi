@@ -28,6 +28,7 @@ from app.planner.engine import (
 )
 from app.planner.validator import validate_plan
 from app.services.geo import haversine_km
+from app.services.routing import estimate_travel_leg
 
 
 def _stop_to_scored(stop: ScheduledStop) -> ScoredPlace:
@@ -156,7 +157,7 @@ def _replan_closed(
         ]
         food_pool.sort(
             key=lambda f: (
-                -f.score + haversine_km(anchor.lat, anchor.lon, f.place.lat, f.place.lon) * 2.0,
+                -f.score + estimate_travel_leg(anchor.lat, anchor.lon, f.place.lat, f.place.lon, cfg.routing).distance_km * 1.5,
                 f.place.place_id,
             )
         )
@@ -200,7 +201,7 @@ def _replan_closed(
     ]
     attr_pool.sort(
         key=lambda a: (
-            -a.score + haversine_km(anchor.lat, anchor.lon, a.place.lat, a.place.lon) * 1.5,
+            -a.score + estimate_travel_leg(anchor.lat, anchor.lon, a.place.lat, a.place.lon, cfg.routing).distance_km * 1.2,
             a.place.place_id,
         )
     )
@@ -401,7 +402,9 @@ def _replan_late(
     pace_cfg = cfg.pace_limits[profile.pace.value]
     morning, afternoon, lunch, dinner = _split_day_stops(target_day)
 
-    shifted_start = min(1439, pace_cfg.day_start_min + delay_minutes)
+    # Cumulative shift relative to current Day departure time so sequential late alerts stack
+    current_start = target_day.stops[0].departure_min if target_day.stops else pace_cfg.day_start_min
+    shifted_start = min(1439, max(pace_cfg.day_start_min, current_start) + delay_minutes)
     dropped: list[Place] = []
 
     rebuilt = _simulate_day_schedule(
@@ -418,10 +421,10 @@ def _replan_late(
 
     while rebuilt is None and (morning or afternoon):
         if morning and afternoon:
-            # Drop lowest-scoring morning attraction first to protect lunch & afternoon window
+            # Drop lowest-scoring unlocked morning attraction first to protect lunch & afternoon window
             worst_m = min(morning, key=lambda x: x.score)
             worst_a = min(afternoon, key=lambda x: x.score)
-            if worst_m.score <= worst_a.score + 5.0:
+            if worst_m.score <= worst_a.score:
                 morning.remove(worst_m)
                 dropped.append(worst_m.place)
             else:

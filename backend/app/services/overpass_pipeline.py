@@ -41,13 +41,104 @@ DEFAULT_OVERPASS_ENDPOINTS: list[str] = [
 ]
 
 _SIMPLE_HOURS_RE = re.compile(
-    r"^(?:(?:Mo|Daily|Mo-Su)\s+)?(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})$",
+    r"^(?:(?:Mo|Mon|Tu|Tue|We|Wed|Th|Thu|Fr|Fri|Sa|Sat|Su|Sun|Daily)(?:\s*-\s*(?:Mo|Mon|Tu|Tue|We|Wed|Th|Thu|Fr|Fri|Sa|Sat|Su|Sun))?\s+)?(\d{1,2}:\d{2})(?:\s*(?:AM|PM))?\s*-\s*(\d{1,2}:\d{2})(?:\s*(?:AM|PM))?$",
     re.IGNORECASE,
 )
 _SLUG_RE = re.compile(r"[^a-z0-9]+")
 _NON_WORD_RE = re.compile(r"[^a-z0-9\s]+")
 
 _NOISE_NAMES = {"", "unnamed", "none", "null", "unknown", "test", "na", "n/a", "ground"}
+
+_COMMERCIAL_RETAIL_SHOPS = {
+    "supermarket",
+    "mall",
+    "department_store",
+    "convenience",
+    "general",
+    "electronics",
+    "clothes",
+    "furniture",
+    "hardware",
+    "chemist",
+    "jewelry",
+    "mobile_phone",
+}
+
+_BUSINESS_NOISE_PATTERNS = (
+    "pvt. ltd",
+    "pvt ltd",
+    "private limited",
+    "solutions",
+    "enterprises",
+    "consultancy",
+    "technologies",
+    "infotech",
+    "general store",
+    "supermarket",
+    "smart bazaar",
+    "big bazar",
+    "varun bazar",
+    "vegetable market",
+    "farmers market",
+    "shopping center",
+    "shopping centre",
+    "public parking",
+    "metal staircase",
+    "shooting location",
+    "swimming allowed",
+)
+
+_CHAIN_KEYWORDS = (
+    "mcdonald",
+    "pizza hut",
+    "domino's",
+    "dominos",
+    "kfc",
+    "burger king",
+    "starbucks",
+    "subway",
+    "cafe coffee day",
+    "costa coffee",
+    "baskin robbins",
+    "dunkin",
+    "taco bell",
+    "barista",
+)
+
+_GENERIC_SHRINE_EXACT = {
+    "shiv mandir",
+    "shiv temple",
+    "lord shiva temple",
+    "lod shiva mandir",
+    "hanuman mandir",
+    "hanuman temple",
+    "hanuman jii mandir",
+    "ganesh mandir",
+    "ganesh temple",
+    "balaji mandir",
+    "balaji ka mandir",
+    "mahadev mandir",
+    "mahadev temple",
+    "krishna temple",
+    "radhakrishna temple",
+    "sai baba temple",
+    "ram mandir",
+    "mata mandir",
+    "durga mata temple",
+    "kali temple",
+    "santoshi mata mandir",
+}
+
+_WEEKDAY_ORDER = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
+_WEEKDAY_ALIASES = {
+    "mo": 0, "mon": 0, "monday": 0,
+    "tu": 1, "tue": 1, "tuesday": 1,
+    "we": 2, "wed": 2, "wednesday": 2,
+    "th": 3, "thu": 3, "thursday": 3,
+    "fr": 4, "fri": 4, "friday": 4,
+    "sa": 5, "sat": 5, "saturday": 5,
+    "su": 6, "sun": 6, "sunday": 6,
+}
 
 # Priority-ordered OSM tag mapping tables
 _ATTRACTION_TOURISM = {
@@ -282,7 +373,7 @@ def _select_display_names(tags: dict[str, str]) -> tuple[str, str]:
     name_hi = tags.get("name:hi", "").strip()
 
     if name_raw and _has_latin_text(name_raw):
-        primary = name_raw
+        primary = name_raw.split("|", 1)[0].strip() if "|" in name_raw else name_raw
     elif name_en:
         primary = name_en
     else:
@@ -341,6 +432,11 @@ def _map_osm_category(
     shop = tags.get("shop", "").lower()
     leisure = tags.get("leisure", "").lower()
 
+    if any(pat in name_lower for pat in _BUSINESS_NOISE_PATTERNS):
+        return None
+    if shop in _COMMERCIAL_RETAIL_SHOPS:
+        return None
+
     # 1. Explicit attractions & museums first (prefer historic fort/palace subtype if present)
     if tourism in _ATTRACTION_TOURISM:
         if historic in _ATTRACTION_HISTORIC:
@@ -377,8 +473,10 @@ def _map_osm_category(
             return PlaceCategory.ATTRACTION, "temple_spiritual", ""
         return PlaceCategory.ATTRACTION, _ATTRACTION_HISTORIC[historic], ""
 
-    # 4. Food & drink
+    # 4. Food & drink (skip multinational QSR/coffee chains)
     if amenity in _FOOD_AMENITY:
+        if any(ck in name_lower for ck in _CHAIN_KEYWORDS):
+            return None
         if amenity == "cafe":
             return PlaceCategory.FOOD, "cafe", ""
         if amenity in {"fast_food", "food_court", "ice_cream"}:
@@ -404,8 +502,9 @@ def _map_osm_category(
             tags.get(k)
             for k in ("wikidata", "wikipedia", "wikimedia_commons", "heritage", "website", "url")
         )
+        if not has_notability and name_lower.strip() in _GENERIC_SHRINE_EXACT:
+            return None
         if has_notability or any(kw in name_lower for kw in _WORSHIP_KEYWORDS):
-            # Require either notability tag or explicit specific multi-word temple name
             if has_notability or len(name_lower.split()) >= 2:
                 return PlaceCategory.ATTRACTION, "temple_spiritual", ""
         return None
@@ -427,33 +526,33 @@ def _map_osm_category(
 
 
 def _compute_richness_score(tags: dict[str, str], subcategory: str) -> int:
-    """Compute transparent 0..100 OSM tag-richness score S_rich."""
+    """Compute transparent 0..100 OSM metadata + heritage significance score."""
     score = 0
     if tags.get("wikidata") or tags.get("wikipedia"):
-        score += 25
+        score += 28
     if tags.get("heritage:operator") == "whc" or tags.get("ref:whc"):
-        score += 15
+        score += 18
     if tags.get("opening_hours"):
-        score += 15
+        score += 12
     if tags.get("website") or tags.get("contact:website") or tags.get("url") or tags.get("heritage:website"):
-        score += 10
+        score += 8
     if tags.get("phone") or tags.get("contact:phone"):
-        score += 10
+        score += 6
     if tags.get("wikimedia_commons") or (
         "commons.wikimedia.org" in tags.get("image", "").lower()
     ):
         score += 10
     if tags.get("addr:street") or tags.get("addr:full"):
-        score += 10
+        score += 6
 
     secondary_keys = ("name:en", "cuisine", "fee", "wheelchair", "stars")
     present_secondary = sum(1 for k in secondary_keys if tags.get(k))
-    score += min(10, present_secondary * 5)
+    score += min(10, present_secondary * 4)
 
     if subcategory in {"fort_palace", "monument", "museum", "heritage_haveli", "landmark"}:
-        score += 15
+        score += 22
     elif subcategory in {"temple_spiritual", "viewpoint", "bazaar_shopping", "stepwell", "heritage_site"}:
-        score += 5
+        score += 10
 
     return min(100, score)
 
@@ -488,23 +587,98 @@ def _normalize_hhmm(raw: str, is_close: bool = False) -> str | None:
     return None
 
 
+def _expand_day_spec(spec: str) -> list[int]:
+    """Expand OSM weekday expressions such as 'Mo-Fr', 'Tu-Su', or 'Sa,Su' into weekday ints 0..6."""
+    indices: list[int] = []
+    for part in spec.split(","):
+        token = part.strip().lower()
+        if not token:
+            continue
+        if token == "daily":
+            return [0, 1, 2, 3, 4, 5, 6]
+        if "-" in token:
+            bits = token.split("-", 1)
+            start = _WEEKDAY_ALIASES.get(bits[0].strip())
+            end = _WEEKDAY_ALIASES.get(bits[1].strip())
+            if start is not None and end is not None:
+                if start <= end:
+                    indices.extend(range(start, end + 1))
+                else:
+                    indices.extend(list(range(start, 7)) + list(range(0, end + 1)))
+        elif token in _WEEKDAY_ALIASES:
+            indices.append(_WEEKDAY_ALIASES[token])
+    return list(dict.fromkeys(indices))
+
+
+def parse_osm_opening_hours(
+    opening_hours_osm: str, subcategory: str
+) -> tuple[str, str, bool, dict[str, str], list[int]]:
+    """Parse OSM opening_hours string into open/close, estimate flag, weekday map, and closed days."""
+    raw = opening_hours_osm.strip()
+    if raw:
+        if raw.upper() == "24/7":
+            by_day = {d: "00:00-23:59" for d in _WEEKDAY_ORDER}
+            return "00:00", "23:59", False, by_day, []
+
+        # Parse multi-clause weekday rules e.g. 'Mo-Su 09:00-17:30; Tu off' or 'Mo-Sa 09:30-17:00'
+        clauses = [c.strip() for c in raw.split(";") if c.strip()]
+        by_day_idx: dict[int, str] = {}
+        first_open: str | None = None
+        first_close: str | None = None
+        parsed_any = False
+
+        for clause in clauses:
+            off_match = re.match(
+                r"^([A-Za-z,\-\s]+?)\s+(?:off|closed)$",
+                clause,
+                re.IGNORECASE,
+            )
+            if off_match:
+                for d_idx in _expand_day_spec(off_match.group(1)):
+                    by_day_idx[d_idx] = "closed"
+                    parsed_any = True
+                continue
+
+            time_match = re.match(
+                r"^(?:([A-Za-z,\-]+)\s+)?(\d{1,2}:\d{2})(?:\s*(?:AM|PM))?\s*-\s*(\d{1,2}:\d{2})(?:\s*(?:AM|PM))?$",
+                clause,
+                re.IGNORECASE,
+            )
+            if time_match:
+                day_spec = (time_match.group(1) or "").strip()
+                open_t = _normalize_hhmm(time_match.group(2), is_close=False)
+                close_t = _normalize_hhmm(time_match.group(3), is_close=True)
+                if open_t and close_t and (close_t > open_t or close_t in {"00:00", "01:00", "02:00"}):
+                    eff_close = "23:59" if close_t <= open_t else close_t
+                    days = _expand_day_spec(day_spec) if day_spec else list(range(7))
+                    if not days:
+                        continue
+                    for d_idx in days:
+                        by_day_idx[d_idx] = f"{open_t}-{eff_close}"
+                    if first_open is None:
+                        first_open, first_close = open_t, eff_close
+                    parsed_any = True
+
+        if parsed_any and first_open and first_close:
+            hours_map = {
+                _WEEKDAY_ORDER[i]: by_day_idx.get(i, "closed")
+                for i in range(7)
+            }
+            closed_days = [i for i in range(7) if hours_map[_WEEKDAY_ORDER[i]] == "closed"]
+            return first_open, first_close, False, hours_map, closed_days
+
+    default_open, default_close = _CATEGORY_DEFAULT_HOURS.get(subcategory, ("09:00", "18:00"))
+    return default_open, default_close, True, {}, []
+
+
 def _resolve_hours(
     opening_hours_osm: str, subcategory: str
 ) -> tuple[str, str, bool]:
     """Return (typical_open_time, typical_close_time, hours_is_estimate)."""
-    raw = opening_hours_osm.strip()
-    if raw:
-        if raw.upper() == "24/7":
-            return "00:00", "23:59", False
-        match = _SIMPLE_HOURS_RE.match(raw)
-        if match:
-            open_t = _normalize_hhmm(match.group(1), is_close=False)
-            close_t = _normalize_hhmm(match.group(2), is_close=True)
-            # Reject invalid or AM/PM typo ranges where close <= open (e.g. '09:00-5:00')
-            if open_t and close_t and close_t > open_t:
-                return open_t, close_t, False
-    default_open, default_close = _CATEGORY_DEFAULT_HOURS.get(subcategory, ("09:00", "18:00"))
-    return default_open, default_close, True
+    open_t, close_t, is_est, _by_day, _closed = parse_osm_opening_hours(
+        opening_hours_osm, subcategory
+    )
+    return open_t, close_t, is_est
 
 
 def _derive_vibes(category: PlaceCategory, subcategory: str, tags: dict[str, str], name_lower: str) -> list[str]:
@@ -657,7 +831,9 @@ def _element_to_candidate(
     address = _assemble_address(tags)
 
     opening_hours_osm = tags.get("opening_hours", "").strip()
-    open_t, close_t, hours_est = _resolve_hours(opening_hours_osm, subcategory)
+    open_t, close_t, hours_est, hours_by_day, closed_days = parse_osm_opening_hours(
+        opening_hours_osm, subcategory
+    )
 
     estimated_fields: list[str] = []
     if hours_est:
@@ -754,6 +930,8 @@ def _element_to_candidate(
         typical_open_time=open_t,
         typical_close_time=close_t,
         hours_is_estimate=hours_est,
+        opening_hours_by_day=hours_by_day,
+        closed_weekdays=closed_days,
         best_time_of_day=_derive_best_time(category, subcategory),
         estimated_duration_min=duration_min,
         mobility_access=_derive_mobility(subcategory, tags),
@@ -791,6 +969,8 @@ def _merge_duplicate_metadata(winner: Place, donor: Place) -> Place:
         updates["typical_open_time"] = donor.typical_open_time
         updates["typical_close_time"] = donor.typical_close_time
         updates["hours_is_estimate"] = donor.hours_is_estimate
+        updates["opening_hours_by_day"] = donor.opening_hours_by_day
+        updates["closed_weekdays"] = donor.closed_weekdays
         if not donor.hours_is_estimate and "typical_hours" in winner.estimated_fields:
             updates["estimated_fields"] = [
                 f for f in winner.estimated_fields if f != "typical_hours"
@@ -827,6 +1007,80 @@ def _load_media_map(
         return {}
 
 
+def _load_landmarks_overlay(
+    city_cfg: CityConfig, repo_root: Path | None = None
+) -> dict[str, Any]:
+    """Load optional city curated landmarks, typo fixes, and noise exclusions."""
+    rel = getattr(city_cfg, "curated_landmarks_json", "")
+    if not rel:
+        return {}
+    path = city_cfg.resolve_path(rel, repo_root=repo_root)
+    if not path.exists():
+        return {}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        return payload if isinstance(payload, dict) else {}
+    except Exception:
+        return {}
+
+
+def _apply_landmark_overlay(place: Place, overlay: dict[str, Any]) -> Place | None:
+    """Apply curated excludes, spelling normalizations, flagship highlights, and food boosts."""
+    if not overlay:
+        return place
+    excludes = {str(n).strip().lower() for n in overlay.get("exclude_name_exact", [])}
+    if place.name.strip().lower() in excludes:
+        return None
+
+    rename_map = overlay.get("rename_map", {})
+    cleaned_name = str(rename_map.get(place.name, place.name)).strip()
+    updates: dict[str, Any] = {}
+    if cleaned_name != place.name:
+        updates["name"] = cleaned_name
+
+    name_l = cleaned_name.lower()
+
+    if place.category == PlaceCategory.ATTRACTION:
+        for spec in overlay.get("must_see_landmarks", []):
+            aliases = [str(a).lower() for a in spec.get("aliases", [])]
+            canonical_l = str(spec.get("name", "")).lower()
+            if name_l == canonical_l or any(alias and alias in name_l for alias in aliases):
+                prominence = int(spec.get("prominence", place.popularity_rank_score))
+                new_score = max(place.popularity_rank_score, prominence)
+                updates["popularity_rank_score"] = min(100, new_score)
+                updates["confidence"] = ConfidenceLevel.HIGH
+                if spec.get("is_must_see", False):
+                    updates["is_must_see"] = True
+                if spec.get("is_evening_experience", False):
+                    updates["is_evening_experience"] = True
+                if spec.get("subcategory"):
+                    updates["subcategory"] = str(spec["subcategory"])
+                if spec.get("best_time_of_day"):
+                    updates["best_time_of_day"] = BestTimeOfDay(str(spec["best_time_of_day"]))
+                if spec.get("short_description"):
+                    updates["short_description"] = str(spec["short_description"])
+                if spec.get("safety_note"):
+                    updates["safety_note"] = str(spec["safety_note"])
+                if spec.get("estimated_duration_min"):
+                    updates["estimated_duration_min"] = int(spec["estimated_duration_min"])
+                # Remove distance-killing template ambiguity on must-see palaces/viewpoints
+                if spec.get("is_evening_experience") and "nightlife" not in place.vibes:
+                    vibes = list(dict.fromkeys([*place.vibes, "photography"]))
+                    updates["vibes"] = vibes
+                break
+
+    elif place.category == PlaceCategory.FOOD:
+        iconic_kws = [str(k).lower() for k in overlay.get("iconic_local_food", [])]
+        if any(k and k in name_l for k in iconic_kws):
+            updates["popularity_rank_score"] = min(100, max(place.popularity_rank_score + 22, 68))
+            updates["confidence"] = ConfidenceLevel.HIGH
+            updates["diet_tags"] = list(dict.fromkeys([*place.diet_tags, "local_favourite"]))
+
+    if not updates:
+        return place
+    return place.model_copy(update=updates)
+
+
 def clean_overpass_payload(
     payload: dict[str, Any],
     city_cfg: CityConfig,
@@ -834,12 +1088,17 @@ def clean_overpass_payload(
 ) -> list[Place]:
     """Transform raw Overpass JSON elements into deduplicated, validated Place records."""
     media_by_qid = _load_media_map(city_cfg, repo_root=repo_root)
+    landmarks_overlay = _load_landmarks_overlay(city_cfg, repo_root=repo_root)
     candidates: list[tuple[Place, int, set[str]]] = []
     for element in payload.get("elements", []):
         converted = _element_to_candidate(element, city_cfg)
         if converted is None:
             continue
         place, _tags, type_priority = converted
+        enriched = _apply_landmark_overlay(place, landmarks_overlay)
+        if enriched is None:
+            continue
+        place = enriched
         if place.wikidata_id and not place.wikimedia_commons:
             media = media_by_qid.get(place.wikidata_id)
             if isinstance(media, dict) and media.get("thumb_url"):
@@ -953,17 +1212,19 @@ def generate_verify_markdown(
         f"Stays: {sum(1 for p in top_places if p.category == PlaceCategory.STAY)}).",
         "",
         "## How to Verify",
-        "1. Confirm **Opening Hours** (`opening_hours_osm` or current seasonal timings).",
-        "2. Confirm **Price Range (INR)** per meal / per night or **Entry Fee (INR)** (Indian vs foreign tourist if applicable).",
-        "3. Once confirmed in `data/places.csv`, set `verified = true` and `last_verified_date = YYYY-MM-DD`.",
-        "4. Unverified records remain visibly badged and de-prioritized in demo mode.",
+        "1. Confirm **Opening Hours & Weekday Closures** (`opening_hours_osm` or current gate timings).",
+        "2. Confirm **Price Range (INR)** per meal / per night or **Entry Fee (INR)** (Indian / Student / Foreign tourist).",
+        "3. Confirm **Accessibility** (`easy` / `moderate_stairs` / `steep_climb`) and mark **Status** honestly.",
+        "4. Once confirmed in `places.csv`, set `verified = true`, `verification_status = verified`, and `last_verified_date = YYYY-MM-DD`.",
         "",
-        "| Done | Rank | Category | Name | Area | OSM Hours (or Est.) | Fee / Price Est. (INR) | Coords (OSM) | `place_id` |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "| Done | Rank | Status | Category | Name | Area | Hours / Closed Days | Fee / Price Est. (INR) | Accessibility | Coords (OSM) | `place_id` |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
 
     for idx, p in enumerate(top_places, start=1):
         check = "[x]" if p.verified else "[ ]"
+        status_badge = "VERIFIED" if p.verified else p.verification_status.upper()
+        must_badge = " ★ MUST-SEE" if p.is_must_see else ""
         hours_col = (
             f"`{p.opening_hours_osm}`"
             if p.opening_hours_osm
@@ -987,8 +1248,8 @@ def generate_verify_markdown(
         coords_col = f"[{p.lat:.4f}, {p.lon:.4f}]({osm_url})" if osm_url else f"{p.lat:.4f}, {p.lon:.4f}"
         safe_name = p.name.replace("|", "/")
         lines.append(
-            f"| {check} | {idx} (S={p.popularity_rank_score}) | `{p.category.value}/{p.subcategory}` | "
-            f"**{safe_name}** | {p.area} | {hours_col} | {price_col} | {coords_col} | `{p.place_id}` |"
+            f"| {check} | {idx} (S={p.popularity_rank_score}){must_badge} | `{status_badge}` | `{p.category.value}/{p.subcategory}` | "
+            f"**{safe_name}** | {p.area} | {hours_col} | {price_col} | `{p.mobility_access.value}` | {coords_col} | `{p.place_id}` |"
         )
 
     lines.append("")

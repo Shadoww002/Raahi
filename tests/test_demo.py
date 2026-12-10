@@ -14,6 +14,7 @@ def test_demo_bootstrap_creates_profile_plan_and_expenses(tmp_path: Path) -> Non
     db_file = tmp_path / "m8_demo.db"
     settings = Settings(database_url=f"sqlite:///{db_file.as_posix()}", llm_api_key="")
     with TestClient(create_app(settings=settings)) as client:
+        assert client.post("/api/auth/guest", json={}).status_code == 200
         res = client.post("/api/demo/bootstrap?city_id=jaipur")
         assert res.status_code == 200
         body = res.json()
@@ -40,6 +41,7 @@ def test_demo_bootstrap_supports_additional_rajasthan_cities(tmp_path: Path) -> 
     db_file = tmp_path / "m8_demo_multi.db"
     settings = Settings(database_url=f"sqlite:///{db_file.as_posix()}", llm_api_key="")
     with TestClient(create_app(settings=settings)) as client:
+        assert client.post("/api/auth/guest", json={}).status_code == 200
         for cid in ("udaipur", "jodhpur", "jaisalmer", "pushkar"):
             res = client.post(f"/api/demo/bootstrap?city_id={cid}")
             assert res.status_code == 200

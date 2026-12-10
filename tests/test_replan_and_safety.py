@@ -120,6 +120,7 @@ def test_replan_and_safety_api_roundtrips(tmp_path: Path) -> None:
     db_file = tmp_path / "m7_replan.db"
     settings = Settings(database_url=f"sqlite:///{db_file.as_posix()}", llm_api_key="")
     with TestClient(create_app(settings=settings)) as client:
+        assert client.post("/api/auth/guest", json={}).status_code == 200
         safety_res = client.get("/api/safety?city_id=jaipur")
         assert safety_res.status_code == 200
         assert len(safety_res.json()["emergency_numbers"]) >= 4

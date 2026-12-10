@@ -7,7 +7,8 @@ from sqlalchemy.orm import Session
 
 from app.config.city_loader import list_city_ids, load_city_config
 from app.config.settings import Settings
-from app.dependencies import get_app_settings, get_db
+from app.dependencies import assert_owner, get_app_settings, get_db, get_optional_caller
+from app.models.auth import CallerIdentity
 from app.models.place import Place, PlaceCategory
 from app.models.profile import (
     BudgetTierPref,
@@ -22,7 +23,7 @@ from app.services.place_query_service import (
     list_anchor_places,
     load_places_from_db,
 )
-from app.services.profile_service import get_profile
+from app.services.profile_service import get_profile_with_owner
 
 router = APIRouter(prefix="/api/recommendations", tags=["recommendations"])
 
@@ -30,6 +31,7 @@ router = APIRouter(prefix="/api/recommendations", tags=["recommendations"])
 def _run_recommendation(
     db: Session,
     settings: Settings,
+    caller: CallerIdentity | None,
     *,
     city_id: str,
     profile_id: str | None,
@@ -51,9 +53,13 @@ def _run_recommendation(
     if inline_profile is not None:
         resolved_profile = inline_profile.model_copy(update={"city_id": city_id})
     elif profile_id:
-        saved = get_profile(db, profile_id)
-        if saved is None:
-            raise HTTPException(status_code=404, detail=f"Profile {profile_id!r} not found.")
+        if caller is None:
+            raise HTTPException(status_code=401, detail="Authentication required.")
+        found = get_profile_with_owner(db, profile_id)
+        if found is None:
+            raise HTTPException(status_code=404, detail="Profile not found.")
+        saved, owner_id = found
+        assert_owner(owner_id, caller)
         resolved_profile = TripProfileInput.model_validate(saved.model_dump())
     else:
         resolved_profile = TripProfileInput(city_id=city_id)
@@ -62,9 +68,7 @@ def _run_recommendation(
     if anchor_place_id:
         anchor_place = get_place_from_db(db, anchor_place_id)
         if anchor_place is None:
-            raise HTTPException(
-                status_code=404, detail=f"Anchor place {anchor_place_id!r} not found."
-            )
+            raise HTTPException(status_code=404, detail="Anchor place not found.")
 
     places = load_places_from_db(db, city_id=city_id, category=category)
     results, total_candidates, anchor_name, anchor_lat, anchor_lon, cfg = recommend_places(
@@ -79,6 +83,7 @@ def _run_recommendation(
         demo_mode=demo_mode,
         limit=limit,
         settings=settings,
+        allow_llm_phrasing=settings.allow_llm_phrasing,
     )
 
     return RecommendationResponse(
@@ -118,6 +123,7 @@ def get_recommendations(
     stay_tier_filter: StayTierPref | None = Query(default=None),
     demo_mode: bool = Query(default=False),
     limit: int = Query(default=12, ge=1, le=50),
+    caller: CallerIdentity | None = Depends(get_optional_caller),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
 ) -> RecommendationResponse:
@@ -125,6 +131,7 @@ def get_recommendations(
     return _run_recommendation(
         db,
         settings,
+        caller,
         city_id=city_id,
         profile_id=profile_id,
         inline_profile=None,
@@ -141,6 +148,7 @@ def get_recommendations(
 @router.post("", response_model=RecommendationResponse)
 def post_recommendations(
     req: RecommendationRequest,
+    caller: CallerIdentity | None = Depends(get_optional_caller),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
 ) -> RecommendationResponse:
@@ -148,6 +156,7 @@ def post_recommendations(
     return _run_recommendation(
         db,
         settings,
+        caller,
         city_id=req.city_id,
         profile_id=req.profile_id,
         inline_profile=req.profile,

@@ -19,6 +19,7 @@ import {
   RotateCcw,
   Search,
   ShieldAlert,
+  ShieldCheck,
   ShoppingBag,
   Sparkles,
   TrainFront,
@@ -30,6 +31,8 @@ import {
   X,
 } from "lucide-react";
 
+import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
+import { MultiCityCircuitCard } from "@/components/onboarding/MultiCityCircuitCard";
 import { PlaceCard } from "@/components/places/PlaceCard";
 import { PlaceDetailDialog } from "@/components/places/PlaceDetailDialog";
 import { Badge } from "@/components/ui/Badge";
@@ -49,8 +52,10 @@ import {
   fetchTransportOrigins,
   getProfile,
   listSavedProfiles,
+  logoutSession,
   parseProfileText,
   saveProfile,
+  startGuestSession,
   updateProfile,
   warmBackend,
 } from "@/lib/api";
@@ -60,12 +65,14 @@ import {
   getCityExamplePrompt,
   getCityLabel,
   getStoredTravelerSession,
+  PLAN_STORAGE_KEY,
   PROFILE_STORAGE_KEY,
   setStoredTravelerSession,
   type TravelerAuthProvider,
   useActiveCityId,
   useCityCatalog,
 } from "@/lib/city";
+import { useActiveTrip } from "@/lib/tripContext";
 import {
   BUDGET_OPTIONS,
   DIET_OPTIONS,
@@ -75,6 +82,7 @@ import {
   SEASON_OPTIONS,
   STAY_TIER_OPTIONS,
   VIBE_OPTIONS,
+  type AuthenticatedTraveler,
   type BudgetTierPref,
   type CityInfo,
   type NLParseResponse,
@@ -102,6 +110,13 @@ const DEFAULT_PROFILE: TripProfileInput = {
   group_size: 2,
   has_seniors: false,
   has_kids: false,
+  adults_count: 2,
+  children_count: 0,
+  seniors_count: 0,
+  visitor_type: "indian",
+  safety_priority: false,
+  start_date: "",
+  end_date: "",
   budget_tier: "mid",
   total_budget_inr: null,
   daily_budget_inr: 7000,
@@ -129,12 +144,14 @@ const VIBE_ICON_MAP: Record<VibeTag, React.ComponentType<{ className?: string }>
 export function OnboardingFlow() {
   const cities = useCityCatalog();
   const [activeCityId, setActiveCityId] = useActiveCityId();
+  const tripCtx = useActiveTrip();
 
-  const [isSignedIn, setIsSignedIn] = React.useState(false);
+  const [planningMode, setPlanningMode] = React.useState<"single" | "circuit">("single");
   const [signInName, setSignInName] = React.useState("");
   const [originCity, setOriginCity] = React.useState("");
   const [originSuggestions, setOriginSuggestions] = React.useState<TransportOriginSummary[]>([]);
   const [travelerLabel, setTravelerLabel] = React.useState("");
+  const [travelerEmail, setTravelerEmail] = React.useState("");
   const [travelerProvider, setTravelerProvider] = React.useState<TravelerAuthProvider>("guest");
   const [recentProfiles, setRecentProfiles] = React.useState<SavedTripProfile[]>([]);
   const [citySearch, setCitySearch] = React.useState("");
@@ -173,17 +190,11 @@ export function OnboardingFlow() {
 
     const session = getStoredTravelerSession();
     if (session.signedIn) {
-      setIsSignedIn(true);
       setTravelerLabel(session.name || "Guest");
+      setTravelerEmail(session.contact || "");
       setTravelerProvider(session.authProvider);
       setOriginCity(session.originCity);
       setSignInName(session.name);
-      if (session.name) {
-        setProfile((prev) => ({
-          ...prev,
-          traveler_name: prev.traveler_name || session.name,
-        }));
-      }
     }
 
     listSavedProfiles(6)
@@ -192,7 +203,7 @@ export function OnboardingFlow() {
           setRecentProfiles(list);
         }
       })
-      .catch(() => { });
+      .catch(() => {});
 
     const storedId =
       typeof window !== "undefined" ? window.localStorage.getItem(PROFILE_STORAGE_KEY) : null;
@@ -208,11 +219,16 @@ export function OnboardingFlow() {
             setActiveCityId(existing.city_id);
           }
           const { profile_id: _id, created_at: _c, updated_at: _u, ...rest } = existing;
-          setProfile(rest);
+          setProfile({
+            ...DEFAULT_PROFILE,
+            ...rest,
+          });
           if (rest.source_text) setNlText(rest.source_text);
         })
         .catch(() => {
-          window.localStorage.removeItem(PROFILE_STORAGE_KEY);
+          if (typeof window !== "undefined") {
+            window.localStorage.removeItem(PROFILE_STORAGE_KEY);
+          }
         });
     }
 
@@ -233,13 +249,13 @@ export function OnboardingFlow() {
       .then((info) => {
         if (active) setCityInfo(info);
       })
-      .catch(() => { });
+      .catch(() => {});
 
     fetchPreviewPlaces(cid, "attraction", 3)
       .then((items) => {
         if (active) setPreviewPlaces(items);
       })
-      .catch(() => { });
+      .catch(() => {});
 
     fetchTransportOrigins(cid)
       .then((res) => {
@@ -247,7 +263,7 @@ export function OnboardingFlow() {
           setOriginSuggestions(res.origins);
         }
       })
-      .catch(() => { });
+      .catch(() => {});
 
     return () => {
       active = false;
@@ -278,7 +294,7 @@ export function OnboardingFlow() {
       const updated = await updateProfile(savedProfile.profile_id, updatedPayload);
       setSavedProfile(updated);
       const { profile_id: _id2, created_at: _c2, updated_at: _u2, ...rest } = updated;
-      setProfile(rest);
+      setProfile({ ...DEFAULT_PROFILE, ...rest });
       window.localStorage.setItem(PROFILE_STORAGE_KEY, updated.profile_id);
       setDemoNotice(
         `Profile switched to ${getCityLabel(nextCityId, cities)} — your itinerary, map, transport & budget will now use ${getCityLabel(nextCityId, cities)}.`
@@ -294,47 +310,49 @@ export function OnboardingFlow() {
     }
   };
 
-  const handleSignInSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const chosenCity = profile.city_id || activeCityId || "jaipur";
+  const handleGuestSessionUpdate = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
     const display = signInName.trim() || "Guest";
     const provider: TravelerAuthProvider = signInName.trim() ? "name" : "guest";
-    setActiveCityId(chosenCity);
-    setStoredTravelerSession(display, "", {
+    setStoredTravelerSession(display, travelerEmail, {
       authProvider: provider,
       originCity: originCity.trim(),
     });
     setTravelerLabel(display);
     setTravelerProvider(provider);
-    setIsSignedIn(true);
-    setErrorMessage(null);
     setProfile((prev) => ({
       ...prev,
-      city_id: chosenCity,
       traveler_name: signInName.trim() || prev.traveler_name,
     }));
+    await startGuestSession(display, originCity.trim()).catch(() => null);
   };
 
-  const handleGuestContinue = () => {
-    const chosenCity = profile.city_id || activeCityId || "jaipur";
-    setActiveCityId(chosenCity);
-    setStoredTravelerSession("Guest", "", {
-      authProvider: "guest",
+  const handleGoogleSuccess = (user: AuthenticatedTraveler) => {
+    const display = user.name || user.email || "Traveler";
+    setStoredTravelerSession(display, user.email, {
+      authProvider: "google",
+      avatarUrl: user.picture,
       originCity: originCity.trim(),
     });
-    setTravelerLabel("Guest");
-    setTravelerProvider("guest");
-    setIsSignedIn(true);
-    setErrorMessage(null);
+    setTravelerLabel(display);
+    setTravelerEmail(user.email);
+    setTravelerProvider("google");
+    setSignInName(user.name);
     setProfile((prev) => ({
       ...prev,
-      city_id: chosenCity,
+      traveler_name: user.name || prev.traveler_name,
+      traveler_email: user.email || prev.traveler_email,
     }));
+    void listSavedProfiles(6)
+      .then((list) => {
+        if (Array.isArray(list)) setRecentProfiles(list);
+      })
+      .catch(() => {});
   };
 
   const handleResumeSavedProfile = (existing: SavedTripProfile) => {
     const display = existing.traveler_name || "Traveler";
-    setStoredTravelerSession(display, "", {
+    setStoredTravelerSession(display, existing.traveler_email || "", {
       authProvider: travelerProvider,
       originCity: originCity.trim(),
     });
@@ -342,24 +360,25 @@ export function OnboardingFlow() {
     setActiveCityId(existing.city_id);
     setSavedProfile(existing);
     setTravelerLabel(display);
-    setIsSignedIn(true);
     const { profile_id: _id, created_at: _c, updated_at: _u, ...rest } = existing;
-    setProfile(rest);
+    setProfile({ ...DEFAULT_PROFILE, ...rest });
     setNlText(rest.source_text || "");
     setErrorMessage(null);
   };
 
   const handleSignOut = () => {
+    void logoutSession();
     clearTravelerSession();
-    setIsSignedIn(false);
     setTravelerLabel("");
+    setTravelerEmail("");
     setTravelerProvider("guest");
     setOriginCity("");
+    setSignInName("");
     setSavedProfile(null);
     setParseResult(null);
     setDemoNotice(null);
     setErrorMessage(null);
-    setCitySearch("");
+    setRecentProfiles([]);
     setProfile({ ...DEFAULT_PROFILE, city_id: activeCityId || "jaipur" });
   };
 
@@ -377,8 +396,10 @@ export function OnboardingFlow() {
       setParseResult(result);
       setActiveCityId(result.profile.city_id);
       setProfile((prev) => ({
+        ...DEFAULT_PROFILE,
         ...result.profile,
-        traveler_name: prev.traveler_name,
+        traveler_name: prev.traveler_name || signInName.trim(),
+        traveler_email: prev.traveler_email || travelerEmail,
       }));
     } catch (err) {
       setErrorMessage(
@@ -400,20 +421,21 @@ export function OnboardingFlow() {
       const payload: TripProfileInput = {
         ...profile,
         city_id: targetCity,
+        traveler_name: profile.traveler_name || signInName.trim() || "Guest",
+        traveler_email: profile.traveler_email || travelerEmail,
       };
       const saved = savedProfile
         ? await updateProfile(savedProfile.profile_id, payload)
         : await saveProfile(payload);
       setSavedProfile(saved);
       setActiveCityId(saved.city_id);
-      if (saved.traveler_name) {
-        setStoredTravelerSession(saved.traveler_name, "", {
-          authProvider: travelerProvider,
-          originCity: originCity.trim(),
-        });
-        setTravelerLabel(saved.traveler_name);
-      }
+      setStoredTravelerSession(saved.traveler_name || "Guest", saved.traveler_email || "", {
+        authProvider: travelerProvider,
+        originCity: originCity.trim(),
+      });
+      setTravelerLabel(saved.traveler_name || "Guest");
       window.localStorage.setItem(PROFILE_STORAGE_KEY, saved.profile_id);
+      window.dispatchEvent(new Event("raahi-trip-changed"));
     } catch (err) {
       setErrorMessage(
         err instanceof Error
@@ -425,15 +447,50 @@ export function OnboardingFlow() {
     }
   };
 
+  const updateMemberCounts = (nextAdults: number, nextKids: number, nextSeniors: number) => {
+    const a = Math.max(0, Math.min(16, nextAdults));
+    const k = Math.max(0, Math.min(10, nextKids));
+    const s = Math.max(0, Math.min(10, nextSeniors));
+    const total = Math.max(1, a + k + s);
+    setProfile((p) => ({
+      ...p,
+      adults_count: a,
+      children_count: k,
+      seniors_count: s,
+      has_kids: k > 0,
+      has_seniors: s > 0,
+      group_size: total,
+      group_type:
+        k > 0 || s > 0
+          ? "family"
+          : total === 1
+            ? "solo"
+            : total === 2
+              ? "couple"
+              : "group",
+    }));
+  };
+
+  const handleDateChange = (field: "start_date" | "end_date", value: string) => {
+    setProfile((p) => {
+      const next = { ...p, [field]: value };
+      if (next.start_date && next.end_date) {
+        const d1 = new Date(`${next.start_date}T00:00:00`);
+        const d2 = new Date(`${next.end_date}T00:00:00`);
+        const diffDays = Math.round((d2.getTime() - d1.getTime()) / 86_400_000) + 1;
+        if (Number.isFinite(diffDays) && diffDays >= 1 && diffDays <= 14) {
+          next.duration_days = diffDays;
+        }
+      }
+      return next;
+    });
+  };
+
   const toggleVibe = (vibe: VibeTag) => {
     setProfile((prev) => {
       const exists = prev.vibes.includes(vibe);
-      if (exists && prev.vibes.length === 1) {
-        return prev;
-      }
-      const next = exists
-        ? prev.vibes.filter((v) => v !== vibe)
-        : [...prev.vibes, vibe];
+      if (exists && prev.vibes.length === 1) return prev;
+      const next = exists ? prev.vibes.filter((v) => v !== vibe) : [...prev.vibes, vibe];
       return { ...prev, vibes: next };
     });
   };
@@ -465,13 +522,15 @@ export function OnboardingFlow() {
     setProfile({
       ...DEFAULT_PROFILE,
       city_id: currentCity,
-      traveler_name: travelerLabel !== "Guest" ? travelerLabel : "",
+      traveler_name: travelerLabel && travelerLabel !== "Guest" ? travelerLabel : "",
     });
     setDemoNotice(null);
     setErrorMessage(null);
     window.localStorage.removeItem(PROFILE_STORAGE_KEY);
+    window.localStorage.removeItem(PLAN_STORAGE_KEY);
     window.localStorage.removeItem("raahi_demo_mode");
     window.dispatchEvent(new Event("raahi-demo-changed"));
+    window.dispatchEvent(new Event("raahi-trip-changed"));
   };
 
   const handleLaunchDemoTrip = async (cityOverride?: string) => {
@@ -484,15 +543,18 @@ export function OnboardingFlow() {
       const display = demo.profile.traveler_name || "Demo Traveler";
       setStoredTravelerSession(display, "");
       setTravelerLabel(display);
-      setIsSignedIn(true);
       setActiveCityId(demo.city_id);
       setSavedProfile(demo.profile);
       const { profile_id: _id, created_at: _c, updated_at: _u, ...rest } = demo.profile;
-      setProfile(rest);
+      setProfile({ ...DEFAULT_PROFILE, ...rest });
       setNlText(rest.source_text);
       window.localStorage.setItem(PROFILE_STORAGE_KEY, demo.profile.profile_id);
+      if (demo.plan?.plan_id) {
+        window.localStorage.setItem(PLAN_STORAGE_KEY, demo.plan.plan_id);
+      }
       window.localStorage.setItem("raahi_demo_mode", "true");
       window.dispatchEvent(new Event("raahi-demo-changed"));
+      window.dispatchEvent(new Event("raahi-trip-changed"));
       setDemoNotice(demo.message);
     } catch (err) {
       setErrorMessage(
@@ -505,53 +567,61 @@ export function OnboardingFlow() {
     }
   };
 
+  const adultsVal = profile.adults_count ?? Math.max(0, profile.group_size - (profile.children_count ?? 0) - (profile.seniors_count ?? 0));
+  const kidsVal = profile.children_count ?? (profile.has_kids ? 1 : 0);
+  const seniorsVal = profile.seniors_count ?? (profile.has_seniors ? 1 : 0);
+
   return (
     <div className="space-y-8">
-      {/* Warm Padharo Hero */}
+      {/* Warm Value-First Hero */}
       <FadeInUp>
         <section className="relative overflow-hidden rounded-3xl border border-borderSubtle bg-surface p-5 sm:p-10 shadow-card">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="terracotta">Padharo!</Badge>
-                <Badge variant="indigo">5 Rajasthan Destinations</Badge>
-                {isSignedIn && cityInfo?.stats && (
+                <Badge variant="indigo">5 Rajasthan Cities</Badge>
+                {cityInfo?.stats && (
                   <Badge variant="gold">
-                    {cityInfo.stats.total} {activeCityName} spots curated
+                    {cityInfo.stats.total} {activeCityName} places indexed
                   </Badge>
                 )}
               </div>
 
               <h1 className="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink">
-                {isSignedIn
-                  ? `Padharo! Let's plan your ${activeCityName} trip.`
-                  : "Padharo! Your Rajasthan trip, sorted."}
+                Padharo! Your Rajasthan trip, sorted.
               </h1>
               <p className="mt-3 text-base sm:text-lg text-inkMuted max-w-2xl">
-                {isSignedIn
-                  ? "Search or choose a Rajasthan destination, customize your preferences or launch a 3-day demo, then explore routes, transport, budget & safety."
-                  : "Enter your name, which Rajasthan city you are visiting, and where you are travelling from to continue."}
+                Tell Raahi your dates, budget, and travel group — get a realistic, editable{" "}
+                {activeCityName} itinerary, animated route map, transport options, safety alerts, and offline tracking.
               </p>
 
-              {isSignedIn && (
-                <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    size="sm"
-                    isLoading={isBootstrappingDemo}
-                    onClick={() => void handleLaunchDemoTrip()}
-                  >
-                    <Sparkles className="h-4 w-4" aria-hidden="true" />
-                    Launch Pre-Loaded Demo Trip (3-Day {activeCityName})
-                  </Button>
-                  {demoNotice && (
-                    <span role="status" className="text-xs font-semibold text-verified">
-                      {demoNotice}
-                    </span>
-                  )}
-                </div>
-              )}
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href="#plan-builder"
+                  className="inline-flex items-center gap-2 rounded-xl bg-terracotta px-5 py-2.5 text-sm font-semibold text-white hover:bg-terracotta-hover transition-colors shadow-sm"
+                >
+                  Start Planning
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  isLoading={isBootstrappingDemo}
+                  onClick={() => void handleLaunchDemoTrip()}
+                >
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  Launch Pre-Loaded Demo Trip (3-Day {activeCityName})
+                </Button>
+
+                {demoNotice && (
+                  <span role="status" className="text-xs font-semibold text-verified">
+                    {demoNotice}
+                  </span>
+                )}
+              </div>
             </div>
 
             <div className="hidden sm:flex shrink-0 items-center justify-center rounded-2xl border border-borderSubtle bg-[#f6f7f1] p-3.5 shadow-sm">
@@ -565,8 +635,70 @@ export function OnboardingFlow() {
               />
             </div>
           </div>
+
+          {/* How Raahi Works strip */}
+          <div className="mt-6 grid grid-cols-1 gap-3 border-t border-borderSubtle pt-5 sm:grid-cols-3 text-xs">
+            <div className="rounded-xl bg-mutedSurface/45 p-3">
+              <strong className="font-semibold text-ink">1. Describe or Pick Preferences</strong>
+              <p className="mt-0.5 text-inkMuted">Type naturally or tap vibes, dates, group mix, and visitor category.</p>
+            </div>
+            <div className="rounded-xl bg-mutedSurface/45 p-3">
+              <strong className="font-semibold text-ink">2. Review &amp; Edit Real Routes</strong>
+              <p className="mt-0.5 text-inkMuted">Lock favourites, reorder stops, check closures, or chat-edit anytime.</p>
+            </div>
+            <div className="rounded-xl bg-mutedSurface/45 p-3">
+              <strong className="font-semibold text-ink">3. Travel Confidently &amp; Offline</strong>
+              <p className="mt-0.5 text-inkMuted">Follow live &ldquo;What&apos;s next?&rdquo;, scam cautions, and offline expense logs.</p>
+            </div>
+          </div>
         </section>
       </FadeInUp>
+
+      {/* Continue Existing Trip / Saved Trips Banner */}
+      {(savedProfile || recentProfiles.length > 0 || tripCtx?.activePlanId) && (
+        <div className="rounded-2xl border border-verified/35 bg-surface px-4 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+          <div className="flex flex-wrap items-center gap-2">
+            <UserCheck className="h-4 w-4 text-verified shrink-0" aria-hidden="true" />
+            <span className="font-semibold text-ink">Continue your trip:</span>
+            {savedProfile && (
+              <Link
+                href={`/plan?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-terracotta/10 border border-terracotta/30 px-3 py-1 text-xs font-semibold text-terracotta hover:bg-terracotta/20"
+              >
+                <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
+                Open {getCityLabel(savedProfile.city_id, cities)} ({savedProfile.duration_days}d) →
+              </Link>
+            )}
+            {recentProfiles.slice(0, 3).map((rp) => (
+              <button
+                key={rp.profile_id}
+                type="button"
+                onClick={() => handleResumeSavedProfile(rp)}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-medium transition-colors",
+                  savedProfile?.profile_id === rp.profile_id
+                    ? "border-terracotta bg-terracotta/10 text-terracotta"
+                    : "border-borderSubtle bg-mutedSurface/60 text-ink hover:border-terracotta/50"
+                )}
+              >
+                <MapPin className="h-3 w-3 text-terracotta" aria-hidden="true" />
+                {rp.traveler_name || "Guest"} · {getCityLabel(rp.city_id, cities)} ({rp.duration_days}d)
+              </button>
+            ))}
+          </div>
+
+          {travelerLabel && (
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-inkMuted hover:text-ink"
+            >
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              Switch Traveller ({travelerLabel})
+            </button>
+          )}
+        </div>
+      )}
 
       {errorMessage && (
         <div
@@ -577,158 +709,67 @@ export function OnboardingFlow() {
         </div>
       )}
 
-      {/* Stage 1: Focused Traveler Entry Gate (Name, Destination City, Origin City) */}
-      {!isSignedIn ? (
-        <FadeInUp delay={0.05}>
-          <Card className="border-terracotta/30">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <UserCheck className="h-5 w-5 text-terracotta" aria-hidden="true" />
-                Start your Rajasthan trip
-              </CardTitle>
-              <CardDescription>
-                Enter your name, which Rajasthan city you want to explore, and where you are travelling from.
-              </CardDescription>
-            </CardHeader>
+      {/* Optional Guest Details + Google Sign-In Bar */}
+      <Card className="border-borderSubtle bg-surface">
+        <CardContent className="pt-4 pb-4">
+          <form onSubmit={(e) => void handleGuestSessionUpdate(e)} className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 flex-1">
+              <label className="text-xs font-medium text-inkMuted">
+                Traveler Name (Guest mode active)
+                <input
+                  id="signin-name"
+                  type="text"
+                  value={signInName}
+                  onChange={(e) => {
+                    setSignInName(e.target.value);
+                    setProfile((p) => ({ ...p, traveler_name: e.target.value }));
+                  }}
+                  placeholder="e.g., Sanjay"
+                  className="mt-1 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm text-ink"
+                />
+              </label>
 
-            <CardContent>
-              <form onSubmit={handleSignInSubmit} className="space-y-5">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  <div className="min-w-0">
-                    <label htmlFor="signin-name" className="block text-sm font-medium text-ink">
-                      Your name
-                    </label>
-                    <input
-                      id="signin-name"
-                      type="text"
-                      value={signInName}
-                      onChange={(e) => setSignInName(e.target.value)}
-                      placeholder="e.g., Sanjay (optional)"
-                      className="mt-1.5 w-full min-w-0 rounded-xl border border-borderSubtle bg-canvas px-3.5 py-2.5 text-base sm:text-sm text-ink focus:border-terracotta focus:outline-none"
-                    />
-                  </div>
+              <label className="text-xs font-medium text-inkMuted">
+                Travelling from where?
+                <input
+                  id="signin-origin"
+                  type="text"
+                  list="raahi-origin-suggestions"
+                  value={originCity}
+                  onChange={(e) => setOriginCity(e.target.value)}
+                  placeholder="e.g., Delhi, Mumbai, Ahmedabad"
+                  className="mt-1 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm text-ink"
+                />
+                <datalist id="raahi-origin-suggestions">
+                  {(originSuggestions.length > 0
+                    ? originSuggestions.map((o) => o.origin_name)
+                    : ["Delhi", "Mumbai", "Ahmedabad", "Jaipur", "Bengaluru", "Kolkata"]
+                  ).map((c) => (
+                    <option key={c} value={c} />
+                  ))}
+                </datalist>
+              </label>
 
-                  <div className="min-w-0">
-                    <label htmlFor="signin-city" className="block text-sm font-medium text-ink">
-                      Which city in Rajasthan?
-                    </label>
-                    <select
-                      id="signin-city"
-                      value={profile.city_id || activeCityId || "jaipur"}
-                      onChange={(e) => handleSelectCity(e.target.value)}
-                      className="mt-1.5 w-full min-w-0 rounded-xl border border-borderSubtle bg-canvas px-3.5 py-2.5 text-base sm:text-sm text-ink focus:border-terracotta focus:outline-none"
-                    >
-                      {cities.map((c) => (
-                        <option key={c.city_id} value={c.city_id}>
-                          {c.display_name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="min-w-0">
-                    <label htmlFor="signin-origin" className="block text-sm font-medium text-ink">
-                      Travelling from where?
-                    </label>
-                    <input
-                      id="signin-origin"
-                      type="text"
-                      list="raahi-origin-suggestions"
-                      value={originCity}
-                      onChange={(e) => setOriginCity(e.target.value)}
-                      placeholder="e.g., Delhi, Mumbai, Ahmedabad"
-                      className="mt-1.5 w-full min-w-0 rounded-xl border border-borderSubtle bg-canvas px-3.5 py-2.5 text-base sm:text-sm text-ink focus:border-terracotta focus:outline-none"
-                    />
-                    <datalist id="raahi-origin-suggestions">
-                      {(originSuggestions.length > 0
-                        ? originSuggestions.map((o) => o.origin_name)
-                        : ["Delhi", "Mumbai", "Ahmedabad", "Jaipur", "Bengaluru", "Kolkata"]
-                      ).map((cityName) => (
-                        <option key={cityName} value={cityName} />
-                      ))}
-                    </datalist>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <Button type="submit" size="lg">
-                    Continue to City &amp; Preferences
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Button>
-                  <Button type="button" variant="outline" size="lg" onClick={handleGuestContinue}>
-                    Continue as Guest
-                  </Button>
-                </div>
-              </form>
-            </CardContent>
-          </Card>
-        </FadeInUp>
-      ) : (
-        <>
-          {/* Signed-in Session Bar */}
-          <div className="space-y-3 rounded-2xl border border-borderSubtle bg-surface px-4 py-3 text-xs sm:text-sm shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <UserCheck className="h-4 w-4 text-verified shrink-0" aria-hidden="true" />
-                <span className="text-ink">
-                  Traveller: <strong className="font-semibold">{travelerLabel || "Guest"}</strong>
-                </span>
-                {originCity.trim() && (
-                  <>
-                    <span aria-hidden="true" className="text-inkMuted">·</span>
-                    <span className="text-inkMuted">
-                      From <strong className="font-medium text-ink">{originCity.trim()}</strong>
-                    </span>
-                  </>
-                )}
-                <span aria-hidden="true" className="text-inkMuted">·</span>
-                <span className="inline-flex items-center gap-1 font-medium text-terracotta">
-                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                  {activeCityName}, Rajasthan
-                </span>
+              <div className="flex items-end gap-2">
+                <Button type="submit" size="sm" variant="outline">
+                  Save Guest Info
+                </Button>
+                <GoogleSignInButton
+                  onSuccess={handleGoogleSuccess}
+                  onError={(msg) => setErrorMessage(msg)}
+                />
               </div>
-
-              <button
-                type="button"
-                onClick={handleSignOut}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs font-semibold text-inkMuted hover:text-ink hover:bg-mutedSurface transition-colors"
-              >
-                <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                Switch Traveler
-              </button>
             </div>
+          </form>
+        </CardContent>
+      </Card>
 
-            {recentProfiles.length > 0 && (
-              <div className="border-t border-borderSubtle pt-2.5 flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wide text-inkMuted">
-                  Saved trips:
-                </span>
-                {recentProfiles.slice(0, 4).map((rp) => (
-                  <button
-                    key={rp.profile_id}
-                    type="button"
-                    onClick={() => handleResumeSavedProfile(rp)}
-                    className={cn(
-                      "inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-medium transition-colors",
-                      savedProfile?.profile_id === rp.profile_id
-                        ? "border-terracotta bg-terracotta/10 text-terracotta"
-                        : "border-borderSubtle bg-mutedSurface/60 text-ink hover:border-terracotta/50"
-                    )}
-                  >
-                    <MapPin className="h-3 w-3 text-terracotta" aria-hidden="true" />
-                    <span>
-                      {rp.traveler_name || "Traveler"} · {getCityLabel(rp.city_id, cities)} ({rp.duration_days}d)
-                    </span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* 3-Step Onboarding Progress Indicator */}
+      {/* Progress Stepper + Mode Switch */}
+      <div id="plan-builder" className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <nav
             aria-label="Onboarding progress"
-            className="rounded-2xl border border-borderSubtle bg-surface p-3.5 sm:px-5 shadow-sm"
+            className="flex-1 rounded-2xl border border-borderSubtle bg-surface p-3 sm:px-5 shadow-sm"
           >
             <ol className="grid grid-cols-3 gap-2 text-xs">
               <li className="flex items-center gap-2">
@@ -741,9 +782,7 @@ export function OnboardingFlow() {
                 <span
                   className={cn(
                     "flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-bold",
-                    savedProfile
-                      ? "bg-verified text-white"
-                      : "bg-terracotta text-white"
+                    savedProfile ? "bg-verified text-white" : "bg-terracotta text-white"
                   )}
                 >
                   {savedProfile ? "✓" : "2"}
@@ -759,641 +798,685 @@ export function OnboardingFlow() {
                 >
                   {savedProfile ? "✓" : "3"}
                 </span>
-                <span
-                  className={cn(
-                    "truncate",
-                    savedProfile ? "font-semibold text-verified" : "text-inkMuted"
-                  )}
-                >
+                <span className={cn("truncate", savedProfile ? "font-semibold text-verified" : "text-inkMuted")}>
                   Plan Ready
                 </span>
               </li>
             </ol>
           </nav>
 
-          {/* Step 1: Searchable Rajasthan Destination Picker */}
-          <FadeInUp delay={0.03}>
-            <Card>
-              <CardHeader>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <CardTitle className="flex items-center gap-2">
-                      <MapPin className="h-5 w-5 text-terracotta" aria-hidden="true" />
-                      1. Choose your Rajasthan destination
-                    </CardTitle>
-                    <CardDescription>
-                      Search or pick your city — every itinerary, how-to-reach route, map &amp; safety guide updates to match.
-                    </CardDescription>
-                  </div>
-                  <Badge variant="indigo">
-                    {filteredCities.length} of {cities.length} cities
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="relative">
-                  <label htmlFor="city-search-input" className="sr-only">
-                    Search Rajasthan city
-                  </label>
-                  <Search
-                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-inkMuted"
-                    aria-hidden="true"
-                  />
-                  <input
-                    id="city-search-input"
-                    type="search"
-                    value={citySearch}
-                    onChange={(e) => setCitySearch(e.target.value)}
-                    placeholder="Search a city in Rajasthan (e.g., Udaipur, Lakes, Blue City, Desert)..."
-                    className="w-full min-w-0 rounded-xl border border-borderSubtle bg-canvas pl-10 pr-10 py-2.5 text-base sm:text-sm text-ink placeholder:text-inkMuted/70 focus:border-terracotta focus:outline-none"
-                  />
-                  {citySearch && (
-                    <button
-                      type="button"
-                      onClick={() => setCitySearch("")}
-                      aria-label="Clear city search"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-inkMuted hover:text-ink"
-                    >
-                      <X className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
+          <div className="inline-flex rounded-2xl border border-borderSubtle bg-surface p-1 shadow-sm" role="tablist" aria-label="Trip scope">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={planningMode === "single"}
+              onClick={() => setPlanningMode("single")}
+              className={cn(
+                "rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors",
+                planningMode === "single" ? "bg-terracotta text-white" : "text-inkMuted hover:text-ink"
+              )}
+            >
+              Single City Trip
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={planningMode === "circuit"}
+              onClick={() => setPlanningMode("circuit")}
+              className={cn(
+                "rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors",
+                planningMode === "circuit" ? "bg-terracotta text-white" : "text-inkMuted hover:text-ink"
+              )}
+            >
+              Multi-City Circuit
+            </button>
+          </div>
+        </div>
 
-                {filteredCities.length === 0 ? (
-                  <div className="rounded-2xl border border-borderSubtle bg-mutedSurface/40 p-5 text-center space-y-2">
-                    <p className="text-sm font-medium text-ink">
-                      No Rajasthan destination matched &ldquo;{citySearch}&rdquo;.
-                    </p>
-                    <Button type="button" size="sm" variant="outline" onClick={() => setCitySearch("")}>
-                      Show all Rajasthan cities
-                    </Button>
-                  </div>
-                ) : (
-                  <div
-                    className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5"
-                    role="group"
-                    aria-label="Rajasthan destination cities"
-                  >
-                    {filteredCities.map((c) => {
-                      const selected = (profile.city_id || activeCityId) === c.city_id;
-                      return (
-                        <button
-                          key={c.city_id}
-                          type="button"
-                          aria-pressed={selected}
-                          onClick={() => handleSelectCity(c.city_id)}
-                          className={cn(
-                            "rounded-2xl border p-3.5 text-left transition-all flex flex-col justify-between gap-2",
-                            selected
-                              ? "border-terracotta bg-terracotta/10 ring-1 ring-terracotta/30 shadow-sm"
-                              : "border-borderSubtle bg-canvas hover:bg-mutedSurface/60"
-                          )}
-                        >
-                          <div>
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="font-display text-base font-bold text-ink">
-                                {c.display_name}
-                              </span>
-                              {selected && (
-                                <CheckCircle2
-                                  className="h-4 w-4 text-terracotta shrink-0"
-                                  aria-hidden="true"
-                                />
-                              )}
-                            </div>
-                            {c.tagline && (
-                              <p className="mt-1 text-xs text-inkMuted line-clamp-2">
-                                {c.tagline}
-                              </p>
-                            )}
-                          </div>
-                          <span className="text-[11px] font-semibold text-indigo">
-                            {c.stats.total} places ready
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {savedProfile && savedProfile.city_id !== (profile.city_id || activeCityId) && (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-xs">
-                    <span className="text-ink">
-                      Your saved profile currently points to{" "}
-                      <strong>{getCityLabel(savedProfile.city_id, cities)}</strong>. Apply{" "}
-                      <strong>{activeCityName}</strong> while keeping all your preferences?
-                    </span>
-                    <Button
-                      type="button"
-                      size="sm"
-                      isLoading={isChangingProfileCity}
-                      onClick={() => void handleChangeProfileCity(profile.city_id || activeCityId)}
-                    >
-                      Switch Profile to {activeCityName}
-                    </Button>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </FadeInUp>
-
-          {/* Step 2A: Natural Language Input */}
-          <FadeInUp delay={0.05}>
-            <Card>
-              <CardHeader>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <CardTitle className="flex items-center gap-2">
-                      <Sparkles className="h-5 w-5 text-terracotta" aria-hidden="true" />
-                      2. Describe your trip (optional shortcut)
-                    </CardTitle>
-                    <CardDescription>
-                      Write naturally — Raahi detects your destination, duration, group, budget, vibes, and pace below.
-                    </CardDescription>
-                  </div>
-                  {parseResult && (
-                    <Badge variant="verified">Ready · Preferences detected</Badge>
-                  )}
-                </div>
-              </CardHeader>
-
-              <CardContent>
-                <form onSubmit={handleParse} className="space-y-4">
-                  <div>
-                    <label htmlFor="nl-trip-input" className="sr-only">
-                      Describe your {activeCityName} trip preferences
-                    </label>
-                    <textarea
-                      id="nl-trip-input"
-                      rows={3}
-                      value={nlText}
-                      onChange={(e) => setNlText(e.target.value)}
-                      placeholder={`e.g., ${getCityExamplePrompt(profile.city_id || activeCityId, cities)}`}
-                      className="w-full min-w-0 rounded-xl border border-borderSubtle bg-canvas px-4 py-3 text-base sm:text-sm text-ink placeholder:text-inkMuted/70 focus:border-terracotta focus:outline-none"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <span className="block text-xs font-medium text-inkMuted">
-                      Try an example prompt:
-                    </span>
-                    <div className="flex flex-wrap gap-2">
-                      {EXAMPLE_PROMPTS.map((example) => (
-                        <button
-                          key={example}
-                          type="button"
-                          onClick={() => setNlText(example)}
-                          className="rounded-xl border border-borderSubtle bg-mutedSurface/60 px-3 py-1.5 text-left text-xs text-inkMuted hover:border-terracotta/40 hover:text-ink transition-colors"
-                        >
-                          {example}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <Button type="submit" isLoading={isParsing}>
-                      <Wand2 className="h-4 w-4" aria-hidden="true" />
-                      Understand My Trip
-                    </Button>
-
-                    {parseResult && (
-                      <p className="text-xs font-medium text-verified">
-                        Updated your preferences below — tweak anything anytime.
-                      </p>
-                    )}
-                  </div>
-                </form>
-              </CardContent>
-            </Card>
-          </FadeInUp>
-
-          {/* Step 2B: Structured Control Form */}
-          <FadeInUp delay={0.1}>
-            <form onSubmit={handleSave}>
+        {planningMode === "circuit" ? (
+          <MultiCityCircuitCard cities={cities} profile={profile} />
+        ) : (
+          <>
+            {/* Step 1: Popular Rajasthan Destinations Search Picker */}
+            <FadeInUp delay={0.03}>
               <Card>
                 <CardHeader>
-                  <CardTitle>3. Fine-tune your {activeCityName} preferences</CardTitle>
-                  <CardDescription>
-                    Everything saves to your {activeCityName} trip profile for personalized plans, maps, transport &amp; budget.
-                  </CardDescription>
-                </CardHeader>
-
-                <CardContent className="space-y-7">
-                  {/* Name & Duration */}
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    <div className="min-w-0">
-                      <label
-                        htmlFor="traveler-name"
-                        className="block text-sm font-medium text-ink"
-                      >
-                        Your name (optional)
-                      </label>
-                      <input
-                        id="traveler-name"
-                        type="text"
-                        value={profile.traveler_name}
-                        onChange={(e) =>
-                          setProfile((p) => ({ ...p, traveler_name: e.target.value }))
-                        }
-                        placeholder="e.g., Sanjay"
-                        className="mt-1.5 w-full min-w-0 rounded-xl border border-borderSubtle bg-canvas px-3.5 py-2.5 text-base sm:text-sm text-ink"
-                      />
-                    </div>
-
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <span className="block text-sm font-medium text-ink">
-                        Trip duration (days)
-                      </span>
-                      <div className="mt-1.5 flex items-center gap-3">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          aria-label="Decrease trip days"
-                          onClick={() =>
-                            setProfile((p) => ({
-                              ...p,
-                              duration_days: Math.max(1, p.duration_days - 1),
-                            }))
-                          }
-                        >
-                          <Minus className="h-4 w-4" aria-hidden="true" />
-                        </Button>
-                        <span
-                          data-testid="duration-value"
-                          className="min-w-[5rem] text-center font-display text-xl font-semibold text-ink"
-                        >
-                          {profile.duration_days}{" "}
-                          {profile.duration_days === 1 ? "day" : "days"}
-                        </span>
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          aria-label="Increase trip days"
-                          onClick={() =>
-                            setProfile((p) => ({
-                              ...p,
-                              duration_days: Math.min(14, p.duration_days + 1),
-                            }))
-                          }
-                        >
-                          <Plus className="h-4 w-4" aria-hidden="true" />
-                        </Button>
-                      </div>
+                      <CardTitle className="flex items-center gap-2">
+                        <MapPin className="h-5 w-5 text-terracotta" aria-hidden="true" />
+                        1. Choose your Rajasthan destination
+                      </CardTitle>
+                      <CardDescription>
+                        Search or pick your city — every itinerary, how-to-reach route, map &amp; safety guide adapts.
+                      </CardDescription>
                     </div>
+                    <Badge variant="indigo">
+                      {filteredCities.length} of {cities.length} cities
+                    </Badge>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="relative">
+                    <label htmlFor="city-search-input" className="sr-only">
+                      Search Rajasthan city
+                    </label>
+                    <Search
+                      className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-inkMuted"
+                      aria-hidden="true"
+                    />
+                    <input
+                      id="city-search-input"
+                      type="search"
+                      value={citySearch}
+                      onChange={(e) => setCitySearch(e.target.value)}
+                      placeholder="Search a city in Rajasthan (e.g., Udaipur, Lakes, Blue City, Desert)..."
+                      className="w-full min-w-0 rounded-xl border border-borderSubtle bg-canvas pl-10 pr-10 py-2.5 text-base sm:text-sm text-ink placeholder:text-inkMuted/70 focus:border-terracotta focus:outline-none"
+                    />
+                    {citySearch && (
+                      <button
+                        type="button"
+                        onClick={() => setCitySearch("")}
+                        aria-label="Clear city search"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-inkMuted hover:text-ink"
+                      >
+                        <X className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    )}
                   </div>
 
-                  {/* Group Type & Composition */}
-                  <div className="space-y-3">
-                    <span className="block text-sm font-medium text-ink">
-                      Who is traveling?
-                    </span>
-                    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                      {GROUP_OPTIONS.map((opt) => {
-                        const selected = profile.group_type === opt.value;
+                  {filteredCities.length === 0 ? (
+                    <div className="rounded-2xl border border-borderSubtle bg-mutedSurface/40 p-5 text-center space-y-2">
+                      <p className="text-sm font-medium text-ink">
+                        No Rajasthan destination matched &ldquo;{citySearch}&rdquo;.
+                      </p>
+                      <Button type="button" size="sm" variant="outline" onClick={() => setCitySearch("")}>
+                        Show all Rajasthan cities
+                      </Button>
+                    </div>
+                  ) : (
+                    <div
+                      className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5"
+                      role="group"
+                      aria-label="Rajasthan destination cities"
+                    >
+                      {filteredCities.map((c) => {
+                        const selected = (profile.city_id || activeCityId) === c.city_id;
                         return (
                           <button
-                            key={opt.value}
+                            key={c.city_id}
                             type="button"
                             aria-pressed={selected}
-                            onClick={() =>
-                              setProfile((p) => ({
-                                ...p,
-                                group_type: opt.value,
-                                group_size:
-                                  opt.value === "solo"
-                                    ? 1
-                                    : opt.value === "couple"
-                                      ? 2
-                                      : Math.max(2, opt.defaultSize),
-                              }))
-                            }
+                            onClick={() => handleSelectCity(c.city_id)}
                             className={cn(
-                              "rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-colors text-left",
+                              "rounded-2xl border p-3.5 text-left transition-all flex flex-col justify-between gap-2",
                               selected
-                                ? "border-terracotta bg-terracotta/10 text-terracotta"
-                                : "border-borderSubtle bg-canvas text-ink hover:bg-mutedSurface/60"
-                            )}
-                          >
-                            {opt.label}
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-4 pt-1">
-                      <label className="flex items-center gap-2 text-sm text-inkMuted">
-                        <span>Travelers:</span>
-                        <input
-                          type="number"
-                          min={1}
-                          max={20}
-                          value={profile.group_size}
-                          onChange={(e) =>
-                            setProfile((p) => ({
-                              ...p,
-                              group_size: Math.max(1, Math.min(20, Number(e.target.value) || 1)),
-                            }))
-                          }
-                          className="w-16 rounded-lg border border-borderSubtle bg-canvas px-2 py-1 text-sm text-ink"
-                        />
-                      </label>
-
-                      <label className="inline-flex items-center gap-2 text-sm text-ink cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={profile.has_seniors}
-                          onChange={(e) =>
-                            setProfile((p) => ({ ...p, has_seniors: e.target.checked }))
-                          }
-                          className="h-4 w-4 accent-terracotta rounded"
-                        />
-                        Seniors / parents in group
-                      </label>
-
-                      <label className="inline-flex items-center gap-2 text-sm text-ink cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={profile.has_kids}
-                          onChange={(e) =>
-                            setProfile((p) => ({ ...p, has_kids: e.target.checked }))
-                          }
-                          className="h-4 w-4 accent-terracotta rounded"
-                        />
-                        Traveling with kids
-                      </label>
-                    </div>
-                  </div>
-
-                  {/* Budget */}
-                  <div className="space-y-3">
-                    <span className="block text-sm font-medium text-ink">
-                      Budget comfort level
-                    </span>
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                      {BUDGET_OPTIONS.map((opt) => {
-                        const selected = profile.budget_tier === opt.value;
-                        return (
-                          <button
-                            key={opt.value}
-                            type="button"
-                            aria-pressed={selected}
-                            onClick={() => handleBudgetTierChange(opt.value)}
-                            className={cn(
-                              "rounded-xl border p-3.5 text-left transition-colors",
-                              selected
-                                ? "border-terracotta bg-terracotta/10"
+                                ? "border-terracotta bg-terracotta/10 ring-1 ring-terracotta/30 shadow-sm"
                                 : "border-borderSubtle bg-canvas hover:bg-mutedSurface/60"
                             )}
                           >
-                            <div className="font-semibold text-sm text-ink">{opt.label}</div>
-                            <div className="text-xs text-inkMuted mt-0.5">{opt.hint}</div>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 pt-1">
-                      <label className="block text-xs font-medium text-inkMuted">
-                        Daily group budget (INR)
-                        <input
-                          type="number"
-                          min={500}
-                          step={500}
-                          value={profile.daily_budget_inr}
-                          onChange={(e) =>
-                            setProfile((p) => ({
-                              ...p,
-                              daily_budget_inr: Math.max(500, Number(e.target.value) || 500),
-                            }))
-                          }
-                          className="mt-1 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm text-ink"
-                        />
-                      </label>
-
-                      <label className="block text-xs font-medium text-inkMuted">
-                        Optional total cap (INR)
-                        <input
-                          type="number"
-                          min={500}
-                          step={500}
-                          placeholder="Auto from daily budget"
-                          value={profile.total_budget_inr ?? ""}
-                          onChange={(e) =>
-                            setProfile((p) => ({
-                              ...p,
-                              total_budget_inr: e.target.value ? Number(e.target.value) : null,
-                            }))
-                          }
-                          className="mt-1 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm text-ink"
-                        />
-                      </label>
-                    </div>
-                  </div>
-
-                  {/* Vibes */}
-                  <div className="space-y-3">
-                    <span className="block text-sm font-medium text-ink">
-                      What vibes are you chasing? (select 1 or more)
-                    </span>
-                    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                      {VIBE_OPTIONS.map((vibe) => {
-                        const selected = profile.vibes.includes(vibe.value);
-                        const VibeIcon = VIBE_ICON_MAP[vibe.value];
-                        return (
-                          <button
-                            key={vibe.value}
-                            type="button"
-                            aria-pressed={selected}
-                            onClick={() => toggleVibe(vibe.value)}
-                            className={cn(
-                              "rounded-xl border p-3 text-left transition-colors",
-                              selected
-                                ? "border-terracotta bg-terracotta/10 text-ink"
-                                : "border-borderSubtle bg-canvas text-inkMuted hover:bg-mutedSurface/60 hover:text-ink"
-                            )}
-                          >
-                            <div className="flex items-center gap-1.5 text-sm font-semibold">
-                              <VibeIcon
-                                className={cn(
-                                  "h-4 w-4 shrink-0",
-                                  selected ? "text-terracotta" : "text-inkMuted"
+                            <div>
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-display text-base font-bold text-ink">
+                                  {c.display_name}
+                                </span>
+                                {selected && (
+                                  <CheckCircle2 className="h-4 w-4 text-terracotta shrink-0" aria-hidden="true" />
                                 )}
-                                aria-hidden="true"
-                              />
-                              <span>{vibe.label}</span>
+                              </div>
+                              {c.tagline && (
+                                <p className="mt-1 text-xs text-inkMuted line-clamp-2">{c.tagline}</p>
+                              )}
                             </div>
-                            <div className="text-[11px] opacity-80 mt-0.5">{vibe.hint}</div>
+                            <span className="text-[11px] font-semibold text-indigo">
+                              {c.stats.total} places ready
+                            </span>
                           </button>
                         );
                       })}
                     </div>
-                  </div>
+                  )}
 
-                  {/* Pace, Mobility, Diet, Stay, Season */}
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    <div className="min-w-0">
-                      <label htmlFor="pace-select" className="block text-sm font-medium text-ink">
-                        Daily pace
-                      </label>
-                      <select
-                        id="pace-select"
-                        value={profile.pace}
-                        onChange={(e) =>
-                          setProfile((p) => ({
-                            ...p,
-                            pace: e.target.value as TripProfileInput["pace"],
-                          }))
-                        }
-                        className="mt-1.5 w-full min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-base sm:text-sm text-ink"
+                  {savedProfile && savedProfile.city_id !== (profile.city_id || activeCityId) && (
+                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-xs">
+                      <span className="text-ink">
+                        Your saved profile currently points to{" "}
+                        <strong>{getCityLabel(savedProfile.city_id, cities)}</strong>. Apply{" "}
+                        <strong>{activeCityName}</strong> while keeping all preferences?
+                      </span>
+                      <Button
+                        type="button"
+                        size="sm"
+                        isLoading={isChangingProfileCity}
+                        onClick={() => void handleChangeProfileCity(profile.city_id || activeCityId)}
                       >
-                        {PACE_OPTIONS.map((opt) => (
-                          <option key={opt.value} value={opt.value}>
-                            {opt.label} — {opt.hint}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="min-w-0">
-                      <label htmlFor="mobility-select" className="block text-sm font-medium text-ink">
-                        Mobility comfort
-                      </label>
-                      <select
-                        id="mobility-select"
-                        value={profile.mobility}
-                        onChange={(e) =>
-                          setProfile((p) => ({
-                            ...p,
-                            mobility: e.target.value as TripProfileInput["mobility"],
-                          }))
-                        }
-                        className="mt-1.5 w-full min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-base sm:text-sm text-ink"
-                      >
-                        {MOBILITY_OPTIONS.map((opt) => (
-                          <option key={opt.value} value={opt.value}>
-                            {opt.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="min-w-0">
-                      <label htmlFor="diet-select" className="block text-sm font-medium text-ink">
-                        Food preference
-                      </label>
-                      <select
-                        id="diet-select"
-                        value={profile.diet}
-                        onChange={(e) =>
-                          setProfile((p) => ({
-                            ...p,
-                            diet: e.target.value as TripProfileInput["diet"],
-                          }))
-                        }
-                        className="mt-1.5 w-full min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-base sm:text-sm text-ink"
-                      >
-                        {DIET_OPTIONS.map((opt) => (
-                          <option key={opt.value} value={opt.value}>
-                            {opt.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="min-w-0">
-                      <label htmlFor="stay-select" className="block text-sm font-medium text-ink">
-                        Preferred stay style
-                      </label>
-                      <select
-                        id="stay-select"
-                        value={profile.stay_tier}
-                        onChange={(e) =>
-                          setProfile((p) => ({
-                            ...p,
-                            stay_tier: e.target.value as TripProfileInput["stay_tier"],
-                          }))
-                        }
-                        className="mt-1.5 w-full min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-base sm:text-sm text-ink"
-                      >
-                        {STAY_TIER_OPTIONS.map((opt) => (
-                          <option key={opt.value} value={opt.value}>
-                            {opt.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="min-w-0">
-                      <label htmlFor="season-select" className="block text-sm font-medium text-ink">
-                        Travel season
-                      </label>
-                      <select
-                        id="season-select"
-                        value={profile.season}
-                        onChange={(e) =>
-                          setProfile((p) => ({
-                            ...p,
-                            season: e.target.value as TripProfileInput["season"],
-                          }))
-                        }
-                        className="mt-1.5 w-full min-w-0 max-w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-base sm:text-sm text-ink"
-                      >
-                        {SEASON_OPTIONS.map((opt) => (
-                          <option key={opt.value} value={opt.value}>
-                            {opt.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="pt-4 border-t border-borderSubtle space-y-2">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <Button type="submit" size="lg" isLoading={isSaving}>
-                        {savedProfile ? "Update Trip Profile" : "Save Trip Profile"}
+                        Switch Profile to {activeCityName}
                       </Button>
-
-                      {savedProfile && (
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          onClick={handleStartFresh}
-                        >
-                          <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                          Start a new profile
-                        </Button>
-                      )}
                     </div>
-                    <p className="text-xs text-inkMuted">
-                      What happens next: Raahi picks the best {activeCityName} stays, dining &amp; sights for this profile, then builds your personalized day-by-day plan and animated route map.
-                    </p>
-                  </div>
+                  )}
                 </CardContent>
               </Card>
-            </form>
-          </FadeInUp>
+            </FadeInUp>
 
-          {/* Saved Confirmation Hub — All Info & Profile City Switch */}
-          {savedProfile && (
-            <FadeInUp>
-              <Card className="border-verified/40 bg-surface">
+            {/* Step 2A: Natural Language Trip Request */}
+            <FadeInUp delay={0.05}>
+              <Card>
                 <CardHeader>
-                  <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <CardTitle className="flex items-center gap-2 text-verified">
-                        <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-                        Trip profile saved!
+                      <CardTitle className="flex items-center gap-2">
+                        <Sparkles className="h-5 w-5 text-terracotta" aria-hidden="true" />
+                        2. Describe your trip naturally (optional shortcut)
                       </CardTitle>
-                      <CardDescription className="mt-1">
-                        Everything for your {getCityLabel(savedProfile.city_id, cities)} trip is ready — open how to reach, day plans, map routes, food, budget &amp; safety below.
+                      <CardDescription>
+                        Write freely — Raahi extracts group count, budget, dates, vibes, diet &amp; safety notes for your review.
                       </CardDescription>
                     </div>
+                    {parseResult && (
+                      <Badge variant="verified">
+                        Parsed ({Math.round(parseResult.parse_confidence * 100)}% coverage)
+                      </Badge>
+                    )}
+                  </div>
+                </CardHeader>
 
-                    <div className="flex flex-wrap items-center gap-2">
+                <CardContent>
+                  <form onSubmit={handleParse} className="space-y-4">
+                    <div>
+                      <label htmlFor="nl-trip-input" className="sr-only">
+                        Describe your {activeCityName} trip preferences
+                      </label>
+                      <textarea
+                        id="nl-trip-input"
+                        rows={3}
+                        value={nlText}
+                        onChange={(e) => setNlText(e.target.value)}
+                        placeholder={`e.g., ${getCityExamplePrompt(profile.city_id || activeCityId, cities)}`}
+                        className="w-full min-w-0 rounded-xl border border-borderSubtle bg-canvas px-4 py-3 text-base sm:text-sm text-ink placeholder:text-inkMuted/70 focus:border-terracotta focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <span className="block text-xs font-medium text-inkMuted">
+                        Try an example prompt:
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {EXAMPLE_PROMPTS.map((example) => (
+                          <button
+                            key={example}
+                            type="button"
+                            onClick={() => setNlText(example)}
+                            className="rounded-xl border border-borderSubtle bg-mutedSurface/60 px-3 py-1.5 text-left text-xs text-inkMuted hover:border-terracotta/40 hover:text-ink transition-colors"
+                          >
+                            {example}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <Button type="submit" isLoading={isParsing}>
+                        <Wand2 className="h-4 w-4" aria-hidden="true" />
+                        Understand My Trip
+                      </Button>
+
+                      {parseResult && (
+                        <p className="text-xs font-medium text-verified">
+                          Extracted below — review and tweak anything before building your itinerary.
+                        </p>
+                      )}
+                    </div>
+                  </form>
+                </CardContent>
+              </Card>
+            </FadeInUp>
+
+            {/* Step 2B: Structured Controls */}
+            <FadeInUp delay={0.1}>
+              <form onSubmit={handleSave}>
+                <Card>
+                  <CardHeader>
+                    <CardTitle>3. Review &amp; customize your {activeCityName} preferences</CardTitle>
+                    <CardDescription>
+                      Your choices drive attraction timing, closures, transport comfort &amp; budget.
+                    </CardDescription>
+                  </CardHeader>
+
+                  <CardContent className="space-y-7">
+                    {/* Name, Dates & Duration */}
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                      <div className="min-w-0">
+                        <label htmlFor="traveler-name" className="block text-sm font-medium text-ink">
+                          Your name (optional)
+                        </label>
+                        <input
+                          id="traveler-name"
+                          type="text"
+                          value={profile.traveler_name}
+                          onChange={(e) => setProfile((p) => ({ ...p, traveler_name: e.target.value }))}
+                          placeholder="e.g., Sanjay"
+                          className="mt-1.5 w-full min-w-0 rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm text-ink"
+                        />
+                      </div>
+
+                      <div className="min-w-0">
+                        <label htmlFor="trip-start-date" className="block text-sm font-medium text-ink">
+                          Start date (checks closures)
+                        </label>
+                        <input
+                          id="trip-start-date"
+                          type="date"
+                          value={profile.start_date || ""}
+                          onChange={(e) => handleDateChange("start_date", e.target.value)}
+                          className="mt-1.5 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm text-ink"
+                        />
+                      </div>
+
+                      <div className="min-w-0">
+                        <label htmlFor="trip-end-date" className="block text-sm font-medium text-ink">
+                          End date (optional)
+                        </label>
+                        <input
+                          id="trip-end-date"
+                          type="date"
+                          value={profile.end_date || ""}
+                          min={profile.start_date || undefined}
+                          onChange={(e) => handleDateChange("end_date", e.target.value)}
+                          className="mt-1.5 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm text-ink"
+                        />
+                      </div>
+
+                      <div>
+                        <span className="block text-sm font-medium text-ink">
+                          Trip duration (days)
+                        </span>
+                        <div className="mt-1.5 flex items-center gap-3">
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            aria-label="Decrease trip days"
+                            onClick={() =>
+                              setProfile((p) => ({
+                                ...p,
+                                duration_days: Math.max(1, p.duration_days - 1),
+                              }))
+                            }
+                          >
+                            <Minus className="h-4 w-4" aria-hidden="true" />
+                          </Button>
+                          <span data-testid="duration-value" className="min-w-[4.5rem] text-center font-display text-xl font-semibold text-ink">
+                            {profile.duration_days} {profile.duration_days === 1 ? "day" : "days"}
+                          </span>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            aria-label="Increase trip days"
+                            onClick={() =>
+                              setProfile((p) => ({
+                                ...p,
+                                duration_days: Math.min(14, p.duration_days + 1),
+                              }))
+                            }
+                          >
+                            <Plus className="h-4 w-4" aria-hidden="true" />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Exact Group Mix */}
+                    <div className="space-y-3">
+                      <span className="block text-sm font-medium text-ink">
+                        Who is travelling? (exact composition helps accuracy)
+                      </span>
+                      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                        {GROUP_OPTIONS.map((opt) => {
+                          const selected = profile.group_type === opt.value;
+                          return (
+                            <button
+                              key={opt.value}
+                              type="button"
+                              aria-pressed={selected}
+                              onClick={() => {
+                                const sz = opt.value === "solo" ? 1 : opt.value === "couple" ? 2 : opt.defaultSize;
+                                setProfile((p) => ({
+                                  ...p,
+                                  group_type: opt.value,
+                                  group_size: sz,
+                                  adults_count: sz,
+                                  children_count: 0,
+                                  seniors_count: 0,
+                                  has_kids: false,
+                                  has_seniors: false,
+                                }));
+                              }}
+                              className={cn(
+                                "rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-colors text-left",
+                                selected
+                                  ? "border-terracotta bg-terracotta/10 text-terracotta"
+                                  : "border-borderSubtle bg-canvas text-ink hover:bg-mutedSurface/60"
+                              )}
+                            >
+                              {opt.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-4 pt-1">
+                        <label className="text-xs font-medium text-inkMuted">
+                          Adults (18–59)
+                          <input
+                            type="number"
+                            min={0}
+                            max={16}
+                            value={adultsVal}
+                            onChange={(e) => updateMemberCounts(Number(e.target.value) || 0, kidsVal, seniorsVal)}
+                            className="mt-1 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-sm text-ink"
+                          />
+                        </label>
+                        <label className="text-xs font-medium text-inkMuted">
+                          Children (under 18)
+                          <input
+                            type="number"
+                            min={0}
+                            max={10}
+                            value={kidsVal}
+                            onChange={(e) => updateMemberCounts(adultsVal, Number(e.target.value) || 0, seniorsVal)}
+                            className="mt-1 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-sm text-ink"
+                          />
+                        </label>
+                        <label className="text-xs font-medium text-inkMuted">
+                          Seniors / Grandparents (60+)
+                          <input
+                            type="number"
+                            min={0}
+                            max={10}
+                            value={seniorsVal}
+                            onChange={(e) => updateMemberCounts(adultsVal, kidsVal, Number(e.target.value) || 0)}
+                            className="mt-1 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-sm text-ink"
+                          />
+                        </label>
+                        <label className="text-xs font-medium text-inkMuted">
+                          Entry fee category
+                          <select
+                            value={profile.visitor_type || "indian"}
+                            onChange={(e) =>
+                              setProfile((p) => ({
+                                ...p,
+                                visitor_type: e.target.value as "indian" | "student" | "foreign",
+                              }))
+                            }
+                            className="mt-1 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-sm text-ink"
+                          >
+                            <option value="indian">Indian Resident</option>
+                            <option value="student">Student (valid ID)</option>
+                            <option value="foreign">Foreign Visitor</option>
+                          </select>
+                        </label>
+                      </div>
+                    </div>
+
+                    {/* Budget */}
+                    <div className="space-y-3">
+                      <span className="block text-sm font-medium text-ink">
+                        Budget comfort level (total group size: {profile.group_size})
+                      </span>
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                        {BUDGET_OPTIONS.map((opt) => {
+                          const selected = profile.budget_tier === opt.value;
+                          return (
+                            <button
+                              key={opt.value}
+                              type="button"
+                              aria-pressed={selected}
+                              onClick={() => handleBudgetTierChange(opt.value)}
+                              className={cn(
+                                "rounded-xl border p-3.5 text-left transition-colors",
+                                selected
+                                  ? "border-terracotta bg-terracotta/10"
+                                  : "border-borderSubtle bg-canvas hover:bg-mutedSurface/60"
+                              )}
+                            >
+                              <div className="font-semibold text-sm text-ink">{opt.label}</div>
+                              <div className="text-xs text-inkMuted mt-0.5">{opt.hint}</div>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 pt-1">
+                        <label className="block text-xs font-medium text-inkMuted">
+                          Daily group budget (INR)
+                          <input
+                            type="number"
+                            min={500}
+                            step={500}
+                            value={profile.daily_budget_inr}
+                            onChange={(e) =>
+                              setProfile((p) => ({
+                                ...p,
+                                daily_budget_inr: Math.max(500, Number(e.target.value) || 500),
+                              }))
+                            }
+                            className="mt-1 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm text-ink"
+                          />
+                        </label>
+
+                        <label className="block text-xs font-medium text-inkMuted">
+                          Optional total cap (INR)
+                          <input
+                            type="number"
+                            min={500}
+                            step={500}
+                            placeholder="Auto from daily budget"
+                            value={profile.total_budget_inr ?? ""}
+                            onChange={(e) =>
+                              setProfile((p) => ({
+                                ...p,
+                                total_budget_inr: e.target.value ? Number(e.target.value) : null,
+                              }))
+                            }
+                            className="mt-1 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm text-ink"
+                          />
+                        </label>
+                      </div>
+                    </div>
+
+                    {/* Vibes */}
+                    <div className="space-y-3">
+                      <span className="block text-sm font-medium text-ink">
+                        What vibes are you chasing? (select 1 or more)
+                      </span>
+                      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                        {VIBE_OPTIONS.map((vibe) => {
+                          const selected = profile.vibes.includes(vibe.value);
+                          const VibeIcon = VIBE_ICON_MAP[vibe.value];
+                          return (
+                            <button
+                              key={vibe.value}
+                              type="button"
+                              aria-pressed={selected}
+                              onClick={() => toggleVibe(vibe.value)}
+                              className={cn(
+                                "rounded-xl border p-3 text-left transition-colors",
+                                selected
+                                  ? "border-terracotta bg-terracotta/10 text-ink"
+                                  : "border-borderSubtle bg-canvas text-inkMuted hover:bg-mutedSurface/60 hover:text-ink"
+                              )}
+                            >
+                              <div className="flex items-center gap-1.5 text-sm font-semibold">
+                                <VibeIcon
+                                  className={cn("h-4 w-4 shrink-0", selected ? "text-terracotta" : "text-inkMuted")}
+                                  aria-hidden="true"
+                                />
+                                <span>{vibe.label}</span>
+                              </div>
+                              <div className="text-[11px] opacity-80 mt-0.5">{vibe.hint}</div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Pace, Mobility, Diet, Stay, Season & Safety */}
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      <div className="min-w-0">
+                        <label htmlFor="pace-select" className="block text-sm font-medium text-ink">
+                          Daily pace
+                        </label>
+                        <select
+                          id="pace-select"
+                          value={profile.pace}
+                          onChange={(e) =>
+                            setProfile((p) => ({ ...p, pace: e.target.value as TripProfileInput["pace"] }))
+                          }
+                          className="mt-1.5 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-sm text-ink"
+                        >
+                          {PACE_OPTIONS.map((opt) => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label} — {opt.hint}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div className="min-w-0">
+                        <label htmlFor="mobility-select" className="block text-sm font-medium text-ink">
+                          Mobility comfort
+                        </label>
+                        <select
+                          id="mobility-select"
+                          value={profile.mobility}
+                          onChange={(e) =>
+                            setProfile((p) => ({ ...p, mobility: e.target.value as TripProfileInput["mobility"] }))
+                          }
+                          className="mt-1.5 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-sm text-ink"
+                        >
+                          {MOBILITY_OPTIONS.map((opt) => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div className="min-w-0">
+                        <label htmlFor="diet-select" className="block text-sm font-medium text-ink">
+                          Food preference
+                        </label>
+                        <select
+                          id="diet-select"
+                          value={profile.diet}
+                          onChange={(e) =>
+                            setProfile((p) => ({ ...p, diet: e.target.value as TripProfileInput["diet"] }))
+                          }
+                          className="mt-1.5 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-sm text-ink"
+                        >
+                          {DIET_OPTIONS.map((opt) => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div className="min-w-0">
+                        <label htmlFor="stay-select" className="block text-sm font-medium text-ink">
+                          Preferred stay style
+                        </label>
+                        <select
+                          id="stay-select"
+                          value={profile.stay_tier}
+                          onChange={(e) =>
+                            setProfile((p) => ({ ...p, stay_tier: e.target.value as TripProfileInput["stay_tier"] }))
+                          }
+                          className="mt-1.5 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-sm text-ink"
+                        >
+                          {STAY_TIER_OPTIONS.map((opt) => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div className="min-w-0">
+                        <label htmlFor="season-select" className="block text-sm font-medium text-ink">
+                          Travel season
+                        </label>
+                        <select
+                          id="season-select"
+                          value={profile.season}
+                          onChange={(e) =>
+                            setProfile((p) => ({ ...p, season: e.target.value as TripProfileInput["season"] }))
+                          }
+                          className="mt-1.5 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-sm text-ink"
+                        >
+                          {SEASON_OPTIONS.map((opt) => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div className="flex items-end pb-1">
+                        <label className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-canvas px-3 py-2.5 text-xs font-medium text-ink cursor-pointer w-full">
+                          <input
+                            type="checkbox"
+                            checked={Boolean(profile.safety_priority)}
+                            onChange={(e) =>
+                              setProfile((p) => ({ ...p, safety_priority: e.target.checked }))
+                            }
+                            className="h-4 w-4 accent-terracotta rounded"
+                          />
+                          <ShieldCheck className="h-4 w-4 text-verified shrink-0" aria-hidden="true" />
+                          <span>Prioritize well-lit &amp; safe evening routes</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-borderSubtle space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <Button type="submit" size="lg" isLoading={isSaving}>
+                          {savedProfile ? "Update Trip Profile" : "Save Trip Profile"}
+                        </Button>
+
+                        {savedProfile && (
+                          <Button type="button" variant="ghost" size="sm" onClick={handleStartFresh}>
+                            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                            Start a new profile
+                          </Button>
+                        )}
+                      </div>
+                      <p className="text-xs text-inkMuted">
+                        What happens next: Raahi generates a verified day-by-day plan with animated map, transport, budget &amp; safety panel.
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </form>
+            </FadeInUp>
+
+            {/* Saved Profile Confirmation Hub */}
+            {savedProfile && (
+              <FadeInUp>
+                <Card className="border-verified/40 bg-surface">
+                  <CardHeader>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <CardTitle className="flex items-center gap-2 text-verified">
+                          <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+                          Trip profile saved!
+                        </CardTitle>
+                        <CardDescription className="mt-1">
+                          Everything for your {getCityLabel(savedProfile.city_id, cities)} trip is ready below.
+                        </CardDescription>
+                      </div>
+
                       <label className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs font-medium text-ink">
                         <span className="text-inkMuted">Change city:</span>
                         <select
@@ -1411,127 +1494,127 @@ export function OnboardingFlow() {
                         </select>
                       </label>
                     </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-5">
-                  <div className="flex flex-wrap gap-2 text-xs">
-                    <Badge variant="terracotta">
-                      {getCityLabel(savedProfile.city_id, cities)} · {savedProfile.duration_days} days · {savedProfile.group_type} (
-                      {savedProfile.group_size})
-                    </Badge>
-                    <Badge variant="gold">
-                      {formatInr(savedProfile.daily_budget_inr)}/day ({savedProfile.budget_tier})
-                    </Badge>
-                    <Badge variant="default">Pace: {savedProfile.pace}</Badge>
-                    <Badge variant="default">Stay: {savedProfile.stay_tier.replaceAll("_", " ")}</Badge>
-                    {savedProfile.vibes.map((v) => (
-                      <Badge key={v} variant="indigo" className="capitalize">
-                        {v.replaceAll("_", " ")}
+                  </CardHeader>
+                  <CardContent className="space-y-5">
+                    <div className="flex flex-wrap gap-2 text-xs">
+                      <Badge variant="terracotta">
+                        {getCityLabel(savedProfile.city_id, cities)} · {savedProfile.duration_days} days ·{" "}
+                        {savedProfile.group_type} ({savedProfile.group_size})
                       </Badge>
-                    ))}
-                  </div>
+                      <Badge variant="gold">
+                        {formatInr(savedProfile.daily_budget_inr)}/day ({savedProfile.budget_tier})
+                      </Badge>
+                      <Badge variant="default">Pace: {savedProfile.pace}</Badge>
+                      <Badge variant="default">Stay: {savedProfile.stay_tier.replaceAll("_", " ")}</Badge>
+                      {savedProfile.vibes.map((v) => (
+                        <Badge key={v} variant="indigo" className="capitalize">
+                          {v.replaceAll("_", " ")}
+                        </Badge>
+                      ))}
+                    </div>
 
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    <Link
-                      href={`/plan?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
-                      className="flex items-start gap-3 rounded-2xl border border-terracotta/40 bg-terracotta/10 p-4 hover:bg-terracotta/15 transition-colors"
-                    >
-                      <CalendarDays className="h-5 w-5 text-terracotta shrink-0 mt-0.5" aria-hidden="true" />
-                      <div className="min-w-0">
-                        <span className="flex items-center gap-1.5 text-sm font-semibold text-ink">
-                          View My Itinerary
-                          <ArrowRight className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
-                        </span>
-                        <p className="mt-0.5 text-xs text-inkMuted">
-                          Day-by-day {getCityLabel(savedProfile.city_id, cities)} plan &amp; swaps
-                        </p>
-                      </div>
-                    </Link>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                      <Link
+                        href={`/plan?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
+                        className="flex items-start gap-3 rounded-2xl border border-terracotta/40 bg-terracotta/10 p-4 hover:bg-terracotta/15 transition-colors"
+                      >
+                        <CalendarDays className="h-5 w-5 text-terracotta shrink-0 mt-0.5" aria-hidden="true" />
+                        <div className="min-w-0">
+                          <span className="flex items-center gap-1.5 text-sm font-semibold text-ink">
+                            View My Itinerary
+                            <ArrowRight className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
+                          </span>
+                          <p className="mt-0.5 text-xs text-inkMuted">
+                            Day-by-day {getCityLabel(savedProfile.city_id, cities)} plan &amp; edits
+                          </p>
+                        </div>
+                      </Link>
 
-                    <Link
-                      href={`/transport?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
-                      className="flex items-start gap-3 rounded-2xl border border-borderSubtle bg-canvas p-4 hover:bg-mutedSurface/60 transition-colors"
-                    >
-                      <TrainFront className="h-5 w-5 text-indigo shrink-0 mt-0.5" aria-hidden="true" />
-                      <div className="min-w-0">
-                        <span className="block text-sm font-semibold text-ink">
-                          Getting to {getCityLabel(savedProfile.city_id, cities)}
-                        </span>
-                        <p className="mt-0.5 text-xs text-inkMuted">
-                          Trains, buses, flights &amp; fare estimates
-                        </p>
-                      </div>
-                    </Link>
+                      <Link
+                        href={`/transport?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
+                        className="flex items-start gap-3 rounded-2xl border border-borderSubtle bg-canvas p-4 hover:bg-mutedSurface/60 transition-colors"
+                      >
+                        <TrainFront className="h-5 w-5 text-indigo shrink-0 mt-0.5" aria-hidden="true" />
+                        <div className="min-w-0">
+                          <span className="block text-sm font-semibold text-ink">
+                            Getting to {getCityLabel(savedProfile.city_id, cities)}
+                          </span>
+                          <p className="mt-0.5 text-xs text-inkMuted">
+                            Trains, buses, flights &amp; fare estimates
+                          </p>
+                        </div>
+                      </Link>
 
-                    <Link
-                      href={`/map?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
-                      className="flex items-start gap-3 rounded-2xl border border-borderSubtle bg-canvas p-4 hover:bg-mutedSurface/60 transition-colors"
-                    >
-                      <MapIcon className="h-5 w-5 text-terracotta shrink-0 mt-0.5" aria-hidden="true" />
-                      <div className="min-w-0">
-                        <span className="block text-sm font-semibold text-ink">
-                          Animated Route Map
-                        </span>
-                        <p className="mt-0.5 text-xs text-inkMuted">
-                          Stop-by-stop playback &amp; route food picks
-                        </p>
-                      </div>
-                    </Link>
+                      <Link
+                        href={`/map?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
+                        className="flex items-start gap-3 rounded-2xl border border-borderSubtle bg-canvas p-4 hover:bg-mutedSurface/60 transition-colors"
+                      >
+                        <MapIcon className="h-5 w-5 text-terracotta shrink-0 mt-0.5" aria-hidden="true" />
+                        <div className="min-w-0">
+                          <span className="block text-sm font-semibold text-ink">
+                            Animated Route Map
+                          </span>
+                          <p className="mt-0.5 text-xs text-inkMuted">
+                            Stop-by-stop playback &amp; corridor food
+                          </p>
+                        </div>
+                      </Link>
 
-                    <Link
-                      href={`/explore?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
-                      className="flex items-start gap-3 rounded-2xl border border-borderSubtle bg-canvas p-4 hover:bg-mutedSurface/60 transition-colors"
-                    >
-                      <Compass className="h-5 w-5 text-indigo shrink-0 mt-0.5" aria-hidden="true" />
-                      <div className="min-w-0">
-                        <span className="block text-sm font-semibold text-ink">
-                          Explore Ranked Picks
-                        </span>
-                        <p className="mt-0.5 text-xs text-inkMuted">
-                          Stays, dining, sightseeing &amp; local tips
-                        </p>
-                      </div>
-                    </Link>
+                      <Link
+                        href={`/explore?profile_id=${encodeURIComponent(savedProfile.profile_id)}`}
+                        className="flex items-start gap-3 rounded-2xl border border-borderSubtle bg-canvas p-4 hover:bg-mutedSurface/60 transition-colors"
+                      >
+                        <Compass className="h-5 w-5 text-indigo shrink-0 mt-0.5" aria-hidden="true" />
+                        <div className="min-w-0">
+                          <span className="block text-sm font-semibold text-ink">
+                            Explore Ranked Picks
+                          </span>
+                          <p className="mt-0.5 text-xs text-inkMuted">
+                            Stays, dining, sightseeing &amp; local tips
+                          </p>
+                        </div>
+                      </Link>
 
-                    <Link
-                      href="/budget"
-                      className="flex items-start gap-3 rounded-2xl border border-borderSubtle bg-canvas p-4 hover:bg-mutedSurface/60 transition-colors"
-                    >
-                      <Wallet className="h-5 w-5 text-verified shrink-0 mt-0.5" aria-hidden="true" />
-                      <div className="min-w-0">
-                        <span className="block text-sm font-semibold text-ink">
-                          Budget Tracker
-                        </span>
-                        <p className="mt-0.5 text-xs text-inkMuted">
-                          Cost estimate &amp; live expense log
-                        </p>
-                      </div>
-                    </Link>
+                      <Link
+                        href="/budget"
+                        className="flex items-start gap-3 rounded-2xl border border-borderSubtle bg-canvas p-4 hover:bg-mutedSurface/60 transition-colors"
+                      >
+                        <Wallet className="h-5 w-5 text-verified shrink-0 mt-0.5" aria-hidden="true" />
+                        <div className="min-w-0">
+                          <span className="block text-sm font-semibold text-ink">
+                            Budget Tracker
+                          </span>
+                          <p className="mt-0.5 text-xs text-inkMuted">
+                            Cost estimate &amp; offline expense log
+                          </p>
+                        </div>
+                      </Link>
 
-                    <Link
-                      href="/safety"
-                      className="flex items-start gap-3 rounded-2xl border border-borderSubtle bg-canvas p-4 hover:bg-mutedSurface/60 transition-colors"
-                    >
-                      <ShieldAlert className="h-5 w-5 text-terracotta shrink-0 mt-0.5" aria-hidden="true" />
-                      <div className="min-w-0">
-                        <span className="block text-sm font-semibold text-ink">
-                          Safety &amp; Scam Alerts
-                        </span>
-                        <p className="mt-0.5 text-xs text-inkMuted">
-                          Emergency numbers &amp; area cautions
-                        </p>
-                      </div>
-                    </Link>
-                  </div>
-                </CardContent>
-              </Card>
-            </FadeInUp>
-          )}
-        </>
-      )}
+                      <Link
+                        href="/safety"
+                        className="flex items-start gap-3 rounded-2xl border border-borderSubtle bg-canvas p-4 hover:bg-mutedSurface/60 transition-colors"
+                      >
+                        <ShieldAlert className="h-5 w-5 text-terracotta shrink-0 mt-0.5" aria-hidden="true" />
+                        <div className="min-w-0">
+                          <span className="block text-sm font-semibold text-ink">
+                            Safety &amp; Scam Alerts
+                          </span>
+                          <p className="mt-0.5 text-xs text-inkMuted">
+                            Emergency numbers &amp; area cautions
+                          </p>
+                        </div>
+                      </Link>
+                    </div>
+                  </CardContent>
+                </Card>
+              </FadeInUp>
+            )}
+          </>
+        )}
+      </div>
 
-      {/* Live Preview Strip (shown inside signed-in Home planner) */}
-      {isSignedIn && previewPlaces.length > 0 && (
+      {/* Live Destination Inspiration Strip */}
+      {previewPlaces.length > 0 && (
         <FadeInUp delay={0.15}>
           <section className="space-y-4">
             <div className="flex items-end justify-between gap-4">
@@ -1540,7 +1623,7 @@ export function OnboardingFlow() {
                   Inside {activeCityName}
                 </h2>
                 <p className="text-sm text-inkMuted">
-                  Sample highlights and landmarks across {activeCityName}.
+                  Sample signature landmarks across {activeCityName}.
                 </p>
               </div>
             </div>

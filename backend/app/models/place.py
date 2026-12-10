@@ -7,6 +7,7 @@ with planning estimates.
 
 from __future__ import annotations
 
+import json
 import re
 from datetime import date
 from enum import Enum
@@ -114,6 +115,16 @@ PLACE_CSV_COLUMNS: list[str] = [
     "verified",
     "last_verified_date",
     "confidence",
+    "verification_status",
+    "is_must_see",
+    "is_evening_experience",
+    "is_chain",
+    "opening_hours_by_day",
+    "closed_weekdays",
+    "entry_fee_indian_inr",
+    "entry_fee_student_inr",
+    "entry_fee_foreign_inr",
+    "safety_note",
 ]
 
 _TIME_RE = re.compile(r"^\d{2}:\d{2}$")
@@ -148,6 +159,34 @@ def _parse_pipe_list(value: Any) -> list[str]:
     if not text:
         return []
     return [part.strip() for part in text.split("|") if part.strip()]
+
+
+def _parse_int_list(value: Any) -> list[int]:
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return [int(v) for v in value]
+    text = str(value).strip()
+    if not text:
+        return []
+    return [int(part.strip()) for part in text.split("|") if part.strip().isdigit()]
+
+
+def _parse_hours_by_day(value: Any) -> dict[str, str]:
+    if value is None:
+        return {}
+    if isinstance(value, dict):
+        return {str(k): str(v) for k, v in value.items()}
+    text = str(value).strip()
+    if not text:
+        return {}
+    try:
+        parsed = json.loads(text)
+        if isinstance(parsed, dict):
+            return {str(k): str(v) for k, v in parsed.items()}
+    except Exception:
+        pass
+    return {}
 
 
 class Place(BaseModel):
@@ -204,6 +243,16 @@ class Place(BaseModel):
     verified: bool = False
     last_verified_date: str = ""
     confidence: ConfidenceLevel = ConfidenceLevel.LOW
+    verification_status: str = ""
+    is_must_see: bool = False
+    is_evening_experience: bool = False
+    is_chain: bool = False
+    opening_hours_by_day: dict[str, str] = Field(default_factory=dict)
+    closed_weekdays: list[int] = Field(default_factory=list)
+    entry_fee_indian_inr: int | None = Field(default=None, ge=0)
+    entry_fee_student_inr: int | None = Field(default=None, ge=0)
+    entry_fee_foreign_inr: int | None = Field(default=None, ge=0)
+    safety_note: str = ""
 
     @field_validator("typical_open_time", "typical_close_time")
     @classmethod
@@ -248,6 +297,21 @@ class Place(BaseModel):
         # Non-stay records must not carry a stay_tier
         if self.category != PlaceCategory.STAY and self.stay_tier != "":
             raise ValueError("Only category='stay' may define stay_tier")
+
+        # Distinguish verified / estimated / unknown transparently
+        if self.verified:
+            self.verification_status = "verified"
+        elif self.verification_status not in {"verified", "estimated", "unknown"}:
+            has_any_concrete = bool(
+                self.opening_hours_osm
+                or self.entry_fee_inr is not None
+                or self.price_min_inr is not None
+                or (self.typical_open_time and not self.hours_is_estimate)
+            )
+            if self.estimated_fields or has_any_concrete or self.typical_open_time:
+                self.verification_status = "estimated"
+            else:
+                self.verification_status = "unknown"
 
         return self
 
@@ -297,6 +361,20 @@ class Place(BaseModel):
             "verified": "true" if self.verified else "false",
             "last_verified_date": self.last_verified_date,
             "confidence": self.confidence.value,
+            "verification_status": self.verification_status or ("verified" if self.verified else "estimated"),
+            "is_must_see": "true" if self.is_must_see else "false",
+            "is_evening_experience": "true" if self.is_evening_experience else "false",
+            "is_chain": "true" if self.is_chain else "false",
+            "opening_hours_by_day": (
+                json.dumps(self.opening_hours_by_day, ensure_ascii=False, sort_keys=True)
+                if self.opening_hours_by_day
+                else ""
+            ),
+            "closed_weekdays": "|".join(str(d) for d in self.closed_weekdays),
+            "entry_fee_indian_inr": "" if self.entry_fee_indian_inr is None else str(self.entry_fee_indian_inr),
+            "entry_fee_student_inr": "" if self.entry_fee_student_inr is None else str(self.entry_fee_student_inr),
+            "entry_fee_foreign_inr": "" if self.entry_fee_foreign_inr is None else str(self.entry_fee_foreign_inr),
+            "safety_note": self.safety_note,
         }
 
     @classmethod
@@ -352,4 +430,14 @@ class Place(BaseModel):
             verified=_parse_bool(row.get("verified", "false")),
             last_verified_date=row.get("last_verified_date", "").strip(),
             confidence=ConfidenceLevel(row.get("confidence", "low").strip() or "low"),
+            verification_status=row.get("verification_status", "").strip(),
+            is_must_see=_parse_bool(row.get("is_must_see", "false")),
+            is_evening_experience=_parse_bool(row.get("is_evening_experience", "false")),
+            is_chain=_parse_bool(row.get("is_chain", "false")),
+            opening_hours_by_day=_parse_hours_by_day(row.get("opening_hours_by_day", "")),
+            closed_weekdays=_parse_int_list(row.get("closed_weekdays", "")),
+            entry_fee_indian_inr=_parse_optional_int(row.get("entry_fee_indian_inr", "")),
+            entry_fee_student_inr=_parse_optional_int(row.get("entry_fee_student_inr", "")),
+            entry_fee_foreign_inr=_parse_optional_int(row.get("entry_fee_foreign_inr", "")),
+            safety_note=row.get("safety_note", "").strip(),
         )

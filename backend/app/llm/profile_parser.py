@@ -14,6 +14,7 @@ from typing import Any
 import httpx
 
 from app.config.settings import Settings, get_settings
+from app.core.logging import get_logger
 from app.models.profile import (
     BudgetTierPref,
     DietPreference,
@@ -51,6 +52,17 @@ _DURATION_NIGHTS_RE = re.compile(
 _GROUP_COUNT_RE = re.compile(
     r"\b(\d{1,2}|two|three|four|five|six|seven|eight|nine|ten)\s*"
     r"(?:people|persons|adults|travelers|travellers|friends|pax|members)\b"
+)
+_COMPONENT_ADULT_RE = re.compile(r"\b(\d{1,2}|one|two|three|four|five|six)\s*(?:parents?|adults?|couple)\b")
+_COMPONENT_KID_RE = re.compile(r"\b(\d{1,2}|one|two|three|four|five|six)\s*(?:kids?|children|child|toddlers?)\b")
+_COMPONENT_SENIOR_RE = re.compile(r"\b(\d{1,2}|one|two|three|four|five|six)\s*(?:grandparents?|seniors?|elderly)\b")
+_ISO_DATE_RE = re.compile(r"\b(20\d{2}-\d{2}-\d{2})\b")
+_NEGATION_VIBE_RE = re.compile(
+    r"\b(?:no|not|avoid|skip|without|dont want|don't want)\s+(?:any\s+|much\s+)?"
+    r"(nightlife|bars?|pubs?|clubs?|party|shopping|bazaars?|temples?|museums?|treks?|street food|food)\b"
+)
+_DIET_PHRASE_MASK_RE = re.compile(
+    r"\b(?:pure\s+veg(?:etarian)?|vegetarian\s+food|vegan\s+food|jain\s+food|veg\s+food|non-?veg\s+food)\b"
 )
 _LAKH_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:lakh|lac)s?\b")
 _THOUSAND_K_RE = re.compile(r"(\d+(?:\.\d+)?)\s*k\b")
@@ -104,6 +116,8 @@ _DEFAULT_DAILY_PER_PERSON = {
     BudgetTierPref.LUXURY: 9000,
 }
 
+
+logger = get_logger("llm.profile_parser")
 
 def _word_or_int(token: str) -> int:
     if token.isdigit():
@@ -161,33 +175,59 @@ def parse_profile_rule_based(text: str, city_id: str = "jaipur") -> NLParseRespo
     if resolved_city_id != city_id:
         notes.append(f"Detected destination city '{resolved_city_id}' from description.")
 
-    # 1. Duration (days)
-    duration_days = 3
-    if m_days := _DURATION_DAYS_RE.search(norm):
-        duration_days = max(1, min(14, _word_or_int(m_days.group(1))))
-        matched_fields.append("duration_days")
-    elif m_nights := _DURATION_NIGHTS_RE.search(norm):
-        duration_days = max(1, min(14, _word_or_int(m_nights.group(1)) + 1))
-        matched_fields.append("duration_days")
-        notes.append("Converted night count to N+1 daytime days.")
-    elif _contains_any(norm, ("weekend", "short trip")):
-        duration_days = 2
-        matched_fields.append("duration_days")
-    elif _contains_any(norm, ("one week", "a week", "weeklong", "1 week")):
-        duration_days = 7
-        matched_fields.append("duration_days")
-    else:
-        defaulted_fields.append("duration_days")
+    # 1. Duration & optional dates
+    iso_dates = _ISO_DATE_RE.findall(norm)
+    start_date = iso_dates[0] if len(iso_dates) >= 1 else ""
+    end_date = iso_dates[1] if len(iso_dates) >= 2 else ""
 
-    # 2. Group type, group size & age mix
+    duration_days = 3
+    if start_date and end_date:
+        from datetime import date as _date
+
+        try:
+            d1, d2 = _date.fromisoformat(start_date), _date.fromisoformat(end_date)
+            if d2 >= d1:
+                duration_days = max(1, min(14, (d2 - d1).days + 1))
+                matched_fields.append("duration_days")
+        except ValueError:
+            start_date, end_date = "", ""
+
+    if "duration_days" not in matched_fields:
+        if m_days := _DURATION_DAYS_RE.search(norm):
+            duration_days = max(1, min(14, _word_or_int(m_days.group(1))))
+            matched_fields.append("duration_days")
+        elif m_nights := _DURATION_NIGHTS_RE.search(norm):
+            duration_days = max(1, min(14, _word_or_int(m_nights.group(1)) + 1))
+            matched_fields.append("duration_days")
+            notes.append("Converted night count to N+1 daytime days.")
+        elif _contains_any(norm, ("weekend", "short trip")):
+            duration_days = 2
+            matched_fields.append("duration_days")
+        elif _contains_any(norm, ("one week", "a week", "weeklong", "1 week")):
+            duration_days = 7
+            matched_fields.append("duration_days")
+        else:
+            defaulted_fields.append("duration_days")
+
+    # 2. Group type, component counts & age mix
     has_seniors = _contains_any(norm, ("parents", "parent", "mom", "dad", "elderly", "senior", "seniors", "grandparents", "grandma", "grandpa"))
     has_kids = _contains_any(norm, ("kid", "kids", "child", "children", "toddler", "son", "daughter"))
 
+    adults_sum = sum(_word_or_int(m.group(1)) for m in _COMPONENT_ADULT_RE.finditer(norm))
+    kids_sum = sum(_word_or_int(m.group(1)) for m in _COMPONENT_KID_RE.finditer(norm))
+    seniors_sum = sum(_word_or_int(m.group(1)) for m in _COMPONENT_SENIOR_RE.finditer(norm))
+    component_hits = int(adults_sum > 0) + int(kids_sum > 0) + int(seniors_sum > 0)
+
     explicit_count: int | None = None
-    if m_grp := _GROUP_COUNT_RE.search(norm):
+    if component_hits >= 2 or (adults_sum + kids_sum + seniors_sum) > 0:
+        # e.g. '2 parents, 2 children and 2 grandparents' -> 6 (never default to 4!)
+        total_from_parts = adults_sum + kids_sum + seniors_sum
+        if total_from_parts >= 1:
+            explicit_count = max(1, min(20, total_from_parts))
+    if explicit_count is None and (m_grp := _GROUP_COUNT_RE.search(norm)):
         explicit_count = max(1, min(20, _word_or_int(m_grp.group(1))))
 
-    if _contains_any(norm, ("solo", "alone", "by myself", "myself", "backpacker")):
+    if _contains_any(norm, ("solo", "alone", "by myself", "myself", "backpacker")) and not has_seniors and not has_kids:
         group_type = TravelGroupType.SOLO
         group_size = 1
         matched_fields.append("group_type")
@@ -216,6 +256,14 @@ def parse_profile_rule_based(text: str, city_id: str = "jaipur") -> NLParseRespo
         group_type = TravelGroupType.COUPLE
         group_size = 2
         defaulted_fields.append("group_type")
+
+    is_student = _contains_any(norm, ("student", "college", "university", "scholar"))
+    is_foreign = _contains_any(norm, ("foreign", "foreigner", "international", "tourist from abroad", "overseas"))
+    visitor_type = "student" if is_student else ("foreign" if is_foreign else "indian")
+    safety_priority = _contains_any(
+        norm,
+        ("safe", "safety", "solo female", "woman", "women", "well lit", "well-lit", "secure", "avoid touts"),
+    )
 
     # 3. Budget (explicit amount or tier keywords)
     explicit_amount: int | None = None
@@ -255,17 +303,29 @@ def parse_profile_rule_based(text: str, city_id: str = "jaipur") -> NLParseRespo
         budget_tier = BudgetTierPref.MID
         daily_budget_inr = _DEFAULT_DAILY_PER_PERSON[BudgetTierPref.MID] * group_size
         matched_fields.append("budget")
-    elif _contains_any(norm, ("budget", "cheap", "shoestring", "backpack", "backpacking", "low cost", "hostel", "hostels", "affordable", "economical")):
+    elif is_student or _contains_any(norm, ("budget", "cheap", "shoestring", "backpack", "backpacking", "low cost", "hostel", "hostels", "affordable", "economical")):
         budget_tier = BudgetTierPref.BUDGET
         daily_budget_inr = _DEFAULT_DAILY_PER_PERSON[BudgetTierPref.BUDGET] * group_size
         matched_fields.append("budget")
     else:
         defaulted_fields.append("budget")
 
-    # 4. Vibes
+    # 4. Vibes (respect negations and avoid letting 'veg food' pollute interests)
+    negated_vibes: set[VibeTag] = set()
+    vibe_text = norm
+    for neg_m in _NEGATION_VIBE_RE.finditer(norm):
+        neg_tok = neg_m.group(1)
+        for v_tag, kws in _VIBE_KEYWORDS.items():
+            if any(neg_tok in kw or kw in neg_tok for kw in kws):
+                negated_vibes.add(v_tag)
+    vibe_text = _NEGATION_VIBE_RE.sub(" ", vibe_text)
+    vibe_text = _DIET_PHRASE_MASK_RE.sub(" ", vibe_text)
+
     vibes: list[VibeTag] = []
     for vibe_tag, keywords in _VIBE_KEYWORDS.items():
-        if _contains_any(norm, keywords):
+        if vibe_tag in negated_vibes:
+            continue
+        if _contains_any(vibe_text, keywords):
             vibes.append(vibe_tag)
     if vibes:
         matched_fields.append("vibes")
@@ -357,12 +417,14 @@ def parse_profile_rule_based(text: str, city_id: str = "jaipur") -> NLParseRespo
     else:
         season = SeasonPref.ANY
 
-    if secondary_matched:
+    if secondary_matched or safety_priority or visitor_type != "indian" or start_date:
         matched_fields.append("preferences")
     else:
         defaulted_fields.append("preferences")
 
     parse_confidence = round(len(matched_fields) / 6.0, 2)
+
+    adults_out = adults_sum if (adults_sum + kids_sum + seniors_sum) > 0 else max(0, group_size - kids_sum - seniors_sum)
 
     profile = TripProfileInput(
         city_id=resolved_city_id,
@@ -371,6 +433,9 @@ def parse_profile_rule_based(text: str, city_id: str = "jaipur") -> NLParseRespo
         group_size=group_size,
         has_seniors=has_seniors,
         has_kids=has_kids,
+        adults_count=adults_out,
+        children_count=kids_sum,
+        seniors_count=seniors_sum,
         budget_tier=budget_tier,
         total_budget_inr=total_budget_inr,
         daily_budget_inr=daily_budget_inr,
@@ -380,6 +445,10 @@ def parse_profile_rule_based(text: str, city_id: str = "jaipur") -> NLParseRespo
         diet=diet,
         stay_tier=stay_tier,
         season=season,
+        start_date=start_date,
+        end_date=end_date,
+        visitor_type=visitor_type,
+        safety_priority=safety_priority,
         source_text=text.strip(),
         parser_mode=ParserMode.RULE_BASED,
     )
@@ -398,12 +467,17 @@ def _parse_profile_with_llm(
     text: str, city_id: str, settings: Settings
 ) -> NLParseResponse:
     """Optional OpenAI-compatible JSON slot extractor; caller falls back on any error."""
+    from app.config.city_loader import list_city_ids
+
+    available_cities = set(list_city_ids())
     system_prompt = (
         "You extract travel preferences into strict JSON matching this schema. "
         "Respond with JSON only, no markdown.\n"
-        "Fields: duration_days (int 1..14), group_type (solo|couple|family|group), "
-        "group_size (int 1..20), has_seniors (bool), has_kids (bool), "
-        "budget_tier (budget|mid|luxury), total_budget_inr (int or null), "
+        f"Supported city_id values: {sorted(available_cities)}.\n"
+        "Fields: city_id (one of supported cities or default), duration_days (int 1..14), "
+        "group_type (solo|couple|family|group), group_size (int 1..20), "
+        "has_seniors (bool), has_kids (bool), visitor_type (indian|student|foreign), "
+        "safety_priority (bool), budget_tier (budget|mid|luxury), total_budget_inr (int or null), "
         "daily_budget_inr (int >= 500), vibes (non-empty list from: "
         "heritage, spiritual, food, shopping, nature, nightlife, photography, art_culture), "
         "pace (relaxed|moderate|packed), mobility (accessible|moderate|active), "
@@ -417,7 +491,7 @@ def _parse_profile_with_llm(
         "response_format": {"type": "json_object"},
         "messages": [
             {"role": "system", "content": system_prompt},
-            {"role": "user", "content": f"City: {city_id}\nRequest: {text}"},
+            {"role": "user", "content": f"Default city: {city_id}\nRequest: {text}"},
         ],
     }
     url = settings.llm_base_url.rstrip("/") + "/chat/completions"
@@ -434,17 +508,30 @@ def _parse_profile_with_llm(
         content = resp.json()["choices"][0]["message"]["content"]
         parsed_dict = json.loads(content)
 
-    parsed_dict["city_id"] = city_id
+    # Compute transparent field coverage instead of fake constant 0.95 confidence
+    llm_city = str(parsed_dict.get("city_id", "")).strip().lower()
+    resolved_city = llm_city if llm_city in available_cities else _detect_city_id(_normalize_text(text), city_id)
+    parsed_dict["city_id"] = resolved_city
     parsed_dict["source_text"] = text.strip()
     parsed_dict["parser_mode"] = ParserMode.LLM
+
+    rule_ref = parse_profile_rule_based(text, city_id=resolved_city)
+    present_core = [
+        k for k in ("duration_days", "group_type", "daily_budget_inr", "vibes", "pace")
+        if parsed_dict.get(k) not in (None, "", [])
+    ]
+    matched = sorted(set(rule_ref.matched_fields) | {"llm_validated" if len(present_core) >= 4 else "duration_days"})
+    matched_slots = [s for s in ("duration_days", "group_type", "budget", "vibes", "pace", "preferences") if s in rule_ref.matched_fields]
+    confidence = round(min(0.98, max(0.35, (len(matched_slots) + len(present_core) * 0.25) / 7.25)), 2)
+
     profile = TripProfileInput.model_validate(parsed_dict)
 
     return NLParseResponse(
         profile=profile,
         parser_mode=ParserMode.LLM,
-        matched_fields=["duration_days", "group_type", "budget", "vibes", "pace", "preferences"],
-        defaulted_fields=[],
-        parse_confidence=0.95,
+        matched_fields=matched_slots or present_core,
+        defaulted_fields=rule_ref.defaulted_fields,
+        parse_confidence=confidence,
         notes=["Parsed using configured LLM and validated against schema."],
     )
 
@@ -459,7 +546,8 @@ def parse_natural_language_profile(
     if cfg.llm_configured:
         try:
             return _parse_profile_with_llm(text, city_id=city_id, settings=cfg)
-        except Exception:
+        except Exception as exc:
+            logger.warning("LLM profile parsing failed (%s); falling back to rule-based parser", type(exc).__name__)
             fallback = parse_profile_rule_based(text, city_id=city_id)
             fallback.notes.append("LLM unavailable or returned invalid JSON; used rule-based fallback.")
             return fallback
