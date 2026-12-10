@@ -57,6 +57,63 @@ const DEFAULT_SUGGESTIONS = [
   "Which attractions are still pending?",
 ];
 
+function formatContextTag(raw: string): string {
+  if (raw.startsWith("city:")) return raw.slice(5);
+  if (raw.startsWith("plan:")) return raw.slice(5);
+  if (raw.startsWith("stop:")) return `Near ${raw.slice(5)}`;
+  if (raw.startsWith("stay:")) return `Stay: ${raw.slice(5)}`;
+  if (raw === "budget:live_ledger") return "Live Budget";
+  if (raw === "weather:open-meteo") return "Live Weather";
+  if (raw === "location:user_gps") return "GPS";
+  return raw;
+}
+
+function renderInlineBold(text: string): React.ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={i} className="font-semibold">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <React.Fragment key={i}>{part}</React.Fragment>;
+  });
+}
+
+function FormattedChatText({ text, isUser }: { text: string; isUser: boolean }) {
+  const lines = text
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  if (lines.length <= 1 && !text.includes("**")) {
+    return <p className={cn("leading-relaxed", isUser ? "text-white" : "text-ink")}>{text}</p>;
+  }
+
+  return (
+    <div className={cn("space-y-1.5 leading-relaxed", isUser ? "text-white" : "text-ink")}>
+      {lines.map((line, idx) => {
+        const isBullet = line.startsWith("• ") || line.startsWith("- ") || line.startsWith("* ");
+        if (isBullet) {
+          return (
+            <div key={idx} className="flex items-start gap-2 pl-0.5 text-xs sm:text-[13px]">
+              <span className="mt-[0.42rem] h-1.5 w-1.5 rounded-full bg-terracotta shrink-0" aria-hidden="true" />
+              <span className="flex-1 min-w-0">{renderInlineBold(line.slice(2).trim())}</span>
+            </div>
+          );
+        }
+        return (
+          <p key={idx} className="text-xs sm:text-sm">
+            {renderInlineBold(line)}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
 export function TripAssistantPanel({
   plan = null,
   activePlanIdHint = null,
@@ -326,14 +383,12 @@ export function TripAssistantPanel({
                   <span>{turn.role === "user" ? "You" : "Raahi Assistant"}</span>
                   {turn.response?.context_used && turn.response.context_used.length > 0 && (
                     <span className="font-normal normal-case truncate max-w-[14rem]">
-                      {turn.response.context_used.slice(0, 2).join(" · ")}
+                      {turn.response.context_used.slice(0, 2).map(formatContextTag).join(" · ")}
                     </span>
                   )}
                 </div>
 
-                <p className={cn("leading-relaxed", turn.role === "user" ? "text-white" : "text-ink")}>
-                  {turn.text}
-                </p>
+                <FormattedChatText text={turn.text} isUser={turn.role === "user"} />
 
                 {/* Suggested Places */}
                 {turn.response?.suggested_places && turn.response.suggested_places.length > 0 && (

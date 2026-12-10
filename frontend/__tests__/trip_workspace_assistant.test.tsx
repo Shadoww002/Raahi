@@ -789,7 +789,7 @@ describe("Raahi Trip Workspace, Assistant, Details & Editing Suite", () => {
       if (url.includes("/api/assistant/query")) {
         return new Response(
           JSON.stringify({
-            answer: "Your upcoming Day 1 stop is Albert Hall Museum at 13:30.",
+            answer: "**Day 1 Schedule**\n• **Upcoming:** Albert Hall Museum at 13:30",
             intent: "stop_guidance",
             context_used: ["city:Jaipur", "plan:Day 1/2"],
             suggested_places: [],
@@ -825,7 +825,11 @@ describe("Raahi Trip Workspace, Assistant, Details & Editing Suite", () => {
     fireEvent.click(screen.getByRole("button", { name: /^Ask$/i }));
 
     await waitFor(() => {
+      expect(screen.getByText(/Day 1 Schedule/i)).toBeInTheDocument();
+      expect(screen.getByText(/Upcoming:/i)).toBeInTheDocument();
       expect(screen.getByText(/Albert Hall Museum at 13:30/i)).toBeInTheDocument();
+      expect(screen.queryByText(/city:Jaipur/i)).not.toBeInTheDocument();
+      expect(screen.getByText(/Jaipur · Day 1\/2/i)).toBeInTheDocument();
     });
 
     // Type an unsent draft message, then touch/click outside to minimize

@@ -355,14 +355,17 @@ def answer_travel_query(
     if is_short_greeting or any(ph in msg_l for ph in ("what can you do", "how can you help", "who are you")):
         if plan and upcoming_stop:
             answer = (
-                f"Padharo! I am your Raahi Travel Assistant for {city_cfg.display_name}. "
-                f"You are on Day {day_num} ({len(pending_stops)} pending stop(s); next up is {upcoming_stop.place.name} at {upcoming_stop.arrival_time}). "
-                "Ask me about remaining budget, rain/heat swaps, nearby vegetarian food, specific monuments, safety helplines, or fresh ideas."
+                f"**Padharo! {city_cfg.display_name} Trip Helper**\n"
+                f"• **Today:** Day {day_num} ({len(pending_stops)} pending stop(s))\n"
+                f"• **Next up:** {upcoming_stop.place.name} at {upcoming_stop.arrival_time}\n"
+                "• **Ask me:** Remaining budget, nearby veg food, weather swaps, safety tips, or monument details"
             )
         else:
             answer = (
-                f"Padharo! I am your Raahi Travel Assistant for {city_cfg.display_name}. "
-                "Ask me about top forts, markets, vegetarian restaurants, live weather, emergency helplines, or create a trip plan so I can guide every stop."
+                f"**Padharo! {city_cfg.display_name} Travel Helper**\n"
+                "• **Ideas:** Forts, temples, bazaars, viewpoints & veg local food\n"
+                "• **Live help:** Weather checks, emergency helplines & scam alerts\n"
+                "• **Tip:** Save or load a trip plan anytime for stop-by-stop guidance"
             )
         return AssistantQueryResponse(
             answer=answer,
@@ -386,20 +389,19 @@ def answer_travel_query(
     # 1. Safety, scams & emergency helplines
     if any(w in msg_l for w in ("safety", "scam", "scams", "safe", "emergency", "police", "ambulance", "hospital", "helpline", "tout")):
         if safety:
-            contacts_str = "; ".join(f"{c.label}: {c.number}" for c in safety.emergency_numbers[:3])
-            scam_tip = (
-                f" Common caution: {safety.scam_warnings[0].title} — {safety.scam_warnings[0].how_to_avoid}"
-                if safety.scam_warnings
-                else ""
-            )
-            area_tip = (
-                f" Area advisory ({safety.area_cautions[0].area}): {safety.area_cautions[0].advice}"
-                if safety.area_cautions
-                else ""
-            )
-            answer = f"{city_cfg.display_name} Safety Quick-Check — Emergency contacts: {contacts_str}.{area_tip}{scam_tip}"
+            contacts_str = " · ".join(f"{c.label}: {c.number}" for c in safety.emergency_numbers[:3])
+            bullets = [f"**{city_cfg.display_name} Safety Quick-Check**", f"• **Emergency:** {contacts_str}"]
+            if safety.area_cautions:
+                bullets.append(f"• **Area tip ({safety.area_cautions[0].area}):** {safety.area_cautions[0].advice}")
+            if safety.scam_warnings:
+                bullets.append(f"• **Scam watch ({safety.scam_warnings[0].title}):** {safety.scam_warnings[0].how_to_avoid}")
+            answer = "\n".join(bullets)
         else:
-            answer = "India national emergency helpline: 112 (Police 100 · Ambulance 108). Stick to metered or app-booked rides and confirm attraction rates at official ticket booths."
+            answer = (
+                "**Safety Quick-Check**\n"
+                "• **Emergency:** 112 (All-in-One) · 100 (Police) · 108 (Ambulance)\n"
+                "• **Transit:** Use metered or app-booked rides and confirm attraction tickets at official counters."
+            )
         polished, used_llm = _polish_with_llm(msg, answer, context_used, cfg_settings, req.history)
         return AssistantQueryResponse(
             answer=polished,
@@ -452,15 +454,14 @@ def answer_travel_query(
                 missing_context=["active_plan"],
             )
         d_obj = plan.days[day_num - 1]
-        stops_desc = [
-            f"{s.arrival_time} {s.place.name}" + (" (done)" if s.status == "arrived" else "")
+        stops_lines = [
+            f"• **{s.arrival_time}** — {s.place.name}" + (" (done)" if s.status == "arrived" else "")
             for s in d_obj.stops
             if s.role not in {StopRole.STAY_START, StopRole.STAY_END}
         ]
         answer = (
-            f"Day {d_obj.day_number} ({d_obj.title}): "
-            + (" → ".join(stops_desc) if stops_desc else "No stops scheduled yet.")
-            + f" Total active transit: {d_obj.total_distance_km:.1f} km (~{d_obj.total_travel_min} min)."
+            f"**{d_obj.title}** ({d_obj.total_distance_km:.1f} km · ~{d_obj.total_travel_min} min travel)\n"
+            + ("\n".join(stops_lines) if stops_lines else "• No stops scheduled yet.")
         )
         return AssistantQueryResponse(
             answer=answer,
@@ -521,13 +522,17 @@ def answer_travel_query(
         day_row = next((d for d in budget.days if d.day_number == day_num), None)
         if "today" in msg_l and day_row:
             answer = (
-                f"On Day {day_num}, you have logged ₹{day_row.actual_inr:,} against a planned estimate of ₹{day_row.planned_inr:,}. "
-                f"Across your whole trip, ₹{budget.total_actual_inr:,} spent leaves ₹{budget.remaining_inr:,} remaining."
+                f"**Day {day_num} & Trip Budget**\n"
+                f"• **Day {day_num} spent:** ₹{day_row.actual_inr:,} of ₹{day_row.planned_inr:,} est.\n"
+                f"• **Trip spent total:** ₹{budget.total_actual_inr:,}\n"
+                f"• **Remaining budget:** ₹{budget.remaining_inr:,}"
             )
         else:
             answer = (
-                f"Your planned total budget is ₹{budget.total_planned_inr:,} (including buffer). "
-                f"You have spent ₹{budget.total_actual_inr:,} so far, leaving ₹{budget.remaining_inr:,} remaining ({budget.overall_status.value.replace('_', ' ')})."
+                "**Trip Budget Summary**\n"
+                f"• **Planned total:** ₹{budget.total_planned_inr:,} (with buffer)\n"
+                f"• **Spent so far:** ₹{budget.total_actual_inr:,}\n"
+                f"• **Remaining:** ₹{budget.remaining_inr:,} ({budget.overall_status.value.replace('_', ' ')})"
             )
         polished, used_llm = _polish_with_llm(msg, answer, context_used, cfg_settings, req.history)
         return AssistantQueryResponse(
@@ -578,15 +583,17 @@ def answer_travel_query(
         )
         if weather_summary:
             context_used.append("weather:open-meteo")
-            weather_lead = f"Live weather near {city_cfg.display_name}: {weather_summary}.{outdoor_note}"
+            weather_bullet = f"• **Live weather ({city_cfg.display_name}):** {weather_summary}"
         else:
             missing_context.append("live_weather_feed")
-            weather_lead = f"Note: Live weather forecast feed is offline/unavailable.{outdoor_note}"
-        answer = (
-            f"{weather_lead} "
-            "If rain or heat picks up, switch to indoor palaces, museums, or bazaars — I can run a Rain-Safe swap on Day "
-            f"{day_num} while keeping your locked stops intact."
-        )
+            weather_bullet = "• **Live weather:** Forecast feed unavailable offline"
+        bullets = ["**Weather & Indoor Options**", weather_bullet]
+        if outdoor_stops:
+            bullets.append(f"• **Outdoor stops on Day {day_num}:** {', '.join(outdoor_stops)}")
+        elif day_obj:
+            bullets.append(f"• **Day {day_num} mix:** Already mostly indoor or sheltered stops")
+        bullets.append(f"• **Backup:** Indoor picks are below — use the button to preview a Rain-Safe swap for Day {day_num} (keeps locked stops)")
+        answer = "\n".join(bullets)
         actions = [
             AssistantActionSuggestion(
                 action_type="replan",
@@ -625,15 +632,17 @@ def answer_travel_query(
             fee_parts.append(f"Student ₹{named_place.entry_fee_student_inr}")
         if named_place.entry_fee_foreign_inr is not None:
             fee_parts.append(f"Foreign ₹{named_place.entry_fee_foreign_inr}")
-        fee_label = f" Tickets ({'est.' if named_place.price_is_estimate else 'guide'}): {', '.join(fee_parts)}." if fee_parts else ""
-        safety_label = f" Note: {named_place.safety_note}" if named_place.safety_note else ""
-        answer = (
-            f"{named_place.name} ({named_place.area}, {named_place.subcategory.replace('_', ' ')}): "
-            f"{named_place.short_description} ~{leg.distance_km:.1f} km ({leg.travel_min} min) from {anchor_label}; "
-            f"hours {hours_str} ({'OSM' if named_place.opening_hours_osm and not named_place.hours_is_estimate else 'est.'})."
-            f"{fee_label}{safety_label} "
-            + ("It is already in your itinerary." if on_plan else f"Want me to add it to Day {day_num}?")
-        )
+        place_bullets = [
+            f"**{named_place.name}** ({named_place.area} · {named_place.subcategory.replace('_', ' ')})",
+            f"• **About:** {named_place.short_description}",
+            f"• **Hours & transit:** {hours_str} ({'OSM' if named_place.opening_hours_osm and not named_place.hours_is_estimate else 'est.'}) · ~{leg.distance_km:.1f} km ({leg.travel_min} min) from {anchor_label}",
+        ]
+        if fee_parts:
+            place_bullets.append(f"• **Tickets ({'est.' if named_place.price_is_estimate else 'guide'}):** {', '.join(fee_parts)}")
+        if named_place.safety_note:
+            place_bullets.append(f"• **Tip:** {named_place.safety_note}")
+        place_bullets.append("• **Trip status:** Already in your itinerary" if on_plan else f"• **Trip status:** Not yet in Day {day_num} — use below to add it")
+        answer = "\n".join(place_bullets)
         actions = (
             [
                 AssistantActionSuggestion(
@@ -725,19 +734,20 @@ def answer_travel_query(
         # Pre-visit briefing
         fee_bits = []
         if p.entry_fee_indian_inr is not None:
-            fee_bits.append(f"Indian est. ₹{p.entry_fee_indian_inr}")
+            fee_bits.append(f"Indian ₹{p.entry_fee_indian_inr}")
         if p.entry_fee_student_inr is not None:
-            fee_bits.append(f"Student est. ₹{p.entry_fee_student_inr}")
-        fee_text = f" Entry guide: {', '.join(fee_bits)}." if fee_bits else ""
-        safety_text = f" Tip: {p.safety_note or upcoming_stop.safety_alert}" if (p.safety_note or upcoming_stop.safety_alert) else ""
-        if not safety_text and safety and safety.scam_warnings:
-            safety_text = f" Caution: watch out for '{safety.scam_warnings[0].title}' near popular gates."
-        answer = (
-            f"Before visiting {p.name} ({p.area}): plan ~{upcoming_stop.duration_min or p.estimated_duration_min or 60} min, "
-            f"timings {p.typical_open_time or 'N/A'}–{p.typical_close_time or 'N/A'} "
-            f"({'OSM hours' if p.opening_hours_osm and not p.hours_is_estimate else 'estimate'})."
-            f"{fee_text}{safety_text}"
-        )
+            fee_bits.append(f"Student ₹{p.entry_fee_student_inr}")
+        brief_lines = [
+            f"**Before Visiting {p.name}** ({p.area})",
+            f"• **Plan:** ~{upcoming_stop.duration_min or p.estimated_duration_min or 60} min · Hours {p.typical_open_time or 'N/A'}–{p.typical_close_time or 'N/A'} ({'OSM hours' if p.opening_hours_osm and not p.hours_is_estimate else 'estimate'})",
+        ]
+        if fee_bits:
+            brief_lines.append(f"• **Entry guide:** {', '.join(fee_bits)}")
+        if p.safety_note or upcoming_stop.safety_alert:
+            brief_lines.append(f"• **Tip:** {p.safety_note or upcoming_stop.safety_alert}")
+        elif safety and safety.scam_warnings:
+            brief_lines.append(f"• **Caution:** Watch out for '{safety.scam_warnings[0].title}' near popular gates.")
+        answer = "\n".join(brief_lines)
         polished, used_llm = _polish_with_llm(msg, answer, context_used, cfg_settings, req.history)
         return AssistantQueryResponse(
             answer=polished,
