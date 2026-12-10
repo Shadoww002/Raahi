@@ -268,3 +268,39 @@ def test_generate_verify_markdown_caps_buckets(tmp_path: Path) -> None:
     assert count == 60
     text = out_md.read_text(encoding="utf-8")
     assert "Total items to verify: 60" in text
+
+
+def test_noise_filtering_chain_rejection_and_osm_weekday_hours() -> None:
+    from app.services.overpass_pipeline import parse_osm_opening_hours
+
+    open_t, close_t, is_est, by_day, closed = parse_osm_opening_hours(
+        "Mo-Su 09:00-18:30; Tu off", "monument"
+    )
+    assert (open_t, close_t, is_est) == ("09:00", "18:30", False)
+    assert closed == [1]
+    assert by_day["Tu"] == "closed"
+    assert by_day["Mo"] == "09:00-18:30"
+
+    open_t2, close_t2, is_est2, by_day2, closed2 = parse_osm_opening_hours(
+        "Mo-Sa 09:30-17:00", "museum"
+    )
+    assert (open_t2, close_t2, is_est2) == ("09:30", "17:00", False)
+    assert closed2 == [6]
+    assert by_day2["Su"] == "closed"
+
+    cfg = load_city_config("jaipur")
+    noisy_payload = {
+        "elements": [
+            {"type": "node", "id": 1, "lat": 26.92, "lon": 75.82, "tags": {"name": "Big Bazar", "shop": "mall"}},
+            {"type": "node", "id": 2, "lat": 26.92, "lon": 75.82, "tags": {"name": "Starbucks", "amenity": "cafe"}},
+            {"type": "node", "id": 3, "lat": 26.92, "lon": 75.82, "tags": {"name": "Fusion Business Solutions Pvt. Ltd.", "amenity": "place_of_worship"}},
+            {"type": "node", "id": 4, "lat": 26.92, "lon": 75.82, "tags": {"name": "Shiv Mandir", "amenity": "place_of_worship"}},
+            {"type": "node", "id": 5, "lat": 26.9373, "lon": 75.8155, "tags": {"name": "Nahargah Fort", "historic": "fort"}},
+        ]
+    }
+    cleaned = clean_overpass_payload(noisy_payload, cfg)
+    names = [p.name for p in cleaned]
+    assert names == ["Nahargarh Fort"]
+    assert cleaned[0].is_must_see is True
+    assert cleaned[0].is_evening_experience is True
+    assert cleaned[0].verified is False

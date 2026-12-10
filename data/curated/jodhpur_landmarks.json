@@ -1,0 +1,131 @@
+{
+  "city_id": "jodhpur",
+  "exclude_name_exact": [
+    "KB Art",
+    "Mohanlal Verhomal (MV) Spices",
+    "Batman shooting Location",
+    "Vulture Room",
+    "Natural Pond (Swimming Allowed)",
+    "Late Shri Bal Mukund Memorial",
+    "MANDIR;HANUMANJI TEMPLE",
+    "Neela House",
+    "Sumer Market",
+    "City Wall",
+    "City View",
+    "brahma temple"
+  ],
+  "rename_map": {
+    "Mehrangarh": "Mehrangarh Fort",
+    "Sardar market": "Clock Tower & Sardar Market",
+    "BABA  RAMDEV TEMPLE": "Baba Ramdev Temple",
+    "Chamuda DeviTemple": "Chamunda Devi Temple"
+  },
+  "must_see_landmarks": [
+    {
+      "name": "Mehrangarh Fort",
+      "aliases": ["mehrangarh", "mehrangarh fort"],
+      "subcategory": "fort_palace",
+      "prominence": 99,
+      "is_must_see": true,
+      "is_evening_experience": false,
+      "best_time_of_day": "morning",
+      "estimated_duration_min": 150,
+      "short_description": "Colossal cliff-top citadel looming over Jodhpur's Blue City with palace courtyards and museum galleries.",
+      "safety_note": "Elevator lift option is available near Jai Pol for seniors; watch strong winds along upper ramparts."
+    },
+    {
+      "name": "Jaswant Thada",
+      "aliases": ["jaswant thada"],
+      "subcategory": "monument",
+      "prominence": 95,
+      "is_must_see": true,
+      "is_evening_experience": false,
+      "best_time_of_day": "morning",
+      "estimated_duration_min": 60,
+      "short_description": "Intricately carved white Makrana marble royal cenotaph lakeside below Mehrangarh Fort.",
+      "safety_note": "Marble courtyard floors reflect strong sun after 11:00; carry footwear covers or socks."
+    },
+    {
+      "name": "Umaid Bhawan Palace",
+      "aliases": ["umaid bhawan palace"],
+      "subcategory": "museum",
+      "prominence": 94,
+      "is_must_see": true,
+      "is_evening_experience": false,
+      "best_time_of_day": "afternoon",
+      "estimated_duration_min": 90,
+      "short_description": "Chittar sandstone heritage palace and public museum wing showcasing Marwar royal clocks and vintage cars.",
+      "safety_note": "Verify museum wing gate timing separate from private hotel wing."
+    },
+    {
+      "name": "Clock Tower & Sardar Market",
+      "aliases": ["clock tower & sardar market", "sardar market", "clock tower"],
+      "subcategory": "bazaar_shopping",
+      "prominence": 92,
+      "is_must_see": true,
+      "is_evening_experience": true,
+      "best_time_of_day": "evening",
+      "estimated_duration_min": 75,
+      "short_description": "Lively Old City square around Ghanta Ghar famous for spice shops, makhaniya lassi, and mirchi vada.",
+      "safety_note": "Narrow pedestrian market lanes; watch pockets and keep clear of oncoming two-wheelers."
+    },
+    {
+      "name": "State Museum Mandor",
+      "aliases": ["state museum mandor", "mandore"],
+      "subcategory": "museum",
+      "prominence": 86,
+      "is_must_see": false,
+      "is_evening_experience": false,
+      "best_time_of_day": "morning",
+      "estimated_duration_min": 75,
+      "short_description": "Historic Marwar garden museum and red sandstone cenotaphs on Jodhpur's northern edge.",
+      "safety_note": "Check museum gate closure days and keep bags secured near park langurs."
+    },
+    {
+      "name": "Sardar Government Museum",
+      "aliases": ["sardar government museum"],
+      "subcategory": "museum",
+      "prominence": 83,
+      "is_must_see": false,
+      "is_evening_experience": false,
+      "best_time_of_day": "afternoon",
+      "estimated_duration_min": 60,
+      "short_description": "Public garden museum inside Umaid Bagh displaying Marwar miniatures, weapons, and inscriptions.",
+      "safety_note": "Good indoor midday stop; confirm weekday government holiday closures."
+    },
+    {
+      "name": "Gulab Sagar viewpoint",
+      "aliases": ["gulab sagar"],
+      "subcategory": "viewpoint",
+      "prominence": 84,
+      "is_must_see": false,
+      "is_evening_experience": true,
+      "best_time_of_day": "evening",
+      "estimated_duration_min": 40,
+      "short_description": "Calm 18th-century Old City step-tank square reflecting Mehrangarh Fort lights at twilight.",
+      "safety_note": "Stick to main illuminated perimeter road after dark."
+    },
+    {
+      "name": "Machia Biological Park",
+      "aliases": ["machia biological park", "machia fort"],
+      "subcategory": "zoo_wildlife",
+      "prominence": 82,
+      "is_must_see": false,
+      "is_evening_experience": true,
+      "best_time_of_day": "evening",
+      "estimated_duration_min": 90,
+      "short_description": "Desert wildlife park and ridge viewpoint near Kaylana Lake.",
+      "safety_note": "Morning or late afternoon walk advised; closes before dusk."
+    }
+  ],
+  "iconic_local_food": [
+    "mishrilala",
+    "misrilal",
+    "gypsy",
+    "hanwant mahal",
+    "the recipe",
+    "jain chai",
+    "indique",
+    "jharokha"
+  ]
+}

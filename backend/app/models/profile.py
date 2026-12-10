@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from enum import Enum
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 class TravelGroupType(str, Enum):
@@ -96,13 +96,69 @@ class TripProfileInput(BaseModel):
     diet: DietPreference = DietPreference.ANY
     stay_tier: StayTierPref = StayTierPref.MID
     season: SeasonPref = SeasonPref.ANY
+    start_date: str = ""
+    end_date: str = ""
+    visitor_type: str = "indian"
+    adults_count: int | None = Field(default=None, ge=0, le=20)
+    children_count: int = Field(default=0, ge=0, le=20)
+    seniors_count: int = Field(default=0, ge=0, le=20)
+    safety_priority: bool = False
+    evening_preference: str = "balanced"
     source_text: str = Field(default="", max_length=1200)
     parser_mode: ParserMode = ParserMode.MANUAL
 
-    @field_validator("traveler_name", "traveler_email", "source_text")
+    @field_validator("traveler_name", "traveler_email", "source_text", "start_date", "end_date")
     @classmethod
     def strip_text(cls, value: str) -> str:
         return value.strip()
+
+    @field_validator("visitor_type")
+    @classmethod
+    def validate_visitor_type(cls, value: str) -> str:
+        v = value.strip().lower() or "indian"
+        if v not in {"indian", "student", "foreign"}:
+            raise ValueError(f"Unsupported visitor_type: {value!r}")
+        return v
+
+    @model_validator(mode="after")
+    def sync_dates_and_group(self) -> "TripProfileInput":
+        if self.adults_count is not None or self.children_count > 0 or self.seniors_count > 0:
+            explicit_adults = (
+                self.adults_count
+                if self.adults_count is not None
+                else max(0, self.group_size - self.children_count - self.seniors_count)
+            )
+            combined = explicit_adults + self.children_count + self.seniors_count
+            if combined >= 1:
+                self.group_size = min(20, combined)
+            if self.children_count > 0:
+                self.has_kids = True
+            if self.seniors_count > 0:
+                self.has_seniors = True
+            if (self.has_kids or self.has_seniors) and self.group_size >= 2 and self.group_type == TravelGroupType.SOLO:
+                self.group_type = TravelGroupType.FAMILY
+
+        if self.start_date:
+            d1 = date.fromisoformat(self.start_date)
+            if self.end_date:
+                d2 = date.fromisoformat(self.end_date)
+                if d2 < d1:
+                    raise ValueError("end_date cannot be earlier than start_date")
+                self.duration_days = max(1, min(14, (d2 - d1).days + 1))
+            if self.season == SeasonPref.ANY:
+                m = d1.month
+                if m in {12, 1, 2}:
+                    self.season = SeasonPref.WINTER
+                elif m in {4, 5, 6}:
+                    self.season = SeasonPref.SUMMER
+                elif m in {7, 8, 9}:
+                    self.season = SeasonPref.MONSOON
+                else:
+                    self.season = SeasonPref.POST_MONSOON
+        elif self.end_date:
+            date.fromisoformat(self.end_date)
+
+        return self
 
     @field_validator("vibes")
     @classmethod

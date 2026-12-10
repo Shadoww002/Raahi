@@ -14,9 +14,15 @@ from app.dependencies import (
     get_optional_caller,
     require_caller,
 )
+from app.llm.chat_editor import apply_chat_edit
 from app.models.auth import CallerIdentity
 from app.models.plan import (
+    ChatEditRequest,
+    ChatEditResponse,
     GeneratePlanRequest,
+    MultiCityCircuitRequest,
+    MultiCityCircuitResponse,
+    PlanEditRequest,
     PlanMapData,
     ReplanRequest,
     ReplanResponse,
@@ -25,7 +31,9 @@ from app.models.plan import (
     TripPlan,
 )
 from app.models.profile import TripProfileInput
+from app.planner.editor import apply_plan_edit
 from app.planner.engine import generate_itinerary, swap_attraction_in_plan
+from app.planner.multi_city import generate_multi_city_circuit
 from app.planner.replanner import replan_day_in_plan
 from app.services.place_query_service import get_place_from_db, load_places_from_db
 from app.services.plan_service import (
@@ -123,6 +131,29 @@ def generate_trip_plan(
             is_demo=req.demo_mode,
         )
     return plan
+
+
+@router.post(
+    "/circuit",
+    response_model=MultiCityCircuitResponse,
+    dependencies=[Depends(_write_rate_limit)],
+)
+def generate_circuit_plan(
+    req: MultiCityCircuitRequest,
+    caller: CallerIdentity | None = Depends(get_optional_caller),
+    db: Session = Depends(get_db),
+) -> MultiCityCircuitResponse:
+    """Build a multi-city Rajasthan circuit reusing the deterministic city planner and transport links."""
+    if req.save_legs and caller is None:
+        raise HTTPException(status_code=401, detail="Authentication required to save circuit plans.")
+    try:
+        return generate_multi_city_circuit(
+            db=db,
+            req=req,
+            owner_id=caller.user_id if caller else None,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @router.get("/shared/{share_token}", response_model=TripPlan)
@@ -288,3 +319,62 @@ def replan_trip_day(
 
     saved_plan = update_saved_plan(db, result.plan)
     return result.model_copy(update={"plan": saved_plan})
+
+
+@router.post(
+    "/{plan_id}/edit",
+    response_model=TripPlan,
+    dependencies=[Depends(_write_rate_limit)],
+)
+def edit_saved_plan(
+    plan_id: str,
+    req: PlanEditRequest,
+    caller: CallerIdentity = Depends(require_caller),
+    db: Session = Depends(get_db),
+) -> TripPlan:
+    """Incrementally add, remove, reorder, lock, unlock, or adjust an owned plan."""
+    existing = _load_owned_plan(db, plan_id, caller)
+    city_cfg = load_city_config(existing.city_id)
+    all_places = load_places_from_db(db, existing.city_id)
+    try:
+        updated = apply_plan_edit(
+            plan=existing,
+            req=req,
+            all_places=all_places,
+            city_cfg=city_cfg,
+        )
+    except ValueError as exc:
+        logger.warning("Plan edit rejected on plan=%s: %s", plan_id, exc)
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    return update_saved_plan(db, updated)
+
+
+@router.post(
+    "/{plan_id}/chat-edit",
+    response_model=ChatEditResponse,
+    dependencies=[Depends(_write_rate_limit)],
+)
+def chat_edit_saved_plan(
+    plan_id: str,
+    req: ChatEditRequest,
+    caller: CallerIdentity = Depends(require_caller),
+    db: Session = Depends(get_db),
+) -> ChatEditResponse:
+    """Apply natural-language edit commands through validated deterministic planner tools."""
+    existing = _load_owned_plan(db, plan_id, caller)
+    city_cfg = load_city_config(existing.city_id)
+    all_places = load_places_from_db(db, existing.city_id)
+    try:
+        outcome = apply_chat_edit(
+            plan=existing,
+            message=req.message,
+            all_places=all_places,
+            city_cfg=city_cfg,
+        )
+    except ValueError as exc:
+        logger.warning("Chat edit rejected on plan=%s: %s", plan_id, exc)
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    saved_plan = update_saved_plan(db, outcome.plan)
+    return outcome.model_copy(update={"plan": saved_plan})

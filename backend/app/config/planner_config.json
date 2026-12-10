@@ -2,7 +2,7 @@
   "pace_limits": {
     "relaxed": {
       "day_start_min": 540,
-      "day_end_min": 1200,
+      "day_end_min": 1230,
       "max_attractions": 3,
       "max_active_min": 420,
       "buffer_min": 20
@@ -26,8 +26,8 @@
     "lunch_earliest_min": 720,
     "lunch_latest_min": 885,
     "lunch_duration_min": 45,
-    "dinner_earliest_min": 1080,
-    "dinner_latest_min": 1275,
+    "dinner_earliest_min": 1140,
+    "dinner_latest_min": 1290,
     "dinner_duration_min": 50
   },
   "routing": {
@@ -37,11 +37,11 @@
     "local_transport_inr_per_km": 20
   },
   "optimization": {
-    "top_attraction_pool": 45,
-    "top_food_pool": 45,
+    "top_attraction_pool": 55,
+    "top_food_pool": 50,
     "top_stay_pool": 20,
-    "distance_penalty_per_min": 0.35,
-    "meal_distance_penalty_per_min": 1.5,
+    "distance_penalty_per_min": 0.25,
+    "meal_distance_penalty_per_min": 1.35,
     "best_time_bonus": 8.0,
     "same_subcategory_day_penalty": 16.0,
     "same_subcategory_trip_penalty": 6.0,

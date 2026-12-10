@@ -1,0 +1,149 @@
+{
+  "city_id": "jaisalmer",
+  "exclude_name_exact": [
+    "Ashols general store",
+    "jaisalmer",
+    "B.M. Bombay",
+    "Vista forte",
+    "kamelsafari",
+    "ghost vlllage"
+  ],
+  "rename_map": {
+    "Patwa Haveli (government museum)": "Patwon Ki Haveli",
+    "Kothari's Patwa Haveli museum": "Kothari's Patwa Haveli Museum",
+    "Folklore museum": "Desert Folklore Museum",
+    "Nathmal-ki-Haveli": "Nathmal Ki Haveli",
+    "Salim Singh-ki-Haveli": "Salim Singh Ki Haveli"
+  },
+  "must_see_landmarks": [
+    {
+      "name": "Jaisalmer Fort",
+      "aliases": ["jaisalmer fort", "sonar quila"],
+      "subcategory": "fort_palace",
+      "prominence": 99,
+      "is_must_see": true,
+      "is_evening_experience": false,
+      "best_time_of_day": "morning",
+      "estimated_duration_min": 150,
+      "short_description": "UNESCO living golden-sandstone citadel built in 1156 housing narrow alleys, Jain temples, and canon bastions.",
+      "safety_note": "Wear grippy shoes on slick polished stone ramps at Akhai/Hawa Pol; auto-rickshaws drop outside gate."
+    },
+    {
+      "name": "Patwon Ki Haveli",
+      "aliases": ["patwon ki haveli", "patwa haveli"],
+      "subcategory": "monument",
+      "prominence": 96,
+      "is_must_see": true,
+      "is_evening_experience": false,
+      "best_time_of_day": "morning",
+      "estimated_duration_min": 75,
+      "short_description": "Cluster of five intricately honey-carved 19th-century merchant havelis in a historic pedestrian lane.",
+      "safety_note": "Very narrow pedestrian lane with uneven stone steps; separate wing ticket for Kothari Museum."
+    },
+    {
+      "name": "Vyas Chhatri",
+      "aliases": ["vyas chhatri"],
+      "subcategory": "viewpoint",
+      "prominence": 93,
+      "is_must_see": true,
+      "is_evening_experience": true,
+      "best_time_of_day": "evening",
+      "estimated_duration_min": 60,
+      "short_description": "Carved sandstone sunset cenotaph terrace overlooking the glowing walls of Jaisalmer Fort.",
+      "safety_note": "Bring phone flashlight when descending sandstone ridge steps right after sunset."
+    },
+    {
+      "name": "Salim Singh Ki Haveli",
+      "aliases": ["salim singh ki haveli", "salim singh-ki-haveli"],
+      "subcategory": "monument",
+      "prominence": 91,
+      "is_must_see": true,
+      "is_evening_experience": false,
+      "best_time_of_day": "morning",
+      "estimated_duration_min": 45,
+      "short_description": "Iconic arched-roof merchant mansion below Jaisalmer Fort noted for cantilevered peacock brackets.",
+      "safety_note": "Tight internal stairways between upper balconies."
+    },
+    {
+      "name": "Nathmal Ki Haveli",
+      "aliases": ["nathmal ki haveli", "nathmal-ki-haveli"],
+      "subcategory": "monument",
+      "prominence": 90,
+      "is_must_see": true,
+      "is_evening_experience": false,
+      "best_time_of_day": "morning",
+      "estimated_duration_min": 40,
+      "short_description": "Twin-crafted sandstone haveli famous for asymmetric façade reliefs and carved elephant pillars.",
+      "safety_note": "Outer lane stays lively through evening; check private ground courtyard hours."
+    },
+    {
+      "name": "Kuldhara",
+      "aliases": ["kuldhara"],
+      "subcategory": "heritage_site",
+      "prominence": 89,
+      "is_must_see": true,
+      "is_evening_experience": false,
+      "best_time_of_day": "afternoon",
+      "estimated_duration_min": 75,
+      "short_description": "Abandoned Paliwal desert village ruins ~18 km southwest of Jaisalmer town.",
+      "safety_note": "Isolated desert road — book round-trip cab and depart strictly before sunset."
+    },
+    {
+      "name": "Sunset Point",
+      "aliases": ["sunset point"],
+      "subcategory": "viewpoint",
+      "prominence": 88,
+      "is_must_see": true,
+      "is_evening_experience": true,
+      "best_time_of_day": "evening",
+      "estimated_duration_min": 50,
+      "short_description": "Open desert hill lookout catching warm golden-hour views of Sonar Quila.",
+      "safety_note": "Carry water & depart well before twilight closes."
+    },
+    {
+      "name": "Kothari's Patwa Haveli Museum",
+      "aliases": ["kothari's patwa haveli museum"],
+      "subcategory": "museum",
+      "prominence": 87,
+      "is_must_see": false,
+      "is_evening_experience": false,
+      "best_time_of_day": "morning",
+      "estimated_duration_min": 60,
+      "short_description": "Restored merchant haveli interior filled with brasswares, textiles, and antique living quarters.",
+      "safety_note": "Official ticket inside courtyard; polite skip of persistent alley street hawkers."
+    },
+    {
+      "name": "The Thar Heritage Museum",
+      "aliases": ["thar heritage museum"],
+      "subcategory": "museum",
+      "prominence": 85,
+      "is_must_see": false,
+      "is_evening_experience": false,
+      "best_time_of_day": "afternoon",
+      "estimated_duration_min": 60,
+      "short_description": "Curated local museum near Gandhi Chowk displaying Marwar coins, turbans, sea fossils, and folk artifacts.",
+      "safety_note": "Comfortable shaded afternoon visit."
+    },
+    {
+      "name": "Desert Folklore Museum",
+      "aliases": ["desert folklore museum", "folklore museum"],
+      "subcategory": "museum",
+      "prominence": 84,
+      "is_must_see": false,
+      "is_evening_experience": false,
+      "best_time_of_day": "afternoon",
+      "estimated_duration_min": 60,
+      "short_description": "Museum near Gadi Sagar tank highlighting Thar desert musical instruments, puppetry, and heritage fossils.",
+      "safety_note": "Verify evening puppet show schedule on arrival."
+    }
+  ],
+  "iconic_local_food": [
+    "chaisalmer",
+    "jk café",
+    "tathastu",
+    "saffron",
+    "fatanstar",
+    "desert boy",
+    "trio"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "city_id": "pushkar",
+  "exclude_name_exact": [
+    "Castle",
+    "Old Pushkar",
+    "Deer's"
+  ],
+  "rename_map": {
+    "Dargah-e-Khawaja Garib Nawaz Hazrat Moinuddin Chishti (RAH) - Ajmer Sharif": "Ajmer Sharif Dargah",
+    "Khawaja Moinuddin Chisti Dargah": "Ajmer Sharif Dargah",
+    "Ptaachin Bal Veer Hanuman Mandir Dham": "Prachin Bal Veer Hanuman Mandir"
+  },
+  "must_see_landmarks": [
+    {
+      "name": "Brahma Temple",
+      "aliases": ["brahma temple"],
+      "subcategory": "temple_spiritual",
+      "prominence": 99,
+      "is_must_see": true,
+      "is_evening_experience": false,
+      "best_time_of_day": "morning",
+      "estimated_duration_min": 60,
+      "short_description": "Historic 14th-century marble shrine dedicated to Lord Brahma near Pushkar Sarovar.",
+      "safety_note": "Decline unsolicited 'special lakeside puja' flower touts demanding cash; leave cameras/bags at lockers."
+    },
+    {
+      "name": "Savitri Temple",
+      "aliases": ["savitri temple"],
+      "subcategory": "viewpoint",
+      "prominence": 95,
+      "is_must_see": true,
+      "is_evening_experience": true,
+      "best_time_of_day": "evening",
+      "estimated_duration_min": 90,
+      "short_description": "Hilltop shrine overlooking Pushkar Lake, desert dunes, and Aravalli hills via steps or ropeway.",
+      "safety_note": "Steep hike or ropeway ride; check last downward cable-car departure before sunset."
+    },
+    {
+      "name": "Varaha Temple",
+      "aliases": ["varaha temple"],
+      "subcategory": "temple_spiritual",
+      "prominence": 91,
+      "is_must_see": true,
+      "is_evening_experience": true,
+      "best_time_of_day": "evening",
+      "estimated_duration_min": 45,
+      "short_description": "Historic 12th-century temple in Pushkar Bazaar close to Gau & Varaha ghats for evening aarti.",
+      "safety_note": "Remove leather items/shoes cleanly outside gate."
+    },
+    {
+      "name": "Naya Rangji Temple",
+      "aliases": ["naya rangji temple", "old rangji temple"],
+      "subcategory": "temple_spiritual",
+      "prominence": 88,
+      "is_must_see": true,
+      "is_evening_experience": false,
+      "best_time_of_day": "morning",
+      "estimated_duration_min": 45,
+      "short_description": "South Indian Dravidian gopuram architecture blended with Rajasthani courtyards in central Pushkar.",
+      "safety_note": "Dress modestly; peaceful morning courtyard stop."
+    },
+    {
+      "name": "Ajmer Sharif Dargah",
+      "aliases": ["ajmer sharif dargah", "ajmer sharif", "khawaja moinuddin"],
+      "subcategory": "temple_spiritual",
+      "prominence": 86,
+      "is_must_see": false,
+      "is_evening_experience": false,
+      "best_time_of_day": "morning",
+      "estimated_duration_min": 90,
+      "short_description": "Major Sufi shrine in neighboring Ajmer (~14 km over Nag Pahar pass from Pushkar).",
+      "safety_note": "Head covering required; watch valuables carefully in busy bazaar approach."
+    },
+    {
+      "name": "Nanak Dev Ji Gurudwara",
+      "aliases": ["nanak dev ji gurudwara", "gurudwara"],
+      "subcategory": "temple_spiritual",
+      "prominence": 84,
+      "is_must_see": false,
+      "is_evening_experience": false,
+      "best_time_of_day": "morning",
+      "estimated_duration_min": 40,
+      "short_description": "Calm white-marble Sikh shrine on Pushkar road welcoming visitors with covered heads.",
+      "safety_note": "Headscarves provided cleanly at entrance."
+    }
+  ],
+  "iconic_local_food": [
+    "rose lassi",
+    "honey dew",
+    "la manjaare",
+    "alka restaurant",
+    "coffee temple",
+    "sunset cafe"
+  ]
+}

@@ -5,12 +5,13 @@ Same input profile + dataset always produces the identical TripPlan.
 
 from __future__ import annotations
 
+from datetime import date, timedelta
 import math
 
 from app.config.city_loader import CityConfig
 from app.config.planner_config import PaceLimitConfig, PlannerConfig, load_planner_config
 from app.config.recommender_config import RecommenderConfig, load_recommender_config
-from app.models.place import BudgetTier, MobilityAccess, Place, PlaceCategory
+from app.models.place import BudgetTier, IndoorOutdoor, MobilityAccess, Place, PlaceCategory
 from app.models.plan import (
     PlanDay,
     PlanValidationResult,
@@ -23,6 +24,7 @@ from app.models.profile import (
     BudgetTierPref,
     DietPreference,
     MobilityNeed,
+    SeasonPref,
     TravelGroupType,
     TripProfileInput,
     VibeTag,
@@ -30,7 +32,7 @@ from app.models.profile import (
 from app.models.recommendation import ScoredPlace
 from app.planner.validator import validate_plan
 from app.recommender.engine import _has_non_veg_signal, recommend_places
-from app.services.routing import estimate_travel_leg, fetch_osrm_route_leg
+from app.services.routing import estimate_travel_leg, fetch_osrm_legs_batch, fetch_osrm_route_leg
 
 _DEFAULT_ENTRY_ESTIMATE = {
     "fort_palace": 100,
@@ -41,6 +43,26 @@ _DEFAULT_ENTRY_ESTIMATE = {
     "heritage_site": 100,
     "theme_park": 200,
 }
+
+
+_WEEKDAY_LABELS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+
+
+def _day_date_info(start_date: str, day_number: int) -> tuple[str, str, int | None]:
+    if not start_date:
+        return "", "", None
+    try:
+        d = date.fromisoformat(start_date) + timedelta(days=day_number - 1)
+        return d.isoformat(), _WEEKDAY_LABELS[d.weekday()], d.weekday()
+    except ValueError:
+        return "", "", None
+
+
+def _build_safety_alert(place: Place, arrival_min: int, profile: TripProfileInput) -> str:
+    note = getattr(place, "safety_note", "") or ""
+    if profile.safety_priority and arrival_min >= 1170 and not note:
+        return "Evening visit — pre-book return cab/auto and stick to illuminated main roads."
+    return note
 
 
 def _min_to_hhmm(minutes: int) -> str:
@@ -207,16 +229,20 @@ def _prepare_attraction_pool(
         if len(non_temples) >= 20:
             candidates = non_temples + top_temples
 
-    ranked, *_ = recommend_places(
+    # Rank ALL candidates first so distant must-see forts (Amber, Nahargarh, Jaigarh) are never truncated
+    all_ranked, *_ = recommend_places(
         places=candidates,
         profile=profile,
         city_cfg=city_cfg,
         category=PlaceCategory.ATTRACTION,
         demo_mode=demo_mode,
-        limit=cfg.optimization.top_attraction_pool,
+        limit=len(candidates) or 1,
         config=rec_cfg,
     )
-    return ranked
+    must_sees = [sp for sp in all_ranked if getattr(sp.place, "is_must_see", False)]
+    seen_ids = {sp.place.place_id for sp in must_sees}
+    combined = must_sees + [sp for sp in all_ranked if sp.place.place_id not in seen_ids]
+    return combined[: max(cfg.optimization.top_attraction_pool, len(must_sees))]
 
 
 def _prepare_food_pool(
@@ -260,15 +286,27 @@ def _pick_meal_candidate(
     remaining_budget_inr: int,
     profile: TripProfileInput,
     cfg: PlannerConfig,
+    is_dinner: bool = False,
 ) -> ScoredPlace | None:
-    """Select best feasible meal stop near current location within meal window."""
+    """Select best feasible meal stop near current location within meal window.
+
+    For dinner, avoid sweet/snack stalls unless no full dining spot is available.
+    """
     best: ScoredPlace | None = None
     best_util = -1e9
 
-    for pass_unused in (True, False):
+    passes = (
+        (True, True),   # unused + full-meal
+        (False, True),  # reuse + full-meal
+        (True, False),  # unused + any category fallback
+        (False, False), # reuse + any category fallback
+    )
+    for pass_unused, prefer_full_meal in passes:
         for cand in food_pool:
             p = cand.place
             if pass_unused and p.place_id in used_food_ids:
+                continue
+            if is_dinner and prefer_full_meal and p.subcategory == "sweets_snacks":
                 continue
             cost = _estimate_meal_cost(p, profile)
             if cost > remaining_budget_inr:
@@ -284,7 +322,9 @@ def _pick_meal_candidate(
             dep = arr + duration_min
             if dep > close_m or dep > max_day_end:
                 continue
-            util = cand.score - cfg.optimization.meal_distance_penalty_per_min * leg.travel_min
+            full_bonus = 8.0 if (not is_dinner or p.subcategory != "sweets_snacks") else 0.0
+            local_bonus = 6.0 if "local_favourite" in p.diet_tags else 0.0
+            util = cand.score + full_bonus + local_bonus - cfg.optimization.meal_distance_penalty_per_min * leg.travel_min
             if util > best_util or (
                 abs(util - best_util) < 1e-6 and best is not None and p.place_id < best.place.place_id
             ):
@@ -310,6 +350,7 @@ def _simulate_day_schedule(
     pace_cfg = cfg.pace_limits[profile.pace.value]
     max_day_end = _effective_day_end(profile, pace_cfg, cfg)
     budget_cap = round(profile.daily_budget_inr * cfg.optimization.budget_soft_tolerance)
+    date_iso, weekday_label, day_weekday = _day_date_info(profile.start_date, day_number)
     effective_start_min = (
         pace_cfg.day_start_min
         if day_start_override_min is None
@@ -378,6 +419,9 @@ def _simulate_day_schedule(
             cost = _estimate_meal_cost(p, profile)
             food_cost += cost
         else:
+            closed_days = getattr(p, "closed_weekdays", []) or []
+            if day_weekday is not None and day_weekday in closed_days:
+                return None
             dur = p.estimated_duration_min or 60
             arr = max(raw_arr, open_m)
             if (arr - raw_arr) > cfg.optimization.max_early_wait_min:
@@ -422,6 +466,7 @@ def _simulate_day_schedule(
                 cost_is_estimate=p.price_is_estimate,
                 score=item.score,
                 why_this=item.why_this,
+                safety_alert=_build_safety_alert(p, arr, profile),
             )
         )
         curr_place = p
@@ -487,6 +532,8 @@ def _simulate_day_schedule(
 
     return PlanDay(
         day_number=day_number,
+        date_iso=date_iso,
+        weekday_label=weekday_label,
         title=f"Day {day_number}: {zone_focus}",
         zone_focus=zone_focus,
         stops=stops,
@@ -516,6 +563,7 @@ def _greedy_pick_attraction(
     remaining_budget_inr: int,
     profile: TripProfileInput,
     cfg: PlannerConfig,
+    day_weekday: int | None = None,
 ) -> ScoredPlace | None:
     best: ScoredPlace | None = None
     best_util = -1e9
@@ -523,6 +571,8 @@ def _greedy_pick_attraction(
     for cand in attr_pool:
         p = cand.place
         if p.place_id in used_attr_ids:
+            continue
+        if day_weekday is not None and day_weekday in (getattr(p, "closed_weekdays", []) or []):
             continue
         dur = p.estimated_duration_min or 60
         leg = estimate_travel_leg(curr_place.lat, curr_place.lon, p.lat, p.lon, cfg.routing)
@@ -544,6 +594,19 @@ def _greedy_pick_attraction(
             continue
 
         tod_bonus = cfg.optimization.best_time_bonus if _best_time_match(p, arr) else 0.0
+        must_see_bonus = 18.0 if getattr(p, "is_must_see", False) else 0.0
+        evening_bonus = (
+            14.0
+            if (arr >= 930 and getattr(p, "is_evening_experience", False))
+            else 0.0
+        )
+        heat_adjust = 0.0
+        if profile.season == SeasonPref.SUMMER:
+            if arr < 690 and p.indoor_outdoor != IndoorOutdoor.INDOOR:
+                heat_adjust += 10.0
+            elif 705 <= arr <= 930:
+                heat_adjust += 12.0 if p.indoor_outdoor == IndoorOutdoor.INDOOR else -18.0
+
         day_repeat = day_subcategories.count(p.subcategory)
         trip_repeat = trip_subcategories.count(p.subcategory)
         div_penalty = (
@@ -553,6 +616,9 @@ def _greedy_pick_attraction(
         prom_bonus = cfg.optimization.prominence_tiebreak_weight * p.popularity_rank_score
         util = (
             cand.score
+            + must_see_bonus
+            + evening_bonus
+            + heat_adjust
             + prom_bonus
             + tod_bonus
             - (cfg.optimization.distance_penalty_per_min * leg.travel_min)
@@ -596,8 +662,9 @@ def _build_single_day_greedy(
     morning_attrs: list[ScoredPlace] = []
     afternoon_attrs: list[ScoredPlace] = []
     day_subcategories: list[str] = []
+    _date_iso, _weekday_label, day_weekday = _day_date_info(profile.start_date, day_number)
 
-    # Morning attractions before Lunch window
+    # Morning attractions before Lunch window (leave transit margin so lunch is reachable)
     morning_target = max(1, pace_cfg.max_attractions // 2)
     while len(morning_attrs) < morning_target:
         # Leave space for lunch + dinner duration + transit
@@ -615,11 +682,12 @@ def _build_single_day_greedy(
             curr_place=curr_place,
             curr_dep_min=curr_dep,
             buffer_min=pace_cfg.buffer_min,
-            latest_depart_min=cfg.meal_windows.lunch_latest_min - 20,
+            latest_depart_min=cfg.meal_windows.lunch_latest_min - 45,
             remaining_active_min=rem_active,
             remaining_budget_inr=rem_budget,
             profile=profile,
             cfg=cfg,
+            day_weekday=day_weekday,
         )
         if picked is None:
             break
@@ -641,21 +709,51 @@ def _build_single_day_greedy(
         trip_subcategories.append(picked.place.subcategory)
         morning_attrs.append(picked)
 
-    # Lunch slot
-    lunch = _pick_meal_candidate(
-        food_pool=food_pool,
-        used_food_ids=used_food_ids,
-        curr_place=curr_place,
-        curr_dep_min=curr_dep,
-        earliest_min=cfg.meal_windows.lunch_earliest_min,
-        latest_min=cfg.meal_windows.lunch_latest_min,
-        duration_min=cfg.meal_windows.lunch_duration_min,
-        buffer_min=pace_cfg.buffer_min,
-        max_day_end=max_day_end - 90,
-        remaining_budget_inr=max(0, budget_cap - stay_cost - spent_attr_cost - (min_meal_reserve // 2)),
-        profile=profile,
-        cfg=cfg,
-    )
+    def _resolve_lunch_anchor() -> tuple[Place, int, int]:
+        if not morning_attrs:
+            return stay.place, pace_cfg.day_start_min, 0
+        last_p = morning_attrs[-1].place
+        return last_p, curr_dep, spent_attr_cost
+
+    # Lunch slot (backtrack morning if arrival time or budget prevented finding any lunch)
+    lunch: ScoredPlace | None = None
+    while True:
+        anchor_p, anchor_dep, cur_spent = _resolve_lunch_anchor()
+        lunch = _pick_meal_candidate(
+            food_pool=food_pool,
+            used_food_ids=used_food_ids,
+            curr_place=anchor_p,
+            curr_dep_min=anchor_dep,
+            earliest_min=cfg.meal_windows.lunch_earliest_min,
+            latest_min=cfg.meal_windows.lunch_latest_min,
+            duration_min=cfg.meal_windows.lunch_duration_min,
+            buffer_min=pace_cfg.buffer_min,
+            max_day_end=max_day_end - 90,
+            remaining_budget_inr=max(0, budget_cap - stay_cost - cur_spent - (min_meal_reserve // 2)),
+            profile=profile,
+            cfg=cfg,
+            is_dinner=False,
+        )
+        if lunch is not None or not morning_attrs:
+            break
+        popped = morning_attrs.pop()
+        used_attr_ids.discard(popped.place.place_id)
+        # Recompute anchor timing & spent cost accurately
+        curr_place = stay.place
+        curr_dep = pace_cfg.day_start_min
+        used_active = 0
+        spent_attr_cost = 0
+        for ma in morning_attrs:
+            leg_m = estimate_travel_leg(curr_place.lat, curr_place.lon, ma.place.lat, ma.place.lon, cfg.routing)
+            open_m, _ = _open_close_minutes(ma.place)
+            dur_m = ma.place.estimated_duration_min or 60
+            arr_m = max(curr_dep + leg_m.travel_min + pace_cfg.buffer_min, open_m)
+            curr_dep = arr_m + dur_m
+            curr_place = ma.place
+            used_active += leg_m.travel_min + dur_m
+            spent_attr_cost += _estimate_entry_cost(ma.place, profile) + int(
+                round(leg_m.distance_km * cfg.routing.local_transport_inr_per_km)
+            )
     if lunch is not None:
         leg_l = estimate_travel_leg(
             curr_place.lat, curr_place.lon, lunch.place.lat, lunch.place.lon, cfg.routing
@@ -690,11 +788,12 @@ def _build_single_day_greedy(
             curr_place=curr_place,
             curr_dep_min=curr_dep,
             buffer_min=pace_cfg.buffer_min,
-            latest_depart_min=min(max_day_end - cfg.meal_windows.dinner_duration_min - 25, cfg.meal_windows.dinner_latest_min - 20),
+            latest_depart_min=min(max_day_end - cfg.meal_windows.dinner_duration_min - 25, cfg.meal_windows.dinner_latest_min - 35),
             remaining_active_min=rem_active,
             remaining_budget_inr=rem_budget,
             profile=profile,
             cfg=cfg,
+            day_weekday=day_weekday,
         )
         if picked is None:
             break
@@ -720,7 +819,7 @@ def _build_single_day_greedy(
         trip_subcategories.append(picked.place.subcategory)
         afternoon_attrs.append(picked)
 
-    # Dinner slot
+    # Dinner slot (prefer proper restaurant/cafe over sweet stalls)
     dinner = _pick_meal_candidate(
         food_pool=food_pool,
         used_food_ids=used_food_ids,
@@ -734,6 +833,7 @@ def _build_single_day_greedy(
         remaining_budget_inr=max(0, budget_cap - stay_cost - spent_attr_cost),
         profile=profile,
         cfg=cfg,
+        is_dinner=True,
     )
     if dinner is not None:
         used_food_ids.add(dinner.place.place_id)
@@ -779,11 +879,42 @@ def _build_single_day_greedy(
         )
 
     if day_plan is None:
-        # Minimal valid fallback day with stay + meals only if attractions couldn't fit
         for dropped in morning_attrs + afternoon_attrs:
             used_attr_ids.discard(dropped.place.place_id)
         morning_attrs = []
         afternoon_attrs = []
+        if lunch is None and food_pool:
+            lunch = _pick_meal_candidate(
+                food_pool=food_pool,
+                used_food_ids=set(),
+                curr_place=stay.place,
+                curr_dep_min=pace_cfg.day_start_min,
+                earliest_min=cfg.meal_windows.lunch_earliest_min,
+                latest_min=cfg.meal_windows.lunch_latest_min,
+                duration_min=cfg.meal_windows.lunch_duration_min,
+                buffer_min=pace_cfg.buffer_min,
+                max_day_end=max_day_end,
+                remaining_budget_inr=budget_cap,
+                profile=profile,
+                cfg=cfg,
+                is_dinner=False,
+            )
+        if dinner is None and food_pool:
+            dinner = _pick_meal_candidate(
+                food_pool=food_pool,
+                used_food_ids={lunch.place.place_id} if lunch else set(),
+                curr_place=lunch.place if lunch else stay.place,
+                curr_dep_min=cfg.meal_windows.lunch_latest_min + 45,
+                earliest_min=cfg.meal_windows.dinner_earliest_min,
+                latest_min=cfg.meal_windows.dinner_latest_min,
+                duration_min=cfg.meal_windows.dinner_duration_min,
+                buffer_min=pace_cfg.buffer_min,
+                max_day_end=max_day_end,
+                remaining_budget_inr=budget_cap,
+                profile=profile,
+                cfg=cfg,
+                is_dinner=True,
+            )
         day_plan = _simulate_day_schedule(
             day_number=day_number,
             stay=stay,
@@ -794,7 +925,10 @@ def _build_single_day_greedy(
             profile=profile,
             cfg=cfg,
         )
-        assert day_plan is not None, "Could not schedule base day with lunch/dinner."
+        if day_plan is None:
+            raise ValueError(
+                f"Unable to build feasible Day {day_number} within ₹{profile.daily_budget_inr}/day budget."
+            )
 
     return day_plan, morning_attrs, afternoon_attrs, lunch, dinner
 
@@ -923,43 +1057,80 @@ def _attach_tips_and_alternatives(
 
 
 def _enrich_days_with_osrm(days: list[PlanDay], cfg: PlannerConfig) -> tuple[list[PlanDay], str]:
-    """Optionally upgrade leg geometries & durations via OSRM without breaking feasibility."""
+    """Upgrade all leg geometries & durations concurrently via OSRM and keep totals & STAY_END valid."""
+    coords_pairs: list[tuple[float, float, float, float]] = []
+    leg_index_map: list[tuple[int, int]] = []
+    for d_idx, day in enumerate(days):
+        for l_idx in range(len(day.legs)):
+            s_from = day.stops[l_idx]
+            s_to = day.stops[l_idx + 1]
+            coords_pairs.append((s_from.place.lat, s_from.place.lon, s_to.place.lat, s_to.place.lon))
+            leg_index_map.append((d_idx, l_idx))
+
+    results = fetch_osrm_legs_batch(coords_pairs, cfg.routing)
+    results_by_key = {k: res for k, res in zip(leg_index_map, results)}
+
     enriched: list[PlanDay] = []
     used_osrm = False
 
-    for day in days:
+    for d_idx, day in enumerate(days):
         new_legs: list[RouteLeg] = []
-        for idx, leg in enumerate(day.legs):
-            s_from = day.stops[idx]
-            s_to = day.stops[idx + 1]
-            osrm_leg = fetch_osrm_route_leg(
-                s_from.place.lat,
-                s_from.place.lon,
-                s_to.place.lat,
-                s_to.place.lon,
-                cfg.routing,
-            )
+        new_stops = list(day.stops)
+        total_dist_km = 0.0
+        total_travel_min = 0
+
+        for l_idx, leg in enumerate(day.legs):
+            s_from = new_stops[l_idx]
+            s_to = new_stops[l_idx + 1]
+            osrm_leg = results_by_key[(d_idx, l_idx)]
             if osrm_leg.travel_source == "osrm":
                 used_osrm = True
-                # Keep planned schedule timing valid while attaching real road geometry
-                safe_travel_min = min(
-                    osrm_leg.travel_min,
-                    max(cfg.routing.min_leg_minutes, s_to.arrival_min - s_from.departure_min),
-                )
-                new_legs.append(
-                    leg.model_copy(
+                if s_to.role == StopRole.STAY_END:
+                    safe_travel_min = osrm_leg.travel_min
+                    new_ret_arr = min(1439, max(s_to.arrival_min, s_from.departure_min + safe_travel_min))
+                    new_stops[l_idx + 1] = s_to.model_copy(
                         update={
-                            "distance_km": osrm_leg.distance_km,
-                            "travel_min": safe_travel_min if s_to.role != StopRole.STAY_END else osrm_leg.travel_min,
-                            "travel_source": "osrm",
-                            "travel_is_estimate": False,
-                            "geometry_coords": osrm_leg.geometry_coords,
+                            "arrival_min": new_ret_arr,
+                            "departure_min": new_ret_arr,
+                            "arrival_time": _min_to_hhmm(new_ret_arr),
+                            "departure_time": _min_to_hhmm(new_ret_arr),
                         }
                     )
+                else:
+                    safe_travel_min = min(
+                        osrm_leg.travel_min,
+                        max(cfg.routing.min_leg_minutes, s_to.arrival_min - s_from.departure_min),
+                    )
+                updated_leg = leg.model_copy(
+                    update={
+                        "distance_km": osrm_leg.distance_km,
+                        "travel_min": safe_travel_min,
+                        "travel_source": "osrm",
+                        "travel_is_estimate": False,
+                        "geometry_coords": osrm_leg.geometry_coords,
+                    }
                 )
             else:
-                new_legs.append(leg)
-        enriched.append(day.model_copy(update={"legs": new_legs}))
+                updated_leg = leg
+            new_legs.append(updated_leg)
+            total_dist_km += updated_leg.distance_km
+            total_travel_min += updated_leg.travel_min
+
+        total_dist_km = round(total_dist_km, 2)
+        new_transport_inr = int(round(total_dist_km * cfg.routing.local_transport_inr_per_km))
+        new_total_inr = day.stay_cost_inr + day.food_cost_inr + day.entry_cost_inr + new_transport_inr
+        enriched.append(
+            day.model_copy(
+                update={
+                    "stops": new_stops,
+                    "legs": new_legs,
+                    "total_distance_km": total_dist_km,
+                    "total_travel_min": total_travel_min,
+                    "transport_cost_inr": new_transport_inr,
+                    "estimated_total_inr": new_total_inr,
+                }
+            )
+        )
 
     return enriched, ("osrm" if used_osrm else "haversine_estimate")
 
@@ -1029,6 +1200,20 @@ def generate_itinerary(
     total_cost = sum(d.estimated_total_inr for d in days)
     total_dist = round(sum(d.total_distance_km for d in days), 2)
 
+    must_see_included = sum(
+        1
+        for d in days
+        for s in d.stops
+        if s.role == StopRole.ATTRACTION and getattr(s.place, "is_must_see", False)
+    )
+    quality_notes: list[str] = [
+        f"Includes {must_see_included} signature must-see landmark(s) balanced across your itinerary."
+    ]
+    if profile.season == SeasonPref.SUMMER:
+        quality_notes.append("Heat-smart timing: outdoor forts prioritized in morning/sunset hours.")
+    if profile.start_date:
+        quality_notes.append("Dated schedule checked against known OSM weekday closure tags.")
+
     draft_plan = TripPlan(
         city_id=city_cfg.city_id,
         profile_used=profile,
@@ -1041,6 +1226,7 @@ def generate_itinerary(
         demo_mode=demo_mode,
         routing_mode=routing_mode,
         local_search_swaps_applied=swaps_applied,
+        quality_notes=quality_notes,
         validation=PlanValidationResult(passed=True, checks_run=[]),
     )
     validation = validate_plan(draft_plan, profile=profile, config=cfg)

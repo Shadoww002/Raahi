@@ -22,8 +22,9 @@
   "curated_transport_json": "data/curated/pushkar_transport.json",
   "curated_safety_json": "data/curated/pushkar_safety.json",
   "curated_media_json": "data/curated/pushkar_media.json",
+  "curated_landmarks_json": "data/curated/pushkar_landmarks.json",
   "default_area": "Pushkar Valley",
-  "min_places_threshold": 75,
+  "min_places_threshold": 70,
   "zones": [
     {
       "name": "Pushkar Lake & Ghats",

@@ -8,8 +8,10 @@ Per AGENTS.md:
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import math
 from dataclasses import dataclass
+from threading import Lock
 
 import httpx
 
@@ -17,6 +19,8 @@ from app.config.planner_config import RoutingConfig
 from app.services.geo import haversine_km
 
 DEFAULT_OSRM_URL = "https://router.project-osrm.org/route/v1/driving"
+_ROUTE_CACHE: dict[tuple[float, float, float, float, str], RouteLegEstimate] = {}
+_CACHE_LOCK = Lock()
 
 
 @dataclass(frozen=True)
@@ -74,6 +78,12 @@ def fetch_osrm_route_leg(
     if fallback.distance_km == 0.0:
         return fallback
 
+    cache_key = (round(lat1, 4), round(lon1, 4), round(lat2, 4), round(lon2, 4), osrm_base_url)
+    with _CACHE_LOCK:
+        cached = _ROUTE_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
+
     url = (
         f"{osrm_base_url}/{lon1:.6f},{lat1:.6f};{lon2:.6f},{lat2:.6f}"
         "?overview=full&geometries=geojson"
@@ -90,12 +100,42 @@ def fetch_osrm_route_leg(
         dist_km = round(float(route["distance"]) / 1000.0, 2)
         dur_min = max(routing_cfg.min_leg_minutes, int(math.ceil(float(route["duration"]) / 60.0)))
         coords = route.get("geometry", {}).get("coordinates") or fallback.geometry_coords
-        return RouteLegEstimate(
+        result = RouteLegEstimate(
             distance_km=dist_km,
             travel_min=dur_min,
             travel_source="osrm",
             travel_is_estimate=False,
             geometry_coords=coords,
         )
+        with _CACHE_LOCK:
+            if len(_ROUTE_CACHE) < 1024:
+                _ROUTE_CACHE[cache_key] = result
+        return result
     except Exception:
         return fallback
+
+
+def fetch_osrm_legs_batch(
+    coords_pairs: list[tuple[float, float, float, float]],
+    routing_cfg: RoutingConfig,
+    osrm_base_url: str = DEFAULT_OSRM_URL,
+    timeout_s: float = 3.0,
+) -> list[RouteLegEstimate]:
+    """Fetch multiple road route legs concurrently with cache and haversine fallback."""
+    if not coords_pairs:
+        return []
+    with ThreadPoolExecutor(max_workers=min(4, len(coords_pairs))) as pool:
+        futures = [
+            pool.submit(
+                fetch_osrm_route_leg,
+                lat1,
+                lon1,
+                lat2,
+                lon2,
+                routing_cfg,
+                osrm_base_url,
+                timeout_s,
+            )
+            for lat1, lon1, lat2, lon2 in coords_pairs
+        ]
+        return [f.result() for f in futures]

@@ -7,7 +7,7 @@ from enum import Enum
 from pydantic import BaseModel, Field
 
 from app.models.place import Place
-from app.models.profile import TripProfileInput
+from app.models.profile import TripPace, TripProfileInput
 
 
 class StopRole(str, Enum):
@@ -38,6 +38,7 @@ class ScheduledStop(BaseModel):
     locked: bool = False
     status: str = "pending"
     safety_alert: str = ""
+    closed_warning: str = ""
 
 
 class RouteLeg(BaseModel):
@@ -58,6 +59,8 @@ class PlanDay(BaseModel):
     """One feasible day of sightseeing, meals, transit legs, and curated tips."""
 
     day_number: int = Field(..., ge=1)
+    date_iso: str = ""
+    weekday_label: str = ""
     title: str
     zone_focus: str
     stops: list[ScheduledStop]
@@ -179,3 +182,83 @@ class ReplanResponse(BaseModel):
     dropped_place_names: list[str] = Field(default_factory=list)
     added_place_names: list[str] = Field(default_factory=list)
     new_start_time: str
+
+
+class PlanEditAction(str, Enum):
+    ADD_STOP = "add_stop"
+    REMOVE_STOP = "remove_stop"
+    REORDER_STOPS = "reorder_stops"
+    LOCK_STOP = "lock_stop"
+    UNLOCK_STOP = "unlock_stop"
+    REGENERATE_UNLOCKED = "regenerate_unlocked"
+    UPDATE_PREFERENCES = "update_preferences"
+    SET_STOP_STATUS = "set_stop_status"
+
+
+class PlanEditRequest(BaseModel):
+    """User-driven incremental modification request against a persisted TripPlan."""
+
+    action: PlanEditAction
+    day_number: int = Field(default=1, ge=1, le=14)
+    place_id: str | None = None
+    ordered_place_ids: list[str] | None = None
+    pace: TripPace | None = None
+    daily_budget_inr: int | None = Field(default=None, ge=500, le=1_000_000)
+    status: str | None = Field(default=None, pattern=r"^(pending|arrived|skipped)$")
+
+
+class ChatEditRequest(BaseModel):
+    """Natural-language request to apply validated edits to a saved TripPlan."""
+
+    message: str = Field(..., min_length=3, max_length=600)
+
+
+class ChatEditResponse(BaseModel):
+    """Validated conversational edit outcome plus explanation."""
+
+    plan: TripPlan
+    assistant_summary: str
+    operations_applied: list[str] = Field(default_factory=list)
+    used_llm: bool = False
+
+
+class IntercityTransitLeg(BaseModel):
+    """Curated transit connection between two consecutive Rajasthan circuit cities."""
+
+    from_city_id: str
+    to_city_id: str
+    from_city_name: str
+    to_city_name: str
+    mode: str
+    recommended_title: str
+    duration_hours: float
+    estimated_cost_inr: int
+    cost_is_estimate: bool = True
+    notes: str = ""
+    booking_link: str = ""
+
+
+class MultiCityCircuitRequest(BaseModel):
+    """Request to build a coordinated multi-city Rajasthan trip circuit."""
+
+    city_ids: list[str] = Field(..., min_length=2, max_length=5)
+    total_days: int = Field(default=6, ge=2, le=14)
+    days_per_city: list[int] | None = None
+    profile: TripProfileInput | None = None
+    demo_mode: bool = False
+    use_osrm: bool = False
+    save_legs: bool = False
+
+
+class MultiCityCircuitResponse(BaseModel):
+    """Coordinated multi-city Rajasthan itinerary with intercity transit & combined budget."""
+
+    circuit_title: str
+    total_days: int
+    city_ids: list[str]
+    city_plans: list[TripPlan]
+    intercity_legs: list[IntercityTransitLeg]
+    total_local_cost_inr: int
+    total_intercity_cost_inr: int
+    total_estimated_cost_inr: int
+    all_validations_passed: bool

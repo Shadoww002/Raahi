@@ -10,9 +10,12 @@ from __future__ import annotations
 import httpx
 
 from app.config.settings import Settings
+from app.core.logging import get_logger
 from app.models.place import Place, PlaceCategory
 from app.models.profile import TripProfileInput
 from app.models.recommendation import ScoreFactorContribution
+
+logger = get_logger("llm.explanation")
 
 
 def build_template_why_this(
@@ -95,7 +98,11 @@ def phrase_why_this(
             if demo_mode and not place.verified and "unverified" not in text.lower():
                 text = f"{text} (Unverified — verify before visit.)"
             return text, "llm"
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.warning(
+            "LLM explanation phrasing fallback to template for place=%s (%s)",
+            place.place_id,
+            type(exc).__name__,
+        )
 
     return fallback, "template"
