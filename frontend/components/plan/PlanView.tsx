@@ -21,6 +21,7 @@ import {
   Navigation,
   Plus,
   RefreshCw,
+  Search,
   Share2,
   ShieldCheck,
   SlidersHorizontal,
@@ -58,6 +59,7 @@ import {
   fetchSharedPlan,
   generatePlan,
   getProfile,
+  postRecommendations,
   sharePlan,
   swapPlanStop,
   undoPlan,
@@ -166,7 +168,35 @@ export function PlanView({
   const [showAllDays, setShowAllDays] = React.useState<boolean>(false);
   const [showStyleOptions, setShowStyleOptions] = React.useState<boolean>(false);
   const [collapsedDays, setCollapsedDays] = React.useState<Record<number, boolean>>({});
+  const [cityAttractions, setCityAttractions] = React.useState<Place[]>([]);
+  const [catalogQuery, setCatalogQuery] = React.useState<string>("");
   const [draggedStop, setDraggedStop] = React.useState<{ dayNumber: number; placeId: string } | null>(null);
+
+  React.useEffect(() => {
+    let active = true;
+    if (!plan?.city_id) {
+      setCityAttractions([]);
+      return;
+    }
+    postRecommendations({
+      city_id: plan.city_id,
+      profile_id: plan.profile_id ?? undefined,
+      profile: plan.profile_id ? undefined : plan.profile_used,
+      category: "attraction",
+      limit: 35,
+    })
+      .then((res) => {
+        if (active && Array.isArray(res?.results)) {
+          setCityAttractions(res.results.map((item) => item.place));
+        }
+      })
+      .catch(() => {
+        if (active) setCityAttractions([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [plan?.city_id, plan?.profile_id]);
 
   React.useEffect(() => {
     let active = true;
@@ -562,6 +592,12 @@ export function PlanView({
         list.push(alt);
       }
     }
+    for (const p of cityAttractions) {
+      if (!seen.has(p.place_id)) {
+        seen.add(p.place_id);
+        list.push(p);
+      }
+    }
     for (const s of currentDay.stops) {
       if (s.role !== "stay_start" && s.role !== "stay_end" && !seen.has(s.place.place_id)) {
         seen.add(s.place.place_id);
@@ -569,12 +605,38 @@ export function PlanView({
       }
     }
     return list.slice(0, 6);
-  }, [detailState?.place, currentDay]);
+  }, [detailState?.place, currentDay, cityAttractions]);
 
   const renderDayTimelineContent = (dayObj: PlanDay) => {
     let lastPeriod: string | null = null;
     const canMutateDay = Boolean(plan?.plan_id && !plan?.is_read_only);
     const activeAttractions = dayObj.stops.filter((s) => s.role === "attraction");
+    const dayCollapsedSingle = !showAllDays && Boolean(collapsedDays[dayObj.day_number]);
+    const scheduledIdsOnDay = new Set(dayObj.stops.map((s) => s.place.place_id));
+    const dayAltIds = new Set(dayObj.alternatives.map((a) => a.place_id));
+    const extraCitySights = cityAttractions.filter(
+      (p) => !scheduledIdsOnDay.has(p.place_id) && !dayAltIds.has(p.place_id)
+    );
+    const queryNorm = catalogQuery.trim().toLowerCase();
+    const filteredAddAlts = queryNorm
+      ? dayObj.alternatives.filter(
+          (p) =>
+            p.name.toLowerCase().includes(queryNorm) ||
+            p.area.toLowerCase().includes(queryNorm)
+        )
+      : dayObj.alternatives;
+    const filteredAddCatalog = queryNorm
+      ? extraCitySights.filter(
+          (p) =>
+            p.name.toLowerCase().includes(queryNorm) ||
+            p.area.toLowerCase().includes(queryNorm)
+        )
+      : extraCitySights;
+    const firstAddCandidate = filteredAddAlts[0]?.place_id || filteredAddCatalog[0]?.place_id || "";
+    const effectiveAddId =
+      [...filteredAddAlts, ...filteredAddCatalog].some((p) => p.place_id === addStopId)
+        ? addStopId
+        : firstAddCandidate;
 
     return (
       <div className="space-y-4">
@@ -594,15 +656,40 @@ export function PlanView({
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Badge variant="default">Stay {formatInr(dayObj.stay_cost_inr)}</Badge>
             <Badge variant="default">Food {formatInr(dayObj.food_cost_inr)}</Badge>
             <Badge variant="default">Entry {formatInr(dayObj.entry_cost_inr)}</Badge>
             <Badge variant="default">Transit {formatInr(dayObj.transport_cost_inr)}</Badge>
             <Badge variant="gold">Day Est. {formatInr(dayObj.estimated_total_inr)}</Badge>
+            {!showAllDays && (
+              <button
+                type="button"
+                aria-expanded={!dayCollapsedSingle}
+                onClick={() =>
+                  setCollapsedDays((prev) => ({
+                    ...prev,
+                    [dayObj.day_number]: !prev[dayObj.day_number],
+                  }))
+                }
+                className="inline-flex items-center gap-1 rounded-xl border border-borderSubtle bg-canvas px-2.5 py-1 text-[11px] font-semibold text-inkMuted hover:text-ink"
+              >
+                {dayCollapsedSingle ? (
+                  <>
+                    Expand Day <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                  </>
+                ) : (
+                  <>
+                    Collapse <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                  </>
+                )}
+              </button>
+            )}
           </div>
         </div>
 
+        {!dayCollapsedSingle && (
+          <>
         {/* Dynamic Re-plan Controls (M7) */}
         {plan?.plan_id && (
           <DayReplanPanel
@@ -686,6 +773,9 @@ export function PlanView({
                               <Icon className="h-3 w-3" aria-hidden="true" />
                               {meta.label}
                             </Badge>
+                            {stop.role === "attraction" && stop.place.is_must_see && (
+                              <Badge variant="terracotta">Must-See</Badge>
+                            )}
                             {stop.locked && (
                               <Badge variant="terracotta">Locked</Badge>
                             )}
@@ -848,11 +938,22 @@ export function PlanView({
                                 }
                                 className="min-w-0 flex-1 sm:flex-none sm:max-w-[11rem] max-w-full rounded-xl border border-borderSubtle bg-canvas px-2.5 py-2 text-sm sm:text-xs text-ink"
                               >
-                                {dayObj.alternatives.map((alt) => (
-                                  <option key={alt.place_id} value={alt.place_id}>
-                                    {alt.name}
-                                  </option>
-                                ))}
+                                <optgroup label={`Recommended for Day ${dayObj.day_number}`}>
+                                  {dayObj.alternatives.map((alt) => (
+                                    <option key={alt.place_id} value={alt.place_id}>
+                                      {alt.name}
+                                    </option>
+                                  ))}
+                                </optgroup>
+                                {extraCitySights.length > 0 && (
+                                  <optgroup label={`More ${cityLabel} Sights`}>
+                                    {extraCitySights.map((alt) => (
+                                      <option key={alt.place_id} value={alt.place_id}>
+                                        {alt.name} ({alt.area})
+                                      </option>
+                                    ))}
+                                  </optgroup>
+                                )}
                               </select>
                               <Button
                                 type="button"
@@ -924,35 +1025,60 @@ export function PlanView({
           })}
         </div>
 
-        {/* Add Attraction to Day Control */}
-        {canMutateDay && dayObj.alternatives.length > 0 && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-terracotta/40 bg-surface px-4 py-3 text-xs">
+        {/* Add Attraction to Day Control (with city catalog search) */}
+        {canMutateDay && (dayObj.alternatives.length > 0 || extraCitySights.length > 0) && (
+          <div className="flex flex-col gap-3 rounded-2xl border border-dashed border-terracotta/40 bg-surface px-4 py-3 text-xs sm:flex-row sm:items-center sm:justify-between">
             <span className="font-semibold text-ink">
               Want to add another sight to Day {dayObj.day_number}?
             </span>
             <div className="flex flex-wrap items-center gap-2">
+              {extraCitySights.length > 0 && (
+                <div className="relative flex items-center">
+                  <Search className="h-3.5 w-3.5 text-inkMuted absolute left-2.5 pointer-events-none" aria-hidden="true" />
+                  <input
+                    type="search"
+                    aria-label="Search sights to add"
+                    value={catalogQuery}
+                    onChange={(e) => setCatalogQuery(e.target.value)}
+                    placeholder="Filter city sights..."
+                    className="rounded-xl border border-borderSubtle bg-canvas pl-8 pr-2.5 py-1.5 text-xs text-ink w-40 sm:w-44 focus:border-terracotta focus:outline-none"
+                  />
+                </div>
+              )}
               <select
                 aria-label={`Add attraction to Day ${dayObj.day_number}`}
-                value={addStopId || dayObj.alternatives[0].place_id}
+                value={effectiveAddId}
                 onChange={(e) => setAddStopId(e.target.value)}
-                className="rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs text-ink"
+                disabled={!effectiveAddId}
+                className="rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs text-ink max-w-[14rem]"
               >
-                {dayObj.alternatives.map((alt) => (
+                {filteredAddAlts.map((alt) => (
                   <option key={alt.place_id} value={alt.place_id}>
                     {alt.name} ({alt.area})
                   </option>
                 ))}
+                {filteredAddCatalog.length > 0 && (
+                  <optgroup label={`More ${cityLabel} Attractions`}>
+                    {filteredAddCatalog.map((alt) => (
+                      <option key={alt.place_id} value={alt.place_id}>
+                        {alt.name} ({alt.area})
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
               </select>
               <Button
                 type="button"
                 size="sm"
                 variant="outline"
+                disabled={!effectiveAddId}
                 isLoading={isEditingId?.startsWith("add_stop")}
                 onClick={() =>
+                  effectiveAddId &&
                   void handleStopEdit(
                     dayObj.day_number,
                     "add_stop",
-                    addStopId || dayObj.alternatives[0].place_id
+                    effectiveAddId
                   )
                 }
               >
@@ -979,6 +1105,8 @@ export function PlanView({
               ))}
             </div>
           </section>
+        )}
+          </>
         )}
       </div>
     );

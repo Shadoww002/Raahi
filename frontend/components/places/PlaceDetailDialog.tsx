@@ -403,11 +403,7 @@ export function PlaceDetailDialog({
                   Photography rules:{" "}
                   {place.osm_tags_summary.includes("camera")
                     ? "Camera terms listed in OSM tags — check ticket counter"
-                    : place.subcategory === "temple_spiritual"
-                      ? "Sanctum photography is often restricted inside Rajasthan temples"
-                      : place.category === "attraction"
-                        ? "Confirm camera or tripod fee at the gate counter on arrival"
-                        : "Casual phone photos generally welcome; ask before portraits"}
+                    : "Unavailable — not specified in OSM/curated catalog (confirm at entrance)"}
                 </p>
               </div>
 

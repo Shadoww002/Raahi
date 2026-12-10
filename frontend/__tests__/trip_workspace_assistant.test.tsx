@@ -85,6 +85,7 @@ const BASE_PLACE: Place = {
   indoor_outdoor: "mixed",
   mobility_access: "moderate",
   crowd_level: "high",
+  is_must_see: true,
   safety_note: "Start early to avoid uphill midday sun.",
   price_is_estimate: true,
   hours_is_estimate: false,
@@ -561,6 +562,7 @@ describe("Raahi Trip Workspace, Assistant, Details & Editing Suite", () => {
     fireEvent.click(screen.getByRole("button", { name: /More Details, Weekday Schedule & Data Provenance/i }));
     expect(screen.getByText(/Source & Field Accuracy/i)).toBeInTheDocument();
     expect(screen.getByText(/Estimated range/i)).toBeInTheDocument();
+    expect(screen.getByText(/Unavailable — not specified in OSM\/curated catalog/i)).toBeInTheDocument();
     expect(screen.getByText("2026-03-01")).toBeInTheDocument();
 
     // Add to itinerary
@@ -666,6 +668,40 @@ describe("Raahi Trip Workspace, Assistant, Details & Editing Suite", () => {
           { status: 200 }
         );
       }
+      if (url.includes("/api/recommendations")) {
+        return new Response(
+          JSON.stringify({
+            city_id: "jaipur",
+            category: "attraction",
+            demo_mode: false,
+            anchor_name: "Jaipur Heritage Haveli",
+            anchor_lat: 26.92,
+            anchor_lon: 75.8,
+            weights_used: {},
+            profile_used: plan.profile_used,
+            total_candidates: 1,
+            results: [
+              {
+                place: {
+                  ...BASE_PLACE,
+                  place_id: "jai-attr-stepwell",
+                  name: "Panna Meena Ka Kund",
+                  area: "Amer",
+                  is_must_see: false,
+                },
+                score: 80,
+                base_score: 80,
+                demo_penalty_applied: 0,
+                distance_km: 1.2,
+                factors: [],
+                why_this: "Historic stepwell near Amber.",
+                explanation_mode: "rule",
+              },
+            ],
+          }),
+          { status: 200 }
+        );
+      }
       if (url.includes("/api/plans/plan_ws_1")) {
         return new Response(JSON.stringify(plan), { status: 200 });
       }
@@ -687,7 +723,25 @@ describe("Raahi Trip Workspace, Assistant, Details & Editing Suite", () => {
       expect(screen.getByText("Afternoon")).toBeInTheDocument();
       expect(screen.getByText("Evening")).toBeInTheDocument();
       expect(screen.getByText("₹8,000")).toBeInTheDocument();
+      expect(screen.getAllByText("Must-See").length).toBeGreaterThanOrEqual(1);
+      expect(screen.getByLabelText("Search sights to add")).toBeInTheDocument();
     });
+
+    // Search filter narrows city catalog sights inside Add Stop control
+    fireEvent.change(screen.getByLabelText("Search sights to add"), {
+      target: { value: "Panna" },
+    });
+    const addSelect = screen.getByLabelText("Add attraction to Day 1") as HTMLSelectElement;
+    expect(addSelect.value).toBe("jai-attr-stepwell");
+    fireEvent.change(screen.getByLabelText("Search sights to add"), {
+      target: { value: "" },
+    });
+
+    // Single-day Collapse toggle works cleanly even in focused day view
+    fireEvent.click(screen.getByRole("button", { name: /^Collapse$/i }));
+    expect(screen.queryByLabelText("Duration for Amber Fort")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Expand Day/i }));
+    expect(screen.getByLabelText("Duration for Amber Fort")).toBeInTheDocument();
 
     // Expand all days toggle shows Day 2 heading concurrently
     fireEvent.click(screen.getByRole("button", { name: /Expand All Days/i }));
