@@ -4,7 +4,9 @@ import * as React from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
+  ArrowDown,
   ArrowLeftRight,
+  ArrowUp,
   BedDouble,
   CalendarDays,
   Check,
@@ -12,16 +14,22 @@ import {
   Clock,
   Compass,
   Landmark,
+  Lock,
   Map as MapIcon,
   Navigation,
   Plus,
   RefreshCw,
   Share2,
   ShieldCheck,
+  Trash2,
+  Unlock,
   Utensils,
 } from "lucide-react";
 
+import { ChatEditorPanel } from "@/components/plan/ChatEditorPanel";
 import { DayReplanPanel } from "@/components/plan/DayReplanPanel";
+import { InTripAssistant } from "@/components/plan/InTripAssistant";
+import { TripWorkspaceBar } from "@/components/trip/TripWorkspaceBar";
 import { PlaceCard } from "@/components/places/PlaceCard";
 import { PlaceDetailDialog } from "@/components/places/PlaceDetailDialog";
 import { Badge } from "@/components/ui/Badge";
@@ -36,15 +44,19 @@ import {
 import { FadeInUp } from "@/components/ui/MotionPrimitives";
 import { SkeletonGrid } from "@/components/ui/SkeletonCard";
 import {
+  editPlan,
   fetchLatestPlanForProfile,
   fetchPlanById,
+  fetchSharedPlan,
   generatePlan,
   getProfile,
+  sharePlan,
   swapPlanStop,
   updateProfile,
 } from "@/lib/api";
-import { getCityLabel, useActiveCityId, useCityCatalog } from "@/lib/city";
+import { getCityLabel, PLAN_STORAGE_KEY, useActiveCityId, useCityCatalog } from "@/lib/city";
 import { QUICK_PERSONAS } from "@/lib/personas";
+import { getOfflineTripBundle } from "@/lib/tripContext";
 import type {
   BudgetCategory,
   Place,
@@ -99,9 +111,11 @@ function stopExpenseCategory(role: StopRole): BudgetCategory {
 export function PlanView({
   initialProfileId,
   initialPlanId,
+  initialShareToken,
 }: {
   initialProfileId?: string;
   initialPlanId?: string;
+  initialShareToken?: string;
 }) {
   const cities = useCityCatalog();
   const [activeCityId, setActiveCityId] = useActiveCityId();
@@ -112,17 +126,20 @@ export function PlanView({
   const [plan, setPlan] = React.useState<TripPlan | null>(null);
   const [activeDay, setActiveDay] = React.useState<number>(1);
   const [copiedShare, setCopiedShare] = React.useState<boolean>(false);
+  const [offlineBanner, setOfflineBanner] = React.useState<boolean>(false);
 
   const [demoMode, setDemoMode] = React.useState(false);
   const [useOsrm, setUseOsrm] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(true);
   const [isSwappingId, setIsSwappingId] = React.useState<string | null>(null);
+  const [isEditingId, setIsEditingId] = React.useState<string | null>(null);
+  const [addStopId, setAddStopId] = React.useState<string>("");
   const [swapTargetByStop, setSwapTargetByStop] = React.useState<Record<string, string>>({});
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
   const [selectedPlace, setSelectedPlace] = React.useState<Place | null>(null);
 
   const resolvedCityId =
-    initialPlanId && plan
+    (initialPlanId || initialShareToken) && plan
       ? plan.city_id
       : activeCityId || savedProfile?.city_id || plan?.city_id || "jaipur";
   const cityLabel = getCityLabel(resolvedCityId, cities);
@@ -153,11 +170,25 @@ export function PlanView({
           use_osrm: osrm,
         });
         setPlan(generated);
+        if (typeof window !== "undefined" && generated.plan_id) {
+          window.localStorage.setItem(PLAN_STORAGE_KEY, generated.plan_id);
+          window.dispatchEvent(new Event("raahi-trip-changed"));
+        }
+        setOfflineBanner(false);
         setActiveDay(1);
       } catch (err) {
-        setErrorMsg(
-          err instanceof Error ? err.message : "Could not generate itinerary."
-        );
+        const storedPlanId =
+          typeof window !== "undefined" ? window.localStorage.getItem(PLAN_STORAGE_KEY) : null;
+        const offline = storedPlanId ? getOfflineTripBundle(storedPlanId) : null;
+        if (offline?.plan) {
+          setPlan(offline.plan);
+          setOfflineBanner(true);
+          setErrorMsg(null);
+        } else {
+          setErrorMsg(
+            err instanceof Error ? err.message : "Could not generate itinerary."
+          );
+        }
       } finally {
         setIsLoading(false);
       }
@@ -168,11 +199,31 @@ export function PlanView({
   React.useEffect(() => {
     let active = true;
     const bootstrap = async () => {
+      if (initialShareToken) {
+        try {
+          const shared = await fetchSharedPlan(initialShareToken);
+          if (!active) return;
+          setPlan(shared);
+          setIsLoading(false);
+          return;
+        } catch (err) {
+          if (active) {
+            setErrorMsg(err instanceof Error ? err.message : "Shared link is invalid or expired.");
+            setIsLoading(false);
+          }
+          return;
+        }
+      }
+
       if (initialPlanId) {
         try {
           const loaded = await fetchPlanById(initialPlanId);
           if (!active) return;
           setPlan(loaded);
+          if (typeof window !== "undefined" && loaded.plan_id) {
+            window.localStorage.setItem(PLAN_STORAGE_KEY, loaded.plan_id);
+            window.dispatchEvent(new Event("raahi-trip-changed"));
+          }
           if (loaded.profile_id) {
             getProfile(loaded.profile_id)
               .then((p) => {
@@ -242,7 +293,7 @@ export function PlanView({
     return () => {
       active = false;
     };
-  }, [initialProfileId, initialPlanId, activeCityId, setActiveCityId, runPlanGeneration]);
+  }, [initialProfileId, initialPlanId, initialShareToken, activeCityId, setActiveCityId, runPlanGeneration]);
 
   const handleSwitchCity = async (nextCityId: string) => {
     setActiveCityId(nextCityId);
@@ -262,13 +313,17 @@ export function PlanView({
 
   const handleShareLink = async () => {
     if (!plan?.plan_id || typeof window === "undefined") return;
-    const shareUrl = `${window.location.origin}/plan?plan_id=${encodeURIComponent(plan.plan_id)}`;
     try {
-      await navigator.clipboard.writeText(shareUrl);
+      const shareRes = await sharePlan(plan.plan_id);
+      const shareUrl = `${window.location.origin}/plan?share=${encodeURIComponent(shareRes.share_token)}`;
+      await navigator.clipboard?.writeText(shareUrl);
       setCopiedShare(true);
       setTimeout(() => setCopiedShare(false), 2500);
     } catch {
-      // Clipboard API unavailable in non-HTTPS or headless environments
+      const fallbackUrl = `${window.location.origin}/plan?plan_id=${encodeURIComponent(plan.plan_id)}`;
+      await navigator.clipboard?.writeText(fallbackUrl).catch(() => {});
+      setCopiedShare(true);
+      setTimeout(() => setCopiedShare(false), 2500);
     }
   };
 
@@ -305,10 +360,65 @@ export function PlanView({
     }
   };
 
+  const handleStopEdit = async (
+    dayNumber: number,
+    action: "lock_stop" | "unlock_stop" | "remove_stop" | "add_stop",
+    placeId: string
+  ) => {
+    if (!plan?.plan_id || plan.is_read_only || !placeId) return;
+    setIsEditingId(`${action}-${placeId}`);
+    setErrorMsg(null);
+    try {
+      const next = await editPlan(plan.plan_id, {
+        action,
+        day_number: dayNumber,
+        place_id: placeId,
+      });
+      setPlan(next);
+      if (action === "add_stop") setAddStopId("");
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Could not update stop.");
+    } finally {
+      setIsEditingId(null);
+    }
+  };
+
+  const handleReorderAttraction = async (dayObj: PlanDay, placeId: string, dir: -1 | 1) => {
+    if (!plan?.plan_id || plan.is_read_only) return;
+    const attrIds = dayObj.stops.filter((s) => s.role === "attraction").map((s) => s.place.place_id);
+    const idx = attrIds.indexOf(placeId);
+    const swapIdx = idx + dir;
+    if (idx < 0 || swapIdx < 0 || swapIdx >= attrIds.length) return;
+    const nextOrder = [...attrIds];
+    [nextOrder[idx], nextOrder[swapIdx]] = [nextOrder[swapIdx], nextOrder[idx]];
+
+    setIsEditingId(`reorder-${placeId}`);
+    setErrorMsg(null);
+    try {
+      const next = await editPlan(plan.plan_id, {
+        action: "reorder_stops",
+        day_number: dayObj.day_number,
+        ordered_place_ids: nextOrder,
+      });
+      setPlan(next);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Reordering this stop conflicts with timings.");
+    } finally {
+      setIsEditingId(null);
+    }
+  };
+
   const currentDay = plan?.days.find((d) => d.day_number === activeDay) ?? plan?.days[0];
 
   return (
     <div className="space-y-6">
+      <TripWorkspaceBar plan={plan} />
+
+      {offlineBanner && (
+        <div role="status" className="rounded-2xl border border-estimate/40 bg-estimate/10 px-4 py-3 text-xs font-medium text-ink">
+          Viewing offline downloaded itinerary bundle — live cloud edits are paused until back online.
+        </div>
+      )}
       <FadeInUp>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -584,9 +694,28 @@ export function PlanView({
                   <span className="capitalize">Pace: {plan.profile_used.pace}</span>
                   <span>{plan.days.length} days planned</span>
                 </div>
+                {plan.quality_notes && plan.quality_notes.length > 0 && (
+                  <div className="col-span-2 rounded-xl bg-verified/10 border border-verified/25 px-2.5 py-1.5 text-[11px] text-ink">
+                    {plan.quality_notes[0]}
+                  </div>
+                )}
               </CardContent>
             </Card>
           </div>
+
+          {/* What Should I Do Next? Live In-Trip Assistant */}
+          <InTripAssistant
+            plan={plan}
+            day={currentDay}
+            onPlanUpdated={setPlan}
+          />
+
+          {/* Natural-Language Chat Editor + Undo + Partial Day Regeneration */}
+          <ChatEditorPanel
+            plan={plan}
+            activeDayNumber={currentDay.day_number}
+            onPlanUpdated={setPlan}
+          />
 
           {/* Day Selector Tabs */}
           <div
@@ -612,7 +741,10 @@ export function PlanView({
                   )}
                 >
                   <div className="flex items-center gap-2 text-xs font-bold">
-                    <span>Day {day.day_number}</span>
+                    <span>
+                      Day {day.day_number}
+                      {day.weekday_label ? ` (${day.weekday_label})` : ""}
+                    </span>
                     <span
                       className={cn(
                         "rounded-full px-2 py-0.5 text-[10px] font-semibold",
@@ -713,9 +845,84 @@ export function PlanView({
                               {stop.why_this}
                             </p>
                           )}
+                          {(stop.safety_alert || stop.place.safety_note) && (
+                            <p className="inline-flex items-center gap-1.5 rounded-lg bg-estimate/10 border border-estimate/30 px-2.5 py-1 text-xs text-ink mt-1">
+                              <AlertTriangle className="h-3.5 w-3.5 text-estimate shrink-0" aria-hidden="true" />
+                              <span>{stop.safety_alert || stop.place.safety_note}</span>
+                            </p>
+                          )}
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0 min-w-0">
+                          {plan.plan_id && !plan.is_read_only && stop.role === "attraction" && (
+                            <div className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                aria-label={stop.locked ? `Unlock ${stop.place.name}` : `Lock ${stop.place.name}`}
+                                disabled={isEditingId !== null}
+                                onClick={() =>
+                                  void handleStopEdit(
+                                    currentDay.day_number,
+                                    stop.locked ? "unlock_stop" : "lock_stop",
+                                    stop.place.place_id
+                                  )
+                                }
+                                className={cn(
+                                  "rounded-lg border px-2 py-1.5 text-xs transition-colors",
+                                  stop.locked
+                                    ? "border-terracotta bg-terracotta/15 text-terracotta"
+                                    : "border-borderSubtle bg-canvas text-inkMuted hover:text-ink"
+                                )}
+                                title={stop.locked ? "Locked in schedule" : "Lock this stop during regeneration"}
+                              >
+                                {stop.locked ? (
+                                  <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                                ) : (
+                                  <Unlock className="h-3.5 w-3.5" aria-hidden="true" />
+                                )}
+                              </button>
+                              <button
+                                type="button"
+                                aria-label={`Move ${stop.place.name} earlier`}
+                                disabled={isEditingId !== null}
+                                onClick={() =>
+                                  void handleReorderAttraction(currentDay, stop.place.place_id, -1)
+                                }
+                                className="rounded-lg border border-borderSubtle bg-canvas p-1.5 text-inkMuted hover:text-ink"
+                                title="Move earlier"
+                              >
+                                <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+                              </button>
+                              <button
+                                type="button"
+                                aria-label={`Move ${stop.place.name} later`}
+                                disabled={isEditingId !== null}
+                                onClick={() =>
+                                  void handleReorderAttraction(currentDay, stop.place.place_id, 1)
+                                }
+                                className="rounded-lg border border-borderSubtle bg-canvas p-1.5 text-inkMuted hover:text-ink"
+                                title="Move later"
+                              >
+                                <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                              </button>
+                              <button
+                                type="button"
+                                aria-label={`Remove ${stop.place.name}`}
+                                disabled={isEditingId !== null}
+                                onClick={() =>
+                                  void handleStopEdit(
+                                    currentDay.day_number,
+                                    "remove_stop",
+                                    stop.place.place_id
+                                  )
+                                }
+                                className="rounded-lg border border-borderSubtle bg-canvas p-1.5 text-inkMuted hover:text-danger hover:border-danger/50"
+                                title="Remove from day"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                              </button>
+                            </div>
+                          )}
                           {isSwappable && (
                             <div className="flex items-center gap-1.5 w-full sm:w-auto min-w-0">
                               <select
@@ -790,6 +997,45 @@ export function PlanView({
               );
             })}
           </div>
+
+          {/* Add Attraction to Day Control */}
+          {plan.plan_id && !plan.is_read_only && currentDay.alternatives.length > 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-terracotta/40 bg-surface px-4 py-3 text-xs">
+              <span className="font-semibold text-ink">
+                Want to add another sight to Day {currentDay.day_number}?
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  aria-label={`Add attraction to Day ${currentDay.day_number}`}
+                  value={addStopId || currentDay.alternatives[0].place_id}
+                  onChange={(e) => setAddStopId(e.target.value)}
+                  className="rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs text-ink"
+                >
+                  {currentDay.alternatives.map((alt) => (
+                    <option key={alt.place_id} value={alt.place_id}>
+                      {alt.name} ({alt.area})
+                    </option>
+                  ))}
+                </select>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  isLoading={isEditingId?.startsWith("add_stop")}
+                  onClick={() =>
+                    void handleStopEdit(
+                      currentDay.day_number,
+                      "add_stop",
+                      addStopId || currentDay.alternatives[0].place_id
+                    )
+                  }
+                >
+                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                  Add Stop
+                </Button>
+              </div>
+            </div>
+          )}
 
           {/* Day Tips Strip */}
           {currentDay.tips.length > 0 && (

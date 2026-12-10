@@ -15,6 +15,8 @@ export const TRAVELER_AVATAR_KEY = "raahi_traveler_avatar";
 export const TRAVELER_AUTH_VERSION_KEY = "raahi_auth_version";
 export const CURRENT_AUTH_VERSION = "3";
 export const PROFILE_STORAGE_KEY = "raahi_active_profile_id";
+export const PLAN_STORAGE_KEY = "raahi_active_plan_id";
+export const SESSION_TOKEN_KEY = "raahi_session_token";
 
 export const DEFAULT_CITY_CATALOG: CityInfo[] = [
   {
@@ -193,9 +195,12 @@ export function clearTravelerSession(): void {
   window.localStorage.removeItem(TRAVELER_PROVIDER_KEY);
   window.localStorage.removeItem(TRAVELER_AVATAR_KEY);
   window.localStorage.removeItem(PROFILE_STORAGE_KEY);
+  window.localStorage.removeItem(PLAN_STORAGE_KEY);
+  window.localStorage.removeItem(SESSION_TOKEN_KEY);
   window.localStorage.removeItem("raahi_demo_mode");
   window.dispatchEvent(new Event("raahi-demo-changed"));
   window.dispatchEvent(new Event("raahi-traveler-changed"));
+  window.dispatchEvent(new Event("raahi-trip-changed"));
 }
 
 export function useTravelerSession(): TravelerSession & { ready: boolean } {

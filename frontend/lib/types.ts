@@ -46,6 +46,16 @@ export interface Place {
   verified: boolean;
   last_verified_date: string;
   confidence: ConfidenceLevel;
+  verification_status?: string;
+  is_must_see?: boolean;
+  is_evening_experience?: boolean;
+  is_chain?: boolean;
+  opening_hours_by_day?: Record<string, string>;
+  closed_weekdays?: number[];
+  entry_fee_indian_inr?: number | null;
+  entry_fee_student_inr?: number | null;
+  entry_fee_foreign_inr?: number | null;
+  safety_note?: string;
 }
 
 export type TravelGroupType = "solo" | "couple" | "family" | "group";
@@ -72,12 +82,21 @@ export interface GoogleAuthConfig {
 }
 
 export interface AuthenticatedTraveler {
+  user_id?: string;
   sub: string;
   email: string;
   name: string;
   picture: string;
+  origin_city?: string;
   email_verified: boolean;
   auth_provider: string;
+}
+
+export interface AuthSessionResponse {
+  token: string;
+  token_type: string;
+  expires_in_seconds: number;
+  user: AuthenticatedTraveler;
 }
 
 export interface TripProfileInput {
@@ -98,6 +117,14 @@ export interface TripProfileInput {
   diet: DietPreference;
   stay_tier: StayTierPref;
   season: SeasonPref;
+  start_date?: string;
+  end_date?: string;
+  visitor_type?: "indian" | "student" | "foreign";
+  adults_count?: number | null;
+  children_count?: number;
+  seniors_count?: number;
+  safety_priority?: boolean;
+  evening_preference?: string;
   source_text: string;
   parser_mode: ParserMode;
 }
@@ -190,6 +217,10 @@ export interface ScheduledStop {
   cost_is_estimate: boolean;
   score: number;
   why_this: string;
+  locked?: boolean;
+  status?: "pending" | "arrived" | "skipped";
+  safety_alert?: string;
+  closed_warning?: string;
 }
 
 export interface RouteLeg {
@@ -206,6 +237,8 @@ export interface RouteLeg {
 
 export interface PlanDay {
   day_number: number;
+  date_iso?: string;
+  weekday_label?: string;
   title: string;
   zone_focus: string;
   stops: ScheduledStop[];
@@ -245,7 +278,81 @@ export interface TripPlan {
   routing_mode: string;
   local_search_swaps_applied: number;
   validation: PlanValidationResult;
+  version?: number;
+  can_undo?: boolean;
+  share_token?: string | null;
+  is_read_only?: boolean;
+  quality_notes?: string[];
   created_at: string | null;
+}
+
+export interface ShareLinkResponse {
+  plan_id: string;
+  share_token: string;
+  read_only: boolean;
+}
+
+export type PlanEditAction =
+  | "add_stop"
+  | "remove_stop"
+  | "reorder_stops"
+  | "lock_stop"
+  | "unlock_stop"
+  | "regenerate_unlocked"
+  | "update_preferences"
+  | "set_stop_status";
+
+export interface PlanEditRequestPayload {
+  action: PlanEditAction;
+  day_number?: number;
+  place_id?: string | null;
+  ordered_place_ids?: string[] | null;
+  pace?: TripPace | null;
+  daily_budget_inr?: number | null;
+  status?: "pending" | "arrived" | "skipped" | null;
+}
+
+export interface ChatEditResponse {
+  plan: TripPlan;
+  assistant_summary: string;
+  operations_applied: string[];
+  used_llm: boolean;
+}
+
+export interface IntercityTransitLeg {
+  from_city_id: string;
+  to_city_id: string;
+  from_city_name: string;
+  to_city_name: string;
+  mode: string;
+  recommended_title: string;
+  duration_hours: number;
+  estimated_cost_inr: number;
+  cost_is_estimate: boolean;
+  notes: string;
+  booking_link: string;
+}
+
+export interface MultiCityCircuitRequestPayload {
+  city_ids: string[];
+  total_days: number;
+  days_per_city?: number[] | null;
+  profile?: TripProfileInput | null;
+  demo_mode?: boolean;
+  use_osrm?: boolean;
+  save_legs?: boolean;
+}
+
+export interface MultiCityCircuitResponse {
+  circuit_title: string;
+  total_days: number;
+  city_ids: string[];
+  city_plans: TripPlan[];
+  intercity_legs: IntercityTransitLeg[];
+  total_local_cost_inr: number;
+  total_intercity_cost_inr: number;
+  total_estimated_cost_inr: number;
+  all_validations_passed: boolean;
 }
 
 export interface CorridorFoodStop {
@@ -255,6 +362,10 @@ export interface CorridorFoodStop {
   near_leg_index: number;
   score: number;
   why_this: string;
+  locked?: boolean;
+  status?: "pending" | "arrived" | "skipped";
+  safety_alert?: string;
+  closed_warning?: string;
 }
 
 export interface PlanMapData {
@@ -299,6 +410,16 @@ export interface CuratedTransportOption {
   verified: boolean;
   last_verified_date: string;
   confidence: ConfidenceLevel;
+  verification_status?: string;
+  is_must_see?: boolean;
+  is_evening_experience?: boolean;
+  is_chain?: boolean;
+  opening_hours_by_day?: Record<string, string>;
+  closed_weekdays?: number[];
+  entry_fee_indian_inr?: number | null;
+  entry_fee_student_inr?: number | null;
+  entry_fee_foreign_inr?: number | null;
+  safety_note?: string;
 }
 
 export interface TransportOriginSummary {
@@ -514,6 +635,16 @@ export interface EmergencyNumber {
   verified: boolean;
   last_verified_date: string;
   confidence: ConfidenceLevel;
+  verification_status?: string;
+  is_must_see?: boolean;
+  is_evening_experience?: boolean;
+  is_chain?: boolean;
+  opening_hours_by_day?: Record<string, string>;
+  closed_weekdays?: number[];
+  entry_fee_indian_inr?: number | null;
+  entry_fee_student_inr?: number | null;
+  entry_fee_foreign_inr?: number | null;
+  safety_note?: string;
 }
 
 export interface AreaCaution {
@@ -527,6 +658,16 @@ export interface AreaCaution {
   verified: boolean;
   last_verified_date: string;
   confidence: ConfidenceLevel;
+  verification_status?: string;
+  is_must_see?: boolean;
+  is_evening_experience?: boolean;
+  is_chain?: boolean;
+  opening_hours_by_day?: Record<string, string>;
+  closed_weekdays?: number[];
+  entry_fee_indian_inr?: number | null;
+  entry_fee_student_inr?: number | null;
+  entry_fee_foreign_inr?: number | null;
+  safety_note?: string;
 }
 
 export interface ScamWarning {
@@ -540,6 +681,16 @@ export interface ScamWarning {
   verified: boolean;
   last_verified_date: string;
   confidence: ConfidenceLevel;
+  verification_status?: string;
+  is_must_see?: boolean;
+  is_evening_experience?: boolean;
+  is_chain?: boolean;
+  opening_hours_by_day?: Record<string, string>;
+  closed_weekdays?: number[];
+  entry_fee_indian_inr?: number | null;
+  entry_fee_student_inr?: number | null;
+  entry_fee_foreign_inr?: number | null;
+  safety_note?: string;
 }
 
 export interface CitySafetyResponse {

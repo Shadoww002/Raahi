@@ -26,6 +26,7 @@ import {
   type RouteMapCanvasHandle,
 } from "@/components/map/RouteMapCanvas";
 import { PlaceDetailDialog } from "@/components/places/PlaceDetailDialog";
+import { TripWorkspaceBar } from "@/components/trip/TripWorkspaceBar";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
@@ -285,6 +286,7 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
 
   return (
     <div className="space-y-5 min-w-0">
+      <TripWorkspaceBar plan={mapData?.plan} />
       {/* Header + Day Scrubber Switcher */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>

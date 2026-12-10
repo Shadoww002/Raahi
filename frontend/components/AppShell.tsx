@@ -21,6 +21,7 @@ import {
 
 import { cn } from "@/lib/utils";
 import { useActiveCityId, useCityCatalog, useTravelerSession } from "@/lib/city";
+import { ActiveTripProvider, useActiveTrip } from "@/lib/tripContext";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -29,27 +30,36 @@ interface BeforeInstallPromptEvent extends Event {
 
 const DESKTOP_NAV_ITEMS = [
   { href: "/", label: "Home", icon: Compass },
-  { href: "/transport", label: "Transport", icon: TrainFront },
-  { href: "/explore", label: "Explore", icon: Sparkles },
-  { href: "/plan", label: "Itinerary", icon: CalendarDays },
+  { href: "/plan", label: "Trip", icon: CalendarDays },
   { href: "/map", label: "Map", icon: MapIcon },
+  { href: "/explore", label: "Explore", icon: Sparkles },
+  { href: "/transport", label: "Transport", icon: TrainFront },
   { href: "/budget", label: "Budget", icon: Wallet },
   { href: "/safety", label: "Safety", icon: ShieldAlert },
 ];
 
 const MOBILE_BOTTOM_TABS = [
   { href: "/", label: "Home", icon: Compass },
-  { href: "/plan", label: "Plan", icon: CalendarDays },
+  { href: "/plan", label: "Trip", icon: CalendarDays },
   { href: "/map", label: "Map", icon: MapIcon },
   { href: "/budget", label: "Budget", icon: Wallet },
   { href: "/safety", label: "Safety", icon: ShieldAlert },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
+  return (
+    <ActiveTripProvider>
+      <AppShellInner>{children}</AppShellInner>
+    </ActiveTripProvider>
+  );
+}
+
+function AppShellInner({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const cities = useCityCatalog();
   const [activeCityId, setActiveCityId] = useActiveCityId();
   const travelerSession = useTravelerSession();
+  const tripCtx = useActiveTrip();
   const activeCityName =
     cities.find((c) => c.city_id === activeCityId)?.display_name ?? "Jaipur";
   const [darkMode, setDarkMode] = React.useState(false);
@@ -122,7 +132,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setInstallPrompt(null);
   };
 
-  const showStatusStrip = isOffline || isDemoMode || (installPrompt && !installDismissed);
+  const queuedCount = tripCtx?.queuedExpensesCount ?? 0;
+  const showStatusStrip =
+    isOffline || isDemoMode || queuedCount > 0 || (installPrompt && !installDismissed);
 
   return (
     <div className="min-h-screen flex flex-col bg-canvas text-ink">
@@ -162,9 +174,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </Link>
 
-          {/* Navigation tabs & city selector are enabled only after traveler sign-in */}
+          {/* Open traveler navigation — browse without forced login */}
           <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
-            {travelerSession.signedIn && (
               <nav aria-label="Primary navigation" className="flex shrink-0 items-center gap-1 sm:gap-1.5">
                 <div className="hidden md:flex items-center gap-0.5 xl:gap-1">
                   {DESKTOP_NAV_ITEMS.map((item) => {
@@ -256,10 +267,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       {(travelerSession.name || "G").charAt(0).toUpperCase()}
                     </span>
                   )}
-                  <span className="hidden sm:inline truncate">{travelerSession.name || "Guest"}</span>
+                  <span className="hidden sm:inline truncate">
+                    {travelerSession.signedIn ? travelerSession.name || "Guest" : "Guest Mode"}
+                  </span>
                 </Link>
               </nav>
-            )}
 
             <button
               type="button"
@@ -276,13 +288,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        {travelerSession.signedIn && showStatusStrip && (
+        {showStatusStrip && (
           <div className="border-t border-borderSubtle bg-mutedSurface px-4 py-1.5 text-xs">
             <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 sm:px-2">
               {isOffline ? (
                 <span role="status" className="inline-flex items-center gap-1.5 font-semibold text-estimate">
                   <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
-                  Offline mode — showing cached itinerary, safety helplines &amp; budget views.
+                  Offline mode — showing downloaded itinerary, safety helplines &amp; local expense queue.
+                </span>
+              ) : queuedCount > 0 ? (
+                <span role="status" className="inline-flex items-center gap-1.5 font-semibold text-terracotta">
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  {queuedCount} offline expense(s) ready — open Budget or wait to sync.
                 </span>
               ) : isDemoMode ? (
                 <span role="status" className="inline-flex items-center gap-1.5 font-medium text-ink">
@@ -335,46 +352,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <main
         id="main-content"
         tabIndex={-1}
-        className={cn(
-          "mx-auto w-full max-w-6xl min-w-0 flex-1 px-4 py-5 sm:px-6 sm:py-10 focus:outline-none",
-          travelerSession.signedIn ? "pb-24 md:pb-10" : "pb-10"
-        )}
+        className="mx-auto w-full max-w-6xl min-w-0 flex-1 px-4 py-5 sm:px-6 sm:py-10 pb-24 md:pb-10 focus:outline-none"
       >
         <div
           key={pathname}
           className="min-w-0 animate-[raahiFadeIn_140ms_ease-out]"
         >
-          {travelerSession.ready &&
-          !travelerSession.signedIn &&
-          pathname !== "/" &&
-          pathname !== "/design-system" ? (
-            <div className="mx-auto max-w-xl rounded-3xl border border-terracotta/30 bg-surface p-6 sm:p-8 text-center shadow-card space-y-4">
-              <span className="inline-flex items-center rounded-full border border-terracotta/25 bg-terracotta/10 px-3 py-1 text-xs font-semibold text-terracotta">
-                Padharo!
-              </span>
-              <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink">
-                Start on Home first to plan your trip
-              </h1>
-              <p className="text-sm text-inkMuted">
-                Enter your name, Rajasthan city, and starting city on Home (or continue as guest) — all itineraries, maps, transport &amp; budget tools unlock right after.
-              </p>
-              <div className="pt-2">
-                <Link
-                  href="/"
-                  className="inline-flex items-center justify-center rounded-xl bg-terracotta px-5 py-2.5 text-sm font-semibold text-white hover:bg-terracotta-hover transition-colors shadow-sm"
-                >
-                  Continue on Home
-                </Link>
-              </div>
-            </div>
-          ) : (
-            children
-          )}
+          {children}
         </div>
       </main>
 
-      {/* Fixed Mobile Bottom Navigation Bar (enabled after sign-in) */}
-      {travelerSession.signedIn && (
+      {/* Fixed Mobile Bottom Navigation Bar */}
         <nav
           aria-label="Mobile bottom navigation"
           className="fixed bottom-0 left-0 right-0 z-30 flex md:hidden border-t border-borderSubtle bg-surface shadow-[0_-4px_16px_-4px_rgba(27,36,64,0.12)] px-1 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]"
@@ -400,14 +388,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             );
           })}
         </nav>
-      )}
 
-      <footer
-        className={cn(
-          "border-t border-borderSubtle bg-surface/70 py-5 text-xs text-inkMuted",
-          travelerSession.signedIn ? "pb-24 md:pb-5" : "pb-5"
-        )}
-      >
+      <footer className="border-t border-borderSubtle bg-surface/70 py-5 pb-24 md:pb-5 text-xs text-inkMuted">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
             <strong className="font-semibold text-ink">Raahi</strong> — Your Rajasthan travel

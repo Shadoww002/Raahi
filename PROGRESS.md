@@ -5,8 +5,28 @@
 ---
 
 ## Current Status
-- **Active Phase:** **Rajasthan Multi-City Expansion, Google Sign-In & Profile City Switching**
-- **Last Updated:** 2026-11-29
+- **Active Phase:** **End-to-End Product Improvement & Hardening (`feat/product-hardening-v2`, Phases A–D Complete)**
+- **Last Updated:** 2026-12-10
+- **Branch:** `feat/product-hardening-v2` (branched from `main` `3a0c15b`; untouched `main`, not pushed)
+
+### Recent Milestone: Product Hardening & Feature Completion (Phases A–D)
+- **Phase A — Security, Ownership, Migrations, Rate Limits & Logging (`c696eab`):**
+  - Added backend session authentication (`POST /api/auth/guest`, cookie/Bearer support), server-side ownership checks on private profiles/plans/expenses, opaque read-only trip sharing (`shr_*` with PII scrubbed), sliding-window `429 Retry-After` rate limiting, `enable_demo_mode` gate, structured logging, and SQLite legacy schema migration (`backend/app/models/migrations.py`).
+  - Added isolation and auth regression suite in `tests/test_security.py`.
+- **Phase B — 5-City Data Trust, Parser, Recommender & Deterministic Planner (`be2a21a`):**
+  - Cleaned noisy commercial outlets, supermarkets, neighborhood shrines, and Western QSR chains across all 5 Rajasthan cities; added curated landmark metadata (`data/curated/*_landmarks.json`), honest `verification_status` (`verified` / `estimated` / `unknown`, with `verified=False` preserved for unverified entries), weekday opening hours parsing (`opening_hours_by_day`, `closed_weekdays`), and visitor-tier entry fees (`indian` / `student` / `foreign`).
+  - Upgraded `validate_places.py` datasets: Jaipur (`452`), Udaipur (`195`), Jodhpur (`170`), Jaisalmer (`105`), Pushkar (`73`) — all passing validation.
+  - Upgraded `backend/app/llm/profile_parser.py` (exact family component summing `adults + children + seniors`, vibe negations, diet separation, city & student budget detection), `backend/app/recommender/engine.py` (diet exclusions, heritage significance, must-see prioritization, zero misleading OSM tag inflation), and deterministic planner/editor (`backend/app/planner/engine.py`, `validator.py`, `replanner.py`, `editor.py`, `quality_eval.py`) supporting weekday closures, heat-aware outdoor scheduling, evening experiences, incremental edits (`POST /api/plans/{id}/edit`), conversational edits (`POST /api/plans/{id}/chat-edit`), and itinerary quality evaluation.
+- **Phase C & D — Trip-Centric UX, Multi-City Circuits, In-Trip Companion & Offline Resilience:**
+  - Built open value-first Homepage (`frontend/components/onboarding/OnboardingFlow.tsx`) with single-city and multi-city Rajasthan circuit mode (`MultiCityCircuitCard.tsx` backed by `POST /api/plans/circuit`), date inputs, traveller composition steppers, fee tier, and safety priority.
+  - Added unified `ActiveTripProvider` (`frontend/lib/tripContext.tsx`), unified trip workspace navigation (`TripWorkspaceBar.tsx`), interactive itinerary controls (`PlanView.tsx`: lock/unlock, reorder, remove, add stop, partial refresh, undo, `ChatEditorPanel.tsx`), Live `"What Should I Do Next?"` in-trip companion (`InTripAssistant.tsx`), trust distinction badges (`PlaceCard.tsx`, `PlaceDetailDialog.tsx`), read-only `?share=` view, offline trip download bundle, and offline expense queue with sync (`BudgetView.tsx`).
+- **Verification Summary (Observed 2026-12-10):**
+  - Backend `pytest`: `82 passed` in `tests/` (including `tests/test_security.py`, `tests/test_quality_eval.py`, `tests/test_multi_city.py`).
+  - Dataset validator (`scripts/validate_places.py`): passed for `jaipur` (`452`), `udaipur` (`195`), `jodhpur` (`170`), `jaisalmer` (`105`), `pushkar` (`73`).
+  - Frontend typecheck (`npx tsc --noEmit`), Vitest (`npm test`: `10` files, `21` tests passed), and Next.js production build (`npm run build`: exit `0`) all passed cleanly.
+- **Known Limitations / Honest Notes:**
+  - `Verified count` remains `0` in seeded CSVs because factual verification against primary sources belongs to the project owner via `data/VERIFY_ME*.md`; the UI surfaces `Unverified · Est.` / `Unverified · Unknown` badges transparently rather than claiming unverified values as facts.
+  - `frontend/package.json` `npm run lint` prompts interactively because no `.eslintrc` config is checked in; Next.js type and build checks (`npx tsc --noEmit` + `npm run build`) serve as non-interactive frontend static gates.
 
 ---
 

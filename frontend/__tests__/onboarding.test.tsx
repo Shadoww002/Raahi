@@ -161,20 +161,19 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
 
     render(<OnboardingFlow />);
 
+    // Open value-first Homepage renders greeting, Start Planning, and Demo CTA immediately without a login wall
     expect(screen.getByText(/Padharo! Your Rajasthan trip, sorted\./i)).toBeInTheDocument();
-    expect(screen.getByText(/Start your Rajasthan trip/i)).toBeInTheDocument();
-    expect(screen.queryByText(/Google Sign-In/i)).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Launch Pre-Loaded Demo Trip/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Start Planning/i })).toBeInTheDocument();
+    expect(screen.queryByText(/Ready to enable/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Launch Pre-Loaded Demo Trip/i })).toBeInTheDocument();
 
-    // Step 1: Entry gate (Name + Which City + Travelling From + Continue)
-    fireEvent.change(screen.getByLabelText(/Your name/i), { target: { value: "Sanjay" } });
-    fireEvent.change(screen.getByLabelText(/Which city in Rajasthan\?/i), { target: { value: "jaipur" } });
+    // Optional Guest Details & Origin City save cleanly without blocking preferences
+    fireEvent.change(screen.getByLabelText(/Traveler Name/i), { target: { value: "Sanjay" } });
     fireEvent.change(screen.getByLabelText(/Travelling from where\?/i), { target: { value: "Mumbai" } });
-    fireEvent.click(screen.getByRole("button", { name: /Continue to City & Preferences/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Save Guest Info/i }));
     expect(window.localStorage.getItem("raahi_origin_city")).toBe("Mumbai");
 
-    // Step 2: Home appears with Demo CTA, Searchable Rajasthan Cities + NL preferences
-    expect(screen.getByRole("button", { name: /Launch Pre-Loaded Demo Trip/i })).toBeInTheDocument();
+    // Step 1: Searchable Rajasthan Cities + Multi-City toggle visible immediately
     expect(screen.getByText(/1\. Choose your Rajasthan destination/i)).toBeInTheDocument();
 
     const searchInput = screen.getByLabelText(/Search Rajasthan city/i);
@@ -231,7 +230,7 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it("shows Sign-In gate even if an older profile ID is saved without explicit sign-in", async () => {
+  it("resumes saved profile directly on open Homepage and allows Multi-City circuit tab toggle", async () => {
     window.localStorage.setItem("raahi_active_profile_id", "prof_legacy123");
     vi.stubGlobal(
       "fetch",
@@ -245,7 +244,7 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
               state: "Rajasthan",
               country: "India",
               currency: "INR",
-              stats: { total: 510, attraction: 205, food: 170, stay: 135, tip: 12, verified: 0 },
+              stats: { total: 452, attraction: 171, food: 146, stay: 135, tip: 12, verified: 0 },
             }),
             { status: 200 }
           );
@@ -285,10 +284,12 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
     render(<OnboardingFlow />);
 
     await waitFor(() => {
-      expect(screen.getByText(/Start your Rajasthan trip/i)).toBeInTheDocument();
-      expect(screen.getByLabelText(/Which city in Rajasthan\?/i)).toBeInTheDocument();
-      expect(screen.getByLabelText(/Travelling from where\?/i)).toBeInTheDocument();
+      expect(screen.getByText(/Continue your trip:/i)).toBeInTheDocument();
+      expect(screen.getByRole("tab", { name: /Multi-City Circuit/i })).toBeInTheDocument();
       expect(screen.queryByText(/Google Sign-In/i)).not.toBeInTheDocument();
     });
+
+    fireEvent.click(screen.getByRole("tab", { name: /Multi-City Circuit/i }));
+    expect(screen.getByText(/Multi-City Rajasthan Circuit Planner/i)).toBeInTheDocument();
   });
 });

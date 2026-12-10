@@ -192,53 +192,5 @@ export function GoogleSignInButton({ onSuccess, onError }: GoogleSignInButtonPro
     );
   }
 
-  return (
-    <div className="rounded-2xl border border-borderSubtle bg-mutedSurface/40 p-3.5 space-y-2">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex items-center gap-2.5">
-          <span
-            aria-hidden="true"
-            className="flex h-7 w-7 items-center justify-center rounded-full border border-borderSubtle bg-white text-xs font-bold text-[#4285F4] shadow-xs"
-          >
-            G
-          </span>
-          <div>
-            <p className="text-xs font-semibold text-ink">Google Sign-In</p>
-            <p className="text-[11px] text-inkMuted">
-              Ready to enable (no client ID configured yet)
-            </p>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={() => setShowSetupHint((v) => !v)}
-          className="inline-flex items-center gap-1 rounded-lg border border-borderSubtle bg-surface px-2.5 py-1 text-[11px] font-medium text-inkMuted hover:text-ink transition-colors"
-        >
-          <span>Setup guide</span>
-          {showSetupHint ? (
-            <ChevronUp className="h-3 w-3" aria-hidden="true" />
-          ) : (
-            <ChevronDown className="h-3 w-3" aria-hidden="true" />
-          )}
-        </button>
-      </div>
-
-      {showSetupHint && (
-        <div className="rounded-xl border border-borderSubtle bg-canvas p-3 text-[11px] text-inkMuted space-y-1">
-          <p className="font-semibold text-ink flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 text-verified" aria-hidden="true" />
-            Enable live Google Sign-In (100% free):
-          </p>
-          <p>
-            1. Create an OAuth Web Client ID in Google Cloud Console with origins{" "}
-            <code>http://localhost:3000</code> and your live site URL.
-          </p>
-          <p>
-            2. Set <code>NEXT_PUBLIC_GOOGLE_CLIENT_ID</code> (Vercel) and{" "}
-            <code>RAAHI_GOOGLE_CLIENT_ID</code> (Render) — the Google button activates automatically.
-          </p>
-        </div>
-      )}
-    </div>
-  );
+  return null;
 }

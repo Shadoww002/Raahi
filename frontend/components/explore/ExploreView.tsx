@@ -13,6 +13,7 @@ import {
   Utensils,
 } from "lucide-react";
 
+import { TripWorkspaceBar } from "@/components/trip/TripWorkspaceBar";
 import { PlaceCard } from "@/components/places/PlaceCard";
 import { PlaceDetailDialog } from "@/components/places/PlaceDetailDialog";
 import { Badge } from "@/components/ui/Badge";
@@ -278,6 +279,7 @@ export function ExploreView({ initialProfileId }: { initialProfileId?: string })
 
   return (
     <div className="space-y-6">
+      <TripWorkspaceBar />
       <FadeInUp>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>

@@ -1,22 +1,37 @@
+import {
+  getStoredTravelerSession,
+  PLAN_STORAGE_KEY,
+  PROFILE_STORAGE_KEY,
+  SESSION_TOKEN_KEY,
+  setStoredCityId,
+  setStoredTravelerSession,
+} from "./city";
 import type {
+  AuthSessionResponse,
   AuthenticatedTraveler,
   BudgetSummaryResponse,
   BudgetTierPref,
+  ChatEditResponse,
   CityInfo,
   CitySafetyResponse,
+  DemoBootstrapResponse,
   DietPreference,
   ExpenseCreatePayload,
   ExpenseItem,
   GoogleAuthConfig,
+  MultiCityCircuitRequestPayload,
+  MultiCityCircuitResponse,
   NLParseResponse,
   Place,
   PlaceCategory,
+  PlanEditRequestPayload,
   PlanMapData,
   PreferredTransportMode,
   RecommendationResponse,
   ReplanRequestPayload,
   ReplanResponse,
   SavedTripProfile,
+  ShareLinkResponse,
   StayTierPref,
   TransportOriginsResponse,
   TransportRankResponse,
@@ -26,22 +41,96 @@ import type {
 
 const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
 
-async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
+let pendingGuestSessionPromise: Promise<string | null> | null = null;
+
+function getStoredSessionToken(): string | null {
+  if (typeof window === "undefined") return null;
+  const tok = window.localStorage.getItem(SESSION_TOKEN_KEY);
+  return tok && tok.trim() ? tok.trim() : null;
+}
+
+export function setStoredSessionToken(token: string | null): void {
+  if (typeof window === "undefined") return;
+  if (token && token.trim()) {
+    window.localStorage.setItem(SESSION_TOKEN_KEY, token.trim());
+  } else {
+    window.localStorage.removeItem(SESSION_TOKEN_KEY);
+  }
+}
+
+export async function ensureGuestSession(forceRefresh = false): Promise<string | null> {
+  const existing = getStoredSessionToken();
+  if (existing && !forceRefresh) return existing;
+  if (typeof window === "undefined") return null;
+
+  if (!pendingGuestSessionPromise || forceRefresh) {
+    pendingGuestSessionPromise = (async () => {
+      try {
+        const stored = getStoredTravelerSession();
+        const res = await fetch(`${API_BASE}/api/auth/guest`, {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: stored.name || "Guest",
+            origin_city: stored.originCity || "",
+          }),
+        });
+        if (!res.ok) return null;
+        const data = (await res.json()) as AuthSessionResponse | { token?: string };
+        if (data?.token) {
+          setStoredSessionToken(data.token);
+          return data.token;
+        }
+        return null;
+      } catch {
+        return null;
+      } finally {
+        pendingGuestSessionPromise = null;
+      }
+    })();
+  }
+
+  return pendingGuestSessionPromise;
+}
+
+interface RequestOptions extends RequestInit {
+  requiresAuth?: boolean;
+}
+
+async function requestJson<T>(path: string, init?: RequestOptions): Promise<T> {
   const isGet = !init?.method || init.method.toUpperCase() === "GET";
+  const requiresAuth = init?.requiresAuth ?? false;
   const url = `${API_BASE}${path}`;
-  const reqInit: RequestInit = {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers || {}),
-    },
+
+  let token = getStoredSessionToken();
+  if (requiresAuth && !token) {
+    token = await ensureGuestSession();
+  }
+
+  const makeInit = (tok: string | null): RequestInit => {
+    const { requiresAuth: _omit, ...rest } = init || {};
+    return {
+      ...rest,
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+        ...(tok ? { Authorization: `Bearer ${tok}` } : {}),
+        ...(init?.headers || {}),
+      },
+    };
   };
 
-  let res = await fetch(url, reqInit);
+  let res = await fetch(url, makeInit(token));
+  if (requiresAuth && res.status === 401) {
+    const refreshed = await ensureGuestSession(true);
+    if (refreshed) {
+      res = await fetch(url, makeInit(refreshed));
+    }
+  }
   if (isGet && (res.status === 502 || res.status === 503 || res.status === 504)) {
-    // Brief retry to ride through cold-start wakeups on free-tier hosting.
     await new Promise((resolve) => setTimeout(resolve, 1500));
-    res = await fetch(url, reqInit);
+    res = await fetch(url, makeInit(getStoredSessionToken()));
   }
 
   if (!res.ok) {
@@ -69,11 +158,39 @@ export function warmBackend(): void {
   void fetch(`${API_BASE}/api/health`).catch(() => {});
 }
 
-export function verifyGoogleCredential(credential: string): Promise<AuthenticatedTraveler> {
-  return requestJson<AuthenticatedTraveler>("/api/auth/google", {
+export async function startGuestSession(
+  name = "Guest",
+  originCity = ""
+): Promise<AuthSessionResponse> {
+  const data = await requestJson<AuthSessionResponse>("/api/auth/guest", {
+    method: "POST",
+    body: JSON.stringify({ name: name.trim() || "Guest", origin_city: originCity.trim() }),
+  });
+  if (data.token) {
+    setStoredSessionToken(data.token);
+  }
+  return data;
+}
+
+export async function verifyGoogleCredential(credential: string): Promise<AuthenticatedTraveler> {
+  const raw = await requestJson<AuthSessionResponse | AuthenticatedTraveler>("/api/auth/google", {
     method: "POST",
     body: JSON.stringify({ credential }),
   });
+  if ("token" in raw && raw.user) {
+    setStoredSessionToken(raw.token);
+    return raw.user;
+  }
+  return raw as AuthenticatedTraveler;
+}
+
+export async function logoutSession(): Promise<void> {
+  setStoredSessionToken(null);
+  try {
+    await requestJson<{ logged_out: boolean }>("/api/auth/logout", { method: "POST" });
+  } catch {
+    // Clear client session even if network is offline
+  }
 }
 
 export function fetchCities(): Promise<CityInfo[]> {
@@ -84,15 +201,11 @@ export function fetchCityInfo(cityId = "jaipur"): Promise<CityInfo> {
   return requestJson<CityInfo>(`/api/cities/${encodeURIComponent(cityId)}`);
 }
 
-export function listSavedProfiles(
-  limit = 12,
-  travelerEmail?: string
-): Promise<SavedTripProfile[]> {
+export function listSavedProfiles(limit = 12): Promise<SavedTripProfile[]> {
   const params = new URLSearchParams({ limit: String(limit) });
-  if (travelerEmail?.trim()) {
-    params.set("traveler_email", travelerEmail.trim());
-  }
-  return requestJson<SavedTripProfile[]>(`/api/profiles?${params.toString()}`);
+  return requestJson<SavedTripProfile[]>(`/api/profiles?${params.toString()}`, {
+    requiresAuth: true,
+  });
 }
 
 export function fetchPreviewPlaces(
@@ -120,6 +233,7 @@ export function parseProfileText(
 export function saveProfile(profile: TripProfileInput): Promise<SavedTripProfile> {
   return requestJson<SavedTripProfile>("/api/profiles", {
     method: "POST",
+    requiresAuth: true,
     body: JSON.stringify(profile),
   });
 }
@@ -130,12 +244,22 @@ export function updateProfile(
 ): Promise<SavedTripProfile> {
   return requestJson<SavedTripProfile>(`/api/profiles/${encodeURIComponent(profileId)}`, {
     method: "PUT",
+    requiresAuth: true,
     body: JSON.stringify(profile),
   });
 }
 
+export function deleteProfile(profileId: string): Promise<{ deleted: boolean; profile_id: string }> {
+  return requestJson<{ deleted: boolean; profile_id: string }>(
+    `/api/profiles/${encodeURIComponent(profileId)}`,
+    { method: "DELETE", requiresAuth: true }
+  );
+}
+
 export function getProfile(profileId: string): Promise<SavedTripProfile> {
-  return requestJson<SavedTripProfile>(`/api/profiles/${encodeURIComponent(profileId)}`);
+  return requestJson<SavedTripProfile>(`/api/profiles/${encodeURIComponent(profileId)}`, {
+    requiresAuth: true,
+  });
 }
 
 export function fetchAnchorStops(cityId = "jaipur", limit = 8): Promise<Place[]> {
@@ -162,6 +286,7 @@ export function postRecommendations(
 ): Promise<RecommendationResponse> {
   return requestJson<RecommendationResponse>("/api/recommendations", {
     method: "POST",
+    requiresAuth: Boolean(payload.profile_id),
     body: JSON.stringify({
       city_id: payload.city_id ?? "jaipur",
       profile_id: payload.profile_id ?? null,
@@ -177,6 +302,10 @@ export function postRecommendations(
   });
 }
 
+export function listMyPlans(limit = 20): Promise<TripPlan[]> {
+  return requestJson<TripPlan[]>(`/api/plans?limit=${limit}`, { requiresAuth: true });
+}
+
 export function generatePlan(payload: {
   city_id?: string;
   profile_id?: string | null;
@@ -186,6 +315,7 @@ export function generatePlan(payload: {
 }): Promise<TripPlan> {
   return requestJson<TripPlan>("/api/plans/generate", {
     method: "POST",
+    requiresAuth: true,
     body: JSON.stringify({
       city_id: payload.city_id ?? "jaipur",
       profile_id: payload.profile_id ?? null,
@@ -197,14 +327,38 @@ export function generatePlan(payload: {
   });
 }
 
+export function generateMultiCityCircuit(
+  payload: MultiCityCircuitRequestPayload
+): Promise<MultiCityCircuitResponse> {
+  return requestJson<MultiCityCircuitResponse>("/api/plans/circuit", {
+    method: "POST",
+    requiresAuth: Boolean(payload.save_legs),
+    body: JSON.stringify(payload),
+  });
+}
+
 export function fetchLatestPlanForProfile(profileId: string): Promise<TripPlan> {
   return requestJson<TripPlan>(
-    `/api/plans/by-profile/${encodeURIComponent(profileId)}`
+    `/api/plans/by-profile/${encodeURIComponent(profileId)}`,
+    { requiresAuth: true }
   );
 }
 
 export function fetchPlanById(planId: string): Promise<TripPlan> {
-  return requestJson<TripPlan>(`/api/plans/${encodeURIComponent(planId)}`);
+  return requestJson<TripPlan>(`/api/plans/${encodeURIComponent(planId)}`, {
+    requiresAuth: true,
+  });
+}
+
+export function fetchSharedPlan(shareToken: string): Promise<TripPlan> {
+  return requestJson<TripPlan>(`/api/plans/shared/${encodeURIComponent(shareToken)}`);
+}
+
+export function sharePlan(planId: string): Promise<ShareLinkResponse> {
+  return requestJson<ShareLinkResponse>(`/api/plans/${encodeURIComponent(planId)}/share`, {
+    method: "POST",
+    requiresAuth: true,
+  });
 }
 
 export function swapPlanStop(
@@ -215,11 +369,41 @@ export function swapPlanStop(
 ): Promise<TripPlan> {
   return requestJson<TripPlan>(`/api/plans/${encodeURIComponent(planId)}/swap`, {
     method: "POST",
+    requiresAuth: true,
     body: JSON.stringify({
       day_number: dayNumber,
       old_place_id: oldPlaceId,
       new_place_id: newPlaceId,
     }),
+  });
+}
+
+export function editPlan(
+  planId: string,
+  payload: PlanEditRequestPayload
+): Promise<TripPlan> {
+  return requestJson<TripPlan>(`/api/plans/${encodeURIComponent(planId)}/edit`, {
+    method: "POST",
+    requiresAuth: true,
+    body: JSON.stringify(payload),
+  });
+}
+
+export function chatEditPlan(
+  planId: string,
+  message: string
+): Promise<ChatEditResponse> {
+  return requestJson<ChatEditResponse>(`/api/plans/${encodeURIComponent(planId)}/chat-edit`, {
+    method: "POST",
+    requiresAuth: true,
+    body: JSON.stringify({ message }),
+  });
+}
+
+export function undoPlan(planId: string): Promise<TripPlan> {
+  return requestJson<TripPlan>(`/api/plans/${encodeURIComponent(planId)}/undo`, {
+    method: "POST",
+    requiresAuth: true,
   });
 }
 
@@ -229,12 +413,15 @@ export function replanPlanDay(
 ): Promise<ReplanResponse> {
   return requestJson<ReplanResponse>(`/api/plans/${encodeURIComponent(planId)}/replan`, {
     method: "POST",
+    requiresAuth: true,
     body: JSON.stringify(payload),
   });
 }
 
 export function fetchPlanMapData(planId: string): Promise<PlanMapData> {
-  return requestJson<PlanMapData>(`/api/plans/${encodeURIComponent(planId)}/map-data`);
+  return requestJson<PlanMapData>(`/api/plans/${encodeURIComponent(planId)}/map-data`, {
+    requiresAuth: true,
+  });
 }
 
 export function fetchTransportOrigins(cityId = "jaipur"): Promise<TransportOriginsResponse> {
@@ -252,6 +439,7 @@ export function rankTransportOptions(payload: {
 }): Promise<TransportRankResponse> {
   return requestJson<TransportRankResponse>("/api/transport/rank", {
     method: "POST",
+    requiresAuth: Boolean(payload.profile_id),
     body: JSON.stringify({
       city_id: payload.city_id ?? "jaipur",
       origin_id: payload.origin_id,
@@ -280,13 +468,15 @@ export function fetchBudgetSummary(
   }
   const qs = params.toString();
   return requestJson<BudgetSummaryResponse>(
-    `/api/budget/${encodeURIComponent(planId)}${qs ? `?${qs}` : ""}`
+    `/api/budget/${encodeURIComponent(planId)}${qs ? `?${qs}` : ""}`,
+    { requiresAuth: true }
   );
 }
 
 export function recordExpense(payload: ExpenseCreatePayload): Promise<ExpenseItem> {
   return requestJson<ExpenseItem>("/api/budget/expenses", {
     method: "POST",
+    requiresAuth: true,
     body: JSON.stringify(payload),
   });
 }
@@ -294,7 +484,7 @@ export function recordExpense(payload: ExpenseCreatePayload): Promise<ExpenseIte
 export function deleteExpense(expenseId: string): Promise<{ deleted: boolean; expense_id: string }> {
   return requestJson<{ deleted: boolean; expense_id: string }>(
     `/api/budget/expenses/${encodeURIComponent(expenseId)}`,
-    { method: "DELETE" }
+    { method: "DELETE", requiresAuth: true }
   );
 }
 
@@ -304,10 +494,23 @@ export function fetchCitySafety(cityId = "jaipur"): Promise<CitySafetyResponse> 
   );
 }
 
-
-export function bootstrapDemoTrip(cityId = "jaipur"): Promise<import("./types").DemoBootstrapResponse> {
-  return requestJson<import("./types").DemoBootstrapResponse>(
+export async function bootstrapDemoTrip(cityId = "jaipur"): Promise<DemoBootstrapResponse> {
+  const res = await requestJson<DemoBootstrapResponse>(
     `/api/demo/bootstrap?city_id=${encodeURIComponent(cityId)}`,
-    { method: "POST" }
+    { method: "POST", requiresAuth: true }
   );
+  if (typeof window !== "undefined" && res?.plan?.plan_id) {
+    window.localStorage.setItem(PROFILE_STORAGE_KEY, res.profile.profile_id);
+    window.localStorage.setItem(PLAN_STORAGE_KEY, res.plan.plan_id);
+    window.localStorage.setItem("raahi_demo_mode", "true");
+    setStoredCityId(res.city_id);
+    if (!getStoredTravelerSession().signedIn) {
+      setStoredTravelerSession(res.profile.traveler_name || "Guest", "", {
+        authProvider: "guest",
+      });
+    }
+    window.dispatchEvent(new Event("raahi-demo-changed"));
+    window.dispatchEvent(new Event("raahi-trip-changed"));
+  }
+  return res;
 }
