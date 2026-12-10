@@ -4,12 +4,14 @@ import * as React from "react";
 import Link from "next/link";
 import {
   Bookmark,
+  Bot,
   Check,
   Compass,
   Loader2,
   MapPin,
   Navigation,
   Plus,
+  RotateCcw,
   Send,
   Sparkles,
 } from "lucide-react";
@@ -36,10 +38,12 @@ interface ChatTurn {
 }
 
 interface TripAssistantPanelProps {
-  plan: TripPlan;
+  plan?: TripPlan | null;
+  cityFallbackId?: string;
   activeDayNumber: number;
-  onPlanUpdated: (nextPlan: TripPlan) => void;
-  onSelectPlace: (place: Place) => void;
+  variant?: "card" | "widget";
+  onPlanUpdated?: (nextPlan: TripPlan) => void;
+  onSelectPlace?: (place: Place) => void;
 }
 
 const DEFAULT_SUGGESTIONS = [
@@ -52,13 +56,17 @@ const DEFAULT_SUGGESTIONS = [
 ];
 
 export function TripAssistantPanel({
-  plan,
+  plan = null,
+  cityFallbackId = "jaipur",
   activeDayNumber,
+  variant = "card",
   onPlanUpdated,
   onSelectPlace,
 }: TripAssistantPanelProps) {
   const tripCtx = useActiveTrip();
-  const storageKey = `raahi_assistant_history_${plan.plan_id || plan.city_id}`;
+  const effectiveCityId = plan?.city_id || cityFallbackId;
+  const storageKey = `raahi_assistant_history_${plan?.plan_id || effectiveCityId}`;
+  const messagesEndRef = React.useRef<HTMLDivElement>(null);
 
   const [turns, setTurns] = React.useState<ChatTurn[]>([]);
   const [input, setInput] = React.useState("");
@@ -68,6 +76,12 @@ export function TripAssistantPanel({
   const [actionNotice, setActionNotice] = React.useState("");
   const [userCoords, setUserCoords] = React.useState<{ lat: number; lon: number } | null>(null);
   const [locStatus, setLocStatus] = React.useState<string>("");
+
+  React.useEffect(() => {
+    if (variant === "widget") {
+      messagesEndRef.current?.scrollIntoView?.({ behavior: "smooth" });
+    }
+  }, [turns.length, busy, variant]);
 
   React.useEffect(() => {
     if (typeof window === "undefined") return;
@@ -130,8 +144,8 @@ export function TripAssistantPanel({
 
     try {
       const res = await queryTravelAssistant({
-        plan_id: plan.plan_id || null,
-        city_id: plan.city_id,
+        plan_id: plan?.plan_id || null,
+        city_id: effectiveCityId,
         day_number: activeDayNumber,
         message: trimmed,
         user_lat: userCoords?.lat ?? null,
@@ -155,18 +169,18 @@ export function TripAssistantPanel({
   };
 
   const handleConfirmAction = async (act: AssistantActionSuggestion, key: string) => {
-    if (!plan.plan_id || plan.is_read_only) return;
+    if (!plan?.plan_id || plan.is_read_only) return;
     setConfirmingKey(key);
     setErrorMsg("");
     setActionNotice("");
     try {
       if (act.edit_payload) {
         const nextPlan = await editPlan(plan.plan_id, act.edit_payload);
-        onPlanUpdated(nextPlan);
+        onPlanUpdated?.(nextPlan);
         setActionNotice(`Applied: ${act.label}`);
       } else if (act.replan_payload) {
         const res = await replanPlanDay(plan.plan_id, act.replan_payload);
-        onPlanUpdated(res.plan);
+        onPlanUpdated?.(res.plan);
         setActionNotice(res.changes_made[0] || `Applied: ${act.label}`);
       }
     } catch (err) {
@@ -177,7 +191,7 @@ export function TripAssistantPanel({
   };
 
   const handleAddSuggestedPlace = async (sp: AssistantSuggestedPlace) => {
-    if (!plan.plan_id || plan.is_read_only || sp.place.category !== "attraction") return;
+    if (!plan?.plan_id || plan.is_read_only || sp.place.category !== "attraction") return;
     setConfirmingKey(sp.place.place_id);
     setErrorMsg("");
     try {
@@ -186,7 +200,7 @@ export function TripAssistantPanel({
         day_number: activeDayNumber,
         place_id: sp.place.place_id,
       });
-      onPlanUpdated(next);
+      onPlanUpdated?.(next);
       setActionNotice(`Added '${sp.place.name}' to Day ${activeDayNumber}.`);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Could not add spot within day timing.");
@@ -195,85 +209,127 @@ export function TripAssistantPanel({
     }
   };
 
-  return (
-    <Card className="border-indigo/30 bg-surface">
-      <CardHeader className="pb-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <CardTitle className="flex items-center gap-2 text-lg">
-              <Sparkles className="h-4 w-4 text-terracotta" aria-hidden="true" />
-              In-Trip AI Travel Helper
-            </CardTitle>
-            <CardDescription>
-              Ask about free time nearby, vegetarian spots, rain swaps, remaining budget, or what&apos;s next on Day {activeDayNumber}.
-            </CardDescription>
-          </div>
+  const handleClearChat = () => {
+    persistTurns([]);
+    setErrorMsg("");
+    setActionNotice("");
+  };
+
+  const isWidget = variant === "widget";
+
+  const chatInner = (
+    <div className={cn(isWidget ? "flex flex-col h-full min-h-0" : "space-y-4")}>
+      {/* Widget Toolbar Strip (GPS + Clear) */}
+      {isWidget && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle bg-canvas/70 px-3.5 py-2 text-[11px] shrink-0">
           <button
             type="button"
             onClick={handleRequestLocation}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors",
+              "inline-flex items-center gap-1 rounded-lg border px-2 py-1 font-medium transition-colors",
               userCoords
                 ? "border-verified bg-verified/10 text-verified"
-                : "border-borderSubtle bg-canvas text-inkMuted hover:text-ink"
+                : "border-borderSubtle bg-surface text-inkMuted hover:text-ink"
             )}
           >
-            <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
-            {userCoords ? "GPS Active" : "Use My Location (Optional)"}
+            <Navigation className="h-3 w-3" aria-hidden="true" />
+            {userCoords ? "GPS Active" : "Use GPS"}
           </button>
-        </div>
-        {locStatus && <p className="text-[11px] text-inkMuted mt-1">{locStatus}</p>}
-      </CardHeader>
-
-      <CardContent className="space-y-4">
-        {/* Contextual Quick Prompt Chips */}
-        <div className="flex flex-wrap gap-1.5">
-          {DEFAULT_SUGGESTIONS.map((prompt) => (
+          {turns.length > 0 && (
             <button
-              key={prompt}
               type="button"
-              disabled={busy}
-              onClick={() => void askAssistant(prompt)}
-              className="rounded-full border border-borderSubtle bg-canvas px-3 py-1 text-xs text-inkMuted hover:border-terracotta/50 hover:text-ink transition-colors text-left"
+              onClick={handleClearChat}
+              className="inline-flex items-center gap-1 text-inkMuted hover:text-ink font-medium"
             >
-              {prompt}
+              <RotateCcw className="h-3 w-3" aria-hidden="true" />
+              New chat
             </button>
-          ))}
+          )}
         </div>
+      )}
+      {isWidget && locStatus && (
+        <p className="px-3.5 pt-1.5 text-[11px] text-inkMuted shrink-0">{locStatus}</p>
+      )}
+
+      {/* Scrollable Chat Feed */}
+      <div
+        className={cn(
+          isWidget
+            ? "flex-1 min-h-0 overflow-y-auto px-3.5 py-3 space-y-3"
+            : "space-y-3"
+        )}
+      >
+        {isWidget && turns.length === 0 && (
+          <div className="rounded-2xl rounded-bl-sm border border-borderSubtle bg-mutedSurface/60 p-3 text-xs text-ink space-y-2">
+            <div className="flex items-center gap-1.5 font-semibold text-terracotta">
+              <Bot className="h-3.5 w-3.5" aria-hidden="true" />
+              Padharo! How can I help?
+            </div>
+            <p className="text-inkMuted leading-relaxed">
+              {plan
+                ? `Ask about your Day ${activeDayNumber} stops, nearby veg food, weather swaps, remaining budget, or directions.`
+                : `Ask about sights, heritage walks, vegetarian spots, or weather in ${effectiveCityId}.`}
+            </p>
+          </div>
+        )}
+
+        {/* Contextual Quick Prompt Chips */}
+        {(!isWidget || turns.length === 0) && (
+          <div className="flex flex-wrap gap-1.5">
+            {DEFAULT_SUGGESTIONS.map((prompt) => (
+              <button
+                key={prompt}
+                type="button"
+                disabled={busy}
+                onClick={() => void askAssistant(prompt)}
+                className="rounded-full border border-borderSubtle bg-canvas px-2.5 py-1 text-[11px] text-inkMuted hover:border-terracotta/50 hover:text-ink transition-colors text-left"
+              >
+                {prompt}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Conversation History */}
         {turns.length > 0 && (
-          <div className="space-y-3 max-h-[28rem] overflow-y-auto pr-1">
+          <div className={cn("space-y-2.5", !isWidget && "max-h-[28rem] overflow-y-auto pr-1")}>
             {turns.map((turn) => (
               <div
                 key={turn.id}
                 className={cn(
-                  "rounded-2xl p-3.5 text-sm space-y-2.5",
+                  "rounded-2xl p-3 text-xs sm:text-sm space-y-2",
                   turn.role === "user"
-                    ? "bg-terracotta/10 border border-terracotta/25 ml-6"
-                    : "bg-canvas border border-borderSubtle mr-2"
+                    ? "bg-terracotta text-white ml-8 rounded-br-sm"
+                    : "bg-canvas border border-borderSubtle mr-4 rounded-bl-sm text-ink"
                 )}
               >
-                <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-inkMuted">
+                <div
+                  className={cn(
+                    "flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider",
+                    turn.role === "user" ? "text-white/80" : "text-inkMuted"
+                  )}
+                >
                   <span>{turn.role === "user" ? "You" : "Raahi Assistant"}</span>
                   {turn.response?.context_used && turn.response.context_used.length > 0 && (
-                    <span className="font-normal normal-case">
-                      Using {turn.response.context_used.slice(0, 3).join(" · ")}
+                    <span className="font-normal normal-case truncate max-w-[14rem]">
+                      {turn.response.context_used.slice(0, 2).join(" · ")}
                     </span>
                   )}
                 </div>
 
-                <p className="text-ink leading-relaxed">{turn.text}</p>
+                <p className={cn("leading-relaxed", turn.role === "user" ? "text-white" : "text-ink")}>
+                  {turn.text}
+                </p>
 
                 {/* Suggested Places */}
                 {turn.response?.suggested_places && turn.response.suggested_places.length > 0 && (
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 pt-1">
+                  <div className={cn("grid grid-cols-1 gap-2 pt-1", !isWidget && "sm:grid-cols-2")}>
                     {turn.response.suggested_places.map((sp) => {
                       const saved = tripCtx?.isPlaceSaved(sp.place.place_id) ?? false;
                       return (
                         <div
                           key={sp.place.place_id}
-                          className="rounded-xl border border-borderSubtle bg-surface p-2.5 text-xs space-y-1.5"
+                          className="rounded-xl border border-borderSubtle bg-surface p-2.5 text-xs space-y-1.5 text-ink"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <span className="font-semibold text-ink">{sp.place.name}</span>
@@ -281,13 +337,15 @@ export function TripAssistantPanel({
                           </div>
                           <p className="text-[11px] text-inkMuted">{sp.reason}</p>
                           <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                            <button
-                              type="button"
-                              onClick={() => onSelectPlace(sp.place)}
-                              className="rounded-lg border border-borderSubtle px-2 py-1 text-[11px] font-semibold text-ink hover:bg-mutedSurface"
-                            >
-                              Details
-                            </button>
+                            {onSelectPlace && (
+                              <button
+                                type="button"
+                                onClick={() => onSelectPlace(sp.place)}
+                                className="rounded-lg border border-borderSubtle px-2 py-1 text-[11px] font-semibold text-ink hover:bg-mutedSurface"
+                              >
+                                Details
+                              </button>
+                            )}
                             <button
                               type="button"
                               onClick={() => void tripCtx?.toggleSavePlace(sp.place)}
@@ -296,7 +354,7 @@ export function TripAssistantPanel({
                               <Bookmark className="h-3 w-3" aria-hidden="true" />
                               {saved ? "Saved" : "Save"}
                             </button>
-                            {!plan.is_read_only && plan.plan_id && sp.place.category === "attraction" && (
+                            {plan && !plan.is_read_only && plan.plan_id && sp.place.category === "attraction" && (
                               <button
                                 type="button"
                                 disabled={confirmingKey !== null}
@@ -349,7 +407,7 @@ export function TripAssistantPanel({
                           </Link>
                         );
                       }
-                      if ((act.edit_payload || act.replan_payload) && !plan.is_read_only && plan.plan_id) {
+                      if ((act.edit_payload || act.replan_payload) && plan && !plan.is_read_only && plan.plan_id) {
                         return (
                           <Button
                             key={key}
@@ -375,7 +433,7 @@ export function TripAssistantPanel({
         {busy && (
           <div className="flex items-center gap-2 text-xs text-inkMuted px-2">
             <Loader2 className="h-3.5 w-3.5 animate-spin text-terracotta" aria-hidden="true" />
-            Checking your itinerary, opening hours, and remaining budget...
+            Checking your itinerary, opening hours, weather &amp; budget...
           </div>
         )}
 
@@ -389,28 +447,77 @@ export function TripAssistantPanel({
             {errorMsg}
           </div>
         )}
+        <div ref={messagesEndRef} />
+      </div>
 
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            void askAssistant(input);
-          }}
-          className="flex flex-col sm:flex-row gap-2"
-        >
-          <input
-            type="text"
-            aria-label="Ask Raahi trip assistant"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask e.g. 'I have 2 hours free', 'Veg cafes nearby', or 'How much budget is left?'"
-            className="flex-1 min-w-0 rounded-xl border border-borderSubtle bg-canvas px-3.5 py-2 text-sm text-ink placeholder:text-inkMuted/70 focus:border-terracotta focus:outline-none"
-          />
-          <Button type="submit" size="sm" isLoading={busy} className="shrink-0">
-            <Send className="h-3.5 w-3.5" aria-hidden="true" />
-            Ask Helper
-          </Button>
-        </form>
-      </CardContent>
+      {/* Input Composer */}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void askAssistant(input);
+        }}
+        className={cn(
+          "flex gap-2 shrink-0",
+          isWidget
+            ? "border-t border-borderSubtle bg-surface p-3"
+            : "flex-col sm:flex-row"
+        )}
+      >
+        <input
+          type="text"
+          aria-label="Ask Raahi trip assistant"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder={
+            isWidget
+              ? "Ask about free time, veg food, rain, budget..."
+              : "Ask e.g. 'I have 2 hours free', 'Veg cafes nearby', or 'How much budget is left?'"
+          }
+          className="flex-1 min-w-0 rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm text-ink placeholder:text-inkMuted/70 focus:border-terracotta focus:outline-none"
+        />
+        <Button type="submit" size="sm" isLoading={busy} className="shrink-0">
+          <Send className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className={cn(isWidget && "sr-only sm:not-sr-only")}>Ask</span>
+        </Button>
+      </form>
+    </div>
+  );
+
+  if (isWidget) {
+    return chatInner;
+  }
+
+  return (
+    <Card className="border-indigo/30 bg-surface">
+      <CardHeader className="pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <CardTitle className="flex items-center gap-2 text-lg">
+              <Sparkles className="h-4 w-4 text-terracotta" aria-hidden="true" />
+              In-Trip AI Travel Helper
+            </CardTitle>
+            <CardDescription>
+              Ask about free time nearby, vegetarian spots, rain swaps, remaining budget, or what&apos;s next on Day {activeDayNumber}.
+            </CardDescription>
+          </div>
+          <button
+            type="button"
+            onClick={handleRequestLocation}
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors",
+              userCoords
+                ? "border-verified bg-verified/10 text-verified"
+                : "border-borderSubtle bg-canvas text-inkMuted hover:text-ink"
+            )}
+          >
+            <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
+            {userCoords ? "GPS Active" : "Use My Location (Optional)"}
+          </button>
+        </div>
+        {locStatus && <p className="text-[11px] text-inkMuted mt-1">{locStatus}</p>}
+      </CardHeader>
+
+      <CardContent>{chatInner}</CardContent>
     </Card>
   );
 }

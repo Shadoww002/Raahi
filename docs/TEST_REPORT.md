@@ -2,7 +2,7 @@
 
 ---
 
-## 1. Automated Test Suite Inventory (`87` Backend + `26` Frontend Tests)
+## 1. Automated Test Suite Inventory (`87` Backend + `27` Frontend Tests)
 
 All suites executed via `python scripts/manage.py validate --city all`, `python -m pytest tests -v --tb=short`, `npx tsc --noEmit`, `npm test -- --run`, and `npm run build` on **2026-12-10**, with zero skipped or relaxed assertions.
 
@@ -38,7 +38,7 @@ All suites executed via `python scripts/manage.py validate --city all`, `python 
 | `tests/test_security.py` | Unauth `401`, cross-user `403`, read-only PII-scrubbed sharing, rate limits `429` & migrations | 4 passed |
 | `tests/test_transport.py` | 6-factor transport ranker, profile differentiation & REST API | 5 passed |
 
-### 1.3 Frontend Suite (`vitest` — **11 files / 26 tests passed**) + TypeScript + Next.js Build
+### 1.3 Frontend Suite (`vitest` — **11 files / 27 tests passed**) + TypeScript + Next.js Build
 - `__tests__/onboarding.test.tsx` (`3` tests): `"Padharo!"` value-first hero, NL parse + save, saved trip resume & Multi-City tab toggle
 - `__tests__/explore.test.tsx` (`1` test): Category tabs + factor math breakdown
 - `__tests__/plan.test.tsx` (`1` test): Multi-day timeline, constraint badge, travel legs, day switching
@@ -49,7 +49,7 @@ All suites executed via `python scripts/manage.py validate --city all`, `python 
 - `__tests__/demo_pwa.test.tsx` (`2` tests): Accessibility skip link, Service Worker registration, Demo Trip launch
 - `__tests__/ux_enhancements.test.tsx` (`5` tests): Open value-first nav, stepper, Donut Chart, Safety Copy, Day Theme + Quick Log, Fullscreen Map
 - `__tests__/trip_editing_offline.test.tsx` (`3` tests): Must-See pills, lock/arrived/chat-edit flows, offline expense queue banner
-- `__tests__/trip_workspace_assistant.test.tsx` (`5` tests): `TripDashboardHeader` KPI/honesty states, `TripAssistantPanel` context/confirmable replanning, `PlaceDetailDialog` fees/closures/provenance/Escape, preview-first `ChatEditorPanel` Accept/Save, and `PlanView` Morning/Afternoon/Evening grouping + Expand All Days + duration edits
+- `__tests__/trip_workspace_assistant.test.tsx` (`6` tests): `TripDashboardHeader` KPI/honesty states, `TripAssistantPanel` context/confirmable replanning, `FloatingTripChatbot` corner launcher + popup chat widget, `PlaceDetailDialog` fees/closures/provenance/Escape, preview-first `ChatEditorPanel` Accept/Save, and `PlanView` Morning/Afternoon/Evening grouping + Expand All Days + single-day collapse + city search filter + duration edits
 - **TypeScript (`npx tsc --noEmit`):** Exit code `0`
 - **Production Build (`npm run build`):** `11/11` App Router pages compiled cleanly (exit code `0`)
 

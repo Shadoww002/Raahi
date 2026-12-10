@@ -31,7 +31,6 @@ import {
   Utensils,
 } from "lucide-react";
 
-import { TripAssistantPanel } from "@/components/assistant/TripAssistantPanel";
 import { ChatEditorPanel } from "@/components/plan/ChatEditorPanel";
 import { DayReplanPanel } from "@/components/plan/DayReplanPanel";
 import { InTripAssistant } from "@/components/plan/InTripAssistant";
@@ -199,6 +198,17 @@ export function PlanView({
   }, [plan?.city_id, plan?.profile_id]);
 
   React.useEffect(() => {
+    const onPlanSync = (ev: Event) => {
+      const next = (ev as CustomEvent<TripPlan>).detail;
+      if (next?.plan_id && next.plan_id === plan?.plan_id && next !== plan) {
+        setPlan(next);
+      }
+    };
+    window.addEventListener("raahi-plan-updated", onPlanSync);
+    return () => window.removeEventListener("raahi-plan-updated", onPlanSync);
+  }, [plan]);
+
+  React.useEffect(() => {
     let active = true;
     if (!plan?.plan_id) {
       setBudgetSummary(null);
@@ -312,7 +322,7 @@ export function PlanView({
                   setPersonaId("saved");
                 }
               })
-              .catch(() => {});
+              .catch(() => { });
           }
           setIsLoading(false);
           return;
@@ -401,7 +411,7 @@ export function PlanView({
       setTimeout(() => setCopiedShare(false), 2500);
     } catch {
       const fallbackUrl = `${window.location.origin}/plan?plan_id=${encodeURIComponent(plan.plan_id)}`;
-      await navigator.clipboard?.writeText(fallbackUrl).catch(() => {});
+      await navigator.clipboard?.writeText(fallbackUrl).catch(() => { });
       setCopiedShare(true);
       setTimeout(() => setCopiedShare(false), 2500);
     }
@@ -620,17 +630,17 @@ export function PlanView({
     const queryNorm = catalogQuery.trim().toLowerCase();
     const filteredAddAlts = queryNorm
       ? dayObj.alternatives.filter(
-          (p) =>
-            p.name.toLowerCase().includes(queryNorm) ||
-            p.area.toLowerCase().includes(queryNorm)
-        )
+        (p) =>
+          p.name.toLowerCase().includes(queryNorm) ||
+          p.area.toLowerCase().includes(queryNorm)
+      )
       : dayObj.alternatives;
     const filteredAddCatalog = queryNorm
       ? extraCitySights.filter(
-          (p) =>
-            p.name.toLowerCase().includes(queryNorm) ||
-            p.area.toLowerCase().includes(queryNorm)
-        )
+        (p) =>
+          p.name.toLowerCase().includes(queryNorm) ||
+          p.area.toLowerCase().includes(queryNorm)
+      )
       : extraCitySights;
     const firstAddCandidate = filteredAddAlts[0]?.place_id || filteredAddCatalog[0]?.place_id || "";
     const effectiveAddId =
@@ -690,422 +700,422 @@ export function PlanView({
 
         {!dayCollapsedSingle && (
           <>
-        {/* Dynamic Re-plan Controls (M7) */}
-        {plan?.plan_id && (
-          <DayReplanPanel
-            planId={plan.plan_id}
-            day={dayObj}
-            onPlanUpdated={setPlan}
-          />
-        )}
+            {/* Dynamic Re-plan Controls (M7) */}
+            {plan?.plan_id && (
+              <DayReplanPanel
+                planId={plan.plan_id}
+                day={dayObj}
+                onPlanUpdated={setPlan}
+              />
+            )}
 
-        {/* Chronological Stops Timeline */}
-        <div className="space-y-3">
-          {dayObj.stops.map((stop, idx) => {
-            const meta = ROLE_META[stop.role];
-            const Icon = meta.icon;
-            const leg = dayObj.legs[idx];
-            const prevStop = idx > 0 ? dayObj.stops[idx - 1] : null;
-            const prevLeg = idx > 0 ? dayObj.legs[idx - 1] : null;
-            const isSwappable = stop.role === "attraction" && dayObj.alternatives.length > 0;
-            const period = getPeriodBucket(stop.arrival_time);
-            const showPeriodHeader = period !== lastPeriod;
-            lastPeriod = period;
-            const isDraggable = canMutateDay && stop.role === "attraction" && activeAttractions.length > 1;
+            {/* Chronological Stops Timeline */}
+            <div className="space-y-3">
+              {dayObj.stops.map((stop, idx) => {
+                const meta = ROLE_META[stop.role];
+                const Icon = meta.icon;
+                const leg = dayObj.legs[idx];
+                const prevStop = idx > 0 ? dayObj.stops[idx - 1] : null;
+                const prevLeg = idx > 0 ? dayObj.legs[idx - 1] : null;
+                const isSwappable = stop.role === "attraction" && dayObj.alternatives.length > 0;
+                const period = getPeriodBucket(stop.arrival_time);
+                const showPeriodHeader = period !== lastPeriod;
+                lastPeriod = period;
+                const isDraggable = canMutateDay && stop.role === "attraction" && activeAttractions.length > 1;
 
-            return (
-              <React.Fragment key={`${dayObj.day_number}-${stop.role}-${stop.place.place_id}-${idx}`}>
-                {showPeriodHeader && (
-                  <div className="flex items-center gap-2 pt-1.5">
-                    <span className="rounded-full bg-indigoDeep/10 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-indigoDeep dark:bg-gold/15 dark:text-gold">
-                      {period}
-                    </span>
-                    <div className="h-px flex-1 bg-borderSubtle/80" aria-hidden="true" />
-                  </div>
-                )}
+                return (
+                  <React.Fragment key={`${dayObj.day_number}-${stop.role}-${stop.place.place_id}-${idx}`}>
+                    {showPeriodHeader && (
+                      <div className="flex items-center gap-2 pt-1.5">
+                        <span className="rounded-full bg-indigoDeep/10 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-indigoDeep dark:bg-gold/15 dark:text-gold">
+                          {period}
+                        </span>
+                        <div className="h-px flex-1 bg-borderSubtle/80" aria-hidden="true" />
+                      </div>
+                    )}
 
-                <div
-                  draggable={isDraggable}
-                  onDragStart={() => {
-                    if (isDraggable) {
-                      setDraggedStop({ dayNumber: dayObj.day_number, placeId: stop.place.place_id });
-                    }
-                  }}
-                  onDragOver={(e) => {
-                    if (isDraggable && draggedStop?.dayNumber === dayObj.day_number) {
-                      e.preventDefault();
-                    }
-                  }}
-                  onDrop={() => {
-                    if (isDraggable) {
-                      void handleDropReorder(dayObj, stop.place.place_id);
-                    }
-                  }}
-                  onDragEnd={() => setDraggedStop(null)}
-                  className={cn(
-                    "transition-opacity",
-                    draggedStop?.placeId === stop.place.place_id &&
-                      draggedStop?.dayNumber === dayObj.day_number &&
-                      "opacity-60"
-                  )}
-                >
-                  <Card className="overflow-hidden">
-                    <CardContent className="p-4 sm:p-5">
-                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between min-w-0">
-                        <div className="space-y-1.5 flex-1 min-w-0">
-                          <div className="flex flex-wrap items-center gap-2">
-                            {isDraggable && (
-                              <span
-                                className="inline-flex items-center text-inkMuted cursor-grab"
-                                title="Drag to reorder"
-                                aria-hidden="true"
-                              >
-                                <GripVertical className="h-4 w-4" />
-                              </span>
-                            )}
-                            <span className="inline-flex items-center gap-1 rounded-lg bg-mutedSurface px-2.5 py-1 text-xs font-mono font-semibold text-ink">
-                              <Clock className="h-3 w-3 text-terracotta" aria-hidden="true" />
-                              {stop.arrival_time}
-                              {stop.duration_min > 0 ? ` – ${stop.departure_time}` : ""}
-                            </span>
-
-                            <Badge variant={meta.badge}>
-                              <Icon className="h-3 w-3" aria-hidden="true" />
-                              {meta.label}
-                            </Badge>
-                            {stop.role === "attraction" && stop.place.is_must_see && (
-                              <Badge variant="terracotta">Must-See</Badge>
-                            )}
-                            {stop.locked && (
-                              <Badge variant="terracotta">Locked</Badge>
-                            )}
-                          </div>
-
-                          <h3 className="font-display text-lg font-semibold text-ink">
-                            {stop.place.name}
-                          </h3>
-                          <p className="text-xs text-inkMuted">
-                            {stop.place.area} ·{" "}
-                            {stop.duration_min > 0 ? `${stop.duration_min} min planned` : "Base anchor"}
-                            {stop.estimated_cost_inr > 0 && (
-                              <> · EST {formatInr(stop.estimated_cost_inr)}</>
-                            )}
-                          </p>
-                          {stop.why_this && (
-                            <p className="text-sm text-inkMuted pt-1">
-                              <strong className="text-ink font-medium">Why this: </strong>
-                              {stop.why_this}
-                            </p>
-                          )}
-                          {(stop.safety_alert || stop.place.safety_note) && (
-                            <p className="inline-flex items-center gap-1.5 rounded-lg bg-estimate/10 border border-estimate/30 px-2.5 py-1 text-xs text-ink mt-1">
-                              <AlertTriangle className="h-3.5 w-3.5 text-estimate shrink-0" aria-hidden="true" />
-                              <span>{stop.safety_alert || stop.place.safety_note}</span>
-                            </p>
-                          )}
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0 min-w-0">
-                          {canMutateDay && stop.role === "attraction" && (
-                            <div className="flex flex-wrap items-center gap-1">
-                              <button
-                                type="button"
-                                aria-label={stop.locked ? `Unlock ${stop.place.name}` : `Lock ${stop.place.name}`}
-                                disabled={isEditingId !== null}
-                                onClick={() =>
-                                  void handleStopEdit(
-                                    dayObj.day_number,
-                                    stop.locked ? "unlock_stop" : "lock_stop",
-                                    stop.place.place_id
-                                  )
-                                }
-                                className={cn(
-                                  "rounded-lg border px-2 py-1.5 text-xs transition-colors",
-                                  stop.locked
-                                    ? "border-terracotta bg-terracotta/15 text-terracotta"
-                                    : "border-borderSubtle bg-canvas text-inkMuted hover:text-ink"
+                    <div
+                      draggable={isDraggable}
+                      onDragStart={() => {
+                        if (isDraggable) {
+                          setDraggedStop({ dayNumber: dayObj.day_number, placeId: stop.place.place_id });
+                        }
+                      }}
+                      onDragOver={(e) => {
+                        if (isDraggable && draggedStop?.dayNumber === dayObj.day_number) {
+                          e.preventDefault();
+                        }
+                      }}
+                      onDrop={() => {
+                        if (isDraggable) {
+                          void handleDropReorder(dayObj, stop.place.place_id);
+                        }
+                      }}
+                      onDragEnd={() => setDraggedStop(null)}
+                      className={cn(
+                        "transition-opacity",
+                        draggedStop?.placeId === stop.place.place_id &&
+                        draggedStop?.dayNumber === dayObj.day_number &&
+                        "opacity-60"
+                      )}
+                    >
+                      <Card className="overflow-hidden">
+                        <CardContent className="p-4 sm:p-5">
+                          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between min-w-0">
+                            <div className="space-y-1.5 flex-1 min-w-0">
+                              <div className="flex flex-wrap items-center gap-2">
+                                {isDraggable && (
+                                  <span
+                                    className="inline-flex items-center text-inkMuted cursor-grab"
+                                    title="Drag to reorder"
+                                    aria-hidden="true"
+                                  >
+                                    <GripVertical className="h-4 w-4" />
+                                  </span>
                                 )}
-                                title={stop.locked ? "Locked in schedule" : "Lock this stop during regeneration"}
-                              >
-                                {stop.locked ? (
-                                  <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                                ) : (
-                                  <Unlock className="h-3.5 w-3.5" aria-hidden="true" />
-                                )}
-                              </button>
-                              <button
-                                type="button"
-                                aria-label={`Move ${stop.place.name} earlier`}
-                                disabled={isEditingId !== null}
-                                onClick={() =>
-                                  void handleReorderAttraction(dayObj, stop.place.place_id, -1)
-                                }
-                                className="rounded-lg border border-borderSubtle bg-canvas p-1.5 text-inkMuted hover:text-ink"
-                                title="Move earlier"
-                              >
-                                <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-                              </button>
-                              <button
-                                type="button"
-                                aria-label={`Move ${stop.place.name} later`}
-                                disabled={isEditingId !== null}
-                                onClick={() =>
-                                  void handleReorderAttraction(dayObj, stop.place.place_id, 1)
-                                }
-                                className="rounded-lg border border-borderSubtle bg-canvas p-1.5 text-inkMuted hover:text-ink"
-                                title="Move later"
-                              >
-                                <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-                              </button>
-                              <button
-                                type="button"
-                                aria-label={`Remove ${stop.place.name}`}
-                                disabled={isEditingId !== null || stop.locked}
-                                onClick={() =>
-                                  void handleStopEdit(
-                                    dayObj.day_number,
-                                    "remove_stop",
-                                    stop.place.place_id
-                                  )
-                                }
-                                className="rounded-lg border border-borderSubtle bg-canvas p-1.5 text-inkMuted hover:text-danger hover:border-danger/50 disabled:opacity-40"
-                                title={stop.locked ? "Unlock before removing" : "Remove from day"}
-                              >
-                                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                              </button>
+                                <span className="inline-flex items-center gap-1 rounded-lg bg-mutedSurface px-2.5 py-1 text-xs font-mono font-semibold text-ink">
+                                  <Clock className="h-3 w-3 text-terracotta" aria-hidden="true" />
+                                  {stop.arrival_time}
+                                  {stop.duration_min > 0 ? ` – ${stop.departure_time}` : ""}
+                                </span>
 
-                              {!stop.locked && (
-                                <select
-                                  aria-label={`Duration for ${stop.place.name}`}
-                                  disabled={isEditingId !== null}
-                                  value={[30, 45, 60, 90, 120, 150, 180].includes(stop.duration_min) ? stop.duration_min : 90}
-                                  onChange={(e) =>
-                                    void handleUpdateDuration(
-                                      dayObj.day_number,
-                                      stop.place.place_id,
-                                      Number(e.target.value)
-                                    )
-                                  }
-                                  className="rounded-xl border border-borderSubtle bg-canvas px-2 py-1.5 text-xs text-ink"
-                                  title="Adjust planned visit duration"
-                                >
-                                  {[30, 45, 60, 90, 120, 150, 180].map((mins) => (
-                                    <option key={mins} value={mins}>
-                                      {mins} min
-                                    </option>
-                                  ))}
-                                </select>
+                                <Badge variant={meta.badge}>
+                                  <Icon className="h-3 w-3" aria-hidden="true" />
+                                  {meta.label}
+                                </Badge>
+                                {stop.role === "attraction" && stop.place.is_must_see && (
+                                  <Badge variant="terracotta">Must-See</Badge>
+                                )}
+                                {stop.locked && (
+                                  <Badge variant="terracotta">Locked</Badge>
+                                )}
+                              </div>
+
+                              <h3 className="font-display text-lg font-semibold text-ink">
+                                {stop.place.name}
+                              </h3>
+                              <p className="text-xs text-inkMuted">
+                                {stop.place.area} ·{" "}
+                                {stop.duration_min > 0 ? `${stop.duration_min} min planned` : "Base anchor"}
+                                {stop.estimated_cost_inr > 0 && (
+                                  <> · EST {formatInr(stop.estimated_cost_inr)}</>
+                                )}
+                              </p>
+                              {stop.why_this && (
+                                <p className="text-sm text-inkMuted pt-1">
+                                  <strong className="text-ink font-medium">Why this: </strong>
+                                  {stop.why_this}
+                                </p>
                               )}
-
-                              {!stop.locked && plan && plan.days.length > 1 && (
-                                <select
-                                  aria-label={`Move ${stop.place.name} to day`}
-                                  disabled={isEditingId !== null}
-                                  value={dayObj.day_number}
-                                  onChange={(e) =>
-                                    void handleMoveToDay(
-                                      dayObj.day_number,
-                                      stop.place.place_id,
-                                      Number(e.target.value)
-                                    )
-                                  }
-                                  className="rounded-xl border border-borderSubtle bg-canvas px-2 py-1.5 text-xs text-ink"
-                                  title="Move stop to another day"
-                                >
-                                  {plan.days.map((d) => (
-                                    <option key={d.day_number} value={d.day_number}>
-                                      Day {d.day_number}
-                                    </option>
-                                  ))}
-                                </select>
+                              {(stop.safety_alert || stop.place.safety_note) && (
+                                <p className="inline-flex items-center gap-1.5 rounded-lg bg-estimate/10 border border-estimate/30 px-2.5 py-1 text-xs text-ink mt-1">
+                                  <AlertTriangle className="h-3.5 w-3.5 text-estimate shrink-0" aria-hidden="true" />
+                                  <span>{stop.safety_alert || stop.place.safety_note}</span>
+                                </p>
                               )}
                             </div>
-                          )}
 
-                          {isSwappable && (
-                            <div className="flex items-center gap-1.5 w-full sm:w-auto min-w-0">
-                              <select
-                                aria-label={`Swap ${stop.place.name}`}
-                                value={
-                                  swapTargetByStop[stop.place.place_id] ||
-                                  dayObj.alternatives[0].place_id
-                                }
-                                onChange={(e) =>
-                                  setSwapTargetByStop((prev) => ({
-                                    ...prev,
-                                    [stop.place.place_id]: e.target.value,
-                                  }))
-                                }
-                                className="min-w-0 flex-1 sm:flex-none sm:max-w-[11rem] max-w-full rounded-xl border border-borderSubtle bg-canvas px-2.5 py-2 text-sm sm:text-xs text-ink"
-                              >
-                                <optgroup label={`Recommended for Day ${dayObj.day_number}`}>
-                                  {dayObj.alternatives.map((alt) => (
-                                    <option key={alt.place_id} value={alt.place_id}>
-                                      {alt.name}
-                                    </option>
-                                  ))}
-                                </optgroup>
-                                {extraCitySights.length > 0 && (
-                                  <optgroup label={`More ${cityLabel} Sights`}>
-                                    {extraCitySights.map((alt) => (
-                                      <option key={alt.place_id} value={alt.place_id}>
-                                        {alt.name} ({alt.area})
-                                      </option>
-                                    ))}
-                                  </optgroup>
+                            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0 min-w-0">
+                              {canMutateDay && stop.role === "attraction" && (
+                                <div className="flex flex-wrap items-center gap-1">
+                                  <button
+                                    type="button"
+                                    aria-label={stop.locked ? `Unlock ${stop.place.name}` : `Lock ${stop.place.name}`}
+                                    disabled={isEditingId !== null}
+                                    onClick={() =>
+                                      void handleStopEdit(
+                                        dayObj.day_number,
+                                        stop.locked ? "unlock_stop" : "lock_stop",
+                                        stop.place.place_id
+                                      )
+                                    }
+                                    className={cn(
+                                      "rounded-lg border px-2 py-1.5 text-xs transition-colors",
+                                      stop.locked
+                                        ? "border-terracotta bg-terracotta/15 text-terracotta"
+                                        : "border-borderSubtle bg-canvas text-inkMuted hover:text-ink"
+                                    )}
+                                    title={stop.locked ? "Locked in schedule" : "Lock this stop during regeneration"}
+                                  >
+                                    {stop.locked ? (
+                                      <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                                    ) : (
+                                      <Unlock className="h-3.5 w-3.5" aria-hidden="true" />
+                                    )}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    aria-label={`Move ${stop.place.name} earlier`}
+                                    disabled={isEditingId !== null}
+                                    onClick={() =>
+                                      void handleReorderAttraction(dayObj, stop.place.place_id, -1)
+                                    }
+                                    className="rounded-lg border border-borderSubtle bg-canvas p-1.5 text-inkMuted hover:text-ink"
+                                    title="Move earlier"
+                                  >
+                                    <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    aria-label={`Move ${stop.place.name} later`}
+                                    disabled={isEditingId !== null}
+                                    onClick={() =>
+                                      void handleReorderAttraction(dayObj, stop.place.place_id, 1)
+                                    }
+                                    className="rounded-lg border border-borderSubtle bg-canvas p-1.5 text-inkMuted hover:text-ink"
+                                    title="Move later"
+                                  >
+                                    <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    aria-label={`Remove ${stop.place.name}`}
+                                    disabled={isEditingId !== null || stop.locked}
+                                    onClick={() =>
+                                      void handleStopEdit(
+                                        dayObj.day_number,
+                                        "remove_stop",
+                                        stop.place.place_id
+                                      )
+                                    }
+                                    className="rounded-lg border border-borderSubtle bg-canvas p-1.5 text-inkMuted hover:text-danger hover:border-danger/50 disabled:opacity-40"
+                                    title={stop.locked ? "Unlock before removing" : "Remove from day"}
+                                  >
+                                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                                  </button>
+
+                                  {!stop.locked && (
+                                    <select
+                                      aria-label={`Duration for ${stop.place.name}`}
+                                      disabled={isEditingId !== null}
+                                      value={[30, 45, 60, 90, 120, 150, 180].includes(stop.duration_min) ? stop.duration_min : 90}
+                                      onChange={(e) =>
+                                        void handleUpdateDuration(
+                                          dayObj.day_number,
+                                          stop.place.place_id,
+                                          Number(e.target.value)
+                                        )
+                                      }
+                                      className="rounded-xl border border-borderSubtle bg-canvas px-2 py-1.5 text-xs text-ink"
+                                      title="Adjust planned visit duration"
+                                    >
+                                      {[30, 45, 60, 90, 120, 150, 180].map((mins) => (
+                                        <option key={mins} value={mins}>
+                                          {mins} min
+                                        </option>
+                                      ))}
+                                    </select>
+                                  )}
+
+                                  {!stop.locked && plan && plan.days.length > 1 && (
+                                    <select
+                                      aria-label={`Move ${stop.place.name} to day`}
+                                      disabled={isEditingId !== null}
+                                      value={dayObj.day_number}
+                                      onChange={(e) =>
+                                        void handleMoveToDay(
+                                          dayObj.day_number,
+                                          stop.place.place_id,
+                                          Number(e.target.value)
+                                        )
+                                      }
+                                      className="rounded-xl border border-borderSubtle bg-canvas px-2 py-1.5 text-xs text-ink"
+                                      title="Move stop to another day"
+                                    >
+                                      {plan.days.map((d) => (
+                                        <option key={d.day_number} value={d.day_number}>
+                                          Day {d.day_number}
+                                        </option>
+                                      ))}
+                                    </select>
+                                  )}
+                                </div>
+                              )}
+
+                              {isSwappable && (
+                                <div className="flex items-center gap-1.5 w-full sm:w-auto min-w-0">
+                                  <select
+                                    aria-label={`Swap ${stop.place.name}`}
+                                    value={
+                                      swapTargetByStop[stop.place.place_id] ||
+                                      dayObj.alternatives[0].place_id
+                                    }
+                                    onChange={(e) =>
+                                      setSwapTargetByStop((prev) => ({
+                                        ...prev,
+                                        [stop.place.place_id]: e.target.value,
+                                      }))
+                                    }
+                                    className="min-w-0 flex-1 sm:flex-none sm:max-w-[11rem] max-w-full rounded-xl border border-borderSubtle bg-canvas px-2.5 py-2 text-sm sm:text-xs text-ink"
+                                  >
+                                    <optgroup label={`Recommended for Day ${dayObj.day_number}`}>
+                                      {dayObj.alternatives.map((alt) => (
+                                        <option key={alt.place_id} value={alt.place_id}>
+                                          {alt.name}
+                                        </option>
+                                      ))}
+                                    </optgroup>
+                                    {extraCitySights.length > 0 && (
+                                      <optgroup label={`More ${cityLabel} Sights`}>
+                                        {extraCitySights.map((alt) => (
+                                          <option key={alt.place_id} value={alt.place_id}>
+                                            {alt.name} ({alt.area})
+                                          </option>
+                                        ))}
+                                      </optgroup>
+                                    )}
+                                  </select>
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    isLoading={isSwappingId === stop.place.place_id}
+                                    onClick={() => void handleSwap(dayObj.day_number, stop)}
+                                  >
+                                    <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                    Swap
+                                  </Button>
+                                </div>
+                              )}
+
+                              {plan?.plan_id &&
+                                stop.estimated_cost_inr > 0 &&
+                                stop.role !== "stay_end" && (
+                                  <Link
+                                    href={`/budget?plan_id=${encodeURIComponent(plan.plan_id)}&day=${dayObj.day_number}&category=${stopExpenseCategory(stop.role)}&title=${encodeURIComponent(stop.place.name)}&amount=${stop.estimated_cost_inr}`}
+                                    className="inline-flex items-center gap-1 rounded-xl border border-borderSubtle bg-canvas px-2.5 py-1.5 text-xs font-semibold text-ink hover:border-terracotta/50 hover:text-terracotta transition-colors"
+                                  >
+                                    <Plus className="h-3 w-3" aria-hidden="true" />
+                                    Log ₹
+                                  </Link>
                                 )}
-                              </select>
+
                               <Button
                                 type="button"
-                                variant="outline"
+                                variant="ghost"
                                 size="sm"
-                                isLoading={isSwappingId === stop.place.place_id}
-                                onClick={() => void handleSwap(dayObj.day_number, stop)}
+                                onClick={() =>
+                                  openPlaceDetail(stop.place, {
+                                    previousLeg:
+                                      prevStop && prevLeg
+                                        ? {
+                                          fromName: prevStop.place.name,
+                                          distanceKm: prevLeg.distance_km,
+                                          travelMin: prevLeg.travel_min,
+                                        }
+                                        : null,
+                                    dayNumber: dayObj.day_number,
+                                    replaceTargetId:
+                                      stop.role === "attraction" ? stop.place.place_id : undefined,
+                                    replaceTargetName:
+                                      stop.role === "attraction" ? stop.place.name : undefined,
+                                  })
+                                }
                               >
-                                <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
-                                Swap
+                                Details →
                               </Button>
                             </div>
-                          )}
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
 
-                          {plan?.plan_id &&
-                            stop.estimated_cost_inr > 0 &&
-                            stop.role !== "stay_end" && (
-                              <Link
-                                href={`/budget?plan_id=${encodeURIComponent(plan.plan_id)}&day=${dayObj.day_number}&category=${stopExpenseCategory(stop.role)}&title=${encodeURIComponent(stop.place.name)}&amount=${stop.estimated_cost_inr}`}
-                                className="inline-flex items-center gap-1 rounded-xl border border-borderSubtle bg-canvas px-2.5 py-1.5 text-xs font-semibold text-ink hover:border-terracotta/50 hover:text-terracotta transition-colors"
-                              >
-                                <Plus className="h-3 w-3" aria-hidden="true" />
-                                Log ₹
-                              </Link>
-                            )}
-
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            onClick={() =>
-                              openPlaceDetail(stop.place, {
-                                previousLeg:
-                                  prevStop && prevLeg
-                                    ? {
-                                        fromName: prevStop.place.name,
-                                        distanceKm: prevLeg.distance_km,
-                                        travelMin: prevLeg.travel_min,
-                                      }
-                                    : null,
-                                dayNumber: dayObj.day_number,
-                                replaceTargetId:
-                                  stop.role === "attraction" ? stop.place.place_id : undefined,
-                                replaceTargetName:
-                                  stop.role === "attraction" ? stop.place.name : undefined,
-                              })
-                            }
-                          >
-                            Details →
-                          </Button>
-                        </div>
+                    {leg && (
+                      <div className="flex items-center gap-2 px-4 py-0.5 text-xs text-inkMuted">
+                        <div className="h-5 w-0.5 bg-borderSubtle ml-3" aria-hidden="true" />
+                        <Navigation className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
+                        <span>
+                          {leg.travel_min} min · {leg.distance_km.toFixed(1)} km (
+                          {leg.travel_is_estimate ? "est. drive" : "road route"})
+                        </span>
                       </div>
-                    </CardContent>
-                  </Card>
-                </div>
+                    )}
+                  </React.Fragment>
+                );
+              })}
+            </div>
 
-                {leg && (
-                  <div className="flex items-center gap-2 px-4 py-0.5 text-xs text-inkMuted">
-                    <div className="h-5 w-0.5 bg-borderSubtle ml-3" aria-hidden="true" />
-                    <Navigation className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
-                    <span>
-                      {leg.travel_min} min · {leg.distance_km.toFixed(1)} km (
-                      {leg.travel_is_estimate ? "est. drive" : "road route"})
-                    </span>
-                  </div>
-                )}
-              </React.Fragment>
-            );
-          })}
-        </div>
-
-        {/* Add Attraction to Day Control (with city catalog search) */}
-        {canMutateDay && (dayObj.alternatives.length > 0 || extraCitySights.length > 0) && (
-          <div className="flex flex-col gap-3 rounded-2xl border border-dashed border-terracotta/40 bg-surface px-4 py-3 text-xs sm:flex-row sm:items-center sm:justify-between">
-            <span className="font-semibold text-ink">
-              Want to add another sight to Day {dayObj.day_number}?
-            </span>
-            <div className="flex flex-wrap items-center gap-2">
-              {extraCitySights.length > 0 && (
-                <div className="relative flex items-center">
-                  <Search className="h-3.5 w-3.5 text-inkMuted absolute left-2.5 pointer-events-none" aria-hidden="true" />
-                  <input
-                    type="search"
-                    aria-label="Search sights to add"
-                    value={catalogQuery}
-                    onChange={(e) => setCatalogQuery(e.target.value)}
-                    placeholder="Filter city sights..."
-                    className="rounded-xl border border-borderSubtle bg-canvas pl-8 pr-2.5 py-1.5 text-xs text-ink w-40 sm:w-44 focus:border-terracotta focus:outline-none"
-                  />
-                </div>
-              )}
-              <select
-                aria-label={`Add attraction to Day ${dayObj.day_number}`}
-                value={effectiveAddId}
-                onChange={(e) => setAddStopId(e.target.value)}
-                disabled={!effectiveAddId}
-                className="rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs text-ink max-w-[14rem]"
-              >
-                {filteredAddAlts.map((alt) => (
-                  <option key={alt.place_id} value={alt.place_id}>
-                    {alt.name} ({alt.area})
-                  </option>
-                ))}
-                {filteredAddCatalog.length > 0 && (
-                  <optgroup label={`More ${cityLabel} Attractions`}>
-                    {filteredAddCatalog.map((alt) => (
+            {/* Add Attraction to Day Control (with city catalog search) */}
+            {canMutateDay && (dayObj.alternatives.length > 0 || extraCitySights.length > 0) && (
+              <div className="flex flex-col gap-3 rounded-2xl border border-dashed border-terracotta/40 bg-surface px-4 py-3 text-xs sm:flex-row sm:items-center sm:justify-between">
+                <span className="font-semibold text-ink">
+                  Want to add another sight to Day {dayObj.day_number}?
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {extraCitySights.length > 0 && (
+                    <div className="relative flex items-center">
+                      <Search className="h-3.5 w-3.5 text-inkMuted absolute left-2.5 pointer-events-none" aria-hidden="true" />
+                      <input
+                        type="search"
+                        aria-label="Search sights to add"
+                        value={catalogQuery}
+                        onChange={(e) => setCatalogQuery(e.target.value)}
+                        placeholder="Filter city sights..."
+                        className="rounded-xl border border-borderSubtle bg-canvas pl-8 pr-2.5 py-1.5 text-xs text-ink w-40 sm:w-44 focus:border-terracotta focus:outline-none"
+                      />
+                    </div>
+                  )}
+                  <select
+                    aria-label={`Add attraction to Day ${dayObj.day_number}`}
+                    value={effectiveAddId}
+                    onChange={(e) => setAddStopId(e.target.value)}
+                    disabled={!effectiveAddId}
+                    className="rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs text-ink max-w-[14rem]"
+                  >
+                    {filteredAddAlts.map((alt) => (
                       <option key={alt.place_id} value={alt.place_id}>
                         {alt.name} ({alt.area})
                       </option>
                     ))}
-                  </optgroup>
-                )}
-              </select>
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                disabled={!effectiveAddId}
-                isLoading={isEditingId?.startsWith("add_stop")}
-                onClick={() =>
-                  effectiveAddId &&
-                  void handleStopEdit(
-                    dayObj.day_number,
-                    "add_stop",
-                    effectiveAddId
-                  )
-                }
-              >
-                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                Add Stop
-              </Button>
-            </div>
-          </div>
-        )}
+                    {filteredAddCatalog.length > 0 && (
+                      <optgroup label={`More ${cityLabel} Attractions`}>
+                        {filteredAddCatalog.map((alt) => (
+                          <option key={alt.place_id} value={alt.place_id}>
+                            {alt.name} ({alt.area})
+                          </option>
+                        ))}
+                      </optgroup>
+                    )}
+                  </select>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={!effectiveAddId}
+                    isLoading={isEditingId?.startsWith("add_stop")}
+                    onClick={() =>
+                      effectiveAddId &&
+                      void handleStopEdit(
+                        dayObj.day_number,
+                        "add_stop",
+                        effectiveAddId
+                      )
+                    }
+                  >
+                    <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                    Add Stop
+                  </Button>
+                </div>
+              </div>
+            )}
 
-        {/* Day Tips Strip */}
-        {dayObj.tips.length > 0 && (
-          <section className="space-y-3 pt-2">
-            <h3 className="font-display text-lg font-bold text-ink">
-              Day {dayObj.day_number} Don&apos;t-Miss Advisories
-            </h3>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {dayObj.tips.map((tip) => (
-                <PlaceCard
-                  key={tip.place_id}
-                  place={tip}
-                  onSelect={(p) => openPlaceDetail(p, { dayNumber: dayObj.day_number })}
-                />
-              ))}
-            </div>
-          </section>
-        )}
+            {/* Day Tips Strip */}
+            {dayObj.tips.length > 0 && (
+              <section className="space-y-3 pt-2">
+                <h3 className="font-display text-lg font-bold text-ink">
+                  Day {dayObj.day_number} Don&apos;t-Miss Advisories
+                </h3>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {dayObj.tips.map((tip) => (
+                    <PlaceCard
+                      key={tip.place_id}
+                      place={tip}
+                      onSelect={(p) => openPlaceDetail(p, { dayNumber: dayObj.day_number })}
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
           </>
         )}
       </div>
@@ -1272,7 +1282,13 @@ export function PlanView({
               setShowAllDays(false);
             }}
             onOpenAssistant={() => {
-              document.getElementById("assistant")?.scrollIntoView({ behavior: "smooth" });
+              if (typeof window !== "undefined") {
+                window.dispatchEvent(
+                  new CustomEvent("raahi-open-assistant", {
+                    detail: { dayNumber: currentDay.day_number },
+                  })
+                );
+              }
             }}
           />
 
@@ -1410,23 +1426,12 @@ export function PlanView({
             onPlanUpdated={setPlan}
           />
 
-          {/* Side-by-Side Context AI Travel Helper & Preview-First Plain-English Editor */}
-          <div className="grid grid-cols-1 gap-4 xl:grid-cols-2 items-start">
-            <div id="assistant" className="scroll-mt-20">
-              <TripAssistantPanel
-                plan={plan}
-                activeDayNumber={currentDay.day_number}
-                onPlanUpdated={setPlan}
-                onSelectPlace={(p) => openPlaceDetail(p, { dayNumber: currentDay.day_number })}
-              />
-            </div>
-
-            <ChatEditorPanel
-              plan={plan}
-              activeDayNumber={currentDay.day_number}
-              onPlanUpdated={setPlan}
-            />
-          </div>
+          {/* Natural-Language Chat Editor + Undo + Partial Day Regeneration */}
+          <ChatEditorPanel
+            plan={plan}
+            activeDayNumber={currentDay.day_number}
+            onPlanUpdated={setPlan}
+          />
 
           {/* Day Selector Tabs + Direct Undo & All-Days Accordion Toggle */}
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -1595,28 +1600,28 @@ export function PlanView({
         onAddToItinerary={
           plan?.plan_id && !plan?.is_read_only
             ? async (p) => {
-                await handleStopEdit(
-                  detailState?.dayNumber ?? currentDay?.day_number ?? 1,
-                  "add_stop",
-                  p.place_id
-                );
-                setDetailState(null);
-              }
+              await handleStopEdit(
+                detailState?.dayNumber ?? currentDay?.day_number ?? 1,
+                "add_stop",
+                p.place_id
+              );
+              setDetailState(null);
+            }
             : undefined
         }
         onReplaceCurrentStop={
           plan?.plan_id && !plan?.is_read_only && detailState?.replaceTargetId
             ? async (replacement) => {
-                const targetDay = detailState?.dayNumber ?? currentDay?.day_number ?? 1;
-                const next = await editPlan(plan.plan_id!, {
-                  action: "replace_stop",
-                  day_number: targetDay,
-                  place_id: detailState.replaceTargetId!,
-                  replacement_place_id: replacement.place_id,
-                });
-                setPlan(next);
-                setDetailState(null);
-              }
+              const targetDay = detailState?.dayNumber ?? currentDay?.day_number ?? 1;
+              const next = await editPlan(plan.plan_id!, {
+                action: "replace_stop",
+                day_number: targetDay,
+                place_id: detailState.replaceTargetId!,
+                replacement_place_id: replacement.place_id,
+              });
+              setPlan(next);
+              setDetailState(null);
+            }
             : undefined
         }
         onSelectNearbyPlace={(p) =>

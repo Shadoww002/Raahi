@@ -2,6 +2,7 @@ import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 
+import { FloatingTripChatbot } from "@/components/assistant/FloatingTripChatbot";
 import { TripAssistantPanel } from "@/components/assistant/TripAssistantPanel";
 import { ChatEditorPanel } from "@/components/plan/ChatEditorPanel";
 import { PlanView } from "@/components/plan/PlanView";
@@ -758,6 +759,82 @@ describe("Raahi Trip Workspace, Assistant, Details & Editing Suite", () => {
     await waitFor(() => {
       const calls = fetchMock.mock.calls.filter(([u]) => String(u).includes("/edit"));
       expect(calls.length).toBeGreaterThanOrEqual(1);
+    });
+  });
+
+  it("FloatingTripChatbot renders bottom-right launcher icon, opens popup chat drawer on click or event, and responds cleanly", async () => {
+    const plan = makeSamplePlan();
+    window.localStorage.setItem("raahi_active_plan_id", "plan_ws_1");
+
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = typeof input === "string" ? input : input.toString();
+      if (url.includes("/api/auth/guest")) {
+        return new Response(
+          JSON.stringify({
+            access_token: "tok_fab",
+            user: { user_id: "usr_guest_fab", provider: "guest", display_name: "Guest" },
+          }),
+          { status: 200 }
+        );
+      }
+      if (url.includes("/api/cities")) {
+        return new Response(JSON.stringify([{ city_id: "jaipur", display_name: "Jaipur" }]), { status: 200 });
+      }
+      if (url.includes("/api/saved-places")) {
+        return new Response(JSON.stringify([]), { status: 200 });
+      }
+      if (url.includes("/api/plans/plan_ws_1")) {
+        return new Response(JSON.stringify(plan), { status: 200 });
+      }
+      if (url.includes("/api/assistant/query")) {
+        return new Response(
+          JSON.stringify({
+            answer: "Your upcoming Day 1 stop is Albert Hall Museum at 13:30.",
+            intent: "stop_guidance",
+            context_used: ["city:Jaipur", "plan:Day 1/2"],
+            suggested_places: [],
+            proposed_actions: [],
+            used_llm: false,
+          }),
+          { status: 200 }
+        );
+      }
+      return new Response("Not found", { status: 404 });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(
+      <ActiveTripProvider>
+        <FloatingTripChatbot />
+      </ActiveTripProvider>
+    );
+
+    const fab = screen.getByRole("button", { name: /Open Raahi AI Travel Assistant/i });
+    expect(fab).toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: /Raahi AI Travel Assistant/i })).not.toBeInTheDocument();
+
+    fireEvent.click(fab);
+    await waitFor(() => {
+      expect(screen.getByRole("dialog", { name: /Raahi AI Travel Assistant/i })).toBeInTheDocument();
+      expect(screen.getByText(/Padharo! How can I help\?/i)).toBeInTheDocument();
+    });
+
+    fireEvent.change(screen.getByLabelText(/Ask Raahi trip assistant/i), {
+      target: { value: "Which attractions are still pending?" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /^Ask$/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText(/Albert Hall Museum at 13:30/i)).toBeInTheDocument();
+    });
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("dialog", { name: /Raahi AI Travel Assistant/i })).not.toBeInTheDocument();
+
+    // Custom open event triggered from Dashboard / Workspace bar re-opens drawer
+    fireEvent(window, new CustomEvent("raahi-open-assistant"));
+    await waitFor(() => {
+      expect(screen.getByRole("dialog", { name: /Raahi AI Travel Assistant/i })).toBeInTheDocument();
     });
   });
 });

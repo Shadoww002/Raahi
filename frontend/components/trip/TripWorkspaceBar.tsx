@@ -94,13 +94,18 @@ export function TripWorkspaceBar({ plan }: { plan?: TripPlan | null }) {
 
         {plan && (
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <Link
-              href="/plan#assistant"
+            <button
+              type="button"
+              onClick={() => {
+                if (typeof window !== "undefined") {
+                  window.dispatchEvent(new CustomEvent("raahi-open-assistant"));
+                }
+              }}
               className="inline-flex items-center gap-1 rounded-xl border border-indigo/30 bg-indigo/5 px-2.5 py-1.5 text-xs font-semibold text-indigo hover:bg-indigo/10 transition-colors"
             >
               <Sparkles className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
               AI Helper
-            </Link>
+            </button>
             {tripCtx && (
               <Link
                 href="/plan#saved-places"

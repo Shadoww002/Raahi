@@ -22,6 +22,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useActiveCityId, useCityCatalog, useTravelerSession } from "@/lib/city";
 import { ActiveTripProvider, useActiveTrip } from "@/lib/tripContext";
+import { FloatingTripChatbot } from "@/components/assistant/FloatingTripChatbot";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -400,6 +401,8 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
           </p>
         </div>
       </footer>
+
+      <FloatingTripChatbot />
     </div>
   );
 }
