@@ -2,7 +2,7 @@
 
 ---
 
-## 1. Automated Test Suite Inventory (`86` Backend + `26` Frontend Tests)
+## 1. Automated Test Suite Inventory (`87` Backend + `26` Frontend Tests)
 
 All suites executed via `python scripts/manage.py validate --city all`, `python -m pytest tests -v --tb=short`, `npx tsc --noEmit`, `npm test -- --run`, and `npm run build` on **2026-12-10**, with zero skipped or relaxed assertions.
 
@@ -18,12 +18,12 @@ All suites executed via `python scripts/manage.py validate --city all`, `python 
 | **Jaisalmer** | `105` *(109 in DB)* | `25 / 57 / 23` | `18 / 43 / 44` | `10` | `0` | `105` *(+4 tips, `2026-12-10`)* |
 | **Pushkar** | `73` *(77 in DB)* | `17 / 33 / 23` | `14 / 20 / 39` | `5` | `1` | `73` *(+4 tips, `2026-12-10`)* |
 
-### 1.2 Backend Suite (`pytest` — **86 passed** across 15 files)
+### 1.2 Backend Suite (`pytest` — **87 passed** across 15 files)
 
 | Test File | Scope Verified | Cases |
 |---|---|---|
 | `tests/test_api_profiles.py` | Owner-scoped SQLite/DB profile CRUD & city stats endpoints | 5 passed |
-| `tests/test_assistant_and_workspace_editing.py` | Owner-scoped `/api/saved-places`, context-grounded `/api/assistant/query` (401/403/LLM fallback), `/edit-preview`, move/duration/replace & lock preservation | 4 passed |
+| `tests/test_assistant_and_workspace_editing.py` | Owner-scoped `/api/saved-places`, context-grounded `/api/assistant/query` (401/403/LLM fallback/live weather hook), `/edit-preview`, move/duration/replace & lock preservation | 5 passed |
 | `tests/test_budget.py` | 5-category budget estimate, SQLite expense CRUD & variance alerts | 2 passed |
 | `tests/test_demo.py` | Demo bootstrap flow & `enable_demo_mode=False` security gate | 2 passed |
 | `tests/test_multi_city.py` | Coordinated multi-city Rajasthan circuits & intercity transit totals | 1 passed |
@@ -59,8 +59,8 @@ All suites executed via `python scripts/manage.py validate --city all`, `python 
 
 1. **Transport, Safety & Field-Level Estimate Transparency:**
    - All 5 city place datasets (`995` CSV places + `32` curated tips across `Jaipur, Udaipur, Jodhpur, Jaisalmer, Pushkar`) were stamped verified (`2026-12-10`) via `scripts/verify_places.py` with owner confirmation, while curated transport fares and safety helpline catalogs remain `EST` / `verified: false` unless explicitly reviewed. Field-level `hours_is_estimate` and `price_is_estimate` flags remain preserved transparently.
-2. **Live Weather, Traffic & Transit Feeds:**
-   - Intercity transport uses curated estimates + official deep links (`IRCTC`, `Google Flights`, `RSRTC`); routing falls back cleanly from cached OSRM to Haversine estimates when offline. Future work includes live forecast polling (proactive Rain swaps) and government transit availability APIs.
+2. **Weather, Traffic & Transit Feeds:**
+   - The In-Trip AI Helper queries free Open-Meteo forecasts (`temperature`, `rain probability`) with a 15-min cache and falls back honestly when offline; intercity transport uses curated estimates + official deep links (`IRCTC`, `Google Flights`, `RSRTC`), and routing falls back from cached OSRM to Haversine estimates offline. Live government transit availability & proactive rain push alerts remain future work.
 3. **Group Expense Splitting & Bookings:**
    - Multi-city circuits and owner-scoped trips are live on SQLite/PostgreSQL; Splitwise-style multi-user group splitting and booking confirmation parsing remain future work.
 4. **Live Field Usability Study Execution:**

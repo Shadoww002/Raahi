@@ -228,3 +228,21 @@ def test_itinerary_editing_preview_move_duration_and_lock_preservation(tmp_path:
             ).status_code
             == 403
         )
+
+
+def test_assistant_grounded_live_weather_when_available() -> None:
+    places = load_places("jaipur")
+    cfg = load_city_config("jaipur")
+    safety = load_city_safety(cfg)
+    res = answer_travel_query(
+        req=AssistantQueryRequest(city_id="jaipur", message="Can I follow today's itinerary in this weather?"),
+        plan=None,
+        budget=None,
+        safety=safety,
+        all_places=places,
+        city_cfg=cfg,
+        weather_fetcher=lambda _lat, _lon: "32°C, Clear sky, day high 35°C, max rain chance 5% (Open-Meteo live check)",
+    )
+    assert "weather:open-meteo" in res.context_used
+    assert "live_weather_feed" not in res.missing_context
+    assert "32°C" in res.answer

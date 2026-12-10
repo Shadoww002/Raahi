@@ -263,8 +263,8 @@ export function PlaceDetailDialog({
             {place.category === "attraction" && (
               <dd className="mt-0.5 text-[11px] text-inkMuted">
                 {place.entry_fee_indian_inr != null ||
-                place.entry_fee_student_inr != null ||
-                place.entry_fee_foreign_inr != null ? (
+                  place.entry_fee_student_inr != null ||
+                  place.entry_fee_foreign_inr != null ? (
                   <>
                     {place.entry_fee_indian_inr != null && `Indian: ${formatInr(place.entry_fee_indian_inr)} `}
                     {place.entry_fee_student_inr != null && `· Student: ${formatInr(place.entry_fee_student_inr)} `}
@@ -399,7 +399,16 @@ export function PlaceDetailDialog({
                     </>
                   )}
                 </p>
-                <p>Photography rules: {place.osm_tags_summary.includes("camera") ? "Listed in OSM tags" : "Not specified in catalog — check ticket counter on arrival."}</p>
+                <p>
+                  Photography rules:{" "}
+                  {place.osm_tags_summary.includes("camera")
+                    ? "Camera terms listed in OSM tags — check ticket counter"
+                    : place.subcategory === "temple_spiritual"
+                      ? "Sanctum photography is often restricted inside Rajasthan temples"
+                      : place.category === "attraction"
+                        ? "Confirm camera or tripod fee at the gate counter on arrival"
+                        : "Casual phone photos generally welcome; ask before portraits"}
+                </p>
               </div>
 
               {/* Contacts & Address */}
@@ -485,7 +494,16 @@ export function PlaceDetailDialog({
             )}
           </div>
 
-          <div className="flex items-center gap-2 ml-auto">
+          <div className="flex flex-wrap items-center gap-2 ml-auto">
+            <a
+              href={googleMapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded-xl border border-borderSubtle px-2.5 py-1.5 text-xs font-semibold text-ink hover:border-terracotta/50"
+            >
+              <Navigation className="h-3.5 w-3.5 text-indigo" aria-hidden="true" />
+              Directions
+            </a>
             <Link
               href="/map"
               className="inline-flex items-center gap-1 rounded-xl border border-borderSubtle px-2.5 py-1.5 text-xs font-semibold text-ink hover:border-terracotta/50"

@@ -32,6 +32,7 @@ import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
 import { SkeletonCard } from "@/components/ui/SkeletonCard";
 import {
+  editPlan,
   fetchLatestPlanForProfile,
   fetchPlanMapData,
   generatePlan,
@@ -746,7 +747,44 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
         </>
       )}
 
-      <PlaceDetailDialog place={selectedPlace} onClose={() => setSelectedPlace(null)} />
+      <PlaceDetailDialog
+        place={selectedPlace}
+        activeDayNumber={activeDayNum}
+        canAddToItinerary={Boolean(mapData?.plan.plan_id && !mapData?.plan.is_read_only)}
+        previousLeg={
+          selectedPlace && activeStop && selectedPlace.place_id === activeStop.place.place_id && activeLeg
+            ? {
+                fromName: activeLeg.from_name,
+                distanceKm: activeLeg.distance_km,
+                travelMin: activeLeg.travel_min,
+              }
+            : null
+        }
+        nearbyPlaces={
+          selectedPlace
+            ? [
+                ...corridorFood.map((cf) => cf.place),
+                ...(currentDay?.alternatives ?? []),
+              ]
+                .filter((p) => p.place_id !== selectedPlace.place_id)
+                .slice(0, 6)
+            : []
+        }
+        onAddToItinerary={
+          mapData?.plan.plan_id && !mapData.plan.is_read_only
+            ? async (p) => {
+                const updated = await editPlan(mapData.plan.plan_id!, {
+                  action: "add_stop",
+                  day_number: activeDayNum,
+                  place_id: p.place_id,
+                });
+                setMapData((prev) => (prev ? { ...prev, plan: updated } : prev));
+              }
+            : undefined
+        }
+        onSelectNearbyPlace={(p) => setSelectedPlace(p)}
+        onClose={() => setSelectedPlace(null)}
+      />
     </div>
   );
 }

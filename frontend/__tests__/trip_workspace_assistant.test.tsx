@@ -555,6 +555,7 @@ describe("Raahi Trip Workspace, Assistant, Details & Editing Suite", () => {
     expect(screen.getByText(/8\.2 km \(~22 min travel\) from/i)).toBeInTheDocument();
     expect(screen.getByText(/Closed: Monday/i)).toBeInTheDocument();
     expect(screen.getByText(/Indian: ₹100 · Student: ₹50 · Foreign: ₹500/i)).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /Directions/i }).length).toBeGreaterThanOrEqual(1);
 
     // Expand provenance section
     fireEvent.click(screen.getByRole("button", { name: /More Details, Weekday Schedule & Data Provenance/i }));

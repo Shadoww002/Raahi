@@ -7,7 +7,10 @@ weather, hours, or prices, and always marking itinerary edits as confirmable act
 
 from __future__ import annotations
 
+from collections.abc import Callable
+import os
 import re
+import time
 from typing import Any
 
 import httpx
@@ -42,6 +45,67 @@ logger = get_logger("llm.travel_assistant")
 
 _FREE_HOUR_RE = re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:hr|hrs|hour|hours)\b", re.IGNORECASE)
 _FREE_MIN_RE = re.compile(r"\b(\d{2,3})\s*(?:min|mins|minute|minutes)\b", re.IGNORECASE)
+_WEATHER_CACHE: dict[tuple[float, float], tuple[float, str]] = {}
+_WMO_LABELS = {
+    0: "Clear sky",
+    1: "Mainly clear",
+    2: "Partly cloudy",
+    3: "Overcast",
+    45: "Fog / haze",
+    48: "Fog / haze",
+    51: "Light drizzle",
+    53: "Drizzle",
+    55: "Steady drizzle",
+    61: "Light rain",
+    63: "Moderate rain",
+    65: "Heavy rain",
+    80: "Rain showers",
+    81: "Showers",
+    82: "Heavy showers",
+    95: "Thunderstorm risk",
+}
+
+
+def _fetch_open_meteo_summary(lat: float, lon: float) -> str | None:
+    """Fetch current weather from Open-Meteo (free, no key) with 15m cache & offline fallback."""
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        return None
+    key = (round(lat, 2), round(lon, 2))
+    now = time.monotonic()
+    cached = _WEATHER_CACHE.get(key)
+    if cached and now - cached[0] < 900:
+        return cached[1]
+    try:
+        with httpx.Client(timeout=2.0) as client:
+            resp = client.get(
+                "https://api.open-meteo.com/v1/forecast",
+                params={
+                    "latitude": lat,
+                    "longitude": lon,
+                    "current": "temperature_2m,precipitation,weather_code",
+                    "daily": "temperature_2m_max,precipitation_probability_max",
+                    "timezone": "Asia/Kolkata",
+                    "forecast_days": 1,
+                },
+            )
+            resp.raise_for_status()
+            data = resp.json()
+        cur = data.get("current") or {}
+        daily = data.get("daily") or {}
+        temp = cur.get("temperature_2m")
+        code = int(cur.get("weather_code", -1)) if cur.get("weather_code") is not None else -1
+        cond = _WMO_LABELS.get(code, "Mixed conditions")
+        rain_probs = daily.get("precipitation_probability_max") or []
+        max_temps = daily.get("temperature_2m_max") or []
+        rain_note = f", max rain chance {int(rain_probs[0])}%" if rain_probs else ""
+        peak_note = f", day high {round(float(max_temps[0]))}°C" if max_temps else ""
+        if temp is None:
+            return None
+        summary = f"{round(float(temp))}°C, {cond}{peak_note}{rain_note} (Open-Meteo live check)"
+        _WEATHER_CACHE[key] = (now, summary)
+        return summary
+    except Exception:
+        return None
 
 
 def _extract_free_minutes(msg: str, explicit_free_min: int | None) -> int | None:
@@ -187,6 +251,7 @@ def answer_travel_query(
     city_cfg: CityConfig,
     planner_cfg: PlannerConfig | None = None,
     settings: Settings | None = None,
+    weather_fetcher: Callable[[float, float], str | None] | None = None,
 ) -> AssistantQueryResponse:
     """Resolve an in-trip traveler question using scoped trip, budget, and city context."""
     cfg = planner_cfg or load_planner_config()
@@ -329,14 +394,24 @@ def answer_travel_query(
             affordable_only=False,
             cfg=cfg,
         )
-        missing_context.append("live_weather_feed")
+        weather_summary = (
+            weather_fetcher(anchor_lat, anchor_lon)
+            if weather_fetcher is not None
+            else _fetch_open_meteo_summary(anchor_lat, anchor_lon)
+        )
         outdoor_note = (
             f" Day {day_num} currently has outdoor stops ({', '.join(outdoor_stops)})."
             if outdoor_stops
             else (f" Day {day_num} already relies mostly on indoor or sheltered sights." if day_obj else "")
         )
+        if weather_summary:
+            context_used.append("weather:open-meteo")
+            weather_lead = f"Live weather near {city_cfg.display_name}: {weather_summary}.{outdoor_note}"
+        else:
+            missing_context.append("live_weather_feed")
+            weather_lead = f"Note: Live weather forecast feed is offline/unavailable.{outdoor_note}"
         answer = (
-            f"Note: Raahi does not pull a live weather forecast feed.{outdoor_note} "
+            f"{weather_lead} "
             "If rain or heat picks up, switch to indoor palaces, museums, or bazaars — I can run a Rain-Safe swap on Day "
             f"{day_num} while keeping your locked stops intact."
         )

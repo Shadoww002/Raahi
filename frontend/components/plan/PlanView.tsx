@@ -23,7 +23,9 @@ import {
   RefreshCw,
   Share2,
   ShieldCheck,
+  SlidersHorizontal,
   Trash2,
+  Undo2,
   Unlock,
   Utensils,
 } from "lucide-react";
@@ -58,6 +60,7 @@ import {
   getProfile,
   sharePlan,
   swapPlanStop,
+  undoPlan,
   updateProfile,
 } from "@/lib/api";
 import { getCityLabel, PLAN_STORAGE_KEY, useActiveCityId, useCityCatalog } from "@/lib/city";
@@ -161,6 +164,7 @@ export function PlanView({
   const [detailState, setDetailState] = React.useState<PlaceDetailContext | null>(null);
   const [budgetSummary, setBudgetSummary] = React.useState<BudgetSummaryResponse | null>(null);
   const [showAllDays, setShowAllDays] = React.useState<boolean>(false);
+  const [showStyleOptions, setShowStyleOptions] = React.useState<boolean>(false);
   const [collapsedDays, setCollapsedDays] = React.useState<Record<number, boolean>>({});
   const [draggedStop, setDraggedStop] = React.useState<{ dayNumber: number; placeId: string } | null>(null);
 
@@ -1105,95 +1109,23 @@ export function PlanView({
         </div>
       )}
 
-      {/* Controls & Persona Bar */}
-      <Card>
-        <CardHeader className="pb-3">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <CardTitle className="text-base">Plan Options</CardTitle>
-              <CardDescription>
-                Customize your trip style or refresh your itinerary anytime.
-              </CardDescription>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <label className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs text-ink cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={demoMode}
-                  onChange={(e) => setDemoMode(e.target.checked)}
-                  className="h-4 w-4 accent-terracotta rounded"
-                />
-                Prefer verified places
-              </label>
-
-              <label className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs text-ink cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={useOsrm}
-                  onChange={(e) => setUseOsrm(e.target.checked)}
-                  className="h-4 w-4 accent-terracotta rounded"
-                />
-                Detailed road paths
-              </label>
-
-              <Button
-                type="button"
-                size="sm"
-                isLoading={isLoading}
-                onClick={() =>
-                  void runPlanGeneration(resolvedCityId, personaId, savedProfile, demoMode, useOsrm)
-                }
-              >
-                <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                Regenerate Plan
-              </Button>
-            </div>
-          </div>
-        </CardHeader>
-
-        <CardContent>
-          <div className="flex flex-wrap gap-2">
-            {savedProfile && (
-              <button
-                type="button"
-                onClick={() => handlePersonaSelect("saved")}
-                className={cn(
-                  "rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors",
-                  personaId === "saved"
-                    ? "border-terracotta bg-terracotta text-white"
-                    : "border-borderSubtle bg-canvas text-ink hover:bg-mutedSurface"
-                )}
-              >
-                Your Saved Profile ({savedProfile.traveler_name || savedProfile.group_type},{" "}
-                {savedProfile.duration_days}d)
-              </button>
-            )}
-            {QUICK_PERSONAS.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => handlePersonaSelect(p.id)}
-                className={cn(
-                  "rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors",
-                  personaId === p.id
-                    ? "border-terracotta bg-terracotta/10 text-terracotta font-semibold"
-                    : "border-borderSubtle bg-canvas text-inkMuted hover:bg-mutedSurface hover:text-ink"
-                )}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-
       {errorMsg && (
         <div
           role="alert"
-          className="rounded-2xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger"
         >
-          {errorMsg}
+          <span>{errorMsg}</span>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={() =>
+              void runPlanGeneration(resolvedCityId, personaId, savedProfile, demoMode, useOsrm)
+            }
+          >
+            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+            Retry
+          </Button>
         </div>
       )}
 
@@ -1216,87 +1148,132 @@ export function PlanView({
             }}
           />
 
-          {/* Summary + Validator Status + Base Stay */}
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-            <Card className="lg:col-span-2">
-              <CardHeader className="pb-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Badge variant="indigo">Your Base Stay · {plan.base_stay.area}</Badge>
-                  {plan.validation.passed ? (
-                    <Badge variant="verified">
-                      <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                      Balanced Schedule
-                    </Badge>
-                  ) : (
-                    <Badge variant="danger">
-                      <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                      Tight Schedule
-                    </Badge>
-                  )}
+          {/* Compact Base Stay + Validator + Style Controls Strip */}
+          <Card>
+            <CardContent className="p-4 sm:p-5 space-y-3">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="space-y-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant="indigo">Base Stay · {plan.base_stay.area}</Badge>
+                    {plan.validation.passed ? (
+                      <Badge variant="verified">
+                        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                        Balanced Schedule
+                      </Badge>
+                    ) : (
+                      <Badge variant="danger">
+                        <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                        Tight Schedule
+                      </Badge>
+                    )}
+                    {plan.quality_notes && plan.quality_notes.length > 0 && (
+                      <span className="text-[11px] font-medium text-verified">
+                        {plan.quality_notes[0]}
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-sm font-semibold text-ink">
+                    {plan.base_stay.name}{" "}
+                    <span className="font-normal text-xs text-inkMuted">
+                      — {plan.stay_why_this} (EST {formatInr(plan.stay_nightly_inr)}/night)
+                    </span>
+                  </div>
                 </div>
-                <CardTitle className="mt-2">{plan.base_stay.name}</CardTitle>
-                <CardDescription>{plan.stay_why_this}</CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-wrap items-center justify-between gap-3 text-xs text-inkMuted">
-                <span>
-                  Nightly est.:{" "}
-                  <strong className="text-ink">
-                    {formatInr(plan.stay_nightly_inr)}/night
-                  </strong>{" "}
-                  (EST for {plan.profile_used.group_size} travelers)
-                </span>
-                <button
-                  type="button"
-                  onClick={() => openPlaceDetail(plan.base_stay)}
-                  className="font-semibold text-terracotta hover:underline"
-                >
-                  Inspect Stay Details →
-                </button>
-              </CardContent>
-            </Card>
 
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-base">Schedule Health</CardTitle>
-                <CardDescription>
-                  Includes stay, meal slots, entry estimates &amp; travel time
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="grid grid-cols-2 gap-3 text-xs">
-                <div className="rounded-xl bg-mutedSurface/60 p-3">
-                  <div className="text-inkMuted">Total Est. Spend</div>
-                  <div className="mt-1 font-display text-lg font-bold text-ink">
-                    {formatInr(plan.total_estimated_cost_inr)}
-                  </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => openPlaceDetail(plan.base_stay)}
+                    className="rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs font-semibold text-terracotta hover:border-terracotta/50 transition-colors"
+                  >
+                    Inspect Stay Details →
+                  </button>
+                  <button
+                    type="button"
+                    aria-expanded={showStyleOptions}
+                    onClick={() => setShowStyleOptions((v) => !v)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs font-semibold text-ink hover:bg-mutedSurface transition-colors"
+                  >
+                    <SlidersHorizontal className="h-3.5 w-3.5 text-indigo" aria-hidden="true" />
+                    {showStyleOptions ? "Hide Plan Options" : "Customize Style"}
+                  </button>
                 </div>
-                <div className="rounded-xl bg-mutedSurface/60 p-3">
-                  <div className="text-inkMuted">Total Travel</div>
-                  <div className="mt-1 font-display text-lg font-bold text-ink">
-                    {plan.total_distance_km.toFixed(1)} km
-                  </div>
-                </div>
-                <div className="col-span-2 flex items-center justify-between text-[11px] text-inkMuted">
-                  <span className="capitalize">Pace: {plan.profile_used.pace}</span>
-                  <span>{plan.days.length} days planned</span>
-                </div>
-                {plan.quality_notes && plan.quality_notes.length > 0 && (
-                  <div className="col-span-2 rounded-xl bg-verified/10 border border-verified/25 px-2.5 py-1.5 text-[11px] text-ink">
-                    {plan.quality_notes[0]}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </div>
+              </div>
 
-          {/* Context-Aware In-Trip AI Travel Helper */}
-          <div id="assistant" className="scroll-mt-20">
-            <TripAssistantPanel
-              plan={plan}
-              activeDayNumber={currentDay.day_number}
-              onPlanUpdated={setPlan}
-              onSelectPlace={(p) => openPlaceDetail(p, { dayNumber: currentDay.day_number })}
-            />
-          </div>
+              {showStyleOptions && (
+                <div className="border-t border-borderSubtle pt-3 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs text-ink cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={demoMode}
+                          onChange={(e) => setDemoMode(e.target.checked)}
+                          className="h-4 w-4 accent-terracotta rounded"
+                        />
+                        Prefer verified places
+                      </label>
+
+                      <label className="inline-flex items-center gap-2 rounded-xl border border-borderSubtle bg-canvas px-3 py-1.5 text-xs text-ink cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={useOsrm}
+                          onChange={(e) => setUseOsrm(e.target.checked)}
+                          className="h-4 w-4 accent-terracotta rounded"
+                        />
+                        Detailed road paths
+                      </label>
+                    </div>
+
+                    <Button
+                      type="button"
+                      size="sm"
+                      isLoading={isLoading}
+                      onClick={() =>
+                        void runPlanGeneration(resolvedCityId, personaId, savedProfile, demoMode, useOsrm)
+                      }
+                    >
+                      <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                      Regenerate Plan
+                    </Button>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {savedProfile && (
+                      <button
+                        type="button"
+                        onClick={() => handlePersonaSelect("saved")}
+                        className={cn(
+                          "rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors",
+                          personaId === "saved"
+                            ? "border-terracotta bg-terracotta text-white"
+                            : "border-borderSubtle bg-canvas text-ink hover:bg-mutedSurface"
+                        )}
+                      >
+                        Your Saved Profile ({savedProfile.traveler_name || savedProfile.group_type},{" "}
+                        {savedProfile.duration_days}d)
+                      </button>
+                    )}
+                    {QUICK_PERSONAS.map((p) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => handlePersonaSelect(p.id)}
+                        className={cn(
+                          "rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors",
+                          personaId === p.id
+                            ? "border-terracotta bg-terracotta/10 text-terracotta font-semibold"
+                            : "border-borderSubtle bg-canvas text-inkMuted hover:bg-mutedSurface hover:text-ink"
+                        )}
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
 
           {/* What Should I Do Next? Live In-Trip Assistant */}
           <InTripAssistant
@@ -1305,14 +1282,25 @@ export function PlanView({
             onPlanUpdated={setPlan}
           />
 
-          {/* Natural-Language Chat Editor + Undo + Partial Day Regeneration */}
-          <ChatEditorPanel
-            plan={plan}
-            activeDayNumber={currentDay.day_number}
-            onPlanUpdated={setPlan}
-          />
+          {/* Side-by-Side Context AI Travel Helper & Preview-First Plain-English Editor */}
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-2 items-start">
+            <div id="assistant" className="scroll-mt-20">
+              <TripAssistantPanel
+                plan={plan}
+                activeDayNumber={currentDay.day_number}
+                onPlanUpdated={setPlan}
+                onSelectPlace={(p) => openPlaceDetail(p, { dayNumber: currentDay.day_number })}
+              />
+            </div>
 
-          {/* Day Selector Tabs + All-Days Accordion Toggle */}
+            <ChatEditorPanel
+              plan={plan}
+              activeDayNumber={currentDay.day_number}
+              onPlanUpdated={setPlan}
+            />
+          </div>
+
+          {/* Day Selector Tabs + Direct Undo & All-Days Accordion Toggle */}
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div
               role="tablist"
@@ -1363,17 +1351,43 @@ export function PlanView({
               })}
             </div>
 
-            {plan.days.length > 1 && (
-              <Button
-                type="button"
-                variant={showAllDays ? "primary" : "outline"}
-                size="sm"
-                onClick={() => setShowAllDays((v) => !v)}
-                className="shrink-0 self-start sm:self-center"
-              >
-                {showAllDays ? "Focused Day View" : "Expand All Days"}
-              </Button>
-            )}
+            <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
+              {plan.can_undo && plan.plan_id && !plan.is_read_only && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  disabled={isEditingId !== null}
+                  onClick={async () => {
+                    if (!plan.plan_id) return;
+                    setIsEditingId("undo");
+                    setErrorMsg(null);
+                    try {
+                      const prev = await undoPlan(plan.plan_id);
+                      setPlan(prev);
+                    } catch (err) {
+                      setErrorMsg(err instanceof Error ? err.message : "Could not undo change.");
+                    } finally {
+                      setIsEditingId(null);
+                    }
+                  }}
+                >
+                  <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  Undo Edit
+                </Button>
+              )}
+
+              {plan.days.length > 1 && (
+                <Button
+                  type="button"
+                  variant={showAllDays ? "primary" : "outline"}
+                  size="sm"
+                  onClick={() => setShowAllDays((v) => !v)}
+                >
+                  {showAllDays ? "Focused Day View" : "Expand All Days"}
+                </Button>
+              )}
+            </div>
           </div>
 
           {!showAllDays ? (
