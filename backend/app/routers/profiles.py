@@ -50,7 +50,10 @@ def parse_profile_text(
 ) -> NLParseResponse:
     """Parse free-form natural language into a validated TripProfileInput."""
     _ensure_city_exists(req.city_id)
-    return parse_natural_language_profile(req.text, city_id=req.city_id, settings=settings)
+    try:
+        return parse_natural_language_profile(req.text, city_id=req.city_id, settings=settings)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 @router.post(

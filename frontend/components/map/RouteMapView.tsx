@@ -42,7 +42,12 @@ import {
   buildDayRoutePolyline,
   interpolateRouteAtProgress,
 } from "@/lib/routeAnimation";
-import { getCityLabel, useActiveCityId, useCityCatalog } from "@/lib/city";
+import {
+  getCityLabel,
+  isPlanStaleForProfile,
+  useActiveCityId,
+  useCityCatalog,
+} from "@/lib/city";
 import type { CorridorFoodStop, Place, PlanMapData, SavedTripProfile } from "@/lib/types";
 import { cn, formatInr } from "@/lib/utils";
 
@@ -148,7 +153,7 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
             profileForFallback = prof;
             if (prof.city_id === activeCityId) {
               const existing = await fetchLatestPlanForProfile(savedProfId);
-              if (active && existing.plan_id) {
+              if (active && existing.plan_id && !isPlanStaleForProfile(existing, prof)) {
                 await loadMapForPlanId(existing.plan_id);
                 return;
               }

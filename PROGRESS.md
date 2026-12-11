@@ -5,9 +5,22 @@
 ---
 
 ## Current Status
-- **Active Phase:** **Product Experience & UX Transformation Complete on `main`**
-- **Last Updated:** 2026-12-10
-- **Branch:** `main` *(local feature enhancements implemented cleanly on `main`; not pushed)*
+- **Active Phase:** **Live `500` & Preference-Tweak Reliability Hardening Complete on `main`**
+- **Last Updated:** 2026-12-11
+- **Branch:** `main` *(committed locally on `main`; awaiting push to deploy live)*
+
+### Live Error & Preference-Tweak Reliability Fixes (`main`)
+- **Eliminated Live `500 Internal server error.` Crashes on Profile Parse & Tight-Budget/Tweaked Plans:**
+  - Hardened [profile_parser.py](file:///c:/Users/sanju/OneDrive/Desktop/Travel/backend/app/llm/profile_parser.py) to clamp extracted values (`duration_days` `1..14`, `group_size` `1..20`, `daily_budget_inr` `500..1_000_000`, `total_budget_inr` `500..5_000_000`) and clear invalid/inverted ISO dates before constructing `TripProfileInput`.
+  - Updated [engine.py](file:///c:/Users/sanju/OneDrive/Desktop/Travel/backend/app/planner/engine.py) with tier-aware default stay estimates, relaxed tight-budget fallback + `Budget stretch alert` note, and caught `ValueError`/`FileNotFoundError` cleanly as `400`/`404`/`422` across [plans.py](file:///c:/Users/sanju/OneDrive/Desktop/Travel/backend/app/routers/plans.py), [profiles.py](file:///c:/Users/sanju/OneDrive/Desktop/Travel/backend/app/routers/profiles.py), and [assistant.py](file:///c:/Users/sanju/OneDrive/Desktop/Travel/backend/app/routers/assistant.py).
+- **Frontend Preference Tweak Synchronization, Recovery & Tab Sync:**
+  - Updated [api.ts](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/lib/api.ts) (`extractApiErrorMessage` flattening FastAPI `422` validation arrays cleanly, plus transient `502`/`503`/`504` cold-start retry on idempotent `POST` parse/recommend/transport/generate endpoints).
+  - Added `isPlanStaleForProfile` in [city.ts](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/lib/city.ts) and wired it into [PlanView.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/plan/PlanView.tsx), [RouteMapView.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/map/RouteMapView.tsx), and [BudgetView.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/budget/BudgetView.tsx) so home-page preference tweaks automatically trigger fresh plan generation while preserving manually edited/read-only plans; surfaced gentle `Budget stretch` notice banner in `PlanView.tsx`.
+  - Hardened [OnboardingFlow.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/components/onboarding/OnboardingFlow.tsx) with proportional group-size budget scaling, date/duration/budget-cap synchronization + bounds normalization, invalidation of `PLAN_STORAGE_KEY` on save/city switch, and automatic `404 Profile not found.` -> `POST /api/profiles` recovery on ephemeral Render restarts.
+- **Verification (2026-12-11):**
+  - Backend `pytest`: **91 passed** across `15` files (including new regression tests in [test_profile_parser.py](file:///c:/Users/sanju/OneDrive/Desktop/Travel/tests/test_profile_parser.py) and [test_planner.py](file:///c:/Users/sanju/OneDrive/Desktop/Travel/tests/test_planner.py)).
+  - Frontend Vitest: **29 passed** across `11` files (including new recovery/staleness/error tests in [onboarding.test.tsx](file:///c:/Users/sanju/OneDrive/Desktop/Travel/frontend/__tests__/onboarding.test.tsx)).
+  - Typecheck & Build: `npx tsc --noEmit` exit `0`, `npm run build` (`next build`, `11/11` routes) exit `0`, plus 15-scenario 5-city API stress matrix verified with zero `500` responses.
 
 ### Product Experience & UX Transformation (Phases 1–5 Complete)
 - **Phase 1 — Centralized Trip Workspace (`TripDashboardHeader`, `SavedPlacesPanel`, `TripWorkspaceBar`, `PlanView`):**

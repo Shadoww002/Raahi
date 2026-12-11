@@ -102,6 +102,53 @@ interface RequestOptions extends RequestInit {
   requiresAuth?: boolean;
 }
 
+export function extractApiErrorMessage(body: unknown, status: number): string {
+  if (body && typeof body === "object") {
+    const record = body as { detail?: unknown; message?: unknown };
+    if (typeof record.detail === "string" && record.detail.trim()) {
+      return record.detail.trim();
+    }
+    if (Array.isArray(record.detail)) {
+      const parts = record.detail
+        .map((item) => {
+          if (typeof item === "string") return item.trim();
+          if (item && typeof item === "object" && "msg" in item) {
+            const rawMsg = (item as { msg?: unknown }).msg;
+            if (typeof rawMsg === "string") {
+              return rawMsg.replace(/^Value error,\s*/i, "").trim();
+            }
+          }
+          return "";
+        })
+        .filter(Boolean);
+      if (parts.length > 0) {
+        return parts.join("; ");
+      }
+    }
+    if (typeof record.message === "string" && record.message.trim()) {
+      return record.message.trim();
+    }
+  }
+  return `Request failed (${status})`;
+}
+
+const IDEMPOTENT_RETRY_PREFIXES = [
+  "/api/profiles/parse",
+  "/api/recommendations",
+  "/api/transport/rank",
+  "/api/plans/generate",
+];
+
+function shouldRetryTransient(path: string, isGet: boolean, status: number): boolean {
+  if (status !== 502 && status !== 503 && status !== 504) {
+    return false;
+  }
+  if (isGet) {
+    return true;
+  }
+  return IDEMPOTENT_RETRY_PREFIXES.some((prefix) => path.startsWith(prefix));
+}
+
 async function requestJson<T>(path: string, init?: RequestOptions): Promise<T> {
   const isGet = !init?.method || init.method.toUpperCase() === "GET";
   const requiresAuth = init?.requiresAuth ?? false;
@@ -132,7 +179,7 @@ async function requestJson<T>(path: string, init?: RequestOptions): Promise<T> {
       res = await fetch(url, makeInit(refreshed));
     }
   }
-  if (isGet && (res.status === 502 || res.status === 503 || res.status === 504)) {
+  if (shouldRetryTransient(path, isGet, res.status)) {
     await new Promise((resolve) => setTimeout(resolve, 1500));
     res = await fetch(url, makeInit(getStoredSessionToken()));
   }
@@ -141,9 +188,7 @@ async function requestJson<T>(path: string, init?: RequestOptions): Promise<T> {
     let message = `Request failed (${res.status})`;
     try {
       const body = await res.json();
-      if (typeof body?.detail === "string") {
-        message = body.detail;
-      }
+      message = extractApiErrorMessage(body, res.status);
     } catch {
       // Ignore JSON parse failure on non-JSON error responses
     }

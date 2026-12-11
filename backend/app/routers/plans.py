@@ -113,13 +113,17 @@ def generate_trip_plan(
 
     city_cfg = load_city_config(req.city_id)
     places = load_places_from_db(db, city_id=req.city_id)
-    plan = generate_itinerary(
-        places=places,
-        profile=profile,
-        city_cfg=city_cfg,
-        demo_mode=req.demo_mode,
-        use_osrm=req.use_osrm,
-    )
+    try:
+        plan = generate_itinerary(
+            places=places,
+            profile=profile,
+            city_cfg=city_cfg,
+            demo_mode=req.demo_mode,
+            use_osrm=req.use_osrm,
+        )
+    except ValueError as exc:
+        logger.warning("Itinerary generation rejected for city=%s: %s", req.city_id, exc)
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     if resolved_profile_id:
         plan = plan.model_copy(update={"profile_id": resolved_profile_id})
 

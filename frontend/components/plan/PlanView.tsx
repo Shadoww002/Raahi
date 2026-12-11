@@ -64,7 +64,13 @@ import {
   undoPlan,
   updateProfile,
 } from "@/lib/api";
-import { getCityLabel, PLAN_STORAGE_KEY, useActiveCityId, useCityCatalog } from "@/lib/city";
+import {
+  getCityLabel,
+  isPlanStaleForProfile,
+  PLAN_STORAGE_KEY,
+  useActiveCityId,
+  useCityCatalog,
+} from "@/lib/city";
 import { QUICK_PERSONAS } from "@/lib/personas";
 import { getOfflineTripBundle } from "@/lib/tripContext";
 import type {
@@ -355,7 +361,7 @@ export function PlanView({
             if (effectiveCity === prof.city_id) {
               try {
                 const existing = await fetchLatestPlanForProfile(prof.profile_id);
-                if (active) {
+                if (active && !isPlanStaleForProfile(existing, prof)) {
                   setPlan(existing);
                   setIsLoading(false);
                   return;
@@ -1266,6 +1272,27 @@ export function PlanView({
           </Button>
         </div>
       )}
+
+      {plan?.quality_notes
+        ?.filter((note) => note.toLowerCase().includes("budget stretch"))
+        .map((note, idx) => (
+          <div
+            key={`budget-stretch-${idx}`}
+            role="status"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold/50 bg-gold/10 px-4 py-3 text-xs sm:text-sm text-ink"
+          >
+            <span className="flex items-start gap-2">
+              <AlertTriangle className="h-4 w-4 text-gold shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{note}</span>
+            </span>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1 rounded-xl border border-borderSubtle bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-mutedSurface transition-colors shrink-0"
+            >
+              Adjust Budget →
+            </Link>
+          </div>
+        ))}
 
       {isLoading ? (
         <SkeletonGrid count={3} colsClass="grid-cols-1 gap-4" hasMedia={false} />

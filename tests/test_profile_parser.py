@@ -229,3 +229,23 @@ def test_rule_based_parser_detects_rajasthan_cities() -> None:
     for prompt, expected_city in cases:
         res = parse_profile_rule_based(prompt, city_id="jaipur")
         assert res.profile.city_id == expected_city
+
+
+def test_rule_based_parser_clamps_extreme_budgets_dates_and_group_sizes() -> None:
+    extreme = parse_profile_rule_based(
+        "solo backpacker 1 day Rs 5000000 total",
+        city_id="jaipur",
+    )
+    assert extreme.profile.duration_days == 1
+    assert 500 <= extreme.profile.daily_budget_inr <= 1_000_000
+    assert extreme.profile.total_budget_inr == 5_000_000
+
+    over_bounds = parse_profile_rule_based(
+        "30 days with 25 friends for Rs 100 from 2026-12-25 to 2026-12-20",
+        city_id="pushkar",
+    )
+    assert 1 <= over_bounds.profile.duration_days <= 14
+    assert 1 <= over_bounds.profile.group_size <= 20
+    assert over_bounds.profile.daily_budget_inr >= 500
+    if over_bounds.profile.start_date and over_bounds.profile.end_date:
+        assert over_bounds.profile.end_date >= over_bounds.profile.start_date

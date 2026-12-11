@@ -46,6 +46,7 @@ import {
 import {
   PLAN_STORAGE_KEY,
   getCityLabel,
+  isPlanStaleForProfile,
   useActiveCityId,
   useCityCatalog,
 } from "@/lib/city";
@@ -195,7 +196,10 @@ export function BudgetView({
               loadedProfile = await getProfile(savedProfileId);
               profCity = loadedProfile.city_id;
               if (profCity === activeCityId) {
-                resolvedPlan = await fetchLatestPlanForProfile(savedProfileId);
+                const existing = await fetchLatestPlanForProfile(savedProfileId);
+                if (!isPlanStaleForProfile(existing, loadedProfile)) {
+                  resolvedPlan = existing;
+                }
               }
             } catch {
               resolvedPlan = null;

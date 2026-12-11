@@ -5,7 +5,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { OnboardingFlow } from "@/components/onboarding/OnboardingFlow";
 import { PlaceCard } from "@/components/places/PlaceCard";
 import { PlaceDetailDialog } from "@/components/places/PlaceDetailDialog";
-import type { Place } from "@/lib/types";
+import { extractApiErrorMessage } from "@/lib/api";
+import { isPlanStaleForProfile } from "@/lib/city";
+import type { Place, TripPlan, TripProfileInput } from "@/lib/types";
 
 const SAMPLE_PLACE: Place = {
   place_id: "jaipur-attraction-hawa-mahal-n542886858",
@@ -292,5 +294,172 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
 
     fireEvent.click(screen.getByRole("tab", { name: /Multi-City Circuit/i }));
     expect(screen.getByText(/Multi-City Rajasthan Circuit Planner/i)).toBeInTheDocument();
+  });
+
+  it("extracts readable FastAPI 422 validation messages and detects stale plans", () => {
+    expect(
+      extractApiErrorMessage(
+        {
+          detail: [
+            { loc: ["body", "end_date"], msg: "Value error, End date must be on or after start date" },
+            { loc: ["body", "daily_budget_inr"], msg: "Input should be less than or equal to 1000000" },
+          ],
+        },
+        422
+      )
+    ).toBe(
+      "End date must be on or after start date; Input should be less than or equal to 1000000"
+    );
+
+    const baseProfile: TripProfileInput = {
+      city_id: "jaipur",
+      traveler_name: "Sanjay",
+      duration_days: 3,
+      group_type: "couple",
+      group_size: 2,
+      has_seniors: false,
+      has_kids: false,
+      budget_tier: "mid",
+      total_budget_inr: null,
+      daily_budget_inr: 7000,
+      vibes: ["heritage", "food"],
+      pace: "moderate",
+      mobility: "moderate",
+      diet: "any",
+      stay_tier: "mid",
+      season: "any",
+      source_text: "",
+      parser_mode: "manual",
+    };
+
+    const plan = {
+      plan_id: "plan_1",
+      city_id: "jaipur",
+      profile_id: "prof_1",
+      profile_used: { ...baseProfile },
+      base_stay: SAMPLE_PLACE,
+      stay_nightly_inr: 2500,
+      stay_why_this: "",
+      days: [],
+      total_estimated_cost_inr: 15000,
+      total_distance_km: 10,
+      demo_mode: false,
+      routing_mode: "haversine",
+      local_search_swaps_applied: 0,
+      validation: { passed: true, checks_run: [], violations: [], warnings: [] },
+      version: 1,
+      can_undo: false,
+      is_read_only: false,
+      created_at: null,
+    } as TripPlan;
+
+    expect(isPlanStaleForProfile(plan, baseProfile)).toBe(false);
+    expect(isPlanStaleForProfile(plan, { ...baseProfile, duration_days: 5 })).toBe(true);
+    expect(isPlanStaleForProfile(plan, { ...baseProfile, daily_budget_inr: 3000 })).toBe(true);
+    expect(
+      isPlanStaleForProfile({ ...plan, version: 2, can_undo: true }, { ...baseProfile, duration_days: 5 })
+    ).toBe(false);
+  });
+
+  it("scales budget with group tweaks and recovers transparently when PUT returns 404", async () => {
+    window.localStorage.setItem("raahi_active_profile_id", "prof_stale_404");
+    window.localStorage.setItem("raahi_active_plan_id", "plan_old");
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        const method = (init?.method || "GET").toUpperCase();
+        if (url.includes("/api/auth/guest")) {
+          return new Response(
+            JSON.stringify({
+              token: "guest_tok",
+              token_type: "bearer",
+              expires_in_seconds: 3600,
+              user: { sub: "g", email: "", name: "Guest", picture: "", email_verified: false, auth_provider: "guest" },
+            }),
+            { status: 200 }
+          );
+        }
+        if (url.includes("/api/cities/jaipur")) {
+          return new Response(
+            JSON.stringify({
+              city_id: "jaipur",
+              display_name: "Jaipur",
+              state: "Rajasthan",
+              country: "India",
+              currency: "INR",
+              stats: { total: 452, attraction: 171, food: 146, stay: 135, tip: 12, verified: 0 },
+            }),
+            { status: 200 }
+          );
+        }
+        if (url.includes("/api/profiles/prof_stale_404") && method === "GET") {
+          return new Response(
+            JSON.stringify({
+              profile_id: "prof_stale_404",
+              city_id: "jaipur",
+              traveler_name: "Sanjay",
+              duration_days: 3,
+              group_type: "couple",
+              group_size: 2,
+              adults_count: 2,
+              children_count: 0,
+              seniors_count: 0,
+              has_seniors: false,
+              has_kids: false,
+              budget_tier: "mid",
+              total_budget_inr: null,
+              daily_budget_inr: 7000,
+              vibes: ["heritage", "food"],
+              pace: "moderate",
+              mobility: "moderate",
+              diet: "any",
+              stay_tier: "mid",
+              season: "any",
+              source_text: "",
+              parser_mode: "manual",
+              created_at: "2026-11-26T00:00:00Z",
+              updated_at: "2026-11-26T00:00:00Z",
+            }),
+            { status: 200 }
+          );
+        }
+        if (url.includes("/api/profiles/prof_stale_404") && method === "PUT") {
+          return new Response(JSON.stringify({ detail: "Profile not found." }), { status: 404 });
+        }
+        if (url.endsWith("/api/profiles") && method === "POST") {
+          const body = JSON.parse(String(init?.body || "{}"));
+          return new Response(
+            JSON.stringify({
+              ...body,
+              profile_id: "prof_recovered",
+              created_at: "2026-11-26T00:00:00Z",
+              updated_at: "2026-11-26T00:00:00Z",
+            }),
+            { status: 201 }
+          );
+        }
+        return new Response(JSON.stringify([]), { status: 200 });
+      })
+    );
+
+    render(<OnboardingFlow />);
+    await waitFor(() => {
+      expect(screen.getByText(/Continue your trip:/i)).toBeInTheDocument();
+    });
+
+    const adultsInput = screen.getByLabelText(/Adults \(18–59\)/i);
+    fireEvent.change(adultsInput, { target: { value: "4" } });
+
+    const dailyBudgetInput = screen.getByLabelText(/Daily group budget \(INR\)/i) as HTMLInputElement;
+    expect(Number(dailyBudgetInput.value)).toBe(14000);
+
+    fireEvent.click(screen.getByRole("button", { name: /Update Trip Profile/i }));
+
+    await waitFor(() => {
+      expect(window.localStorage.getItem("raahi_active_profile_id")).toBe("prof_recovered");
+      expect(window.localStorage.getItem("raahi_active_plan_id")).toBeNull();
+    });
   });
 });

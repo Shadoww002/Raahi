@@ -276,6 +276,43 @@ export function OnboardingFlow() {
     setProfile((prev) => ({ ...prev, city_id: nextCityId }));
   };
 
+  const persistProfileSafely = async (
+    payload: TripProfileInput,
+    existingId?: string | null
+  ): Promise<SavedTripProfile> => {
+    const normalized: TripProfileInput = {
+      ...payload,
+      duration_days: Math.max(1, Math.min(14, Math.round(payload.duration_days || 1))),
+      group_size: Math.max(1, Math.min(20, Math.round(payload.group_size || 1))),
+      daily_budget_inr: Math.max(
+        500,
+        Math.min(1_000_000, Math.round(payload.daily_budget_inr || 500))
+      ),
+      total_budget_inr:
+        payload.total_budget_inr != null
+          ? Math.max(500, Math.min(5_000_000, Math.round(payload.total_budget_inr)))
+          : null,
+      end_date:
+        payload.start_date && payload.end_date && payload.end_date < payload.start_date
+          ? payload.start_date
+          : payload.end_date,
+    };
+
+    if (existingId) {
+      try {
+        return await updateProfile(existingId, normalized);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message.toLowerCase() : "";
+        // Render free-tier restarts can evict ephemeral SQLite rows -> create a fresh row transparently.
+        if (msg.includes("profile not found") || msg.includes("(404)")) {
+          return await saveProfile(normalized);
+        }
+        throw err;
+      }
+    }
+    return await saveProfile(normalized);
+  };
+
   const handleChangeProfileCity = async (nextCityId: string) => {
     setActiveCityId(nextCityId);
     setDemoNotice(null);
@@ -291,20 +328,20 @@ export function OnboardingFlow() {
         ...profile,
         city_id: nextCityId,
       };
-      const updated = await updateProfile(savedProfile.profile_id, updatedPayload);
+      const updated = await persistProfileSafely(updatedPayload, savedProfile.profile_id);
       setSavedProfile(updated);
       const { profile_id: _id2, created_at: _c2, updated_at: _u2, ...rest } = updated;
       setProfile({ ...DEFAULT_PROFILE, ...rest });
       window.localStorage.setItem(PROFILE_STORAGE_KEY, updated.profile_id);
+      window.localStorage.removeItem(PLAN_STORAGE_KEY);
+      window.dispatchEvent(new Event("raahi-trip-changed"));
       setDemoNotice(
         `Profile switched to ${getCityLabel(nextCityId, cities)} — your itinerary, map, transport & budget will now use ${getCityLabel(nextCityId, cities)}.`
       );
     } catch (err) {
-      setErrorMessage(
-        err instanceof Error
-          ? `${err.message}. Check that the backend API is running.`
-          : "Could not switch city on saved profile."
-      );
+      const msg = err instanceof Error ? err.message : "Could not switch city on saved profile.";
+      const isNetwork = /failed to fetch|network|\(50[234]\)/i.test(msg);
+      setErrorMessage(isNetwork ? `${msg}. Check that the backend API is running.` : msg);
     } finally {
       setIsChangingProfileCity(false);
     }
@@ -424,9 +461,7 @@ export function OnboardingFlow() {
         traveler_name: profile.traveler_name || signInName.trim() || "Guest",
         traveler_email: profile.traveler_email || travelerEmail,
       };
-      const saved = savedProfile
-        ? await updateProfile(savedProfile.profile_id, payload)
-        : await saveProfile(payload);
+      const saved = await persistProfileSafely(payload, savedProfile?.profile_id);
       setSavedProfile(saved);
       setActiveCityId(saved.city_id);
       setStoredTravelerSession(saved.traveler_name || "Guest", saved.traveler_email || "", {
@@ -435,23 +470,52 @@ export function OnboardingFlow() {
       });
       setTravelerLabel(saved.traveler_name || "Guest");
       window.localStorage.setItem(PROFILE_STORAGE_KEY, saved.profile_id);
+      window.localStorage.removeItem(PLAN_STORAGE_KEY);
       window.dispatchEvent(new Event("raahi-trip-changed"));
     } catch (err) {
-      setErrorMessage(
-        err instanceof Error
-          ? `${err.message}. Check that the backend API is running.`
-          : "Could not save trip profile."
-      );
+      const msg = err instanceof Error ? err.message : "Could not save trip profile.";
+      const isNetwork = /failed to fetch|network|\(50[234]\)/i.test(msg);
+      setErrorMessage(isNetwork ? `${msg}. Check that the backend API is running.` : msg);
     } finally {
       setIsSaving(false);
     }
+  };
+
+  const scaleBudgetForGroupSize = (prev: TripProfileInput, nextTotal: number): number => {
+    const prevSize = Math.max(1, prev.group_size || 1);
+    const presetPerPerson =
+      BUDGET_OPTIONS.find((b) => b.value === prev.budget_tier)?.dailyPerPerson ?? 3500;
+    const rawDaily =
+      prev.daily_budget_inr === presetPerPerson * prevSize
+        ? presetPerPerson * nextTotal
+        : Math.round((prev.daily_budget_inr / prevSize) * nextTotal);
+    return Math.max(500, Math.min(1_000_000, rawDaily));
+  };
+
+  const applyDurationDays = (prev: TripProfileInput, targetDays: number): TripProfileInput => {
+    const clampedDays = Math.max(1, Math.min(14, targetDays));
+    const next: TripProfileInput = { ...prev, duration_days: clampedDays };
+    if (prev.start_date && prev.end_date) {
+      const start = new Date(`${prev.start_date}T00:00:00`);
+      if (!Number.isNaN(start.getTime())) {
+        start.setDate(start.getDate() + clampedDays - 1);
+        next.end_date = start.toISOString().slice(0, 10);
+      }
+    }
+    if (prev.total_budget_inr != null && prev.total_budget_inr >= 500) {
+      next.daily_budget_inr = Math.max(
+        500,
+        Math.min(1_000_000, Math.round(prev.total_budget_inr / clampedDays))
+      );
+    }
+    return next;
   };
 
   const updateMemberCounts = (nextAdults: number, nextKids: number, nextSeniors: number) => {
     const a = Math.max(0, Math.min(16, nextAdults));
     const k = Math.max(0, Math.min(10, nextKids));
     const s = Math.max(0, Math.min(10, nextSeniors));
-    const total = Math.max(1, a + k + s);
+    const total = Math.max(1, Math.min(20, a + k + s));
     setProfile((p) => ({
       ...p,
       adults_count: a,
@@ -460,6 +524,8 @@ export function OnboardingFlow() {
       has_kids: k > 0,
       has_seniors: s > 0,
       group_size: total,
+      daily_budget_inr:
+        p.total_budget_inr != null ? p.daily_budget_inr : scaleBudgetForGroupSize(p, total),
       group_type:
         k > 0 || s > 0
           ? "family"
@@ -473,13 +539,30 @@ export function OnboardingFlow() {
 
   const handleDateChange = (field: "start_date" | "end_date", value: string) => {
     setProfile((p) => {
-      const next = { ...p, [field]: value };
+      const next: TripProfileInput = { ...p, [field]: value };
       if (next.start_date && next.end_date) {
         const d1 = new Date(`${next.start_date}T00:00:00`);
         const d2 = new Date(`${next.end_date}T00:00:00`);
-        const diffDays = Math.round((d2.getTime() - d1.getTime()) / 86_400_000) + 1;
-        if (Number.isFinite(diffDays) && diffDays >= 1 && diffDays <= 14) {
-          next.duration_days = diffDays;
+        if (next.end_date < next.start_date) {
+          next.end_date = next.start_date;
+          next.duration_days = 1;
+        } else {
+          const diffDays = Math.round((d2.getTime() - d1.getTime()) / 86_400_000) + 1;
+          if (Number.isFinite(diffDays) && diffDays >= 1) {
+            const clampedDays = Math.min(14, diffDays);
+            next.duration_days = clampedDays;
+            if (diffDays > 14 && !Number.isNaN(d1.getTime())) {
+              const cappedEnd = new Date(d1.getTime());
+              cappedEnd.setDate(cappedEnd.getDate() + 13);
+              next.end_date = cappedEnd.toISOString().slice(0, 10);
+            }
+          }
+        }
+        if (next.total_budget_inr != null && next.total_budget_inr >= 500) {
+          next.daily_budget_inr = Math.max(
+            500,
+            Math.min(1_000_000, Math.round(next.total_budget_inr / Math.max(1, next.duration_days)))
+          );
         }
       }
       return next;
@@ -1097,10 +1180,7 @@ export function OnboardingFlow() {
                             size="sm"
                             aria-label="Decrease trip days"
                             onClick={() =>
-                              setProfile((p) => ({
-                                ...p,
-                                duration_days: Math.max(1, p.duration_days - 1),
-                              }))
+                              setProfile((p) => applyDurationDays(p, p.duration_days - 1))
                             }
                           >
                             <Minus className="h-4 w-4" aria-hidden="true" />
@@ -1114,10 +1194,7 @@ export function OnboardingFlow() {
                             size="sm"
                             aria-label="Increase trip days"
                             onClick={() =>
-                              setProfile((p) => ({
-                                ...p,
-                                duration_days: Math.min(14, p.duration_days + 1),
-                              }))
+                              setProfile((p) => applyDurationDays(p, p.duration_days + 1))
                             }
                           >
                             <Plus className="h-4 w-4" aria-hidden="true" />
@@ -1150,6 +1227,10 @@ export function OnboardingFlow() {
                                   seniors_count: 0,
                                   has_kids: false,
                                   has_seniors: false,
+                                  daily_budget_inr:
+                                    p.total_budget_inr != null
+                                      ? p.daily_budget_inr
+                                      : scaleBudgetForGroupSize(p, sz),
                                 }));
                               }}
                               className={cn(
@@ -1253,12 +1334,26 @@ export function OnboardingFlow() {
                           <input
                             type="number"
                             min={500}
+                            max={1000000}
                             step={500}
                             value={profile.daily_budget_inr}
-                            onChange={(e) =>
+                            onChange={(e) => {
+                              const raw = Number(e.target.value);
                               setProfile((p) => ({
                                 ...p,
-                                daily_budget_inr: Math.max(500, Number(e.target.value) || 500),
+                                daily_budget_inr: Number.isFinite(raw)
+                                  ? Math.min(1_000_000, Math.max(0, Math.round(raw)))
+                                  : 500,
+                                total_budget_inr: null,
+                              }));
+                            }}
+                            onBlur={() =>
+                              setProfile((p) => ({
+                                ...p,
+                                daily_budget_inr: Math.max(
+                                  500,
+                                  Math.min(1_000_000, Math.round(p.daily_budget_inr || 500))
+                                ),
                               }))
                             }
                             className="mt-1 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm text-ink"
@@ -1270,14 +1365,54 @@ export function OnboardingFlow() {
                           <input
                             type="number"
                             min={500}
+                            max={5000000}
                             step={500}
                             placeholder="Auto from daily budget"
                             value={profile.total_budget_inr ?? ""}
-                            onChange={(e) =>
+                            onChange={(e) => {
+                              const rawStr = e.target.value;
+                              if (!rawStr) {
+                                setProfile((p) => ({ ...p, total_budget_inr: null }));
+                                return;
+                              }
+                              const parsed = Math.min(
+                                5_000_000,
+                                Math.max(0, Math.round(Number(rawStr) || 0))
+                              );
                               setProfile((p) => ({
                                 ...p,
-                                total_budget_inr: e.target.value ? Number(e.target.value) : null,
-                              }))
+                                total_budget_inr: parsed,
+                                daily_budget_inr:
+                                  parsed >= 500
+                                    ? Math.max(
+                                        500,
+                                        Math.min(
+                                          1_000_000,
+                                          Math.round(parsed / Math.max(1, p.duration_days))
+                                        )
+                                      )
+                                    : p.daily_budget_inr,
+                              }));
+                            }}
+                            onBlur={() =>
+                              setProfile((p) => {
+                                if (p.total_budget_inr == null) return p;
+                                const clampedTotal = Math.max(
+                                  500,
+                                  Math.min(5_000_000, Math.round(p.total_budget_inr))
+                                );
+                                return {
+                                  ...p,
+                                  total_budget_inr: clampedTotal,
+                                  daily_budget_inr: Math.max(
+                                    500,
+                                    Math.min(
+                                      1_000_000,
+                                      Math.round(clampedTotal / Math.max(1, p.duration_days))
+                                    )
+                                  ),
+                                };
+                              })
                             }
                             className="mt-1 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm text-ink"
                           />

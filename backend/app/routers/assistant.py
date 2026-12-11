@@ -43,15 +43,21 @@ def query_travel_assistant(
         effective_city = plan.city_id
         budget = build_budget_summary(db, plan)
 
-    city_cfg = load_city_config(effective_city)
+    try:
+        city_cfg = load_city_config(effective_city)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=f"Unknown city_id: {effective_city!r}") from exc
     all_places = load_places_from_db(db, effective_city)
     safety = load_city_safety(city_cfg)
 
-    return answer_travel_query(
-        req=req,
-        plan=plan,
-        budget=budget,
-        safety=safety,
-        all_places=all_places,
-        city_cfg=city_cfg,
-    )
+    try:
+        return answer_travel_query(
+            req=req,
+            plan=plan,
+            budget=budget,
+            safety=safety,
+            all_places=all_places,
+            city_cfg=city_cfg,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc

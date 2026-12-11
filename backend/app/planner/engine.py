@@ -102,7 +102,14 @@ def _price_in_range(place: Place, budget_tier: BudgetTierPref) -> int:
 def _estimate_stay_nightly(stay: Place, profile: TripProfileInput) -> int:
     per_unit = _price_in_range(stay, profile.budget_tier)
     if per_unit <= 0:
-        per_unit = 1200
+        tier_defaults = {
+            "hostel": 500,
+            "budget": 800,
+            "mid": 1500,
+            "heritage_haveli": 2400,
+            "luxury": 4500,
+        }
+        per_unit = tier_defaults.get(stay.stay_tier or profile.budget_tier.value, 1200)
     if stay.stay_tier == "hostel":
         return per_unit * profile.group_size
     rooms = max(1, math.ceil(profile.group_size / 2))
@@ -346,11 +353,16 @@ def _simulate_day_schedule(
     cfg: PlannerConfig,
     day_start_override_min: int | None = None,
     duration_overrides: dict[str, int] | None = None,
+    budget_cap_override: int | None = None,
 ) -> PlanDay | None:
     """Deterministically simulate full day schedule & check every hard constraint."""
     pace_cfg = cfg.pace_limits[profile.pace.value]
     max_day_end = _effective_day_end(profile, pace_cfg, cfg)
-    budget_cap = round(profile.daily_budget_inr * cfg.optimization.budget_soft_tolerance)
+    budget_cap = (
+        budget_cap_override
+        if budget_cap_override is not None
+        else round(profile.daily_budget_inr * cfg.optimization.budget_soft_tolerance)
+    )
     date_iso, weekday_label, day_weekday = _day_date_info(profile.start_date, day_number)
     effective_start_min = (
         pace_cfg.day_start_min
@@ -644,10 +656,15 @@ def _build_single_day_greedy(
     trip_subcategories: list[str],
     profile: TripProfileInput,
     cfg: PlannerConfig,
+    budget_cap_override: int | None = None,
 ) -> tuple[PlanDay, list[ScoredPlace], list[ScoredPlace], ScoredPlace | None, ScoredPlace | None]:
     pace_cfg = cfg.pace_limits[profile.pace.value]
     max_day_end = _effective_day_end(profile, pace_cfg, cfg)
-    budget_cap = round(profile.daily_budget_inr * cfg.optimization.budget_soft_tolerance)
+    budget_cap = (
+        budget_cap_override
+        if budget_cap_override is not None
+        else round(profile.daily_budget_inr * cfg.optimization.budget_soft_tolerance)
+    )
 
     stay_cost = _estimate_stay_nightly(stay.place, profile)
     # Reserve minimal meal + return cushion so lunch and dinner ALWAYS fit inside budget & clock
@@ -848,6 +865,7 @@ def _build_single_day_greedy(
         dinner=dinner,
         profile=profile,
         cfg=cfg,
+        budget_cap_override=budget_cap,
     )
 
     # Safety backtrack if final return transport slightly exceeded budget_cap or active cap
@@ -863,6 +881,7 @@ def _build_single_day_greedy(
             dinner=dinner,
             profile=profile,
             cfg=cfg,
+            budget_cap_override=budget_cap,
         )
 
     while day_plan is None and len(morning_attrs) > 1:
@@ -877,6 +896,7 @@ def _build_single_day_greedy(
             dinner=dinner,
             profile=profile,
             cfg=cfg,
+            budget_cap_override=budget_cap,
         )
 
     if day_plan is None:
@@ -925,6 +945,7 @@ def _build_single_day_greedy(
             dinner=dinner,
             profile=profile,
             cfg=cfg,
+            budget_cap_override=budget_cap,
         )
         if day_plan is None:
             raise ValueError(
@@ -1158,22 +1179,89 @@ def generate_itinerary(
     used_food_ids: set[str] = set()
     trip_subcategories: list[str] = []
     day_states = []
+    budget_relaxed_note: str | None = None
+    effective_budget_cap: int | None = None
 
-    for d in range(1, profile.duration_days + 1):
-        state = _build_single_day_greedy(
-            day_number=d,
-            stay=base_stay,
-            attr_pool=attr_pool,
-            food_pool=food_pool,
-            used_attr_ids=used_attr_ids,
-            used_food_ids=used_food_ids,
-            trip_subcategories=trip_subcategories,
-            profile=profile,
-            cfg=cfg,
+    try:
+        for d in range(1, profile.duration_days + 1):
+            state = _build_single_day_greedy(
+                day_number=d,
+                stay=base_stay,
+                attr_pool=attr_pool,
+                food_pool=food_pool,
+                used_attr_ids=used_attr_ids,
+                used_food_ids=used_food_ids,
+                trip_subcategories=trip_subcategories,
+                profile=profile,
+                cfg=cfg,
+            )
+            day_states.append(state)
+    except ValueError:
+        # User specified a daily budget below minimum local stay+meal costs for this group:
+        # switch to the most affordable compatible base stay and expand cap cleanly so /plan, /map,
+        # and /budget render an actionable lowest-cost plan with an honest budget-stretch notice.
+        stays_all = [p for p in places if p.category == PlaceCategory.STAY]
+        if (
+            profile.group_type == TravelGroupType.FAMILY
+            or profile.has_seniors
+            or profile.has_kids
+        ):
+            stays_all = [p for p in stays_all if p.subcategory != "hostel"] or stays_all
+        if stays_all:
+            cheapest_stay = min(
+                stays_all,
+                key=lambda p: (_estimate_stay_nightly(p, profile), -p.popularity_rank_score, p.place_id),
+            )
+            ranked_cheap, *_ = recommend_places(
+                places=[cheapest_stay],
+                profile=profile,
+                city_cfg=city_cfg,
+                category=PlaceCategory.STAY,
+                demo_mode=demo_mode,
+                limit=1,
+                config=r_cfg,
+            )
+            if ranked_cheap:
+                base_stay = ranked_cheap[0]
+
+        min_stay = _estimate_stay_nightly(base_stay.place, profile)
+        min_meals = 2 * min(
+            (_estimate_meal_cost(f.place, profile) for f in food_pool[:10]),
+            default=200 * profile.group_size,
         )
-        day_states.append(state)
+        effective_budget_cap = max(
+            round(profile.daily_budget_inr * cfg.optimization.budget_soft_tolerance),
+            min_stay + min_meals + 600,
+        )
+        used_attr_ids = set()
+        used_food_ids = set()
+        trip_subcategories = []
+        day_states = []
+        for d in range(1, profile.duration_days + 1):
+            state = _build_single_day_greedy(
+                day_number=d,
+                stay=base_stay,
+                attr_pool=attr_pool,
+                food_pool=food_pool,
+                used_attr_ids=used_attr_ids,
+                used_food_ids=used_food_ids,
+                trip_subcategories=trip_subcategories,
+                profile=profile,
+                cfg=cfg,
+                budget_cap_override=effective_budget_cap,
+            )
+            day_states.append(state)
+        budget_relaxed_note = (
+            f"Budget stretch alert: minimum local stay + meals for {profile.group_size} traveler(s) "
+            f"(~₹{min_stay + min_meals:,}/day) exceeds your ₹{profile.daily_budget_inr:,}/day cap; "
+            "scheduled lowest-cost feasible stops."
+        )
 
-    days, swaps_applied = _local_search_optimize(day_states, base_stay, profile, cfg)
+    days, swaps_applied = (
+        ([s[0] for s in day_states], 0)
+        if effective_budget_cap is not None
+        else _local_search_optimize(day_states, base_stay, profile, cfg)
+    )
 
     # Recompute exact used attraction IDs after local search
     final_used_attrs = {
@@ -1214,6 +1302,8 @@ def generate_itinerary(
         quality_notes.append("Heat-smart timing: outdoor forts prioritized in morning/sunset hours.")
     if profile.start_date:
         quality_notes.append("Dated schedule checked against known OSM weekday closure tags.")
+    if budget_relaxed_note:
+        quality_notes.insert(0, budget_relaxed_note)
 
     draft_plan = TripPlan(
         city_id=city_cfg.city_id,

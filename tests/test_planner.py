@@ -477,3 +477,59 @@ def test_plans_api_generate_fetch_and_swap(tmp_path: Path) -> None:
                     swapped = swap_res.json()
                     assert swapped["validation"]["passed"] is True
                     break
+
+
+def test_tight_budget_and_extreme_parser_inputs_never_return_500(tmp_path: Path) -> None:
+    db_file = tmp_path / "tight_budget_regression.db"
+    settings = Settings(database_url=f"sqlite:///{db_file.as_posix()}", llm_api_key="")
+    with TestClient(create_app(settings=settings)) as client:
+        assert client.post("/api/auth/guest", json={}).status_code == 200
+
+        # Previously triggered HTTP 500 ValidationError inside route handler
+        parse_res = client.post(
+            "/api/profiles/parse",
+            json={"city_id": "jaipur", "text": "solo backpacker 1 day Rs 5000000 total"},
+        )
+        assert parse_res.status_code == 200
+        assert parse_res.json()["profile"]["daily_budget_inr"] <= 1_000_000
+
+        # Previously raised uncaught ValueError -> HTTP 500 in plans router
+        for city_id, payload in [
+            (
+                "pushkar",
+                {
+                    "city_id": "pushkar",
+                    "duration_days": 14,
+                    "group_type": "family",
+                    "group_size": 4,
+                    "budget_tier": "budget",
+                    "daily_budget_inr": 500,
+                    "diet": "jain",
+                    "stay_tier": "hostel",
+                    "mobility": "accessible",
+                    "vibes": ["spiritual"],
+                },
+            ),
+            (
+                "jaipur",
+                {
+                    "city_id": "jaipur",
+                    "duration_days": 14,
+                    "group_type": "solo",
+                    "group_size": 1,
+                    "budget_tier": "budget",
+                    "daily_budget_inr": 500,
+                    "stay_tier": "hostel",
+                    "vibes": ["heritage", "food"],
+                },
+            ),
+        ]:
+            gen_res = client.post(
+                "/api/plans/generate",
+                json={"city_id": city_id, "profile": payload, "use_osrm": False},
+            )
+            assert gen_res.status_code in (200, 400)
+            if gen_res.status_code == 200:
+                body = gen_res.json()
+                assert body["days"]
+                assert any("budget stretch" in n.lower() for n in body.get("quality_notes", []))

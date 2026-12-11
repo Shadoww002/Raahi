@@ -3,7 +3,7 @@
 import * as React from "react";
 
 import { fetchCities } from "@/lib/api";
-import type { CityInfo } from "@/lib/types";
+import type { CityInfo, TripPlan, TripProfileInput } from "@/lib/types";
 
 export const ACTIVE_CITY_KEY = "raahi_active_city_id";
 export const TRAVELER_SIGNED_IN_KEY = "raahi_signed_in";
@@ -277,4 +277,39 @@ export function useActiveCityId(): [string, (nextCityId: string) => void] {
   }, []);
 
   return [cityId, updateCityId];
+}
+
+export function isPlanStaleForProfile(
+  plan: TripPlan | null | undefined,
+  profile: TripProfileInput | null | undefined
+): boolean {
+  if (!plan?.profile_used || !profile) return false;
+  // Never overwrite plans that have been manually edited or shared read-only.
+  if (plan.is_read_only || (plan.version ?? 1) > 1 || plan.can_undo) {
+    return false;
+  }
+  const a = plan.profile_used;
+  const b = profile;
+  if (a.city_id !== b.city_id) return true;
+  if (a.duration_days !== b.duration_days) return true;
+  if (a.group_size !== b.group_size) return true;
+  if ((a.group_type || "solo") !== (b.group_type || "solo")) return true;
+  if (a.budget_tier !== b.budget_tier) return true;
+  if (a.daily_budget_inr !== b.daily_budget_inr) return true;
+  if ((a.total_budget_inr ?? null) !== (b.total_budget_inr ?? null)) return true;
+  if (a.pace !== b.pace) return true;
+  if (a.mobility !== b.mobility) return true;
+  if (a.diet !== b.diet) return true;
+  if (a.stay_tier !== b.stay_tier) return true;
+  if (a.season !== b.season) return true;
+  if ((a.start_date || "") !== (b.start_date || "")) return true;
+  if ((a.end_date || "") !== (b.end_date || "")) return true;
+  if ((a.visitor_type || "indian") !== (b.visitor_type || "indian")) return true;
+  if (Boolean(a.safety_priority) !== Boolean(b.safety_priority)) return true;
+  if (Boolean(a.has_seniors) !== Boolean(b.has_seniors)) return true;
+  if (Boolean(a.has_kids) !== Boolean(b.has_kids)) return true;
+
+  const vibesA = [...(a.vibes || [])].sort().join(",");
+  const vibesB = [...(b.vibes || [])].sort().join(",");
+  return vibesA !== vibesB;
 }

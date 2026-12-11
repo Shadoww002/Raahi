@@ -189,8 +189,24 @@ def parse_profile_rule_based(text: str, city_id: str = "jaipur") -> NLParseRespo
             if d2 >= d1:
                 duration_days = max(1, min(14, (d2 - d1).days + 1))
                 matched_fields.append("duration_days")
+            else:
+                end_date = ""
         except ValueError:
             start_date, end_date = "", ""
+    elif start_date:
+        from datetime import date as _date
+
+        try:
+            _date.fromisoformat(start_date)
+        except ValueError:
+            start_date = ""
+    elif end_date:
+        from datetime import date as _date
+
+        try:
+            _date.fromisoformat(end_date)
+        except ValueError:
+            end_date = ""
 
     if "duration_days" not in matched_fields:
         if m_days := _DURATION_DAYS_RE.search(norm):
@@ -287,6 +303,10 @@ def parse_profile_rule_based(text: str, city_id: str = "jaipur") -> NLParseRespo
         else:
             total_budget_inr = explicit_amount * (group_size if is_per_person else 1)
             daily_budget_inr = max(500, round(total_budget_inr / duration_days))
+
+        daily_budget_inr = max(500, min(1_000_000, daily_budget_inr))
+        if total_budget_inr is not None:
+            total_budget_inr = max(500, min(5_000_000, total_budget_inr))
 
         per_person_daily = daily_budget_inr / max(1, group_size)
         if per_person_daily < 2500:
@@ -424,6 +444,10 @@ def parse_profile_rule_based(text: str, city_id: str = "jaipur") -> NLParseRespo
 
     parse_confidence = round(len(matched_fields) / 6.0, 2)
 
+    daily_budget_inr = max(500, min(1_000_000, daily_budget_inr))
+    if total_budget_inr is not None:
+        total_budget_inr = max(500, min(5_000_000, total_budget_inr))
+
     adults_out = adults_sum if (adults_sum + kids_sum + seniors_sum) > 0 else max(0, group_size - kids_sum - seniors_sum)
 
     profile = TripProfileInput(
@@ -512,8 +536,16 @@ def _parse_profile_with_llm(
     llm_city = str(parsed_dict.get("city_id", "")).strip().lower()
     resolved_city = llm_city if llm_city in available_cities else _detect_city_id(_normalize_text(text), city_id)
     parsed_dict["city_id"] = resolved_city
-    parsed_dict["source_text"] = text.strip()
+    parsed_dict["source_text"] = text.strip()[:1200]
     parsed_dict["parser_mode"] = ParserMode.LLM
+    if parsed_dict.get("duration_days") is not None:
+        parsed_dict["duration_days"] = max(1, min(14, int(parsed_dict["duration_days"])))
+    if parsed_dict.get("group_size") is not None:
+        parsed_dict["group_size"] = max(1, min(20, int(parsed_dict["group_size"])))
+    if parsed_dict.get("daily_budget_inr") is not None:
+        parsed_dict["daily_budget_inr"] = max(500, min(1_000_000, int(parsed_dict["daily_budget_inr"])))
+    if parsed_dict.get("total_budget_inr") is not None:
+        parsed_dict["total_budget_inr"] = max(500, min(5_000_000, int(parsed_dict["total_budget_inr"])))
 
     rule_ref = parse_profile_rule_based(text, city_id=resolved_city)
     present_core = [
