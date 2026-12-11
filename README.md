@@ -89,18 +89,28 @@ Instead of letting an LLM invent opening hours, prices, or routes, **Raahi separ
 
 ## Application Preview
 
-Application screenshots are managed under [`docs/screenshots/`](docs/screenshots/README.md). Capture crisp views (`1440×900` desktop / `390×844` mobile) at the routes below to populate live visuals in this gallery without placeholder mockups:
+Live screenshots captured from the implemented **Raahi** web application across onboarding, itinerary workspace, attraction exploration, animated route playback, budgeting, the floating AI helper, and safety advisories:
 
-| # | Preview Screen | Target Screenshot Path | Route | What to Highlight |
-|---|---|---|---|---|
-| 1 | **Home & Landing Page** | [`docs/screenshots/01-home-onboarding.png`](docs/screenshots/README.md) | `/` | *"Padharo!"* greeting, city pills, Single/Multi-City switch, and Sample Trip CTA |
-| 2 | **Trip Creation & NL Parser** | [`docs/screenshots/02-trip-creation.png`](docs/screenshots/README.md) | `/#plan-builder` | Natural-language prompt box, traveler breakdown, dietary rules & budget caps |
-| 3 | **Trip Workspace Dashboard** | [`docs/screenshots/03-trip-workspace.png`](docs/screenshots/README.md) | `/plan` | Overview KPIs (Est. Cost, Remaining Budget, Upcoming Activity), progress strip, and Saved Places |
-| 4 | **Editable Daily Itinerary** | [`docs/screenshots/04-itinerary-editor.png`](docs/screenshots/README.md) | `/plan` | Morning/Afternoon/Evening slots, stop locking, drag/arrow reorder, and Preview-First Chat Editor |
-| 5 | **Interactive Animated Map** | [`docs/screenshots/05-interactive-map.png`](docs/screenshots/README.md) | `/map` | MapLibre route polyline, 60fps playback control, Day Scrubber, and on-route corridor food stops |
-| 6 | **Budget & Expense Tracker** | [`docs/screenshots/06-budget-tracker.png`](docs/screenshots/README.md) | `/budget` | Interactive `BudgetDonutChart`, 5-category variance bars, and offline queued ledger |
-| 7 | **Floating AI Travel Assistant** | [`docs/screenshots/07-ai-travel-assistant.png`](docs/screenshots/README.md) | Corner Widget | Context-grounded Q&A (*Ask Raahi*) with weather note, follow-up chips, and `Add to Day` actions |
-| 8 | **Attraction Details & Safety** | [`docs/screenshots/08-attraction-details-safety.png`](docs/screenshots/README.md) | `PlaceDetailDialog` & `/safety` | Weekday hours, Indian/Student/Foreign entry fees, Commons attribution, and `tel:` helplines |
+### 1. Home Page & Hybrid Onboarding (`/`)
+<img src="docs/screenshots/Homepage.png" alt="Raahi Home Page and Hybrid Single/Multi-City Onboarding" width="820" />
+
+### 2. Centralized Trip Workspace Dashboard (`/plan`)
+<img src="docs/screenshots/TripWorkspace.png" alt="Raahi Centralized Trip Workspace Dashboard" width="820" />
+
+### 3. Unified Explore Discovery View (`/explore`)
+<img src="docs/screenshots/Attractions.png" alt="Raahi Unified Explore View Showing Ranked Pushkar Attractions" width="820" />
+
+### 4. Interactive Animated Route Map (`/map`)
+<img src="docs/screenshots/Map.png" alt="Raahi Animated Route Map and Food Along This Route Corridor" width="820" />
+
+### 5. Five-Category Budget & Expense Tracker (`/budget`)
+<img src="docs/screenshots/Budget.png" alt="Raahi Budget Estimate, Donut Allocation Chart, and Expense Logger" width="820" />
+
+### 6. Floating Context-Aware AI Travel Assistant (*Ask Raahi*)
+<img src="docs/screenshots/ChatBot.png" alt="Raahi Floating Context-Aware Travel Assistant" width="320" />
+
+### 7. City Safety Panel & Helplines (`/safety`)
+<img src="docs/screenshots/SafetyPanel.png" alt="Raahi City Safety Panel with Emergency Helplines" width="820" />
 
 ---
 
@@ -422,9 +432,8 @@ Raahi uses a split architecture documented in [`docs/DEPLOY.md`](docs/DEPLOY.md)
   - Unified `Place` schema, Overpass cleaning pipeline & 5-city verified catalog (`1,027` DB records, `80` unique Commons photos).
   - Guest + optional Google session auth, owner isolation (`401`/`403`), rate limiting, SQLite/PostgreSQL migrations (`0001`–`0004`).
   - Deterministic recommender, greedy + 2-opt planner, 10-rule validator, quality evaluator, lock/move/duration/chat-diff editor & multi-city circuit planner.
-  - Trip Workspace Dashboard, floating Context AI Helper (*Ask Raahi*), 60fps MapLibre route playback with `850 m` food corridors, offline budget ledger, safety panel, and Vercel + Render deployment.
+  - Trip Workspace Dashboard, floating Context AI Helper (*Ask Raahi*), 60fps MapLibre route playback with `850 m` food corridors, offline budget ledger, safety panel, live application screenshots ([`docs/screenshots/`](docs/screenshots/README.md)), and Vercel + Render deployment.
 - **Ready for Owner Review / Execution:**
-  - Capture live UI screenshots into [`docs/screenshots/`](docs/screenshots/README.md).
   - Conduct moderated 8–10 participant System Usability Scale (SUS) trials using [`docs/USABILITY_KIT.md`](docs/USABILITY_KIT.md).
 - **Planned (Future Extensions):**
   - Additional Rajasthan destinations (**Bikaner**, **Mount Abu**, **Chittorgarh**, **Ranthambore**) via new `data/cities/*.json` manifests with zero planner code changes.
