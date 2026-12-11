@@ -167,7 +167,7 @@ describe("Raahi Milestone 1 Onboarding & Design System", () => {
     expect(screen.getByText(/Padharo! Your Rajasthan trip, sorted\./i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Start Planning/i })).toBeInTheDocument();
     expect(screen.queryByText(/Ready to enable/i)).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Launch Pre-Loaded Demo Trip/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Try 3-Day Jaipur Sample/i })).toBeInTheDocument();
 
     // Optional Guest Details & Origin City save cleanly without blocking preferences
     fireEvent.change(screen.getByLabelText(/Traveler Name/i), { target: { value: "Sanjay" } });

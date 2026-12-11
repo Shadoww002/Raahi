@@ -638,7 +638,11 @@ export function OnboardingFlow() {
       window.localStorage.setItem("raahi_demo_mode", "true");
       window.dispatchEvent(new Event("raahi-demo-changed"));
       window.dispatchEvent(new Event("raahi-trip-changed"));
-      setDemoNotice(demo.message);
+      const cleanedMsg = (demo.message || `3-day ${activeCityName} sample trip is ready.`)
+        .replace(/\s*\(plan_[^)]+\)/i, "")
+        .replace(/\s*with verified schedule\.?/i, "")
+        .trim();
+      setDemoNotice(cleanedMsg || `3-day ${activeCityName} sample trip is ready.`);
     } catch (err) {
       setErrorMessage(
         err instanceof Error
@@ -679,10 +683,10 @@ export function OnboardingFlow() {
                 {activeCityName} itinerary, animated route map, transport options, safety alerts, and offline tracking.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3">
                 <a
                   href="#plan-builder"
-                  className="inline-flex items-center gap-2 rounded-xl bg-terracotta px-5 py-2.5 text-sm font-semibold text-white hover:bg-terracotta-hover transition-colors shadow-sm"
+                  className="inline-flex min-h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-terracotta px-5 py-2.5 text-sm font-semibold text-white hover:bg-terracotta-hover transition-colors shadow-sm"
                 >
                   Start Planning
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -690,21 +694,26 @@ export function OnboardingFlow() {
 
                 <Button
                   type="button"
-                  variant="secondary"
-                  size="sm"
+                  variant="outline"
+                  size="md"
                   isLoading={isBootstrappingDemo}
                   onClick={() => void handleLaunchDemoTrip()}
+                  className="w-full sm:w-auto border-terracotta/35 bg-terracotta/5 text-terracotta hover:bg-terracotta/10 font-semibold"
                 >
-                  <Sparkles className="h-4 w-4" aria-hidden="true" />
-                  Launch Pre-Loaded Demo Trip (3-Day {activeCityName})
+                  <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  Try 3-Day {activeCityName} Sample
                 </Button>
-
-                {demoNotice && (
-                  <span role="status" className="text-xs font-semibold text-verified">
-                    {demoNotice}
-                  </span>
-                )}
               </div>
+
+              {demoNotice && (
+                <div
+                  role="status"
+                  className="mt-3 inline-flex max-w-full items-center gap-2 rounded-xl border border-verified/35 bg-verified/10 px-3.5 py-2 text-xs font-medium text-verified"
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{demoNotice}</span>
+                </div>
+              )}
             </div>
 
             <div className="hidden sm:flex shrink-0 items-center justify-center rounded-2xl border border-borderSubtle bg-[#f6f7f1] p-3.5 shadow-sm">
@@ -774,10 +783,10 @@ export function OnboardingFlow() {
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-inkMuted hover:text-ink"
+              className="inline-flex max-w-full items-center gap-1 text-xs font-semibold text-inkMuted hover:text-ink min-w-0"
             >
-              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-              Switch Traveller ({travelerLabel})
+              <LogOut className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">Switch Traveller ({travelerLabel})</span>
             </button>
           )}
         </div>
@@ -833,7 +842,7 @@ export function OnboardingFlow() {
                 </datalist>
               </label>
 
-              <div className="flex items-end gap-2">
+              <div className="flex flex-wrap items-end gap-2 min-w-0">
                 <Button type="submit" size="sm" variant="outline">
                   Save Guest Info
                 </Button>
@@ -849,19 +858,19 @@ export function OnboardingFlow() {
 
       {/* Progress Stepper + Mode Switch */}
       <div id="plan-builder" className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <nav
             aria-label="Onboarding progress"
-            className="flex-1 rounded-2xl border border-borderSubtle bg-surface p-3 sm:px-5 shadow-sm"
+            className="w-full md:flex-1 min-w-0 rounded-2xl border border-borderSubtle bg-surface p-3 sm:px-5 shadow-sm"
           >
-            <ol className="grid grid-cols-3 gap-2 text-xs">
-              <li className="flex items-center gap-2">
+            <ol className="grid grid-cols-3 gap-1.5 sm:gap-2 text-[11px] sm:text-xs">
+              <li className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-verified font-bold text-white">
                   ✓
                 </span>
                 <span className="font-semibold text-ink truncate">Choose City</span>
               </li>
-              <li className="flex items-center gap-2">
+              <li className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                 <span
                   className={cn(
                     "flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-bold",
@@ -872,7 +881,7 @@ export function OnboardingFlow() {
                 </span>
                 <span className="font-semibold text-ink truncate">Preferences</span>
               </li>
-              <li className="flex items-center gap-2">
+              <li className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                 <span
                   className={cn(
                     "flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-bold",
@@ -888,7 +897,11 @@ export function OnboardingFlow() {
             </ol>
           </nav>
 
-          <div className="inline-flex rounded-2xl border border-borderSubtle bg-surface p-1 shadow-sm" role="tablist" aria-label="Trip scope">
+          <div
+            className="grid w-full grid-cols-2 sm:inline-flex sm:w-auto rounded-2xl border border-borderSubtle bg-surface p-1 shadow-sm"
+            role="tablist"
+            aria-label="Trip scope"
+          >
             <button
               type="button"
               role="tab"
@@ -1057,7 +1070,7 @@ export function OnboardingFlow() {
                     </div>
                     {parseResult && (
                       <Badge variant="verified">
-                        Parsed ({Math.round(parseResult.parse_confidence * 100)}% coverage)
+                        Preferences Ready
                       </Badge>
                     )}
                   </div>
@@ -1089,7 +1102,7 @@ export function OnboardingFlow() {
                             key={example}
                             type="button"
                             onClick={() => setNlText(example)}
-                            className="rounded-xl border border-borderSubtle bg-mutedSurface/60 px-3 py-1.5 text-left text-xs text-inkMuted hover:border-terracotta/40 hover:text-ink transition-colors"
+                            className="max-w-full break-words rounded-xl border border-borderSubtle bg-mutedSurface/60 px-3 py-1.5 text-left text-xs text-inkMuted hover:border-terracotta/40 hover:text-ink transition-colors"
                           >
                             {example}
                           </button>
@@ -1151,7 +1164,7 @@ export function OnboardingFlow() {
                           type="date"
                           value={profile.start_date || ""}
                           onChange={(e) => handleDateChange("start_date", e.target.value)}
-                          className="mt-1.5 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm text-ink"
+                          className="mt-1.5 w-full min-w-0 max-w-full box-border rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm text-ink"
                         />
                       </div>
 
@@ -1165,7 +1178,7 @@ export function OnboardingFlow() {
                           value={profile.end_date || ""}
                           min={profile.start_date || undefined}
                           onChange={(e) => handleDateChange("end_date", e.target.value)}
-                          className="mt-1.5 w-full rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm text-ink"
+                          className="mt-1.5 w-full min-w-0 max-w-full box-border rounded-xl border border-borderSubtle bg-canvas px-3 py-2 text-sm text-ink"
                         />
                       </div>
 
@@ -1436,18 +1449,18 @@ export function OnboardingFlow() {
                               aria-pressed={selected}
                               onClick={() => toggleVibe(vibe.value)}
                               className={cn(
-                                "rounded-xl border p-3 text-left transition-colors",
+                                "min-w-0 rounded-xl border p-2.5 sm:p-3 text-left transition-colors",
                                 selected
                                   ? "border-terracotta bg-terracotta/10 text-ink"
                                   : "border-borderSubtle bg-canvas text-inkMuted hover:bg-mutedSurface/60 hover:text-ink"
                               )}
                             >
-                              <div className="flex items-center gap-1.5 text-sm font-semibold">
+                              <div className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold min-w-0">
                                 <VibeIcon
                                   className={cn("h-4 w-4 shrink-0", selected ? "text-terracotta" : "text-inkMuted")}
                                   aria-hidden="true"
                                 />
-                                <span>{vibe.label}</span>
+                                <span className="break-words min-w-0">{vibe.label}</span>
                               </div>
                               <div className="text-[11px] opacity-80 mt-0.5">{vibe.hint}</div>
                             </button>
@@ -1588,7 +1601,7 @@ export function OnboardingFlow() {
                         )}
                       </div>
                       <p className="text-xs text-inkMuted">
-                        What happens next: Raahi generates a verified day-by-day plan with animated map, transport, budget &amp; safety panel.
+                        What happens next: Raahi creates a personalized day-by-day itinerary with route map, transport options, budget &amp; safety panel.
                       </p>
                     </div>
                   </CardContent>

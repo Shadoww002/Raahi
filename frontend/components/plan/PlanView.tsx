@@ -657,9 +657,9 @@ export function PlanView({
     return (
       <div className="space-y-4">
         {/* Active Day Summary Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-borderSubtle bg-surface px-5 py-3.5 text-xs">
-          <div>
-            <h2 className="font-display text-xl font-bold text-ink">{dayObj.title}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-borderSubtle bg-surface px-4 sm:px-5 py-3.5 text-xs min-w-0">
+          <div className="min-w-0">
+            <h2 className="font-display text-lg sm:text-xl font-bold text-ink break-words">{dayObj.title}</h2>
             <p className="text-inkMuted mt-0.5">
               Active time:{" "}
               <strong className="text-ink">
@@ -814,9 +814,9 @@ export function PlanView({
                                 </p>
                               )}
                               {(stop.safety_alert || stop.place.safety_note) && (
-                                <p className="inline-flex items-center gap-1.5 rounded-lg bg-estimate/10 border border-estimate/30 px-2.5 py-1 text-xs text-ink mt-1">
-                                  <AlertTriangle className="h-3.5 w-3.5 text-estimate shrink-0" aria-hidden="true" />
-                                  <span>{stop.safety_alert || stop.place.safety_note}</span>
+                                <p className="flex w-full items-start gap-1.5 rounded-lg bg-estimate/10 border border-estimate/30 px-2.5 py-1 text-xs text-ink mt-1 break-words min-w-0">
+                                  <AlertTriangle className="h-3.5 w-3.5 text-estimate shrink-0 mt-0.5" aria-hidden="true" />
+                                  <span className="min-w-0 break-words">{stop.safety_alert || stop.place.safety_note}</span>
                                 </p>
                               )}
                             </div>
@@ -902,7 +902,7 @@ export function PlanView({
                                           Number(e.target.value)
                                         )
                                       }
-                                      className="rounded-xl border border-borderSubtle bg-canvas px-2 py-1.5 text-xs text-ink"
+                                      className="max-w-full rounded-xl border border-borderSubtle bg-canvas px-2 py-1.5 text-xs text-ink"
                                       title="Adjust planned visit duration"
                                     >
                                       {[30, 45, 60, 90, 120, 150, 180].map((mins) => (
@@ -925,7 +925,7 @@ export function PlanView({
                                           Number(e.target.value)
                                         )
                                       }
-                                      className="rounded-xl border border-borderSubtle bg-canvas px-2 py-1.5 text-xs text-ink"
+                                      className="max-w-full rounded-xl border border-borderSubtle bg-canvas px-2 py-1.5 text-xs text-ink"
                                       title="Move stop to another day"
                                     >
                                       {plan.days.map((d) => (
@@ -1481,13 +1481,13 @@ export function PlanView({
                       setActiveDay(day.day_number);
                     }}
                     className={cn(
-                      "shrink-0 rounded-2xl border px-4 py-2.5 text-left transition-colors",
+                      "shrink-0 max-w-[calc(100vw-3.5rem)] sm:max-w-xs rounded-2xl border px-3.5 sm:px-4 py-2.5 text-left transition-colors",
                       selected
                         ? "border-terracotta bg-terracotta text-white shadow-sm"
                         : "border-borderSubtle bg-surface text-ink hover:bg-mutedSurface"
                     )}
                   >
-                    <div className="flex items-center gap-2 text-xs font-bold">
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold">
                       <span>
                         Day {day.day_number}
                         {day.weekday_label ? ` (${day.weekday_label})` : ""}
@@ -1503,7 +1503,7 @@ export function PlanView({
                         {themeLabel}
                       </span>
                     </div>
-                    <div className={cn("mt-0.5 text-[11px]", selected ? "text-white/90" : "text-inkMuted")}>
+                    <div className={cn("mt-0.5 text-[11px] truncate", selected ? "text-white/90" : "text-inkMuted")}>
                       {day.zone_focus} · {day.attractions_count} stops
                     </div>
                   </button>

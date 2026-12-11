@@ -152,7 +152,7 @@ export function PlaceDetailDialog({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl min-w-0 rounded-t-2xl sm:rounded-2xl border border-borderSubtle bg-surface p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto overscroll-contain"
+        className="w-full max-w-xl max-w-[100vw] min-w-0 overflow-x-hidden rounded-t-2xl sm:rounded-2xl border border-borderSubtle bg-surface p-4 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto overscroll-contain"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header: Basic Info */}
@@ -205,7 +205,7 @@ export function PlaceDetailDialog({
               className="h-44 sm:h-52 w-full object-cover"
             />
             {place.image_attribution && (
-              <figcaption className="px-3 py-1.5 text-[11px] text-inkMuted border-t border-borderSubtle/60">
+              <figcaption className="px-3 py-1.5 text-[11px] text-inkMuted border-t border-borderSubtle/60 break-words">
                 {place.image_attribution}
               </figcaption>
             )}
@@ -457,8 +457,8 @@ export function PlaceDetailDialog({
         )}
 
         {/* Action Footer */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-borderSubtle pt-3">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between border-t border-borderSubtle pt-3">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
             {tripCtx && (
               <Button
                 type="button"
@@ -490,7 +490,7 @@ export function PlaceDetailDialog({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 ml-auto">
+          <div className="flex flex-wrap items-center gap-2 sm:ml-auto min-w-0">
             <a
               href={googleMapsUrl}
               target="_blank"

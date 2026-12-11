@@ -1301,7 +1301,7 @@ def generate_itinerary(
     if profile.season == SeasonPref.SUMMER:
         quality_notes.append("Heat-smart timing: outdoor forts prioritized in morning/sunset hours.")
     if profile.start_date:
-        quality_notes.append("Dated schedule checked against known OSM weekday closure tags.")
+        quality_notes.append("Dated schedule checked against known attraction closing days.")
     if budget_relaxed_note:
         quality_notes.insert(0, budget_relaxed_note)
 

@@ -64,7 +64,7 @@ describe("Raahi Milestone 8 Accessibility, PWA & Demo Mode", () => {
               city_id: "jaipur",
               demo_mode: true,
               expenses_seeded: 3,
-              message: "Loaded 3-day Jaipur Demo Trip (plan_demo123) with verified schedule.",
+              message: "3-day Jaipur sample trip is ready.",
               profile: {
                 profile_id: "prof_demo123",
                 city_id: "jaipur",
@@ -100,11 +100,11 @@ describe("Raahi Milestone 8 Accessibility, PWA & Demo Mode", () => {
     render(<OnboardingFlow />);
 
     fireEvent.click(
-      screen.getByRole("button", { name: /Launch Pre-Loaded Demo Trip/i })
+      screen.getByRole("button", { name: /Try 3-Day Jaipur Sample/i })
     );
 
     await waitFor(() => {
-      expect(screen.getByText(/Loaded 3-day Jaipur Demo Trip/i)).toBeInTheDocument();
+      expect(screen.getByText(/3-day Jaipur sample trip is ready\./i)).toBeInTheDocument();
       expect(window.localStorage.getItem("raahi_active_profile_id")).toBe("prof_demo123");
       expect(window.localStorage.getItem("raahi_demo_mode")).toBe("true");
     });

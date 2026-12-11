@@ -539,8 +539,8 @@ export function RouteMapView({ initialPlanId }: { initialPlanId?: string }) {
                   </div>
 
                   {/* Interactive Day Scrubber */}
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-xs text-inkMuted">
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs text-inkMuted">
                       <label htmlFor="day-route-scrubber" className="font-medium text-ink">
                         Day Scrubber ({Math.round(progress * 100)}%)
                       </label>

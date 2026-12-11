@@ -146,8 +146,8 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-30 border-b border-borderSubtle bg-surface shadow-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3">
+      <header className="sticky top-0 z-30 max-w-full overflow-x-clip border-b border-borderSubtle bg-surface shadow-sm">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-1.5 px-2.5 py-2.5 sm:gap-4 sm:px-6 sm:py-3">
           <Link
             href="/"
             className="flex min-w-0 items-center gap-2 sm:gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
@@ -203,12 +203,12 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
                 </div>
 
                 {/* Mobile Header Shortcuts for secondary routes not in bottom bar */}
-                <div className="flex md:hidden items-center gap-1">
+                <div className="flex md:hidden items-center gap-1 min-w-0">
                   <Link
                     href="/explore"
                     aria-current={pathname === "/explore" ? "page" : undefined}
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-lg border border-borderSubtle px-2 py-1 text-[11px] font-semibold transition-colors min-h-[34px]",
+                      "inline-flex items-center gap-1 rounded-lg border border-borderSubtle px-1.5 sm:px-2 py-1 text-[11px] font-semibold transition-colors min-h-[34px]",
                       pathname === "/explore"
                         ? "bg-mutedSurface text-terracotta border-terracotta/40"
                         : "bg-canvas text-ink"
@@ -221,7 +221,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
                     href="/transport"
                     aria-current={pathname === "/transport" ? "page" : undefined}
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-lg border border-borderSubtle px-2 py-1 text-[11px] font-semibold transition-colors min-h-[34px]",
+                      "inline-flex items-center gap-1 rounded-lg border border-borderSubtle px-1.5 sm:px-2 py-1 text-[11px] font-semibold transition-colors min-h-[34px]",
                       pathname === "/transport"
                         ? "bg-mutedSurface text-terracotta border-terracotta/40"
                         : "bg-canvas text-ink"
@@ -304,8 +304,8 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
                 </span>
               ) : isDemoMode ? (
                 <span role="status" className="inline-flex items-center gap-1.5 font-medium text-ink">
-                  <Sparkles className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
-                  Sample {activeCityName} Demo Trip active — feel free to customize or start fresh.
+                  <Sparkles className="h-3.5 w-3.5 text-terracotta shrink-0" aria-hidden="true" />
+                  Sample {activeCityName} trip active — customize anytime or start fresh.
                 </span>
               ) : (
                 <span role="status" className="inline-flex items-center gap-1.5 font-medium text-ink">
@@ -341,7 +341,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
                     onClick={exitDemoMode}
                     className="font-semibold text-terracotta hover:underline"
                   >
-                    Exit Demo Mode
+                    Exit Sample
                   </button>
                 )}
               </div>

@@ -224,7 +224,7 @@ export function SafetyView() {
                       <div className="flex flex-wrap items-center gap-2">
                         <a
                           href={`tel:${emg.number}`}
-                          className="flex-1 min-w-[9rem] inline-flex items-center justify-between rounded-xl bg-terracotta px-3.5 py-2 text-sm font-mono font-bold text-white hover:bg-terracotta-hover transition-colors"
+                          className="flex-1 min-w-0 inline-flex items-center justify-between gap-2 rounded-xl bg-terracotta px-3.5 py-2 text-sm font-mono font-bold text-white hover:bg-terracotta-hover transition-colors"
                         >
                           <span>Dial {emg.number}</span>
                           <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -305,7 +305,7 @@ export function SafetyView() {
                       <span className="font-display text-base font-bold text-ink">
                         {caution.area}
                       </span>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         {inPlan && <Badge variant="indigo">In your trip</Badge>}
                         <Badge variant={badge.variant}>{badge.label}</Badge>
                       </div>
@@ -348,7 +348,7 @@ export function SafetyView() {
                       <h3 className="font-display text-base font-bold text-ink">
                         {scam.title}
                       </h3>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <Badge variant={badge.variant}>{badge.label}</Badge>
                         <Badge variant="default">{scam.where_common}</Badge>
                       </div>

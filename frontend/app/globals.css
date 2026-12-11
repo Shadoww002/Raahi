@@ -99,6 +99,13 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  input,
+  select,
+  textarea {
+    min-width: 0;
+    max-width: 100%;
+  }
+
   h1,
   h2,
   h3,

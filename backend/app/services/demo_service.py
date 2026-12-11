@@ -131,5 +131,5 @@ def bootstrap_demo_trip(
         plan=saved_plan,
         expenses_seeded=len(sample_expenses),
         demo_mode=True,
-        message=f"Loaded 3-day {city_cfg.display_name} Demo Trip ({saved_plan.plan_id}) with verified schedule.",
+        message=f"3-day {city_cfg.display_name} sample trip is ready.",
     )

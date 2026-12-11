@@ -26,6 +26,8 @@ def test_demo_bootstrap_creates_profile_plan_and_expenses(tmp_path: Path) -> Non
         assert body["plan"]["validation"]["passed"] is True
         assert len(body["plan"]["days"]) == 3
         assert body["expenses_seeded"] == 3
+        assert "plan_" not in body["message"]
+        assert "verified schedule" not in body["message"].lower()
 
         plan_id = body["plan"]["plan_id"]
         budget_res = client.get(f"/api/budget/{plan_id}")
