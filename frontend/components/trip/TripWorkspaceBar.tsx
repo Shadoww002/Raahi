@@ -24,10 +24,10 @@ import type { TripPlan } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const TRIP_SECTIONS = [
-  { href: "/plan", label: "Trip Workspace", icon: CalendarDays },
-  { href: "/map", label: "Route Map", icon: MapIcon },
-  { href: "/explore", label: "Explore Places", icon: Sparkles },
   { href: "/transport", label: "Transport", icon: TrainFront },
+  { href: "/plan", label: "Trip Workspace", icon: CalendarDays },
+  { href: "/explore", label: "Explore Places", icon: Sparkles },
+  { href: "/map", label: "Route Map", icon: MapIcon },
   { href: "/budget", label: "Budget", icon: Wallet },
   { href: "/safety", label: "Safety & Scams", icon: ShieldAlert },
 ];

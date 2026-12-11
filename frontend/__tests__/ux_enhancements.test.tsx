@@ -124,6 +124,18 @@ describe("Raahi Post-M9 UX Enhancements", () => {
 
     const primaryNav = screen.getByRole("navigation", { name: /Primary navigation/i });
     expect(primaryNav.textContent).not.toMatch(/System/i);
+    const desktopLabels = Array.from(primaryNav.querySelectorAll("a[aria-label]"))
+      .slice(0, 7)
+      .map((a) => a.getAttribute("aria-label"));
+    expect(desktopLabels).toEqual([
+      "Home",
+      "Transport",
+      "Trip",
+      "Explore",
+      "Map",
+      "Budget",
+      "Safety",
+    ]);
 
     expect(screen.queryByText(/Milestone 8/i)).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /Design System/i })).not.toBeInTheDocument();

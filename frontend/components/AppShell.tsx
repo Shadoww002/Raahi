@@ -31,10 +31,10 @@ interface BeforeInstallPromptEvent extends Event {
 
 const DESKTOP_NAV_ITEMS = [
   { href: "/", label: "Home", icon: Compass },
-  { href: "/plan", label: "Trip", icon: CalendarDays },
-  { href: "/map", label: "Map", icon: MapIcon },
-  { href: "/explore", label: "Explore", icon: Sparkles },
   { href: "/transport", label: "Transport", icon: TrainFront },
+  { href: "/plan", label: "Trip", icon: CalendarDays },
+  { href: "/explore", label: "Explore", icon: Sparkles },
+  { href: "/map", label: "Map", icon: MapIcon },
   { href: "/budget", label: "Budget", icon: Wallet },
   { href: "/safety", label: "Safety", icon: ShieldAlert },
 ];
@@ -205,19 +205,6 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
                 {/* Mobile Header Shortcuts for secondary routes not in bottom bar */}
                 <div className="flex md:hidden items-center gap-1 min-w-0">
                   <Link
-                    href="/explore"
-                    aria-current={pathname === "/explore" ? "page" : undefined}
-                    className={cn(
-                      "inline-flex items-center gap-1 rounded-lg border border-borderSubtle px-1.5 sm:px-2 py-1 text-[11px] font-semibold transition-colors min-h-[34px]",
-                      pathname === "/explore"
-                        ? "bg-mutedSurface text-terracotta border-terracotta/40"
-                        : "bg-canvas text-ink"
-                    )}
-                  >
-                    <Sparkles className="h-3 w-3 text-terracotta shrink-0" aria-hidden="true" />
-                    Explore
-                  </Link>
-                  <Link
                     href="/transport"
                     aria-current={pathname === "/transport" ? "page" : undefined}
                     className={cn(
@@ -229,6 +216,19 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
                   >
                     <TrainFront className="h-3 w-3 text-indigo shrink-0" aria-hidden="true" />
                     Transport
+                  </Link>
+                  <Link
+                    href="/explore"
+                    aria-current={pathname === "/explore" ? "page" : undefined}
+                    className={cn(
+                      "inline-flex items-center gap-1 rounded-lg border border-borderSubtle px-1.5 sm:px-2 py-1 text-[11px] font-semibold transition-colors min-h-[34px]",
+                      pathname === "/explore"
+                        ? "bg-mutedSurface text-terracotta border-terracotta/40"
+                        : "bg-canvas text-ink"
+                    )}
+                  >
+                    <Sparkles className="h-3 w-3 text-terracotta shrink-0" aria-hidden="true" />
+                    Explore
                   </Link>
                 </div>
 
