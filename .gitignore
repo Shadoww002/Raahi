@@ -31,3 +31,8 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Local-Only Reports, Rules & Progress
+PROGRESS.md
+AGENTS.md
+docs/report/
